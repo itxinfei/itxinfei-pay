@@ -1,5 +1,5 @@
 <div align="center">  
-  <h1 style="font-size: 36px;">🚀 闪聚支付</h1>  
+  <h1 style="font-size: 36px;">🚀 心飞聚付</h1>  
   <p><strong>聚合支付平台 | 提供线上收银台、线下扫码支付、SaaS服务及全生态金融解决方案</strong></p>  
 
   <!-- 技术栈分组徽章 -->  
@@ -31,7 +31,7 @@
 </div>  
 
 ## 📌 项目简介  
-**闪聚支付** 是基于 **Spring Cloud Alibaba** 技术栈开发的聚合支付平台，为商户提供一站式支付解决方案。  
+**心飞聚付** 是基于 **Spring Cloud Alibaba** 技术栈开发的聚合支付平台，为商户提供一站式支付解决方案。  
 **核心功能**：  
 ✅ **线上聚合收银台**：整合支付宝、微信等第三方支付渠道，提供统一API接入  
 ✅ **线下C2B/B2C支付**：支持一码多付、商家扫码等场景  
@@ -39,8 +39,6 @@
 ✅ **生态扩展**：集成广告、营销、金融服务，构建移动支付全生态  
 
 ## 🌐 演示地址  
-- **后台管理**：[运营平台](http://shanjupay-admin-java.itheima.net/#/operationLogin)  
-- **商户平台**：[商户登录](http://shanjupay-main-java.itheima.net/#/login?redirect=%2F)  
 
 
 ### 🎯 核心价值  

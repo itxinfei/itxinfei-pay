@@ -28,8 +28,8 @@ build:
     - cnpm i
     - npm run lint
     - npm run build
-    - rm -rf /home/cicd/docker-data/nginx/html/juhezhifu-admin-java-dev.itheima.net
-    - cp -rf ./dist /home/cicd/docker-data/nginx/html/juhezhifu-admin-java-dev.itheima.net
+    - rm -rf /home/cicd/docker-data/nginx/html/xinfei-jufu-admin-java-dev
+    - cp -rf ./dist /home/cicd/docker-data/nginx/html/xinfei-jufu-admin-java-dev
   tags:
     - centos-aliyun-158
   only:

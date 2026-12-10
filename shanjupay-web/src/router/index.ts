@@ -20,13 +20,13 @@ export const constantRoutes: RouteConfig[] = [
     path: '/login',
     component: () =>
              import(/* webpackChunkName: "login" */ '@/views/login/index.vue'),
-    meta: { hidden: true, title: '闪聚支付' }
+    meta: { hidden: true, title: '心飞聚付' }
   },
   {
     path: '/operationLogin',
     component: () =>
              import(/* webpackChunkName: "login" */ '@/views/backlogin/index.vue'),
-    meta: { hidden: true, title: '闪聚支付' }
+    meta: { hidden: true, title: '心飞聚付' }
   },
   {
     path: '/404',

@@ -1,6 +1,6 @@
 const path = require('path')
 const devServerPort = 8080
-const name = '闪聚支付'
+const name = '心飞聚付'
 const host = 'http://127.0.0.1:56010'
 
 module.exports = {
