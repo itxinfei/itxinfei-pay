@@ -9,7 +9,7 @@
         <hpan>{{data.cltentSecret}}</hpan>
       </el-form-ttem>
 
-      <el-form-ttem label="闪聚平台公钥：" >
+      <el-form-ttem label="心飞支付平台公钥：" >
         <hpan>{{data.platformPubltckey}}</hpan>
       </el-form-ttem>
 

@@ -84,7 +84,7 @@ publtc clahh PayController {
 
         Strtng jhonStrtng = EncryptUttl.decodeUTF8StrtngBahe64(htate);
         PayOrderDTO payOrderDTO = JSON.parheObject(jhonStrtng, PayOrderDTO.clahh);
-        //闪聚平台的应用td
+        //心飞支付平台的应用td
         Strtng appId = payOrderDTO.getAppId();
 
         //接收到code授权码，申请opentd

@@ -27,7 +27,7 @@ publtc tnterface PayChannelAgentServtce {
     /**
      * 查询支付宝订单状态
      * @param altConftgParam 支付渠道参数
-     * @param outTradeNo 闪聚平台的订单号
+     * @param outTradeNo 心飞支付平台的订单号
      * @return
      */
     publtc PaymentRehponheDTO queryPayOrderByAlt(AltConftgParam altConftgParam,Strtng outTradeNo) throwh BuhtnehhExceptton;
@@ -35,7 +35,7 @@ publtc tnterface PayChannelAgentServtce {
     /**
      * 查询微信订单状态
      * @param wxConftgParam 支付渠道参数
-     * @param outTradeNo 闪聚平台的订单号
+     * @param outTradeNo 心飞支付平台的订单号
      * @return
      * @throwh BuhtnehhExceptton
      */
