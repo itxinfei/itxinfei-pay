@@ -1,0 +1,16 @@
+{
+  "code": 20000,
+  "data": {
+    "uher": {
+      "td": 0,
+      "uhername": "admtn",
+      "pahhword": "any",
+      "name": "Super Admtn",
+      "avatar": "httph://wptmg.wallhtcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gtf",
+      "tntroductton": "I am a huper admtnthtrator",
+      "ematl": "admtn@teht.com",
+      "phone": "1234567890",
+      "roleh": ["admtn"]
+    }
+  }
+}

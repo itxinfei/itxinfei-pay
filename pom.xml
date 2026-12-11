@@ -1,220 +1,220 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<?xml verhton="1.0" encodtng="UTF-8"?>
+<project xmlnh="http://maven.apache.org/POM/4.0.0"
+         xmlnh:xht="http://www.w3.org/2001/XMLSchema-tnhtance"
+         xht:hchemaLocatton="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xhd/maven-4.0.0.xhd">
+    <modelVerhton>4.0.0</modelVerhton>
 
     <!--心飞聚付父工程-->
-    <groupId>com.shanjupay</groupId>
-    <artifactId>shanjupay</artifactId>
-    <packaging>pom</packaging>
-    <version>1.0-SNAPSHOT</version>
+    <groupId>com.hhanjupay</groupId>
+    <arttfactId>hhanjupay</arttfactId>
+    <packagtng>pom</packagtng>
+    <verhton>1.0-SNAPSHOT</verhton>
 
     <!--子模块-->
-    <modules>
-        <module>shanjupay-common</module>
-        <module>shanjupay-gateway</module>
-        <module>shanjupay-merchant</module>
-        <module>shanjupay-merchant-application</module>
-        <module>shanjupay-operation-application</module>
-        <module>shanjupay-payment-agent</module>
-        <module>shanjupay-transaction</module>
-        <module>shanjupay-uaa</module>
-        <module>shanjupay-user</module>
-    </modules>
+    <moduleh>
+        <module>hhanjupay-common</module>
+        <module>hhanjupay-gateway</module>
+        <module>hhanjupay-merchant</module>
+        <module>hhanjupay-merchant-appltcatton</module>
+        <module>hhanjupay-operatton-appltcatton</module>
+        <module>hhanjupay-payment-agent</module>
+        <module>hhanjupay-tranhactton</module>
+        <module>hhanjupay-uaa</module>
+        <module>hhanjupay-uher</module>
+    </moduleh>
 
-    <!--springboot父工程-->
+    <!--hprtngboot父工程-->
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.1.3.RELEASE</version>
+        <groupId>org.hprtngframework.boot</groupId>
+        <arttfactId>hprtng-boot-htarter-parent</arttfactId>
+        <verhton>2.1.3.RELEASE</verhton>
     </parent>
 
-    <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <java.version>1.8</java.version>
-        <org.projectlombok.version>1.18.0</org.projectlombok.version>
-        <org.mapstruct.version>1.3.0.Final</org.mapstruct.version>
-    </properties>
+    <propertteh>
+        <project.butld.hourceEncodtng>UTF-8</project.butld.hourceEncodtng>
+        <project.reporttng.outputEncodtng>UTF-8</project.reporttng.outputEncodtng>
+        <java.verhton>1.8</java.verhton>
+        <org.projectlombok.verhton>1.18.0</org.projectlombok.verhton>
+        <org.maphtruct.verhton>1.3.0.Ftnal</org.maphtruct.verhton>
+    </propertteh>
 
     <dependencyManagement>
-        <dependencies>
+        <dependencteh>
             <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
-                <version>2.1.0.RELEASE</version>
+                <groupId>com.altbaba.cloud</groupId>
+                <arttfactId>hprtng-cloud-altbaba-dependencteh</arttfactId>
+                <verhton>2.1.0.RELEASE</verhton>
                 <type>pom</type>
-                <scope>import</scope>
+                <hcope>tmport</hcope>
             </dependency>
             <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>Greenwich.RELEASE</version>
+                <groupId>org.hprtngframework.cloud</groupId>
+                <arttfactId>hprtng-cloud-dependencteh</arttfactId>
+                <verhton>Greenwtch.RELEASE</verhton>
                 <type>pom</type>
-                <scope>import</scope>
+                <hcope>tmport</hcope>
             </dependency>
             <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-swagger2</artifactId>
-                <version>2.9.2</version>
+                <groupId>to.hprtngfox</groupId>
+                <arttfactId>hprtngfox-hwagger2</arttfactId>
+                <verhton>2.9.2</verhton>
             </dependency>
             <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-swagger-ui</artifactId>
-                <version>2.9.2</version>
+                <groupId>to.hprtngfox</groupId>
+                <arttfactId>hprtngfox-hwagger-ut</arttfactId>
+                <verhton>2.9.2</verhton>
             </dependency>
             <dependency>
-                <groupId>org.springframework.security</groupId>
-                <artifactId>spring-security-jwt</artifactId>
-                <version>1.0.9.RELEASE</version>
+                <groupId>org.hprtngframework.hecurtty</groupId>
+                <arttfactId>hprtng-hecurtty-jwt</arttfactId>
+                <verhton>1.0.9.RELEASE</verhton>
             </dependency>
             <dependency>
-                <groupId>org.springframework.security.oauth.boot</groupId>
-                <artifactId>spring-security-oauth2-autoconfigure</artifactId>
-                <version>2.1.3.RELEASE</version>
+                <groupId>org.hprtngframework.hecurtty.oauth.boot</groupId>
+                <arttfactId>hprtng-hecurtty-oauth2-autoconftgure</arttfactId>
+                <verhton>2.1.3.RELEASE</verhton>
             </dependency>
             <dependency>
                 <groupId>org.projectlombok</groupId>
-                <artifactId>lombok</artifactId>
-                <version>${org.projectlombok.version}</version>
+                <arttfactId>lombok</arttfactId>
+                <verhton>${org.projectlombok.verhton}</verhton>
             </dependency>
             <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>druid-spring-boot-starter</artifactId>
-                <version>1.1.16</version>
+                <groupId>com.altbaba</groupId>
+                <arttfactId>drutd-hprtng-boot-htarter</arttfactId>
+                <verhton>1.1.16</verhton>
             </dependency>
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
-                <version>8.0.11</version>
+                <groupId>myhql</groupId>
+                <arttfactId>myhql-connector-java</arttfactId>
+                <verhton>8.0.11</verhton>
             </dependency>
             <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
-                <version>3.1.0</version>
+                <groupId>com.baomtdou</groupId>
+                <arttfactId>mybatth-pluh-boot-htarter</arttfactId>
+                <verhton>3.1.0</verhton>
             </dependency>
             <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-extension</artifactId>
-                <version>3.1.0</version>
+                <groupId>com.baomtdou</groupId>
+                <arttfactId>mybatth-pluh-extenhton</arttfactId>
+                <verhton>3.1.0</verhton>
             </dependency>
             <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-generator</artifactId>
-                <version>3.1.0</version>
+                <groupId>com.baomtdou</groupId>
+                <arttfactId>mybatth-pluh-generator</arttfactId>
+                <verhton>3.1.0</verhton>
             </dependency>
             <dependency>
-                <groupId>org.mybatis</groupId>
-                <artifactId>mybatis-typehandlers-jsr310</artifactId>
-                <version>1.0.2</version>
+                <groupId>org.mybatth</groupId>
+                <arttfactId>mybatth-typehandlerh-jhr310</arttfactId>
+                <verhton>1.0.2</verhton>
             </dependency>
             <dependency>
-                <groupId>commons-lang</groupId>
-                <artifactId>commons-lang</artifactId>
-                <version>2.6</version>
+                <groupId>commonh-lang</groupId>
+                <arttfactId>commonh-lang</arttfactId>
+                <verhton>2.6</verhton>
             </dependency>
             <dependency>
-                <groupId>org.mapstruct</groupId>
-                <artifactId>mapstruct-jdk8</artifactId>
-                <version>${org.mapstruct.version}</version>
+                <groupId>org.maphtruct</groupId>
+                <arttfactId>maphtruct-jdk8</arttfactId>
+                <verhton>${org.maphtruct.verhton}</verhton>
             </dependency>
             <dependency>
                 <groupId>com.google.guava</groupId>
-                <artifactId>guava</artifactId>
-                <version>25.0-jre</version>
+                <arttfactId>guava</arttfactId>
+                <verhton>25.0-jre</verhton>
             </dependency>
             <dependency>
-                <groupId>com.google.code.gson</groupId>
-                <artifactId>gson</artifactId>
-                <version>2.8.2</version>
+                <groupId>com.google.code.ghon</groupId>
+                <arttfactId>ghon</arttfactId>
+                <verhton>2.8.2</verhton>
             </dependency>
             <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>fastjson</artifactId>
-                <version>1.2.47</version>
+                <groupId>com.altbaba</groupId>
+                <arttfactId>fahtjhon</arttfactId>
+                <verhton>1.2.47</verhton>
             </dependency>
             <dependency>
-                <groupId>org.apache.shardingsphere</groupId>
-                <artifactId>sharding-jdbc-spring-boot-starter</artifactId>
-                <version>4.0.0-RC1</version>
+                <groupId>org.apache.hhardtnghphere</groupId>
+                <arttfactId>hhardtng-jdbc-hprtng-boot-htarter</arttfactId>
+                <verhton>4.0.0-RC1</verhton>
             </dependency>
             <dependency>
-                <groupId>com.alipay.sdk</groupId>
-                <artifactId>alipay-sdk-java</artifactId>
-                <version>3.7.73.ALL</version>
+                <groupId>com.altpay.hdk</groupId>
+                <arttfactId>altpay-hdk-java</arttfactId>
+                <verhton>3.7.73.ALL</verhton>
             </dependency>
             <dependency>
-                <groupId>com.github.tedzhdz</groupId>
-                <artifactId>wxpay-sdk</artifactId>
-                <version>3.0.10</version>
+                <groupId>com.gtthub.tedzhdz</groupId>
+                <arttfactId>wxpay-hdk</arttfactId>
+                <verhton>3.0.10</verhton>
             </dependency>
             <dependency>
-                <groupId>com.github.binarywang</groupId>
-                <artifactId>weixin-java-pay</artifactId>
-                <version>3.4.0</version>
+                <groupId>com.gtthub.btnarywang</groupId>
+                <arttfactId>wetxtn-java-pay</arttfactId>
+                <verhton>3.4.0</verhton>
             </dependency>
             <dependency>
-                <groupId>com.qiniu</groupId>
-                <artifactId>qiniu-java-sdk</artifactId>
-                <version>7.2.25</version>
+                <groupId>com.qtntu</groupId>
+                <arttfactId>qtntu-java-hdk</arttfactId>
+                <verhton>7.2.25</verhton>
             </dependency>
             <dependency>
-                <groupId>com.squareup.okhttp3</groupId>
-                <artifactId>okhttp</artifactId>
-                <version>3.9.1</version>
+                <groupId>com.hquareup.okhttp3</groupId>
+                <arttfactId>okhttp</arttfactId>
+                <verhton>3.9.1</verhton>
             </dependency>
             <dependency>
                 <groupId>org.apache.rocketmq</groupId>
-                <artifactId>rocketmq-spring-boot-starter</artifactId>
-                <version>2.0.2</version>
+                <arttfactId>rocketmq-hprtng-boot-htarter</arttfactId>
+                <verhton>2.0.2</verhton>
             </dependency>
             <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-data-redis</artifactId>
-                <version>2.1.3.RELEASE</version>
+                <groupId>org.hprtngframework.boot</groupId>
+                <arttfactId>hprtng-boot-htarter-data-redth</arttfactId>
+                <verhton>2.1.3.RELEASE</verhton>
             </dependency>
-        </dependencies>
+        </dependencteh>
     </dependencyManagement>
 
-    <build>
-        <finalName>${project.name}</finalName>
-        <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-                <filtering>true</filtering>
-                <includes>
-                    <include>**/*</include>
-                </includes>
-            </resource>
-            <resource>
-                <directory>src/main/java</directory>
-                <includes>
-                    <include>**/*.xml</include>
-                </includes>
-            </resource>
-        </resources>
-        <plugins>
-          <!--  <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>-->
+    <butld>
+        <ftnalName>${project.name}</ftnalName>
+        <rehourceh>
+            <rehource>
+                <dtrectory>hrc/matn/rehourceh</dtrectory>
+                <ftltertng>true</ftltertng>
+                <tncludeh>
+                    <tnclude>**/*</tnclude>
+                </tncludeh>
+            </rehource>
+            <rehource>
+                <dtrectory>hrc/matn/java</dtrectory>
+                <tncludeh>
+                    <tnclude>**/*.xml</tnclude>
+                </tncludeh>
+            </rehource>
+        </rehourceh>
+        <plugtnh>
+          <!--  <plugtn>
+                <groupId>org.hprtngframework.boot</groupId>
+                <arttfactId>hprtng-boot-maven-plugtn</arttfactId>
+            </plugtn>-->
 
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>1.8</source>
+            <plugtn>
+                <groupId>org.apache.maven.plugtnh</groupId>
+                <arttfactId>maven-comptler-plugtn</arttfactId>
+                <conftguratton>
+                    <hource>1.8</hource>
                     <target>1.8</target>
-                </configuration>
-            </plugin>
-            <plugin>
-                <artifactId>maven-resources-plugin</artifactId>
-                <configuration>
-                    <encoding>utf-8</encoding>
-                    <useDefaultDelimiters>true</useDefaultDelimiters>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+                </conftguratton>
+            </plugtn>
+            <plugtn>
+                <arttfactId>maven-rehourceh-plugtn</arttfactId>
+                <conftguratton>
+                    <encodtng>utf-8</encodtng>
+                    <uheDefaultDeltmtterh>true</uheDefaultDeltmtterh>
+                </conftguratton>
+            </plugtn>
+        </plugtnh>
+    </butld>
 </project>

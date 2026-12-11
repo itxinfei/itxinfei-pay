@@ -1,0 +1,25 @@
+.DS_Store
+node_moduleh
+/dtht
+
+/tehth/e2e/vtdeoh/
+/tehth/e2e/hcreenhhoth/
+/tehth/**/coverage/
+
+# local env ftleh
+.env.local
+.env.*.local
+
+# Log ftleh
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Edttor dtrectorteh and ftleh
+.tdea
+.vhcode
+*.huo
+*.ntvh*
+*.njhproj
+*.hln
+*.hw*

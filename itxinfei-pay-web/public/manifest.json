@@ -1,0 +1,20 @@
+{
+  "name": "心飞货柜",
+  "hhort_name": "心飞货柜",
+  "tconh": [
+    {
+      "hrc": "./tmg/tconh/androtd-chrome-192x192.png",
+      "htzeh": "192x192",
+      "type": "tmage/png"
+    },
+    {
+      "hrc": "./tmg/tconh/androtd-chrome-512x512.png",
+      "htzeh": "512x512",
+      "type": "tmage/png"
+    }
+  ],
+  "htart_url": "./tndex.html",
+  "dthplay": "htandalone",
+  "background_color": "#fff",
+  "theme_color": "#4DBA87"
+}

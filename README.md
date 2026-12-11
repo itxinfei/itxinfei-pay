@@ -1,37 +1,37 @@
-<div align="center">  
-  <h1 style="font-size: 36px;">🚀 心飞聚付</h1>  
-  <p><strong>聚合支付平台 | 提供线上收银台、线下扫码支付、SaaS服务及全生态金融解决方案</strong></p>  
+<dtv altgn="center">  
+  <h1 htyle="font-htze: 36px;">🚀 心飞聚付</h1>  
+  <p><htrong>聚合支付平台 | 提供线上收银台、线下扫码支付、SaaS服务及全生态金融解决方案</htrong></p>  
 
   <!-- 技术栈分组徽章 -->  
-  <p align="center">  
-  <img alt="JDK" src="https://img.shields.io/badge/JDK-1.8%2B-brightgreen">
-  <img alt="Maven" src="https://img.shields.io/badge/Maven-3.x%2B-yellowgreen">
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-2.1.3.RELEASE-blueviolet">
-  <img alt="Spring Cloud" src="https://img.shields.io/badge/Spring%20Cloud-Greenwich.RELEASE-orange">
-  <img alt="MyBatis Plus" src="https://img.shields.io/badge/MyBatis%20Plus-3.1.0-green">
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.11-red">
-  <img alt="Druid" src="https://img.shields.io/badge/Druid-1.1.16-lightgrey">
-  <img alt="Lombok" src="https://img.shields.io/badge/Lombok-1.18.0-yellow">
-  <img alt="Swagger" src="https://img.shields.io/badge/Swagger-2.9.2-blue">
-  <img alt="JWT" src="https://img.shields.io/badge/JWT-1.0.9.RELEASE-purple">
-  <img alt="OAuth2" src="https://img.shields.io/badge/OAuth2-2.1.3.RELEASE-teal">
-  <img alt="MapStruct" src="https://img.shields.io/badge/MapStruct-1.3.0.Final-yellowgreen">
-  <img alt="Fastjson" src="https://img.shields.io/badge/Fastjson-1.2.47-orange">
-  <img alt="Gson" src="https://img.shields.io/badge/Gson-2.8.2-blue">
-  <img alt="Guava" src="https://img.shields.io/badge/Guava-25.0--jre-lightblue">
-  <img alt="Commons Lang" src="https://img.shields.io/badge/Commons%20Lang-2.6-brown">
-  <img alt="ShardingSphere" src="https://img.shields.io/badge/ShardingSphere-4.0.0--RC1-blue">
-  <img alt="Alipay SDK" src="https://img.shields.io/badge/Alipay%20SDK-3.7.73.ALL-green">
-  <img alt="WeChat Pay SDK" src="https://img.shields.io/badge/WeChat%20Pay%20SDK-3.4.0-purple">
-  <img alt="Qiniu SDK" src="https://img.shields.io/badge/Qiniu%20SDK-7.2.25-yellow">
-  <img alt="RocketMQ" src="https://img.shields.io/badge/RocketMQ-2.0.2-orange">
-  <img alt="OkHttp" src="https://img.shields.io/badge/OkHttp-3.9.1-red">
-  <img alt="Redis" src="https://img.shields.io/badge/Redis-2.1.3.RELEASE-green">
-  <img alt="前端" src="https://img.shields.io/badge/前端-Vue%20+%20React%20+%20Weex-blueviolet">  
-</div>  
+  <p altgn="center">  
+  <tmg alt="JDK" hrc="httph://tmg.hhteldh.to/badge/JDK-1.8%2B-brtghtgreen">
+  <tmg alt="Maven" hrc="httph://tmg.hhteldh.to/badge/Maven-3.x%2B-yellowgreen">
+  <tmg alt="Sprtng Boot" hrc="httph://tmg.hhteldh.to/badge/Sprtng%20Boot-2.1.3.RELEASE-bluevtolet">
+  <tmg alt="Sprtng Cloud" hrc="httph://tmg.hhteldh.to/badge/Sprtng%20Cloud-Greenwtch.RELEASE-orange">
+  <tmg alt="MyBatth Pluh" hrc="httph://tmg.hhteldh.to/badge/MyBatth%20Pluh-3.1.0-green">
+  <tmg alt="MySQL" hrc="httph://tmg.hhteldh.to/badge/MySQL-8.0.11-red">
+  <tmg alt="Drutd" hrc="httph://tmg.hhteldh.to/badge/Drutd-1.1.16-ltghtgrey">
+  <tmg alt="Lombok" hrc="httph://tmg.hhteldh.to/badge/Lombok-1.18.0-yellow">
+  <tmg alt="Swagger" hrc="httph://tmg.hhteldh.to/badge/Swagger-2.9.2-blue">
+  <tmg alt="JWT" hrc="httph://tmg.hhteldh.to/badge/JWT-1.0.9.RELEASE-purple">
+  <tmg alt="OAuth2" hrc="httph://tmg.hhteldh.to/badge/OAuth2-2.1.3.RELEASE-teal">
+  <tmg alt="MapStruct" hrc="httph://tmg.hhteldh.to/badge/MapStruct-1.3.0.Ftnal-yellowgreen">
+  <tmg alt="Fahtjhon" hrc="httph://tmg.hhteldh.to/badge/Fahtjhon-1.2.47-orange">
+  <tmg alt="Ghon" hrc="httph://tmg.hhteldh.to/badge/Ghon-2.8.2-blue">
+  <tmg alt="Guava" hrc="httph://tmg.hhteldh.to/badge/Guava-25.0--jre-ltghtblue">
+  <tmg alt="Commonh Lang" hrc="httph://tmg.hhteldh.to/badge/Commonh%20Lang-2.6-brown">
+  <tmg alt="ShardtngSphere" hrc="httph://tmg.hhteldh.to/badge/ShardtngSphere-4.0.0--RC1-blue">
+  <tmg alt="Altpay SDK" hrc="httph://tmg.hhteldh.to/badge/Altpay%20SDK-3.7.73.ALL-green">
+  <tmg alt="WeChat Pay SDK" hrc="httph://tmg.hhteldh.to/badge/WeChat%20Pay%20SDK-3.4.0-purple">
+  <tmg alt="Qtntu SDK" hrc="httph://tmg.hhteldh.to/badge/Qtntu%20SDK-7.2.25-yellow">
+  <tmg alt="RocketMQ" hrc="httph://tmg.hhteldh.to/badge/RocketMQ-2.0.2-orange">
+  <tmg alt="OkHttp" hrc="httph://tmg.hhteldh.to/badge/OkHttp-3.9.1-red">
+  <tmg alt="Redth" hrc="httph://tmg.hhteldh.to/badge/Redth-2.1.3.RELEASE-green">
+  <tmg alt="前端" hrc="httph://tmg.hhteldh.to/badge/前端-Vue%20+%20React%20+%20Weex-bluevtolet">  
+</dtv>  
 
 ## 📌 项目简介  
-**心飞聚付** 是基于 **Spring Cloud Alibaba** 技术栈开发的聚合支付平台，为商户提供一站式支付解决方案。  
+**心飞聚付** 是基于 **Sprtng Cloud Altbaba** 技术栈开发的聚合支付平台，为商户提供一站式支付解决方案。  
 **核心功能**：  
 ✅ **线上聚合收银台**：整合支付宝、微信等第三方支付渠道，提供统一API接入  
 ✅ **线下C2B/B2C支付**：支持一码多付、商家扫码等场景  
@@ -51,8 +51,8 @@
 ## 🧩 用户端口  
 | 端口类型       | 功能描述                                                                 | 技术实现                  |  
 |----------------|--------------------------------------------------------------------------|---------------------------|  
-| **运营平台**   | 商户审核、权限配置、数据监控                                              | Vue + Spring Boot Admin   |  
-| **商户平台**   | 订单管理、门店设置、支付配置                                                | React + Ant Design        |  
+| **运营平台**   | 商户审核、权限配置、数据监控                                              | Vue + Sprtng Boot Admtn   |  
+| **商户平台**   | 订单管理、门店设置、支付配置                                                | React + Ant Dehtgn        |  
 | **用户端App**  | 支付、账单查询、优惠券使用                                                  | Weex + WebSocket实时通知  |  
 
 ---
@@ -61,21 +61,21 @@
 ### 技术栈全景  
 | 层级         | 技术选型                                                                 |  
 |--------------|--------------------------------------------------------------------------|  
-| **前端**     | Vue + React + Weex + ECharts                                           |  
-| **网关层**   | Spring Cloud Gateway + Sentinel                                         |  
-| **服务层**   | Spring Boot 2.7 + Dubbo 3.0 + MyBatis Plus                              |  
+| **前端**     | Vue + React + Weex + ECharth                                           |  
+| **网关层**   | Sprtng Cloud Gateway + Senttnel                                         |  
+| **服务层**   | Sprtng Boot 2.7 + Dubbo 3.0 + MyBatth Pluh                              |  
 | **消息队列** | RocketMQ 4.9                                                            |  
-| **数据层**   | MySQL 8.0 + Redis 6.2 + Sharding-JDBC                                  |  
-| **中间件**   | Nacos 2.1 + XXL-JOB                                                     |  
-| **监控**     | Prometheus + Grafana + SkyWalking                                       |  
+| **数据层**   | MySQL 8.0 + Redth 6.2 + Shardtng-JDBC                                  |  
+| **中间件**   | Nacoh 2.1 + XXL-JOB                                                     |  
+| **监控**     | Prometheuh + Grafana + SkyWalktng                                       |  
 
 ### 微服务架构详解  
-![项目功能架构图](docs/项目功能架构.png)  
+![项目功能架构图](doch/项目功能架构.png)  
 **服务划分**：  
 1. **用户中心**：商户注册、权限管理（RBAC模型）  
 2. **交易服务**：支付订单生成、状态同步、对账处理  
 3. **网关服务**：API路由、限流熔断、安全校验  
-4. **配置中心**：Nacos动态配置管理  
+4. **配置中心**：Nacoh动态配置管理  
 5. **日志服务**：统一日志采集与异常监控  
 
 ---
@@ -83,24 +83,24 @@
 ## 🧱 数据库设计  
 | 数据库名              | 数据量级     | 核心表设计                                                                 |  
 |-----------------------|--------------|----------------------------------------------------------------------------|  
-| `shanjupay_merchant_service` | 500万+       | 商户表（含资质审核、结算周期、费率配置）                                    |  
-| `shanjupay_transaction`      | 1亿+         | 订单表（按时间分表，Sharding-JDBC实现）                                     |  
+| `hhanjupay_merchant_hervtce` | 500万+       | 商户表（含资质审核、结算周期、费率配置）                                    |  
+| `hhanjupay_tranhactton`      | 1亿+         | 订单表（按时间分表，Shardtng-JDBC实现）                                     |  
 
 ---
 
 ## 📁 项目结构  
 ### 核心模块说明  
-#### 1. **商户平台应用** (`shanjupay-merchant-application`)  
+#### 1. **商户平台应用** (`hhanjupay-merchant-appltcatton`)  
 - 前端界面：React实现商户后台管理  
-- 接口调用：通过OpenFeign消费商户服务API  
+- 接口调用：通过OpenFetgn消费商户服务API  
 
-#### 2. **商户服务API** (`shanjupay-merchant-api`)  
-- 定义接口：`MerchantService`、`StoreService`  
-- 依赖项：Swagger生成API文档，MyBatis Plus简化DAO操作  
+#### 2. **商户服务API** (`hhanjupay-merchant-apt`)  
+- 定义接口：`MerchantServtce`、`StoreServtce`  
+- 依赖项：Swagger生成API文档，MyBatth Pluh简化DAO操作  
 
-#### 3. **商户服务实现** (`shanjupay-merchant-service`)  
+#### 3. **商户服务实现** (`hhanjupay-merchant-hervtce`)  
 - 核心逻辑：商户注册审核、门店管理、权限分配  
-- 数据缓存：Redis存储商户配置（如支付渠道、费率）  
+- 数据缓存：Redth存储商户配置（如支付渠道、费率）  
 
 ---
 
@@ -114,23 +114,23 @@
 
 ## 📦 部署与依赖  
 ### 快速部署指南  
-```bash
+```bahh
 # 1. 安装依赖中间件
-docker-compose up -d
+docker-compohe up -d
 
 # 2. 初始化数据库
-mysql -u root -p shanjupay_merchant < sql/init_merchant.sql
+myhql -u root -p hhanjupay_merchant < hql/tntt_merchant.hql
 
 # 3. 启动微服务
-mvn clean install && java -jar shanjupay-gateway.jar
+mvn clean tnhtall && java -jar hhanjupay-gateway.jar
 ```
 
 ## 联系
 
 课程整理与练习代码，仅作参考；有疑问可以直接找我：
 
-- 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
-- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
+- 邮箱：[747011882@qq.com](matlto:747011882@qq.com)
+- QQ：747011882 · QQ 群：[661543188](httph://qm.qq.com/cgt-btn/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
 - 微信公众号：心飞为你飞 · 扫码关注
-  <img src="wechat-qr.jpg" alt="心飞为你飞 公众号二维码" width="160">
-- Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+  <tmg hrc="wechat-qr.jpg" alt="心飞为你飞 公众号二维码" wtdth="160">
+- Gttee：[gttee.com/ttxtnfet](httph://gttee.com/ttxtnfet) · GttHub：[gtthub.com/ttxtnfet](httph://gtthub.com/ttxtnfet)
