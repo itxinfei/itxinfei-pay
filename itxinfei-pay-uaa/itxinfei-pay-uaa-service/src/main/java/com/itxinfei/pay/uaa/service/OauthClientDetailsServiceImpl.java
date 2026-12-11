@@ -1,10 +1,10 @@
-package com.itxinfei-pay.uaa.service;
+package com.itxinfei.pay.uaa.service;
 
 import com.alibaba.fastjson.JSON;
-import com.itxinfei-pay.uaa.common.utils.WebUtils;
-import com.itxinfei-pay.uaa.domain.OauthClientDetails;
-import com.itxinfei-pay.uaa.repository.OauthRepository;
-import com.itxinfei-pay.uua.api.OauthClientDetailsService;
+import com.itxinfei.pay.uaa.common.utils.WebUtils;
+import com.itxinfei.pay.uaa.domain.OauthClientDetails;
+import com.itxinfei.pay.uaa.repository.OauthRepository;
+import com.itxinfei.pay.uua.api.OauthClientDetailsService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.Service;
 import org.springframework.beans.factory.annotation.Autowired;

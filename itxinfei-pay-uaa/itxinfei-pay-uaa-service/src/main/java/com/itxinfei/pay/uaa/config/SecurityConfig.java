@@ -1,4 +1,4 @@
-package com.itxinfei-pay.gateway.config;
+package com.itxinfei.pay.gateway.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;

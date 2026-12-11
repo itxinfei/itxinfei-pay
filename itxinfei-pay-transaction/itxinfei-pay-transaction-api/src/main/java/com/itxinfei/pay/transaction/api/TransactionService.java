@@ -1,9 +1,9 @@
-package com.itxinfei-pay.transaction.api;
+package com.itxinfei.pay.transaction.api;
 
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
-import com.itxinfei-pay.transaction.api.dto.PayOrderDTO;
-import com.itxinfei-pay.transaction.api.dto.QRCodeDto;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei.pay.transaction.api.dto.PayOrderDTO;
+import com.itxinfei.pay.transaction.api.dto.QRCodeDto;
 
 import java.util.Map;
 

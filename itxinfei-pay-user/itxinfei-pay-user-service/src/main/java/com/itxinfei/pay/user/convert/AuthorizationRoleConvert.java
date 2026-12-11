@@ -1,7 +1,7 @@
-package com.itxinfei-pay.user.convert;
+package com.itxinfei.pay.user.convert;
 
-import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
-import com.itxinfei-pay.user.entity.AuthorizationRole;
+import com.itxinfei.pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei.pay.user.entity.AuthorizationRole;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Mappings;

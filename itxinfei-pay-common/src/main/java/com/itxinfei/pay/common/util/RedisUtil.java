@@ -1,4 +1,4 @@
-package com.itxinfei-pay.common.util;
+package com.itxinfei.pay.common.util;
 
 public class RedisUtil {
 

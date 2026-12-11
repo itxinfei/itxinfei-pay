@@ -1,11 +1,11 @@
-package com.itxinfei-pay.user.mapper;
+package com.itxinfei.pay.user.mapper;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.itxinfei-pay.user.api.dto.menu.MenuDTO;
-import com.itxinfei-pay.user.api.dto.menu.MenuQueryDTO;
-import com.itxinfei-pay.user.api.dto.resource.ResourceAPPDTO;
-import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
-import com.itxinfei-pay.user.entity.ResourceMenu;
+import com.itxinfei.pay.user.api.dto.menu.MenuDTO;
+import com.itxinfei.pay.user.api.dto.menu.MenuQueryDTO;
+import com.itxinfei.pay.user.api.dto.resource.ResourceAPPDTO;
+import com.itxinfei.pay.user.api.dto.resource.ResourceDTO;
+import com.itxinfei.pay.user.entity.ResourceMenu;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import javafx.scene.control.Pagination;
 import org.apache.ibatis.annotations.Param;

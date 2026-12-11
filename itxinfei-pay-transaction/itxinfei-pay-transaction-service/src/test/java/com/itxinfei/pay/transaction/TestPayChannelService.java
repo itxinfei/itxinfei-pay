@@ -1,7 +1,7 @@
-package com.itxinfei-pay.transaction;
+package com.itxinfei.pay.transaction;
 
-import com.itxinfei-pay.transaction.api.PayChannelService;
-import com.itxinfei-pay.transaction.api.dto.PayChannelDTO;
+import com.itxinfei.pay.transaction.api.PayChannelService;
+import com.itxinfei.pay.transaction.api.dto.PayChannelDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 import org.junit.runner.RunWith;

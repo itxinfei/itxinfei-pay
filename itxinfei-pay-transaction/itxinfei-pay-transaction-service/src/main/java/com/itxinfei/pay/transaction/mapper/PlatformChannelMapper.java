@@ -1,8 +1,8 @@
-package com.itxinfei-pay.transaction.mapper;
+package com.itxinfei.pay.transaction.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.itxinfei-pay.transaction.api.dto.PayChannelDTO;
-import com.itxinfei-pay.transaction.entity.PlatformChannel;
+import com.itxinfei.pay.transaction.api.dto.PayChannelDTO;
+import com.itxinfei.pay.transaction.entity.PlatformChannel;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
 

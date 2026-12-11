@@ -1,8 +1,8 @@
-package com.itxinfei-pay.merchant.service;
+package com.itxinfei.pay.merchant.service;
 
 import com.alibaba.fastjson.JSON;
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.CommonErrorCode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;

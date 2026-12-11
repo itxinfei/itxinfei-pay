@@ -1,4 +1,4 @@
-package com.itxinfei-pay.gateway.config;
+package com.itxinfei.pay.gateway.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

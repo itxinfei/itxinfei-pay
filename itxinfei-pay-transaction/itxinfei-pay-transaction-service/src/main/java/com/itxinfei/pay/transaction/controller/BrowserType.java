@@ -1,4 +1,4 @@
-package com.itxinfei-pay.transaction.controller;
+package com.itxinfei.pay.transaction.controller;
 
 /**
  * 浏览器类型

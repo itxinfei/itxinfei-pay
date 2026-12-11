@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uua.api;
+package com.itxinfei.pay.uua.api;
 
 public interface ClientDetailsService {
 

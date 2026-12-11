@@ -1,4 +1,4 @@
-package com.itxinfei-pay.common.util;
+package com.itxinfei.pay.common.util;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

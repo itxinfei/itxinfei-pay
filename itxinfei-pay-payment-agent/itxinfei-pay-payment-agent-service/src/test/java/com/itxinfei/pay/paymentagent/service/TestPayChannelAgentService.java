@@ -1,9 +1,9 @@
-package com.itxinfei-pay.paymentagent.service;
+package com.itxinfei.pay.paymentagent.service;
 
-import com.itxinfei-pay.paymentagent.api.PayChannelAgentService;
-import com.itxinfei-pay.paymentagent.api.conf.AliConfigParam;
-import com.itxinfei-pay.paymentagent.api.conf.WXConfigParam;
-import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei.pay.paymentagent.api.PayChannelAgentService;
+import com.itxinfei.pay.paymentagent.api.conf.AliConfigParam;
+import com.itxinfei.pay.paymentagent.api.conf.WXConfigParam;
+import com.itxinfei.pay.paymentagent.api.dto.PaymentResponseDTO;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,11 +1,11 @@
-package com.itxinfei-pay.merchant.api;
+package com.itxinfei.pay.merchant.api;
 
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.merchant.api.dto.MerchantDTO;
-import com.itxinfei-pay.merchant.api.dto.MerchantQueryDTO;
-import com.itxinfei-pay.merchant.api.dto.StaffDTO;
-import com.itxinfei-pay.merchant.api.dto.StoreDTO;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.merchant.api.dto.MerchantDTO;
+import com.itxinfei.pay.merchant.api.dto.MerchantQueryDTO;
+import com.itxinfei.pay.merchant.api.dto.StaffDTO;
+import com.itxinfei.pay.merchant.api.dto.StoreDTO;
 
 import java.util.List;
 

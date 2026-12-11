@@ -1,4 +1,4 @@
-package com.itxinfei-pay.paymentagent.api.dto;
+package com.itxinfei.pay.paymentagent.api.dto;
 
 
 import com.fasterxml.jackson.annotation.JsonFormat;

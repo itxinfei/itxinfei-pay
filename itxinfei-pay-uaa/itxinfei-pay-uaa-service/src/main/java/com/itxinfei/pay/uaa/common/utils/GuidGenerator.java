@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.common.utils;
+package com.itxinfei.pay.uaa.common.utils;
 
 import org.springframework.security.oauth2.common.util.RandomValueStringGenerator;
 

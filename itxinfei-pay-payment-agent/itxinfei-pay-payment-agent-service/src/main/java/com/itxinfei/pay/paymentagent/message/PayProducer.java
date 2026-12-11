@@ -1,7 +1,7 @@
-package com.itxinfei-pay.paymentagent.message;
+package com.itxinfei.pay.paymentagent.message;
 
 import com.alibaba.fastjson.JSON;
-import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei.pay.paymentagent.api.dto.PaymentResponseDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,4 +1,4 @@
-package com.itxinfei-pay.transaction.controller;
+package com.itxinfei.pay.transaction.controller;
 
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;

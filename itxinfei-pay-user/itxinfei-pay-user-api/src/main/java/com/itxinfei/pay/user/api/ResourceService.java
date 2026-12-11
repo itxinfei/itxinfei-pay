@@ -1,11 +1,11 @@
-package com.itxinfei-pay.user.api;
+package com.itxinfei.pay.user.api;
 
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
-import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
-import com.itxinfei-pay.user.api.dto.resource.ApplicationQueryParams;
-import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei.pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei.pay.user.api.dto.resource.ApplicationQueryParams;
+import com.itxinfei.pay.user.api.dto.resource.ResourceDTO;
 
 import java.util.List;
 import java.util.Map;

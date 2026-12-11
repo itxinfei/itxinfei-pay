@@ -1,4 +1,4 @@
-package com.itxinfei-pay.merchant.config;
+package com.itxinfei.pay.merchant.config;
 
 import com.baomidou.mybatisplus.extension.plugins.PaginationInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.PerformanceInterceptor;
@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
  * @version 1.0
  **/
 @Configuration
-@MapperScan("com.itxinfei-pay.**.mapper")
+@MapperScan("com.itxinfei.pay.**.mapper")
 public class MybatisPlusConfig {
 
     /**

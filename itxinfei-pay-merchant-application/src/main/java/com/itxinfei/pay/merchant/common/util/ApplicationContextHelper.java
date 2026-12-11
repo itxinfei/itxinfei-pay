@@ -1,4 +1,4 @@
-package com.itxinfei-pay.merchant.common.util;
+package com.itxinfei.pay.merchant.common.util;
 
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;

@@ -1,4 +1,4 @@
-package com.itxinfei-pay.user.api.dto.menu;
+package com.itxinfei.pay.user.api.dto.menu;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;

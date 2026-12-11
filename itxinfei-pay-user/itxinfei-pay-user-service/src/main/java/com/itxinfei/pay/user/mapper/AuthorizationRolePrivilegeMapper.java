@@ -1,6 +1,6 @@
-package com.itxinfei-pay.user.mapper;
+package com.itxinfei.pay.user.mapper;
 
-import com.itxinfei-pay.user.entity.AuthorizationRolePrivilege;
+import com.itxinfei.pay.user.entity.AuthorizationRolePrivilege;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Options;

@@ -1,7 +1,7 @@
-package com.itxinfei-pay.transaction.convert;
+package com.itxinfei.pay.transaction.convert;
 
-import com.itxinfei-pay.transaction.api.dto.PlatformChannelDTO;
-import com.itxinfei-pay.transaction.entity.PlatformChannel;
+import com.itxinfei.pay.transaction.api.dto.PlatformChannelDTO;
+import com.itxinfei.pay.transaction.entity.PlatformChannel;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

@@ -1,9 +1,9 @@
-package com.itxinfei-pay.paymentagent.config;
+package com.itxinfei.pay.paymentagent.config;
 
 import com.github.wxpay.sdk.IWXPayDomain;
 import com.github.wxpay.sdk.WXPayConfig;
 import com.github.wxpay.sdk.WXPayConstants;
-import com.itxinfei-pay.paymentagent.api.conf.WXConfigParam;
+import com.itxinfei.pay.paymentagent.api.conf.WXConfigParam;
 import org.springframework.util.Assert;
 
 import java.io.InputStream;

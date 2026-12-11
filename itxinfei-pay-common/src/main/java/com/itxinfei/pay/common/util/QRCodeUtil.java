@@ -1,4 +1,4 @@
-package com.itxinfei-pay.common.util;
+package com.itxinfei.pay.common.util;
 
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
@@ -6,8 +6,8 @@ import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.CommonErrorCode;
 import org.apache.commons.lang3.StringUtils;
 
 import javax.imageio.ImageIO;

@@ -1,4 +1,4 @@
-package com.itxinfei-pay.paymentagent;
+package com.itxinfei.pay.paymentagent;
 
 
 import org.springframework.boot.SpringApplication;

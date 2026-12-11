@@ -1,4 +1,4 @@
-package com.itxinfei-pay.transaction.entity;
+package com.itxinfei.pay.transaction.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;

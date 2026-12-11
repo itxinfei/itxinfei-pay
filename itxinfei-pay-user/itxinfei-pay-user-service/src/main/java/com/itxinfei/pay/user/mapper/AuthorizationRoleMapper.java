@@ -1,7 +1,7 @@
-package com.itxinfei-pay.user.mapper;
+package com.itxinfei.pay.user.mapper;
 
-import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
-import com.itxinfei-pay.user.entity.AuthorizationRole;
+import com.itxinfei.pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei.pay.user.entity.AuthorizationRole;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.*;
 import org.apache.ibatis.mapping.StatementType;

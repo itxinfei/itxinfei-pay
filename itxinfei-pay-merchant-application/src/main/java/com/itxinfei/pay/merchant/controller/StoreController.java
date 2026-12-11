@@ -1,13 +1,13 @@
-package com.itxinfei-pay.merchant.controller;
+package com.itxinfei.pay.merchant.controller;
 
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.common.util.QRCodeUtil;
-import com.itxinfei-pay.merchant.api.MerchantService;
-import com.itxinfei-pay.merchant.api.dto.MerchantDTO;
-import com.itxinfei-pay.merchant.api.dto.StoreDTO;
-import com.itxinfei-pay.merchant.common.util.SecurityUtil;
-import com.itxinfei-pay.transaction.api.TransactionService;
-import com.itxinfei-pay.transaction.api.dto.QRCodeDto;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.common.util.QRCodeUtil;
+import com.itxinfei.pay.merchant.api.MerchantService;
+import com.itxinfei.pay.merchant.api.dto.MerchantDTO;
+import com.itxinfei.pay.merchant.api.dto.StoreDTO;
+import com.itxinfei.pay.merchant.common.util.SecurityUtil;
+import com.itxinfei.pay.transaction.api.TransactionService;
+import com.itxinfei.pay.transaction.api.dto.QRCodeDto;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;

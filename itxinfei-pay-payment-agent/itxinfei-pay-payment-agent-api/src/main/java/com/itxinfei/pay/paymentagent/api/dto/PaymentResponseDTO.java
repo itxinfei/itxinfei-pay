@@ -1,4 +1,4 @@
-package com.itxinfei-pay.paymentagent.api.dto;
+package com.itxinfei.pay.paymentagent.api.dto;
 
 import io.swagger.annotations.ApiModel;
 import lombok.AllArgsConstructor;

@@ -1,9 +1,9 @@
-package com.itxinfei-pay.user.mapper;
+package com.itxinfei.pay.user.mapper;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
-import com.itxinfei-pay.user.api.dto.resource.ApplicationQueryParams;
-import com.itxinfei-pay.user.entity.ResourceApplication;
+import com.itxinfei.pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei.pay.user.api.dto.resource.ApplicationQueryParams;
+import com.itxinfei.pay.user.entity.ResourceApplication;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;

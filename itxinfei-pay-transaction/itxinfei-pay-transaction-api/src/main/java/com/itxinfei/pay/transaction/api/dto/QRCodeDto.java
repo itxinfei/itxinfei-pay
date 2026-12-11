@@ -1,4 +1,4 @@
-package com.itxinfei-pay.transaction.api.dto;
+package com.itxinfei.pay.transaction.api.dto;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;

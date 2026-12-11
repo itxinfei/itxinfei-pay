@@ -1,6 +1,6 @@
-package com.itxinfei-pay.merchant.mapper;
+package com.itxinfei.pay.merchant.mapper;
 
-import com.itxinfei-pay.merchant.entity.Merchant;
+import com.itxinfei.pay.merchant.entity.Merchant;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.springframework.stereotype.Repository;
 

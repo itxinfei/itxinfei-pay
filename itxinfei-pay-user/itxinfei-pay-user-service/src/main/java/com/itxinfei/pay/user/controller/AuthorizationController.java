@@ -1,10 +1,10 @@
-package com.itxinfei-pay.user.controller;
+package com.itxinfei.pay.user.controller;
 
-import com.itxinfei-pay.user.api.AuthorizationService;
-import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
-import com.itxinfei-pay.user.api.dto.authorization.PrivilegeDTO;
-import com.itxinfei-pay.user.api.dto.authorization.PrivilegeTreeDTO;
-import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei.pay.user.api.AuthorizationService;
+import com.itxinfei.pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei.pay.user.api.dto.authorization.PrivilegeDTO;
+import com.itxinfei.pay.user.api.dto.authorization.PrivilegeTreeDTO;
+import com.itxinfei.pay.user.api.dto.authorization.RoleDTO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;

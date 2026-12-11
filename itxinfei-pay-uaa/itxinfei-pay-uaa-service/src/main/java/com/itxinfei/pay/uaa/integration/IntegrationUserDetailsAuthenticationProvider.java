@@ -1,7 +1,7 @@
-package com.itxinfei-pay.uaa.integration;
+package com.itxinfei.pay.uaa.integration;
 
 import com.alibaba.fastjson.JSON;
-import com.itxinfei-pay.uaa.domain.AuthPrincipal;
+import com.itxinfei.pay.uaa.domain.AuthPrincipal;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

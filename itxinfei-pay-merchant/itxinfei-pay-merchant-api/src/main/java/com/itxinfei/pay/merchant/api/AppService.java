@@ -1,7 +1,7 @@
-package com.itxinfei-pay.merchant.api;
+package com.itxinfei.pay.merchant.api;
 
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.merchant.api.dto.AppDTO;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.merchant.api.dto.AppDTO;
 
 import java.util.List;
 

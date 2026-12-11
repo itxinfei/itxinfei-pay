@@ -1,7 +1,7 @@
-package com.itxinfei-pay.uaa.domain;
+package com.itxinfei.pay.uaa.domain;
 
 
-import com.itxinfei-pay.common.util.DateUtil;
+import com.itxinfei.pay.common.util.DateUtil;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;

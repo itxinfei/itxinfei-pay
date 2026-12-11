@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.integration;
+package com.itxinfei.pay.uaa.integration;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;

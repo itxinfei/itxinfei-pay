@@ -1,4 +1,4 @@
-package com.itxinfei-pay.transaction;
+package com.itxinfei.pay.transaction;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,8 +1,8 @@
 
-package com.itxinfei-pay.uaa.repository;
+package com.itxinfei.pay.uaa.repository;
 
 
-import com.itxinfei-pay.uaa.domain.OauthClientDetails;
+import com.itxinfei.pay.uaa.domain.OauthClientDetails;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;

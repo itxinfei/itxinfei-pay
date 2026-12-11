@@ -1,11 +1,11 @@
-package com.itxinfei-pay.paymentagent.api;
+package com.itxinfei.pay.paymentagent.api;
 
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.paymentagent.api.conf.AliConfigParam;
-import com.itxinfei-pay.paymentagent.api.conf.WXConfigParam;
-import com.itxinfei-pay.paymentagent.api.dto.AlipayBean;
-import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
-import com.itxinfei-pay.paymentagent.api.dto.WeChatBean;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.paymentagent.api.conf.AliConfigParam;
+import com.itxinfei.pay.paymentagent.api.conf.WXConfigParam;
+import com.itxinfei.pay.paymentagent.api.dto.AlipayBean;
+import com.itxinfei.pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei.pay.paymentagent.api.dto.WeChatBean;
 
 import java.util.Map;
 

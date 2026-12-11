@@ -1,4 +1,4 @@
-package com.itxinfei-pay.user.api.dto.authorization;
+package com.itxinfei.pay.user.api.dto.authorization;
 
 
 import io.swagger.annotations.ApiModel;

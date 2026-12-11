@@ -1,9 +1,9 @@
-package com.itxinfei-pay.transaction.api;
+package com.itxinfei.pay.transaction.api;
 
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.transaction.api.dto.PayChannelDTO;
-import com.itxinfei-pay.transaction.api.dto.PayChannelParamDTO;
-import com.itxinfei-pay.transaction.api.dto.PlatformChannelDTO;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.transaction.api.dto.PayChannelDTO;
+import com.itxinfei.pay.transaction.api.dto.PayChannelParamDTO;
+import com.itxinfei.pay.transaction.api.dto.PlatformChannelDTO;
 
 import java.util.List;
 

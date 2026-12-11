@@ -1,15 +1,15 @@
-package com.itxinfei-pay.merchant.service;
+package com.itxinfei.pay.merchant.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.common.domain.CommonErrorCode;
-import com.itxinfei-pay.merchant.api.AppService;
-import com.itxinfei-pay.merchant.api.dto.AppDTO;
-import com.itxinfei-pay.merchant.convert.AppCovert;
-import com.itxinfei-pay.merchant.entity.App;
-import com.itxinfei-pay.merchant.entity.Merchant;
-import com.itxinfei-pay.merchant.mapper.AppMapper;
-import com.itxinfei-pay.merchant.mapper.MerchantMapper;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.CommonErrorCode;
+import com.itxinfei.pay.merchant.api.AppService;
+import com.itxinfei.pay.merchant.api.dto.AppDTO;
+import com.itxinfei.pay.merchant.convert.AppCovert;
+import com.itxinfei.pay.merchant.entity.App;
+import com.itxinfei.pay.merchant.entity.Merchant;
+import com.itxinfei.pay.merchant.mapper.AppMapper;
+import com.itxinfei.pay.merchant.mapper.MerchantMapper;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 

@@ -1,4 +1,4 @@
-package com.itxinfei-pay.merchant.api.dto;
+package com.itxinfei.pay.merchant.api.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;

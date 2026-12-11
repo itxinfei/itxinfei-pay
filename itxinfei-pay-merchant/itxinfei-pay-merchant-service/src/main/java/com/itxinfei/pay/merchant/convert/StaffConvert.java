@@ -1,7 +1,7 @@
-package com.itxinfei-pay.merchant.convert;
+package com.itxinfei.pay.merchant.convert;
 
-import com.itxinfei-pay.merchant.api.dto.StaffDTO;
-import com.itxinfei-pay.merchant.entity.Staff;
+import com.itxinfei.pay.merchant.api.dto.StaffDTO;
+import com.itxinfei.pay.merchant.entity.Staff;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

@@ -1,4 +1,4 @@
-package com.itxinfei-pay.merchant.api.dto;
+package com.itxinfei.pay.merchant.api.dto;
 
 
 import io.swagger.annotations.ApiModel;

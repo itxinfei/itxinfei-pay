@@ -1,4 +1,4 @@
-package com.itxinfei-pay.merchant.common.util;
+package com.itxinfei.pay.merchant.common.util;
 
 import lombok.Data;
 

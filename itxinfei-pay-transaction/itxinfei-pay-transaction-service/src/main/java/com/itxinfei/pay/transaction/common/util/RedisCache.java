@@ -1,6 +1,6 @@
-package com.itxinfei-pay.transaction.common.util;
+package com.itxinfei.pay.transaction.common.util;
 
-import com.itxinfei-pay.common.cache.Cache;
+import com.itxinfei.pay.common.cache.Cache;
 import org.springframework.data.redis.core.StringRedisTemplate;
 
 import java.util.Set;

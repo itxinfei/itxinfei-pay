@@ -1,7 +1,7 @@
-package com.itxinfei-pay.user.api.dto.tenant;
+package com.itxinfei.pay.user.api.dto.tenant;
 
-import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
-import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
+import com.itxinfei.pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei.pay.user.api.dto.resource.ResourceDTO;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

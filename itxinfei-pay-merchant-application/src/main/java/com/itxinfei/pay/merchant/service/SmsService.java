@@ -1,6 +1,6 @@
-package com.itxinfei-pay.merchant.service;
+package com.itxinfei.pay.merchant.service;
 
-import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.BusinessException;
 
 /**
  * Created by Administrator.

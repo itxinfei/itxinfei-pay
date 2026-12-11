@@ -1,4 +1,4 @@
-package com.itxinfei-pay.paymentagent.common.constant;
+package com.itxinfei.pay.paymentagent.common.constant;
 
 /**
  * @author Administrator

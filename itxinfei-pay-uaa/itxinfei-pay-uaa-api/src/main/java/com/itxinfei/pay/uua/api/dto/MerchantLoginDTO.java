@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uua.api.dto;
+package com.itxinfei.pay.uua.api.dto;
 
 import lombok.Data;
 

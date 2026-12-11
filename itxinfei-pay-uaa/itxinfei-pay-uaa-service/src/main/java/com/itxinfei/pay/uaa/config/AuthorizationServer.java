@@ -1,7 +1,7 @@
-package com.itxinfei-pay.uaa.config;
+package com.itxinfei.pay.uaa.config;
 
 
-import com.itxinfei-pay.uaa.integration.RestOAuth2WebResponseExceptionTranslator;
+import com.itxinfei.pay.uaa.integration.RestOAuth2WebResponseExceptionTranslator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

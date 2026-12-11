@@ -1,9 +1,9 @@
-package com.itxinfei-pay.user.api;
+package com.itxinfei.pay.user.api;
 
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.user.api.dto.menu.MenuDTO;
-import com.itxinfei-pay.user.api.dto.menu.MenuQueryDTO;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.user.api.dto.menu.MenuDTO;
+import com.itxinfei.pay.user.api.dto.menu.MenuQueryDTO;
 
 import java.util.List;
 

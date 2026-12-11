@@ -1,7 +1,7 @@
-package com.itxinfei-pay.gateway;
+package com.itxinfei.pay.gateway;
 
 
-import com.itxinfei-pay.gateway.filter.AuthFilter;
+import com.itxinfei.pay.gateway.filter.AuthFilter;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;

@@ -1,7 +1,7 @@
-package com.itxinfei-pay.user.convert;
+package com.itxinfei.pay.user.convert;
 
-import com.itxinfei-pay.user.api.dto.tenant.TenantDTO;
-import com.itxinfei-pay.user.entity.Tenant;
+import com.itxinfei.pay.user.api.dto.tenant.TenantDTO;
+import com.itxinfei.pay.user.entity.Tenant;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

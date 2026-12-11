@@ -1,12 +1,12 @@
-package com.itxinfei-pay.gateway.filter;
+package com.itxinfei.pay.gateway.filter;
 
 
 import com.alibaba.fastjson.JSON;
 import com.netflix.zuul.ZuulFilter;
 import com.netflix.zuul.context.RequestContext;
 import com.netflix.zuul.exception.ZuulException;
-import com.itxinfei-pay.common.util.EncryptUtil;
-import com.itxinfei-pay.common.util.IPUtil;
+import com.itxinfei.pay.common.util.EncryptUtil;
+import com.itxinfei.pay.common.util.IPUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;

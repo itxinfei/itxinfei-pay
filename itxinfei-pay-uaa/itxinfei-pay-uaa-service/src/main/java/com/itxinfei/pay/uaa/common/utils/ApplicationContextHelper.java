@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.common.utils;
+package com.itxinfei.pay.uaa.common.utils;
 
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;

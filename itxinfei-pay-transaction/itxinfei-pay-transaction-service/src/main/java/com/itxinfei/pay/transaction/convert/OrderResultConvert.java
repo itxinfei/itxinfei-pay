@@ -1,7 +1,7 @@
-package com.itxinfei-pay.transaction.convert;
+package com.itxinfei.pay.transaction.convert;
 
-import com.itxinfei-pay.transaction.api.dto.OrderResultDTO;
-import com.itxinfei-pay.transaction.entity.PayOrder;
+import com.itxinfei.pay.transaction.api.dto.OrderResultDTO;
+import com.itxinfei.pay.transaction.entity.PayOrder;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

@@ -1,7 +1,7 @@
-package com.itxinfei-pay.transaction.mapper;
+package com.itxinfei.pay.transaction.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.itxinfei-pay.transaction.entity.PayOrder;
+import com.itxinfei.pay.transaction.entity.PayOrder;
 import org.springframework.stereotype.Repository;
 
 /**

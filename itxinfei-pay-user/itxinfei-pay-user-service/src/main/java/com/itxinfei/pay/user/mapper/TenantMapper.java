@@ -1,14 +1,14 @@
-package com.itxinfei-pay.user.mapper;
+package com.itxinfei.pay.user.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.user.api.dto.tenant.AccountRoleDTO;
-import com.itxinfei-pay.user.api.dto.tenant.AccountRoleQueryDTO;
-import com.itxinfei-pay.user.api.dto.tenant.TenantDTO;
-import com.itxinfei-pay.user.api.dto.tenant.TenantQueryDTO;
-import com.itxinfei-pay.user.entity.Bundle;
-import com.itxinfei-pay.user.entity.Tenant;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.user.api.dto.tenant.AccountRoleDTO;
+import com.itxinfei.pay.user.api.dto.tenant.AccountRoleQueryDTO;
+import com.itxinfei.pay.user.api.dto.tenant.TenantDTO;
+import com.itxinfei.pay.user.api.dto.tenant.TenantQueryDTO;
+import com.itxinfei.pay.user.entity.Bundle;
+import com.itxinfei.pay.user.entity.Tenant;
 import org.apache.ibatis.annotations.*;
 import org.springframework.stereotype.Repository;
 

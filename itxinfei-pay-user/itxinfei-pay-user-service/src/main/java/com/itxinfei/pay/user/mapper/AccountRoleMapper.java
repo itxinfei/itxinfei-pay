@@ -1,7 +1,7 @@
-package com.itxinfei-pay.user.mapper;
+package com.itxinfei.pay.user.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.itxinfei-pay.user.entity.AccountRole;
+import com.itxinfei.pay.user.entity.AccountRole;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Param;

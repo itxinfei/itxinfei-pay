@@ -1,4 +1,4 @@
-package com.itxinfei-pay.transaction.vo;
+package com.itxinfei.pay.transaction.vo;
 
 import io.swagger.annotations.ApiModel;
 import lombok.Data;

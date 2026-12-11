@@ -1,4 +1,4 @@
-package com.itxinfei-pay.paymentagent.api.dto;
+package com.itxinfei.pay.paymentagent.api.dto;
 
 public enum  TradeStatus {
     SUCCESS,  // 业务交易支付 明确成功

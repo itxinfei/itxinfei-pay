@@ -1,4 +1,4 @@
-package com.itxinfei-pay.paymentagent.api.dto;
+package com.itxinfei.pay.paymentagent.api.dto;
 
 import lombok.Data;
 import org.apache.commons.lang.RandomStringUtils;

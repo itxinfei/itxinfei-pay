@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.common.utils;
+package com.itxinfei.pay.uaa.common.utils;
 
 import java.beans.BeanInfo;
 import java.beans.Introspector;

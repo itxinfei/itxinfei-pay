@@ -1,11 +1,11 @@
-package com.itxinfei-pay.paymentagent.message;
+package com.itxinfei.pay.paymentagent.message;
 
 import com.alibaba.fastjson.JSON;
-import com.itxinfei-pay.paymentagent.api.PayChannelAgentService;
-import com.itxinfei-pay.paymentagent.api.conf.AliConfigParam;
-import com.itxinfei-pay.paymentagent.api.conf.WXConfigParam;
-import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
-import com.itxinfei-pay.paymentagent.api.dto.TradeStatus;
+import com.itxinfei.pay.paymentagent.api.PayChannelAgentService;
+import com.itxinfei.pay.paymentagent.api.conf.AliConfigParam;
+import com.itxinfei.pay.paymentagent.api.conf.WXConfigParam;
+import com.itxinfei.pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei.pay.paymentagent.api.dto.TradeStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.common.message.MessageExt;
 import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;

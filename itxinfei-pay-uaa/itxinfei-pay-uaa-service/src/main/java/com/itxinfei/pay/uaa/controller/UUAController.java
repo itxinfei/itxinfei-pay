@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.controller;
+package com.itxinfei.pay.uaa.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;

@@ -1,7 +1,7 @@
 
 
 
-package com.itxinfei-pay.common.domain;
+package com.itxinfei.pay.common.domain;
 
 
 public class PageRequestParams {

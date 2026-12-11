@@ -1,4 +1,4 @@
-package com.itxinfei-pay.common.util;
+package com.itxinfei.pay.common.util;
 
 import com.google.gson.Gson;
 import com.qiniu.common.QiniuException;

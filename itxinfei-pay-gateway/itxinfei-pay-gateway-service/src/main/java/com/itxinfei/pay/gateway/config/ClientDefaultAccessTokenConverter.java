@@ -1,4 +1,4 @@
-package com.itxinfei-pay.gateway.config;
+package com.itxinfei.pay.gateway.config;
 
 import com.alibaba.fastjson.JSON;
 import org.springframework.security.core.Authentication;

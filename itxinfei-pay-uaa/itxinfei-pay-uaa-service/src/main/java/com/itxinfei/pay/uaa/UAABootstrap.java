@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa;
+package com.itxinfei.pay.uaa;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

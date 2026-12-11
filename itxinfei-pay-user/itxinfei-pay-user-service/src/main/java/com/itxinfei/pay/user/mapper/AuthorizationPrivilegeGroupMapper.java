@@ -1,7 +1,7 @@
-package com.itxinfei-pay.user.mapper;
+package com.itxinfei.pay.user.mapper;
 
-import com.itxinfei-pay.user.api.dto.authorization.PrivilegeTreeDTO;
-import com.itxinfei-pay.user.entity.AuthorizationPrivilegeGroup;
+import com.itxinfei.pay.user.api.dto.authorization.PrivilegeTreeDTO;
+import com.itxinfei.pay.user.entity.AuthorizationPrivilegeGroup;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;

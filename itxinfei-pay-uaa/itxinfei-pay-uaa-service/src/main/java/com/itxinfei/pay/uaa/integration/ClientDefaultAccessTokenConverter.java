@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.integration;
+package com.itxinfei.pay.uaa.integration;
 
 import com.alibaba.fastjson.JSON;
 import org.springframework.security.core.Authentication;

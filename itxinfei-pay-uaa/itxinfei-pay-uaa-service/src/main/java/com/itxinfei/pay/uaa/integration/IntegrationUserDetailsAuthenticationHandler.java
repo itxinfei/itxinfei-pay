@@ -1,16 +1,16 @@
-package com.itxinfei-pay.uaa.integration;
+package com.itxinfei.pay.uaa.integration;
 
 import com.alibaba.fastjson.JSON;
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.common.util.StringUtil;
-import com.itxinfei-pay.uaa.domain.AuthPrincipal;
-import com.itxinfei-pay.uaa.domain.UnifiedUserDetails;
-import com.itxinfei-pay.user.api.TenantService;
-import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
-import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
-import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
-import com.itxinfei-pay.user.api.dto.tenant.LoginInfoDTO;
-import com.itxinfei-pay.user.api.dto.tenant.LoginRequestDTO;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.util.StringUtil;
+import com.itxinfei.pay.uaa.domain.AuthPrincipal;
+import com.itxinfei.pay.uaa.domain.UnifiedUserDetails;
+import com.itxinfei.pay.user.api.TenantService;
+import com.itxinfei.pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei.pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei.pay.user.api.dto.resource.ResourceDTO;
+import com.itxinfei.pay.user.api.dto.tenant.LoginInfoDTO;
+import com.itxinfei.pay.user.api.dto.tenant.LoginRequestDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.BadCredentialsException;
 

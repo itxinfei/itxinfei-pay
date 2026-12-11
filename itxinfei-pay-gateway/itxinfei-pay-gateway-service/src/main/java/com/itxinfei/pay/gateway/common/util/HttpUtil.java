@@ -1,7 +1,7 @@
-package com.itxinfei-pay.gateway.common.util;
+package com.itxinfei.pay.gateway.common.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.itxinfei-pay.common.domain.RestResponse;
+import com.itxinfei.pay.common.domain.RestResponse;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;

@@ -1,14 +1,14 @@
-package com.itxinfei-pay.user.controller;
+package com.itxinfei.pay.user.controller;
 
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.user.api.MenuService;
-import com.itxinfei-pay.user.api.ResourceService;
-import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
-import com.itxinfei-pay.user.api.dto.menu.MenuDTO;
-import com.itxinfei-pay.user.api.dto.menu.MenuQueryDTO;
-import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
-import com.itxinfei-pay.user.api.dto.resource.ApplicationQueryParams;
-import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.user.api.MenuService;
+import com.itxinfei.pay.user.api.ResourceService;
+import com.itxinfei.pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei.pay.user.api.dto.menu.MenuDTO;
+import com.itxinfei.pay.user.api.dto.menu.MenuQueryDTO;
+import com.itxinfei.pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei.pay.user.api.dto.resource.ApplicationQueryParams;
+import com.itxinfei.pay.user.api.dto.resource.ResourceDTO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;

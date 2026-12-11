@@ -1,4 +1,4 @@
-package com.itxinfei-pay.common.util;
+package com.itxinfei.pay.common.util;
 
 import com.sun.org.apache.xml.internal.security.utils.Base64;
 

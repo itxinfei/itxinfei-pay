@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.integration;
+package com.itxinfei.pay.uaa.integration;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import org.springframework.security.oauth2.common.exceptions.OAuth2Exception;

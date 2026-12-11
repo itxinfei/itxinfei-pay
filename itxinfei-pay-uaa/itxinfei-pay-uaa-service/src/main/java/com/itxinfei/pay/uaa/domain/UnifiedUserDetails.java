@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.domain;
+package com.itxinfei.pay.uaa.domain;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

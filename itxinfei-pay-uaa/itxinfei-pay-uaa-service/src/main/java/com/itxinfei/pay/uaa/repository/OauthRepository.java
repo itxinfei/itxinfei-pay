@@ -1,7 +1,7 @@
-package com.itxinfei-pay.uaa.repository;
+package com.itxinfei.pay.uaa.repository;
 
 
-import com.itxinfei-pay.uaa.domain.OauthClientDetails;
+import com.itxinfei.pay.uaa.domain.OauthClientDetails;
 
 import java.util.List;
 

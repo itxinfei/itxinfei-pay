@@ -1,14 +1,14 @@
-package com.itxinfei-pay.user.service;
+package com.itxinfei.pay.user.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.user.api.MenuService;
-import com.itxinfei-pay.user.api.dto.menu.MenuDTO;
-import com.itxinfei-pay.user.api.dto.menu.MenuQueryDTO;
-import com.itxinfei-pay.user.convert.ResourceMenuConvert;
-import com.itxinfei-pay.user.entity.ResourceMenu;
-import com.itxinfei-pay.user.mapper.ResourceMenuMapper;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.user.api.MenuService;
+import com.itxinfei.pay.user.api.dto.menu.MenuDTO;
+import com.itxinfei.pay.user.api.dto.menu.MenuQueryDTO;
+import com.itxinfei.pay.user.convert.ResourceMenuConvert;
+import com.itxinfei.pay.user.entity.ResourceMenu;
+import com.itxinfei.pay.user.mapper.ResourceMenuMapper;
 import org.apache.dubbo.config.annotation.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 

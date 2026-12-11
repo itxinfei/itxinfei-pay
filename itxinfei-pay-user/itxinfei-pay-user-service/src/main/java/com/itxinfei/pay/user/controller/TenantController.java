@@ -1,9 +1,9 @@
-package com.itxinfei-pay.user.controller;
+package com.itxinfei.pay.user.controller;
 
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.user.api.TenantService;
-import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
-import com.itxinfei-pay.user.api.dto.tenant.*;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.user.api.TenantService;
+import com.itxinfei.pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei.pay.user.api.dto.tenant.*;
 import com.sun.org.apache.xpath.internal.operations.Bool;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;

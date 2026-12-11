@@ -1,4 +1,4 @@
-package com.itxinfei-pay.transaction.controller;
+package com.itxinfei.pay.transaction.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.github.wxpay.sdk.*;

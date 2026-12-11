@@ -1,9 +1,9 @@
-package com.itxinfei-pay.merchant.controller;
+package com.itxinfei.pay.merchant.controller;
 
-import com.itxinfei-pay.common.domain.PageVO;
-import com.itxinfei-pay.merchant.api.MerchantService;
-import com.itxinfei-pay.merchant.api.dto.StaffDTO;
-import com.itxinfei-pay.merchant.common.util.SecurityUtil;
+import com.itxinfei.pay.common.domain.PageVO;
+import com.itxinfei.pay.merchant.api.MerchantService;
+import com.itxinfei.pay.merchant.api.dto.StaffDTO;
+import com.itxinfei.pay.merchant.common.util.SecurityUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;

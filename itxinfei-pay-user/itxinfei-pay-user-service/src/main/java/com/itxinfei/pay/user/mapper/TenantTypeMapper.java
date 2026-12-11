@@ -1,7 +1,7 @@
-package com.itxinfei-pay.user.mapper;
+package com.itxinfei.pay.user.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.itxinfei-pay.user.entity.TenantType;
+import com.itxinfei.pay.user.entity.TenantType;
 import org.springframework.stereotype.Repository;
 
 /**

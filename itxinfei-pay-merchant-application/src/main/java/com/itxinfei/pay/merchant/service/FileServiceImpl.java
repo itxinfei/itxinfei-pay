@@ -1,8 +1,8 @@
-package com.itxinfei-pay.merchant.service;
+package com.itxinfei.pay.merchant.service;
 
-import com.itxinfei-pay.common.domain.BusinessException;
-import com.itxinfei-pay.common.domain.CommonErrorCode;
-import com.itxinfei-pay.common.util.QiniuUtils;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.CommonErrorCode;
+import com.itxinfei.pay.common.util.QiniuUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 

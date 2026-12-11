@@ -1,4 +1,4 @@
-package com.itxinfei-pay.user;
+package com.itxinfei.pay.user;
 
 import lombok.Data;
 

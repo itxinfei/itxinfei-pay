@@ -1,6 +1,6 @@
-package com.itxinfei-pay.uaa.integration;
+package com.itxinfei.pay.uaa.integration;
 
-import com.itxinfei-pay.uaa.domain.UnifiedUserDetails;
+import com.itxinfei.pay.uaa.domain.UnifiedUserDetails;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;

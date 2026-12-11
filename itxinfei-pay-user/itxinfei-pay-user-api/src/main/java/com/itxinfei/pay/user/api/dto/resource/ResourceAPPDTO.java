@@ -1,4 +1,4 @@
-package com.itxinfei-pay.user.api.dto.resource;
+package com.itxinfei.pay.user.api.dto.resource;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

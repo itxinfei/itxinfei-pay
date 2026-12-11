@@ -1,6 +1,6 @@
-package com.itxinfei-pay.operationapp.config;
+package com.itxinfei.pay.operationapp.config;
 
-import com.itxinfei-pay.operationapp.filter.TokenAuthenticationFilter;
+import com.itxinfei.pay.operationapp.filter.TokenAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;

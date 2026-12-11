@@ -1,4 +1,4 @@
-package com.itxinfei-pay.uaa.config;
+package com.itxinfei.pay.uaa.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;

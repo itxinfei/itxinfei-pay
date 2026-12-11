@@ -1,4 +1,4 @@
-package com.itxinfei-pay.operationapp;
+package com.itxinfei.pay.operationapp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

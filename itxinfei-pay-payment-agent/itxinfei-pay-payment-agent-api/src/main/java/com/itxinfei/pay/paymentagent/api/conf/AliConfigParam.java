@@ -1,4 +1,4 @@
-package com.itxinfei-pay.paymentagent.api.conf;
+package com.itxinfei.pay.paymentagent.api.conf;
 
 import lombok.Data;
 

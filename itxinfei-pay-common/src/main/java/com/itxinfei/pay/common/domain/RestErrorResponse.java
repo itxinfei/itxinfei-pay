@@ -1,4 +1,4 @@
-package com.itxinfei-pay.common.domain;
+package com.itxinfei.pay.common.domain;
 
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
