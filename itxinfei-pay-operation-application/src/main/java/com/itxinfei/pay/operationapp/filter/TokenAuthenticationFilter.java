@@ -1,14 +1,18 @@
-package com.itxinfei.pay.merchant.common.filter;
+package com.itxinfei.pay.operationapp.filter;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.itxinfei.pay.common.util.EncryptUtil;
 import com.itxinfei.pay.common.util.StringUtil;
-import com.itxinfei.pay.merchant.common.util.LoginUser;
-import com.itxinfei.pay.merchant.common.util.SecurityUtil;
+import com.itxinfei.pay.operationapp.common.util.LoginUser;
+import com.itxinfei.pay.operationapp.common.util.SecurityUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -34,12 +38,12 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
         log.info("requestURL:{}",requestURL);
         String[] urls = {".js", ".css", ".ico", ".jpg", ".png", ".gif"};//不需要过滤的资源
         if(StringUtil.isContains(urls,requestURL)
-            || requestURL.indexOf("/v2/api-docs")!=-1
-            || requestURL.indexOf("/swagger-resources")!=-1
-            || requestURL.indexOf("/swagger-ui.html")!=-1
-            || requestURL.indexOf("/merchants/register")!=-1
-            || requestURL.indexOf("/sms")!=-1
-            || requestURL.indexOf("/my/tenants-merchants")!=-1)
+                || requestURL.indexOf("/v2/api-docs")!=-1
+                || requestURL.indexOf("/swagger-resources")!=-1
+                || requestURL.indexOf("/swagger-ui.html")!=-1
+                || requestURL.indexOf("/merchants/register")!=-1
+                || requestURL.indexOf("/sms")!=-1
+                || requestURL.indexOf("/my/tenants-merchants")!=-1)
         {
 
             log.info("################################## 该资源放行"+requestURL);
@@ -104,6 +108,15 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
             rolePrivileges.addAll(privileges);
         }
         log.info("该租户 {} 拥有的权限最终个数{},分别是{}",tenantId, rolePrivileges.size(), rolePrivileges);
+
+
+        // 4.新建并填充authentication 使用security做后续的鉴权
+        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                tokenMap.get("user_name"), null, AuthorityUtils.createAuthorityList(rolePrivileges.toArray(new String[rolePrivileges.size()])));
+        authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(httpServletRequest));
+        // 5.将authentication保存进安全上下文
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
         filterChain.doFilter(httpServletRequest, httpServletResponse);
 
     }
@@ -119,5 +132,8 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
         httpServletResponse.getWriter().print(JSONObject.toJSON(exceptionMap));
 
     }
+
+
+
 
 }

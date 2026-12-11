@@ -1,4 +1,4 @@
-package com.itxinfei.pay.config;
+package com.itxinfei.pay.transaction.config;
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
@@ -23,7 +23,7 @@ public class SwaggerConfiguration {
 				.apiInfo(buildApiInfo())
 				.select()
 				// 要扫描的API(Controller)基础包
-				.apis(RequestHandlerSelectors.basePackage("com.itxinfei.pay.controller"))
+				.apis(RequestHandlerSelectors.basePackage("com.itxinfei.pay.transaction.controller"))
 				.paths(PathSelectors.any())
 				.build();
 	}
@@ -35,10 +35,10 @@ public class SwaggerConfiguration {
 	 * @methodName: buildApiInfo
 	 */
 	private ApiInfo buildApiInfo() {
-		Contact contact = new Contact("徐帆","","");
+		Contact contact = new Contact("开发者","","");
 		return new ApiInfoBuilder()
-				.title("验证码服务API文档")
-				.description("包含验证码、短信api")
+				.title("API文档")
+				.description("")
 				.contact(contact)
 				.version("1.0.0").build();
 	}

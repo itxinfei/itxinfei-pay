@@ -1,49 +1,53 @@
-package com.itxinfei.pay.common.intercept;
-
+package com.itxinfei.pay.merchant.common.intercept;
 
 import com.itxinfei.pay.common.domain.BusinessException;
 import com.itxinfei.pay.common.domain.CommonErrorCode;
-import com.itxinfei.pay.common.domain.RestResponse;
+import com.itxinfei.pay.common.domain.ErrorCode;
+import com.itxinfei.pay.common.domain.RestErrorResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.lang.Nullable;
-import org.springframework.web.HttpMediaTypeNotSupportedException;
-import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.servlet.NoHandlerFoundException;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-
-@ControllerAdvice
+/**
+ * 全局异常处理器
+ * @author Administrator
+ * @version 1.0
+ **/
+@ControllerAdvice//与@Exceptionhandler配合使用实现全局异常处理
 public class GlobalExceptionHandler {
+    private static final Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-	private final static Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    //捕获Exception异常
+    @ExceptionHandler(value = Exception.class)
+    @ResponseBody
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public RestErrorResponse processExcetion( HttpServletRequest request,
+                                               HttpServletResponse response,
+                                              Exception e){
+        //解析异常信息
+        //如果是系统自定义异常，直接取出errCode和errMessage
+        if(e instanceof BusinessException){
+            LOGGER.info(e.getMessage(),e);
+            //解析系统自定义异常信息
+            BusinessException businessException= (BusinessException) e;
+            ErrorCode errorCode = businessException.getErrorCode();
+            //错误代码
+            int code = errorCode.getCode();
+            //错误信息
+            String desc = errorCode.getDesc();
+            return new RestErrorResponse(String.valueOf(code),desc);
+        }
 
-	@ExceptionHandler(value = Exception.class)
-	@ResponseBody
-	public RestResponse<Nullable> exceptionGet(HttpServletRequest req, HttpServletResponse response , Exception e) {
-		if (e instanceof BusinessException) {
-			BusinessException be = (BusinessException) e;
-			if(CommonErrorCode.CUSTOM.equals(be.getErrorCode())){
-				return new RestResponse<Nullable>(be.getErrorCode().getCode(), be.getMessage());
-			}else{
-				return new RestResponse<Nullable>(be.getErrorCode().getCode(), be.getErrorCode().getDesc());
-			}
+        LOGGER.error("系统异常：",e);
+        //统一定义为99999系统未知错误
+        return new RestErrorResponse(String.valueOf(CommonErrorCode.UNKNOWN.getCode()),CommonErrorCode.UNKNOWN.getDesc());
 
-		}else if(e instanceof NoHandlerFoundException){
-			return new RestResponse<Nullable>(404, "找不到资源");
-		}else if(e instanceof HttpRequestMethodNotSupportedException){
-			return new RestResponse<Nullable>(405, "method 方法不支持");
-		}else if(e instanceof HttpMediaTypeNotSupportedException){
-			return new RestResponse<Nullable>(415, "不支持媒体类型");
-		}
-
-		LOGGER.error("【系统异常】{}", e);
-		return  new RestResponse<Nullable>(CommonErrorCode.UNKNOWN.getCode(), CommonErrorCode.UNKNOWN.getDesc());
-	}
-
+    }
 }

@@ -1,5 +1,7 @@
-package com.itxinfei.pay.gateway.config;
+package com.itxinfei.pay.uaa.config;
 
+import com.itxinfei.pay.uaa.integration.ClientDefaultAccessTokenConverter;
+import com.itxinfei.pay.uaa.integration.UnifiedUserAuthenticationConverter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,7 +24,9 @@ public class JWTConfig {
     public JwtAccessTokenConverter accessTokenConverter() {
         JwtAccessTokenConverter converter = new JwtAccessTokenConverter();
         converter.setSigningKey(SIGNING_KEY); //对称秘钥，资源服务器使用该秘钥来解密
-        converter.setAccessTokenConverter(new ClientDefaultAccessTokenConverter());
+        ClientDefaultAccessTokenConverter accessTokenConverter = new ClientDefaultAccessTokenConverter();
+        accessTokenConverter.setUserTokenConverter(new UnifiedUserAuthenticationConverter());
+        converter.setAccessTokenConverter(accessTokenConverter);
         return converter;
     }
 

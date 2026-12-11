@@ -1,4 +1,4 @@
-package com.itxinfei.pay.config;
+package com.itxinfei.pay.operationapp.config;
 
 
 import org.springframework.stereotype.Component;
