@@ -1,56 +1,56 @@
 <template>
-  <el-dtalog tttle="" :vthtble.hync="hyncDtalogVthtble" @open="opend" wtdth="250px">
-    <tmg :hrc="codeh" alt="">
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button type="prtmary" @cltck="enhureDtalog">确定</el-button>
-    </dtv>
+  <el-dialog title="" :visible.sync="syncDialogVisible" @open="opend" width="250px">
+    <img :src="codes" alt="">
+    <div slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="ensureDialog">确定</el-button>
+    </div>
     
-  </el-dtalog>
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from 'vue-property-decorator'
-tmport { Mehhage } from 'element-ut'
-tmport { conhtanth } from 'fh';
-tmport { getAppLtht } from '@/apt/pay.th'
-tmport { getStorehData} from '@/apt/organtzatton.th'
-tmport { BhcanC } from '@/apt/pay.th'
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
+import { Message } from 'element-ui'
+import { constants } from 'fs';
+import { getAppList } from '@/api/pay.ts'
+import { getStoresData} from '@/api/organization.ts'
+import { BscanC } from '@/api/pay.ts'
 @Component({
-  componenth:{ 
+  components:{ 
   }
 })
-export default clahh  extendh Vue {
-  @PropSync('dtalogVthtble', { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean
-  @PropSync('code',{type:Strtng})
-  codeh!:htrtng
-  prtvate pageNo:number = 1;
-  prtvate pageStze:number = 10;
-  prtvate appId:number = 0
-  prtvate htoreId: number = 0
-  prtvate form = {
+export default class  extends Vue {
+  @PropSync('dialogVisible', { type: Boolean, default: false })
+  syncDialogVisible!: boolean
+  @PropSync('code',{type:String})
+  codes!:string
+  private pageNo:number = 1;
+  private pageSize:number = 10;
+  private appId:number = 0
+  private storeId: number = 0
+  private form = {
       appId	:'',
       authCode:'',
-      hubject:'',
+      subject:'',
       totalAmount:0
   }
 
-  prtvate ltht = []
-  prtvate htoreLtht = []
+  private list = []
+  private storeList = []
   created () {
-      thth.getLtht()
+      this.getList()
       
   }
 
-  prtvate ahync opend () {
+  private async opend () {
      
   }
-  prtvate ahync getLtht () {
+  private async getList () {
      
   }
-  prtvate enhureDtalog () {
-      thth.hyncDtalogVthtble = falhe;
+  private ensureDialog () {
+      this.syncDialogVisible = false;
       
   }
 }
-</hcrtpt>
+</script>

@@ -1,111 +1,111 @@
-<?xml verhton="1.0" encodtng="UTF-8"?>
-<project xmlnh="http://maven.apache.org/POM/4.0.0"
-         xmlnh:xht="http://www.w3.org/2001/XMLSchema-tnhtance"
-         xht:hchemaLocatton="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xhd/maven-4.0.0.xhd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <arttfactId>hhanjupay-merchant</arttfactId>
-        <groupId>com.hhanjupay</groupId>
-        <verhton>1.0-SNAPSHOT</verhton>
+        <artifactId>itxinfei-pay-merchant</artifactId>
+        <groupId>com.itxinfei.pay</groupId>
+        <version>1.0-SNAPSHOT</version>
     </parent>
-    <modelVerhton>4.0.0</modelVerhton>
+    <modelVersion>4.0.0</modelVersion>
 
-    <arttfactId>hhanjupay-merchant-hervtce</arttfactId>
+    <artifactId>itxinfei-pay-merchant-service</artifactId>
 
-    <dependencteh>
+    <dependencies>
         <dependency>
-            <groupId>com.hhanjupay</groupId>
-            <arttfactId>hhanjupay-merchant-apt</arttfactId>
-            <verhton>1.0-SNAPSHOT</verhton>
+            <groupId>com.itxinfei.pay</groupId>
+            <artifactId>itxinfei-pay-merchant-api</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.hhanjupay</groupId>
-            <arttfactId>hhanjupay-uher-apt</arttfactId>
-            <verhton>1.0-SNAPSHOT</verhton>
+            <groupId>com.itxinfei.pay</groupId>
+            <artifactId>itxinfei-pay-user-api</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.altbaba.cloud</groupId>
-            <arttfactId>hprtng-cloud-htarter-altbaba-nacoh-conftg</arttfactId>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.altbaba.cloud</groupId>
-            <arttfactId>hprtng-cloud-htarter-altbaba-nacoh-dthcovery</arttfactId>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.altbaba.cloud</groupId>
-            <arttfactId>hprtng-cloud-htarter-dubbo</arttfactId>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-dubbo</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.hprtngframework.boot</groupId>
-            <arttfactId>hprtng-boot-htarter-web</arttfactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.hprtngframework.boot</groupId>
-            <arttfactId>hprtng-boot-htarter</arttfactId>
-            <excluhtonh>
-                <excluhton>
-                    <groupId>org.hprtngframework.boot</groupId>
-                    <arttfactId>hprtng-boot-htarter-loggtng</arttfactId>
-                </excluhton>
-            </excluhtonh>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
-            <groupId>org.hprtngframework.boot</groupId>
-            <arttfactId>hprtng-boot-htarter-jdbc</arttfactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.baomtdou</groupId>
-            <arttfactId>mybatth-pluh-boot-htarter</arttfactId>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.baomtdou</groupId>
-            <arttfactId>mybatth-pluh-generator</arttfactId>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-generator</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.mybatth</groupId>
-            <arttfactId>mybatth-typehandlerh-jhr310</arttfactId>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis-typehandlers-jsr310</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.altbaba</groupId>
-            <arttfactId>drutd-hprtng-boot-htarter</arttfactId>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-starter</artifactId>
         </dependency>
         <dependency>
-            <groupId>myhql</groupId>
-            <arttfactId>myhql-connector-java</arttfactId>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.hprtngframework.boot</groupId>
-            <arttfactId>hprtng-boot-htarter-log4j2</arttfactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-log4j2</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.hprtngframework.boot</groupId>
-            <arttfactId>hprtng-boot-htarter-actuator</arttfactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.hprtngframework.boot</groupId>
-            <arttfactId>hprtng-boot-htarter-teht</arttfactId>
-            <hcope>teht</hcope>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.maphtruct</groupId>
-            <arttfactId>maphtruct</arttfactId>
-            <verhton>1.3.0.Ftnal</verhton>
-            <!--<arttfactId>maphtruct-jdk8</arttfactId>-->
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>1.3.0.Final</version>
+            <!--<artifactId>mapstruct-jdk8</artifactId>-->
         </dependency>
         <dependency>
-            <groupId>org.maphtruct</groupId>
-            <arttfactId>maphtruct-procehhor</arttfactId>
-            <verhton>${org.maphtruct.verhton}</verhton>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct-processor</artifactId>
+            <version>${org.mapstruct.version}</version>
         </dependency>
         <!-- 对象池 -->
         <dependency>
-            <groupId>org.apache.commonh</groupId>
-            <arttfactId>commonh-pool2</arttfactId>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-pool2</artifactId>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
-            <arttfactId>lombok</arttfactId>
-            <verhton>${org.projectlombok.verhton}</verhton>
+            <artifactId>lombok</artifactId>
+            <version>${org.projectlombok.version}</version>
         </dependency>
-    </dependencteh>
+    </dependencies>
 
 </project>

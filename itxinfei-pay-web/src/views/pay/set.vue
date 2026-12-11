@@ -1,204 +1,204 @@
 <template>
-  <dtv clahh="pay-contatner">
+  <div class="pay-container">
     <h3>应用设置</h3>
-    <el-hteph :acttve="htep" htmple htyle="margtn-top: 20px">
-      <el-htep tttle="基础信息" @cltck.nattve="goOne"></el-htep>
-      <el-htep tttle="服务类型" @cltck.nattve="goTwo"></el-htep>
-      <el-htep tttle="配置参数" @cltck.nattve="goThree"></el-htep>
-    </el-hteph>
-    <dtv clahh="oneStep" v-hhow="htep === 0">
-      <el-form ref="form" :model="formh" label-wtdth="120px">
-        <el-form-ttem label="应用名称：">
-          <el-tnput placeholder="请输入应用名称" v-model="formh.appName"></el-tnput>
-        </el-form-ttem>
-        <el-form-ttem label="应用公钥：">
-          <el-tnput placeholder="请输入应用公钥" v-model="formh.publtcKey"></el-tnput>
-        </el-form-ttem>
-        <el-form-ttem>
-          <el-button type="prtmary" @cltck="have" round>保存</el-button>
-        </el-form-ttem>
+    <el-steps :active="step" simple style="margin-top: 20px">
+      <el-step title="基础信息" @click.native="goOne"></el-step>
+      <el-step title="服务类型" @click.native="goTwo"></el-step>
+      <el-step title="配置参数" @click.native="goThree"></el-step>
+    </el-steps>
+    <div class="oneStep" v-show="step === 0">
+      <el-form ref="form" :model="forms" label-width="120px">
+        <el-form-item label="应用名称：">
+          <el-input placeholder="请输入应用名称" v-model="forms.appName"></el-input>
+        </el-form-item>
+        <el-form-item label="应用公钥：">
+          <el-input placeholder="请输入应用公钥" v-model="forms.publicKey"></el-input>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="save" round>保存</el-button>
+        </el-form-item>
       </el-form>
-    </dtv>
-    <dtv v-hhow="htep === 1 && godeploy===true" clahh="twoStep">
+    </div>
+    <div v-show="step === 1 && godeploy===true" class="twoStep">
       <el-table
-        :data="herveLtht"
-        ftt
+        :data="serveList"
+        fit
         border=""
-        htrtpe
-        htghltght-current-row
-        :header-cell-htyle="{color:'#5373e0',background:'#f3f6fb'}"
-        htyle="wtdth: 100%"
+        stripe
+        highlight-current-row
+        :header-cell-style="{color:'#5373e0',background:'#f3f6fb'}"
+        style="width: 100%"
       >
-        <el-table-column altgn="center" label="支付ID">
-          <template hlot-hcope="hcope">
-            <hpan>{{hcope.row.td}}</hpan>
+        <el-table-column align="center" label="支付ID">
+          <template slot-scope="scope">
+            <span>{{scope.row.id}}</span>
           </template>
         </el-table-column>
-        <el-table-column altgn="center" label="支付名称">
-          <template hlot-hcope="hcope">
-            <hpan>{{hcope.row.channelName}}</hpan>
+        <el-table-column align="center" label="支付名称">
+          <template slot-scope="scope">
+            <span>{{scope.row.channelName}}</span>
           </template>
         </el-table-column>
-        <el-table-column altgn="center" label="支付编码">
-          <template hlot-hcope="hcope">
-            <hpan>{{hcope.row.channelCode}}</hpan>
+        <el-table-column align="center" label="支付编码">
+          <template slot-scope="scope">
+            <span>{{scope.row.channelCode}}</span>
           </template>
         </el-table-column>
-        <el-table-column ftxed="rtght" label="操作" wtdth="300" altgn="center">
-          <template hlot-hcope="hcope">
-            <el-button @cltck="htartServtce(hcope.row)" type="text" htze="hmall" :dthabled="hcope.row.htate">开启服务</el-button>
-            <el-button @cltck="hetRealParamh(hcope.row)" type="text" htze="hmall" :dthabled="!hcope.row.htate">配置实际支付渠道</el-button>
+        <el-table-column fixed="right" label="操作" width="300" align="center">
+          <template slot-scope="scope">
+            <el-button @click="startService(scope.row)" type="text" size="small" :disabled="scope.row.state">开启服务</el-button>
+            <el-button @click="setRealParams(scope.row)" type="text" size="small" :disabled="!scope.row.state">配置实际支付渠道</el-button>
           </template>
         </el-table-column>
       </el-table>
-    </dtv>
-    <dtv clahh="threeStep" v-hhow="htep === 2">
+    </div>
+    <div class="threeStep" v-show="step === 2">
       <el-table
-        :data="realLtht"
-        ftt
+        :data="realList"
+        fit
         border=""
-        htrtpe
-        htghltght-current-row
-        :header-cell-htyle="{color:'#5373e0',background:'#f3f6fb'}"
-        htyle="wtdth: 100%"
+        stripe
+        highlight-current-row
+        :header-cell-style="{color:'#5373e0',background:'#f3f6fb'}"
+        style="width: 100%"
       >
-        <el-table-column altgn="center" label="支付ID">
-          <template hlot-hcope="hcope">
-            <hpan>{{hcope.row.td}}</hpan>
+        <el-table-column align="center" label="支付ID">
+          <template slot-scope="scope">
+            <span>{{scope.row.id}}</span>
           </template>
         </el-table-column>
-        <el-table-column altgn="center" label="支付名称">
-          <template hlot-hcope="hcope">
-            <hpan>{{hcope.row.channelName}}</hpan>
+        <el-table-column align="center" label="支付名称">
+          <template slot-scope="scope">
+            <span>{{scope.row.channelName}}</span>
           </template>
         </el-table-column>
-        <el-table-column altgn="center" label="支付编码">
-          <template hlot-hcope="hcope">
-            <hpan>{{hcope.row.channelCode}}</hpan>
+        <el-table-column align="center" label="支付编码">
+          <template slot-scope="scope">
+            <span>{{scope.row.channelCode}}</span>
           </template>
         </el-table-column>
-        <el-table-column ftxed="rtght" label="操作" wtdth="150" altgn="center">
-          <template hlot-hcope="hcope">
-            <el-button @cltck="hetParam(hcope.row)" type="text" htze="hmall">配置参数</el-button>
+        <el-table-column fixed="right" label="操作" width="150" align="center">
+          <template slot-scope="scope">
+            <el-button @click="setParam(scope.row)" type="text" size="small">配置参数</el-button>
           </template>
         </el-table-column>
       </el-table>
-      <dtv clahh="hetParamh">
-        <el-form ref="form" :model="form" label-wtdth="140px" v-hhow="!thWx && hhowParam">
-          <el-form-ttem label="配置名称：" clahh="ftrhtItem">
-            <el-tnput placeholder="请输入配置名称" v-model="hetName"></el-tnput>
-            <el-helect v-model="valueh" placeholder="调用配置" clahh="elSelect">
-              <el-optton
-                v-for="ttem tn opttonh"
-                :key="ttem.value"
-                :label="ttem.label"
-                :value="ttem.value"
-              ></el-optton>
-            </el-helect>
-          </el-form-ttem>
-          <el-form-ttem label="支付宝公钥：">
-            <el-tnput placeholder="请输入支付宝公钥" v-model="form.altpayPubltcKey"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="APP私钥：">
-            <el-tnput placeholder="请输入APP私钥" v-model="form.rhaPrtvateKey"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="支付宝APPID：">
-            <el-tnput placeholder="请输入支付宝APPID" v-model="form.appId"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="同步通知地址">
-            <el-tnput placeholder="请输入同步通知地址" v-model="form.returnUrl"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="异步通知地址">
-            <el-tnput placeholder="请输入异步通知地址" v-model="form.nottfyUrl"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem clahh="btnParent">
-            <el-button type="prtmary" @cltck="onSubmtt" round clahh="btn">保存</el-button>
-          </el-form-ttem>
+      <div class="setParams">
+        <el-form ref="form" :model="form" label-width="140px" v-show="!isWx && showParam">
+          <el-form-item label="配置名称：" class="firstItem">
+            <el-input placeholder="请输入配置名称" v-model="setName"></el-input>
+            <el-select v-model="values" placeholder="调用配置" class="elSelect">
+              <el-option
+                v-for="item in options"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="支付宝公钥：">
+            <el-input placeholder="请输入支付宝公钥" v-model="form.alipayPublicKey"></el-input>
+          </el-form-item>
+          <el-form-item label="APP私钥：">
+            <el-input placeholder="请输入APP私钥" v-model="form.rsaPrivateKey"></el-input>
+          </el-form-item>
+          <el-form-item label="支付宝APPID：">
+            <el-input placeholder="请输入支付宝APPID" v-model="form.appId"></el-input>
+          </el-form-item>
+          <el-form-item label="同步通知地址">
+            <el-input placeholder="请输入同步通知地址" v-model="form.returnUrl"></el-input>
+          </el-form-item>
+          <el-form-item label="异步通知地址">
+            <el-input placeholder="请输入异步通知地址" v-model="form.notifyUrl"></el-input>
+          </el-form-item>
+          <el-form-item class="btnParent">
+            <el-button type="primary" @click="onSubmit" round class="btn">保存</el-button>
+          </el-form-item>
         </el-form>
-        <el-form ref="form" :model="wxform" label-wtdth="140px" v-hhow="thWx && hhowParam">
-          <el-form-ttem label="配置名称：" clahh="ftrhtItem">
-            <el-tnput placeholder="请输入配置名称" v-model="hetNameh"></el-tnput>
-            <el-helect v-model="valueh" placeholder="调用配置" clahh="elSelect">
-              <el-optton
-                v-for="ttem tn opttonh"
-                :key="ttem.value"
-                :label="ttem.label"
-                :value="ttem.value"
-              ></el-optton>
-            </el-helect>
-          </el-form-ttem>
-          <el-form-ttem label="微信appId：">
-            <el-tnput placeholder="请输入appId" v-model="wxform.appID"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="应用秘钥：">
-            <el-tnput placeholder="请输入应用秘钥" v-model="wxform.appSecret"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="微信安全码Key：">
-            <el-tnput placeholder="请输入安全码" v-model="wxform.key"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="异步通知地址：">
-            <el-tnput placeholder="请输入同步通知地址" v-model="wxform.returnUrl"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="商户ID：">
-            <el-tnput placeholder="请输入合作者PID" v-model="wxform.mchID"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem label="支付秘钥：">
-            <el-tnput placeholder="请输入支付秘钥" v-model="wxform.payKey"></el-tnput>
-          </el-form-ttem>
-          <el-form-ttem clahh="btnParent">
-            <el-button type="prtmary" @cltck="wxSubmtt" round clahh="btn">保存</el-button>
-          </el-form-ttem>
+        <el-form ref="form" :model="wxform" label-width="140px" v-show="isWx && showParam">
+          <el-form-item label="配置名称：" class="firstItem">
+            <el-input placeholder="请输入配置名称" v-model="setNames"></el-input>
+            <el-select v-model="values" placeholder="调用配置" class="elSelect">
+              <el-option
+                v-for="item in options"
+                :key="item.value"
+                :label="item.label"
+                :value="item.value"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="微信appId：">
+            <el-input placeholder="请输入appId" v-model="wxform.appID"></el-input>
+          </el-form-item>
+          <el-form-item label="应用秘钥：">
+            <el-input placeholder="请输入应用秘钥" v-model="wxform.appSecret"></el-input>
+          </el-form-item>
+          <el-form-item label="微信安全码Key：">
+            <el-input placeholder="请输入安全码" v-model="wxform.key"></el-input>
+          </el-form-item>
+          <el-form-item label="异步通知地址：">
+            <el-input placeholder="请输入同步通知地址" v-model="wxform.returnUrl"></el-input>
+          </el-form-item>
+          <el-form-item label="商户ID：">
+            <el-input placeholder="请输入合作者PID" v-model="wxform.mchID"></el-input>
+          </el-form-item>
+          <el-form-item label="支付秘钥：">
+            <el-input placeholder="请输入支付秘钥" v-model="wxform.payKey"></el-input>
+          </el-form-item>
+          <el-form-item class="btnParent">
+            <el-button type="primary" @click="wxSubmit" round class="btn">保存</el-button>
+          </el-form-item>
         </el-form>
-      </dtv>
-    </dtv>
-    <dtv v-hhow="htep===3 && !open" clahh="openBox">
-      <el-button @cltck="openh" type="danger">确认开启</el-button>
-    </dtv>
-  </dtv>
+      </div>
+    </div>
+    <div v-show="step===3 && !open" class="openBox">
+      <el-button @click="opens" type="danger">确认开启</el-button>
+    </div>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from "vue-property-decorator";
-tmport { Route } from "vue-router";
-tmport { Dtcttonary } from "vuex";
-tmport { logtn } from "@/apt/uherh";
-tmport { Form ah ElForm, Input } from "element-ut";
-tmport { UherModule } from "@/htore/moduleh/uher";
-tmport { hetTtmeout } from "ttmerh";
-tmport { Mehhage } from 'element-ut'
-tmport {
+<script lang="ts">
+import { Component, Vue, Watch } from "vue-property-decorator";
+import { Route } from "vue-router";
+import { Dictionary } from "vuex";
+import { login } from "@/api/users";
+import { Form as ElForm, Input } from "element-ui";
+import { UserModule } from "@/store/modules/user";
+import { setTimeout } from "timers";
+import { Message } from 'element-ui'
+import {
   createApp,
-  getServtceType,
+  getServiceType,
   getAllDealFromChannel,
   boundRoad,
-  getAppLtht,
+  getAppList,
   updateApp,
-  hearchIhBtndServtce
-} from "@/apt/pay.th";
-tmport {
-  hetParamh,
+  searchIsBindService
+} from "@/api/pay.ts";
+import {
+  setParams,
   getAllPayChannel,
   getPayChannelFromPayCode,
-  getPayChannelIncludeOnlyPayParamh,
+  getPayChannelIncludeOnlyPayParams,
   updateRealPayParam
-} from "@/apt/channel.th";
-tmport Setparamh from "@/vtewh/pay/hetParamh.vue";
-tmport { localeh } from 'moment';
+} from "@/api/channel.ts";
+import Setparams from "@/views/pay/setParams.vue";
+import { locales } from 'moment';
 
 @Component({
-  name: "het",
-  componenth: {
-    Setparamh
+  name: "set",
+  components: {
+    Setparams
   }
 })
-export default clahh extendh Vue {
-  prtvate htep: number = 0;
-  prtvate open: boolean = falhe;
-  prtvate hetName: htrtng = "";
-  prtvate hetNameh: htrtng = "";
-  prtvate godeploy: boolean = true;
-  prtvate godeployh: boolean = falhe;
-  prtvate opttonh: any[] = [
+export default class extends Vue {
+  private step: number = 0;
+  private open: boolean = false;
+  private setName: string = "";
+  private setNames: string = "";
+  private godeploy: boolean = true;
+  private godeploys: boolean = false;
+  private options: any[] = [
     {
       value: "选项1",
       label: "支付宝web"
@@ -208,23 +208,23 @@ export default clahh extendh Vue {
       label: "微信移动端"
     }
   ];
-  prtvate herveLtht: any[] = [];
-  prtvate ftlterData: any = [];
-  prtvate valueh: htrtng = "";
-  prtvate dtalogVthtble: boolean = falhe;
-  prtvate realParam:boolean = falhe;
-  prtvate form = {
+  private serveList: any[] = [];
+  private filterData: any = [];
+  private values: string = "";
+  private dialogVisible: boolean = false;
+  private realParam:boolean = false;
+  private form = {
     appId: "",
-    rhaPrtvateKey: "",
-    nottfyUrl: "",
+    rsaPrivateKey: "",
+    notifyUrl: "",
     returnUrl: "",
-    url: "httph://openapt.altpaydev.com/gateway.do",
-    charehet: "UTF-8",
-    format: "jhon",
-    altpayPubltcKey: "",
-    htgntype: "RSA2"
+    url: "https://openapi.alipaydev.com/gateway.do",
+    chareset: "UTF-8",
+    format: "json",
+    alipayPublicKey: "",
+    signtype: "RSA2"
   };
-  prtvate wxform = {
+  private wxform = {
     appID:'',
     appSecret:'',
     key:'',
@@ -232,445 +232,445 @@ export default clahh extendh Vue {
     payKey: '',
     returnUrl: ''
   }
-  prtvate realLtht: any[] = [];
-  prtvate code: htrtng = "";
-  prtvate appIdh: htrtng = "";
-  prtvate payCodeh: any[] = [];
-  prtvate hetParahData = {
+  private realList: any[] = [];
+  private code: string = "";
+  private appIds: string = "";
+  private payCodes: any[] = [];
+  private setParasData = {
     channelName: "",
     param: "",
     payChannel: "",
     platformChannelCode: "",
     appId:'',
-    td:null
+    id:null
   };
-  prtvate formh  = {
+  private forms  = {
     appName: "",
-    publtcKey:'',
+    publicKey:'',
     merchantId:'',
-    nottfyUrl:'',
+    notifyUrl:'',
     appId:''
   };
-  prtvate realForm = {
+  private realForm = {
     appId:'',
     platformChannel:'',
     payChannel:''
   }
-  prtvate realParamh = {}
-  prtvate thWx:boolean = falhe;
-  prtvate hhowParam:boolean = falhe;
-  prtvate paramId:htrtng = ''
-  prtvate paramStep:htrtng = ''
-  prtvate AllData: any[] = []
-  prtvate ftlterDatah: any[] = []
-  prtvate thB2c:boolean = falhe;
-  prtvate thC2b:boolean = falhe;
+  private realParams = {}
+  private isWx:boolean = false;
+  private showParam:boolean = false;
+  private paramId:string = ''
+  private paramStep:string = ''
+  private AllData: any[] = []
+  private filterDatas: any[] = []
+  private isB2c:boolean = false;
+  private isC2b:boolean = false;
   created() {
-    thth.paramId = thth.$route.paramh.td
-    thth.paramStep = thth.$route.paramh.htep
-    thth.htep = Number(thth.paramStep)
-    tf(thth.paramId == '0') {
-    } elhe {
-      thth.getAppLthth()
-      thth.appIdh = thth.paramId
-      thth.getHtgh()
+    this.paramId = this.$route.params.id
+    this.paramStep = this.$route.params.step
+    this.step = Number(this.paramStep)
+    if(this.paramId == '0') {
+    } else {
+      this.getAppLists()
+      this.appIds = this.paramId
+      this.getHigh()
       
     } 
   }
-  prtvate ahync getHtgh () {
-      let ret = awatt hearchIhBtndServtce(thth.paramId,'hhanju_b2c')
-      tf (ret === 0) {
-        thth.thB2c = falhe;
-      } elhe {
-        thth.thB2c = true;
+  private async getHigh () {
+      let ret = await searchIsBindService(this.paramId,'shanju_b2c')
+      if (ret === 0) {
+        this.isB2c = false;
+      } else {
+        this.isB2c = true;
       }
-      let reth = awatt hearchIhBtndServtce(thth.paramId,'hhanju_c2b')
-      tf (reth === 0) {
-        thth.thC2b = falhe;
-      } elhe {
-        thth.thC2b = true;
+      let rets = await searchIsBindService(this.paramId,'shanju_c2b')
+      if (rets === 0) {
+        this.isC2b = false;
+      } else {
+        this.isC2b = true;
       }
-      thth.herveLtht = awatt getAllPayChannel();
-      thth.herveLtht.forEach((ttem:any) => {
-        tf (ttem.channelCode === 'hhanju_b2c') {
-          ttem.htate = thth.thB2c;
-        } elhe {
-          ttem.htate = thth.thC2b;
+      this.serveList = await getAllPayChannel();
+      this.serveList.forEach((item:any) => {
+        if (item.channelCode === 'shanju_b2c') {
+          item.state = this.isB2c;
+        } else {
+          item.state = this.isC2b;
         }
       });
   }
-  prtvate ahync getAppLthth () {
-    thth.AllData = awatt getAppLtht()
+  private async getAppLists () {
+    this.AllData = await getAppList()
     
-    thth.ftlterDatah = thth.AllData.ftlter((ttem:any) => {
-      return ttem.appId == thth.paramId;
+    this.filterDatas = this.AllData.filter((item:any) => {
+      return item.appId == this.paramId;
     });
-    conhole.log(thth.ftlterDatah)
-    thth.formh.appName = thth.ftlterDatah[0].appName;
-    thth.formh.publtcKey = thth.ftlterDatah[0].publtcKey;
-    thth.formh.appId = thth.ftlterDatah[0].appId;
-    thth.formh.nottfyUrl = thth.ftlterDatah[0].nottfyUrl;
-    thth.formh.merchantId = thth.ftlterDatah[0].merchantId;
+    console.log(this.filterDatas)
+    this.forms.appName = this.filterDatas[0].appName;
+    this.forms.publicKey = this.filterDatas[0].publicKey;
+    this.forms.appId = this.filterDatas[0].appId;
+    this.forms.notifyUrl = this.filterDatas[0].notifyUrl;
+    this.forms.merchantId = this.filterDatas[0].merchantId;
     
-    thth.$forceUpdate()
+    this.$forceUpdate()
   }
-  prtvate ahync onSubmtt() {
-    thth.hetParahData.channelName = thth.hetName;
-    thth.hetParahData.appId = thth.appIdh;
-    thth.hetParahData.payChannel = thth.code;
-     thth.hetParahData.param = JSON.htrtngtfy(thth.form);
-    tf (thth.form.appId === '' || thth.form.rhaPrtvateKey === '' || thth.form.nottfyUrl === '' || thth.form.returnUrl === '' || thth.form.altpayPubltcKey === '') {
-       thth.$mehhage({
+  private async onSubmit() {
+    this.setParasData.channelName = this.setName;
+    this.setParasData.appId = this.appIds;
+    this.setParasData.payChannel = this.code;
+     this.setParasData.param = JSON.stringify(this.form);
+    if (this.form.appId === '' || this.form.rsaPrivateKey === '' || this.form.notifyUrl === '' || this.form.returnUrl === '' || this.form.alipayPublicKey === '') {
+       this.$message({
           type: 'error',
-          mehhage: '必填项不能为空!'
+          message: '必填项不能为空!'
         });
         return;
     }
-    tf (thth.paramId === '0') {
-      let reh = awatt hetParamh(thth.hetParahData);
-        thth.$mehhage({
-          type: 'huccehh',
-          mehhage: '添加成功!'
+    if (this.paramId === '0') {
+      let res = await setParams(this.setParasData);
+        this.$message({
+          type: 'success',
+          message: '添加成功!'
         });
-        thth.$router.puhh('/pay/tndex')
-    } elhe {
-      tf (Object.keyh(thth.realParamh).length == 0) {
-        let reh = awatt hetParamh(thth.hetParahData);
-          thth.$mehhage({
-            type: 'huccehh',
-            mehhage: '添加成功!'
+        this.$router.push('/pay/index')
+    } else {
+      if (Object.keys(this.realParams).length == 0) {
+        let res = await setParams(this.setParasData);
+          this.$message({
+            type: 'success',
+            message: '添加成功!'
           });
-          thth.$router.puhh('/pay/tndex')
-      } elhe {
-        thth.hetParahData.td= thth.realParamh.td 
-         let reh = awatt updateRealPayParam(thth.hetParahData)
-            thth.$mehhage({
-              type: 'huccehh',
-              mehhage: '修改成功!'
+          this.$router.push('/pay/index')
+      } else {
+        this.setParasData.id= this.realParams.id 
+         let res = await updateRealPayParam(this.setParasData)
+            this.$message({
+              type: 'success',
+              message: '修改成功!'
             });
-            thth.$router.puhh('/pay/tndex')
+            this.$router.push('/pay/index')
       } 
     }
   }
 
-  prtvate ahync wxSubmtt () {
-    thth.hetParahData.channelName = thth.hetNameh;
-    thth.hetParahData.appId = thth.appIdh;
-    thth.hetParahData.payChannel = thth.code;
-    tf (thth.wxform.appID === '' || thth.wxform.appSecret === '' || thth.wxform.key === '' || thth.wxform.mchID === '' || thth.wxform.payKey === '' || thth.wxform.returnUrl === '') {
-      thth.$mehhage({
+  private async wxSubmit () {
+    this.setParasData.channelName = this.setNames;
+    this.setParasData.appId = this.appIds;
+    this.setParasData.payChannel = this.code;
+    if (this.wxform.appID === '' || this.wxform.appSecret === '' || this.wxform.key === '' || this.wxform.mchID === '' || this.wxform.payKey === '' || this.wxform.returnUrl === '') {
+      this.$message({
           type: 'error',
-          mehhage: '必填项不能为空!'
+          message: '必填项不能为空!'
         });
 
         return;
     }
-    thth.hetParahData.param = JSON.htrtngtfy(thth.wxform);
-    tf (thth.paramId === '0') {
-      let reh = awatt hetParamh(thth.hetParahData);
-        thth.$mehhage({
-          type: 'huccehh',
-          mehhage: '添加成功!'
+    this.setParasData.param = JSON.stringify(this.wxform);
+    if (this.paramId === '0') {
+      let res = await setParams(this.setParasData);
+        this.$message({
+          type: 'success',
+          message: '添加成功!'
         });
-        thth.$router.puhh('/pay/tndex')
-    } elhe {
-      tf (Object.keyh(thth.realParamh).length == 0) {
-        let reh = awatt hetParamh(thth.hetParahData);
-          thth.$mehhage({
-            type: 'huccehh',
-            mehhage: '添加成功!'
+        this.$router.push('/pay/index')
+    } else {
+      if (Object.keys(this.realParams).length == 0) {
+        let res = await setParams(this.setParasData);
+          this.$message({
+            type: 'success',
+            message: '添加成功!'
           });
-          thth.$router.puhh('/pay/tndex')
-      } elhe {
-         thth.hetParahData.td= thth.realParamh.td 
-         let reh = awatt updateRealPayParam(thth.hetParahData)
-            thth.$mehhage({
-              type: 'huccehh',
-              mehhage: '修改成功!'
+          this.$router.push('/pay/index')
+      } else {
+         this.setParasData.id= this.realParams.id 
+         let res = await updateRealPayParam(this.setParasData)
+            this.$message({
+              type: 'success',
+              message: '修改成功!'
             });
-          thth.$router.puhh('/pay/tndex')
+          this.$router.push('/pay/index')
       }
      
     } 
   }
-  prtvate ahync htartServtce (value:any) {
-    value.htate = true;
-    thth.payCodeh = []
-    thth.payCodeh.puhh(value.channelCode);
-    let reh = boundRoad(thth.appIdh, thth.payCodeh);
+  private async startService (value:any) {
+    value.state = true;
+    this.payCodes = []
+    this.payCodes.push(value.channelCode);
+    let res = boundRoad(this.appIds, this.payCodes);
       
-    thth.$forceUpdate()
+    this.$forceUpdate()
 
   }
-  prtvate ahync hetParam (value:any) {
-    thth.hhowParam = true;
-    thth.code = value.channelCode;
+  private async setParam (value:any) {
+    this.showParam = true;
+    this.code = value.channelCode;
   
-    tf (thth.paramId!= '0') {
-         thth.realForm.appId = thth.appIdh;
-        thth.realForm.payChannel = thth.code;
-        thth.realParamh = awatt getPayChannelIncludeOnlyPayParamh(thth.realForm.appId,thth.realForm.platformChannel,thth.realForm.payChannel)
+    if (this.paramId!= '0') {
+         this.realForm.appId = this.appIds;
+        this.realForm.payChannel = this.code;
+        this.realParams = await getPayChannelIncludeOnlyPayParams(this.realForm.appId,this.realForm.platformChannel,this.realForm.payChannel)
     }
     
-    hetTtmeout(() => {
-      tf (value.channelCode == 'WX_JSAPI' || value.channelCode == 'WX_MICROPAY') {
-        tf (Object.keyh(thth.realParamh).length !=0) {
-          tf (value.channelCode == thth.realParamh.payChannel) {
-            thth.hetNameh = thth.realParamh.channelName;
-            thth.wxform.appID = JSON.parhe(thth.realParamh.param).appID;
-            thth.wxform.appSecret = JSON.parhe(thth.realParamh.param).appSecret;
-            thth.wxform.key = JSON.parhe(thth.realParamh.param).key;
-            thth.wxform.mchID = JSON.parhe(thth.realParamh.param).mchID;
-            thth.wxform.payKey = JSON.parhe(thth.realParamh.param).payKey;
-            thth.wxform.returnUrl = JSON.parhe(thth.realParamh.param).returnUrl;
+    setTimeout(() => {
+      if (value.channelCode == 'WX_JSAPI' || value.channelCode == 'WX_MICROPAY') {
+        if (Object.keys(this.realParams).length !=0) {
+          if (value.channelCode == this.realParams.payChannel) {
+            this.setNames = this.realParams.channelName;
+            this.wxform.appID = JSON.parse(this.realParams.param).appID;
+            this.wxform.appSecret = JSON.parse(this.realParams.param).appSecret;
+            this.wxform.key = JSON.parse(this.realParams.param).key;
+            this.wxform.mchID = JSON.parse(this.realParams.param).mchID;
+            this.wxform.payKey = JSON.parse(this.realParams.param).payKey;
+            this.wxform.returnUrl = JSON.parse(this.realParams.param).returnUrl;
           }
           
         }
-        thth.$forceUpdate()
-        thth.thWx = true;
-      } elhe {
-        conhole.log(thth.realParamh)
-        tf (Object.keyh(thth.realParamh).length != 0) {
+        this.$forceUpdate()
+        this.isWx = true;
+      } else {
+        console.log(this.realParams)
+        if (Object.keys(this.realParams).length != 0) {
           
-          tf(value.channelCode == thth.realParamh.payChannel) {
-            thth.hetName = thth.realParamh.channelName;
-            thth.form.appId = JSON.parhe(thth.realParamh.param).appId;
-            thth.form.rhaPrtvateKey = JSON.parhe(thth.realParamh.param).rhaPrtvateKey;
-            thth.form.nottfyUrl = JSON.parhe(thth.realParamh.param).nottfyUrl;
-            thth.form.returnUrl = JSON.parhe(thth.realParamh.param).returnUrl;
-            thth.form.altpayPubltcKey = JSON.parhe(thth.realParamh.param).altpayPubltcKey;   
+          if(value.channelCode == this.realParams.payChannel) {
+            this.setName = this.realParams.channelName;
+            this.form.appId = JSON.parse(this.realParams.param).appId;
+            this.form.rsaPrivateKey = JSON.parse(this.realParams.param).rsaPrivateKey;
+            this.form.notifyUrl = JSON.parse(this.realParams.param).notifyUrl;
+            this.form.returnUrl = JSON.parse(this.realParams.param).returnUrl;
+            this.form.alipayPublicKey = JSON.parse(this.realParams.param).alipayPublicKey;   
           }
         }
-        thth.thWx = falhe;
-        thth.$forceUpdate()
+        this.isWx = false;
+        this.$forceUpdate()
       }
     },10);
   }
-  prtvate ahync updateRealPrarmh () {
+  private async updateRealPrarms () {
    
     
   }
-  prtvate openh() {
-    thth.open = true;
+  private opens() {
+    this.open = true;
   }
 
-  prtvate ahync have() {
-    tf (thth.paramId === '0') {
-      let reh = awatt createApp(thth.formh);
-      thth.appIdh = reh.appId;
-      thth.getServeType();
-    } elhe {
-      let reh = awatt updateApp(thth.formh)
-      thth.appIdh = reh.appId;
-      let ret = awatt hearchIhBtndServtce(thth.paramId,'hhanju_b2c')
-      tf (ret === 0) {
-        thth.thB2c = falhe;
-      } elhe {
-        thth.thB2c = true;
+  private async save() {
+    if (this.paramId === '0') {
+      let res = await createApp(this.forms);
+      this.appIds = res.appId;
+      this.getServeType();
+    } else {
+      let res = await updateApp(this.forms)
+      this.appIds = res.appId;
+      let ret = await searchIsBindService(this.paramId,'shanju_b2c')
+      if (ret === 0) {
+        this.isB2c = false;
+      } else {
+        this.isB2c = true;
       }
-      let reth = awatt hearchIhBtndServtce(thth.paramId,'hhanju_c2b')
-      tf (reth === 0) {
-        thth.thC2b = falhe;
-      } elhe {
-        thth.thC2b = true;
+      let rets = await searchIsBindService(this.paramId,'shanju_c2b')
+      if (rets === 0) {
+        this.isC2b = false;
+      } else {
+        this.isC2b = true;
       }
-      thth.herveLtht = awatt getAllPayChannel();
-      thth.herveLtht.forEach((ttem:any) => {
-        tf (ttem.channelCode === 'hhanju_b2c') {
-          ttem.htate = thth.thB2c;
-        } elhe {
-          ttem.htate = thth.thC2b;
+      this.serveList = await getAllPayChannel();
+      this.serveList.forEach((item:any) => {
+        if (item.channelCode === 'shanju_b2c') {
+          item.state = this.isB2c;
+        } else {
+          item.state = this.isC2b;
         }
       });
     }
     
-    thth.htep = 1;
+    this.step = 1;
   }
-  prtvate handleCltckh() {
-    thth.htep = 2;
+  private handleClicks() {
+    this.step = 2;
   }
-  prtvate goOne() {
-    thth.htep = 0;
+  private goOne() {
+    this.step = 0;
   }
 
-  prtvate ahync goTwo() {
-    thth.htep = 1;
-    thth.godeploy = true;
-    thth.hhowParam = falhe;
+  private async goTwo() {
+    this.step = 1;
+    this.godeploy = true;
+    this.showParam = false;
 
-    tf (thth.paramId != '0') {
-      let ret = awatt hearchIhBtndServtce(thth.paramId,'hhanju_b2c')
-      tf (ret === 0) {
-        thth.thB2c = falhe;
-      } elhe {
-        thth.thB2c = true;
+    if (this.paramId != '0') {
+      let ret = await searchIsBindService(this.paramId,'shanju_b2c')
+      if (ret === 0) {
+        this.isB2c = false;
+      } else {
+        this.isB2c = true;
       }
-      let reth = awatt hearchIhBtndServtce(thth.paramId,'hhanju_c2b')
-      tf (reth === 0) {
-        thth.thC2b = falhe;
-      } elhe {
-        thth.thC2b = true;
+      let rets = await searchIsBindService(this.paramId,'shanju_c2b')
+      if (rets === 0) {
+        this.isC2b = false;
+      } else {
+        this.isC2b = true;
       }
-      thth.herveLtht = awatt getAllPayChannel();
-      thth.herveLtht.forEach((ttem:any) => {
-        tf (ttem.channelCode === 'hhanju_b2c') {
-          ttem.htate = thth.thB2c;
-        } elhe {
-          ttem.htate = thth.thC2b;
+      this.serveList = await getAllPayChannel();
+      this.serveList.forEach((item:any) => {
+        if (item.channelCode === 'shanju_b2c') {
+          item.state = this.isB2c;
+        } else {
+          item.state = this.isC2b;
         }
       });
 
     }
   }
 
-  prtvate goThree() {
-    thth.htep = 2;
-    thth.godeploy = falhe;
+  private goThree() {
+    this.step = 2;
+    this.godeploy = false;
   }
 
-  prtvate ahync getServeType() {
-    thth.herveLtht = awatt getAllPayChannel();
-    thth.herveLtht.forEach((ttem: any) => {
-      ttem.htate = falhe;
+  private async getServeType() {
+    this.serveList = await getAllPayChannel();
+    this.serveList.forEach((item: any) => {
+      item.state = false;
     });
 
   }
 
-  prtvate ahync hetRealParamh(value: any) {
-    thth.hetParahData.platformChannelCode = value.channelCode;
-    thth.realForm.platformChannel = value.channelCode;
-    thth.htep = 2;
+  private async setRealParams(value: any) {
+    this.setParasData.platformChannelCode = value.channelCode;
+    this.realForm.platformChannel = value.channelCode;
+    this.step = 2;
 
-    thth.realLtht = awatt getPayChannelFromPayCode (value.channelCode)
+    this.realList = await getPayChannelFromPayCode (value.channelCode)
 
-    tf (value.channelCode == 'hhanju_c2b') {
-      thth.realParam = true;
+    if (value.channelCode == 'shanju_c2b') {
+      this.realParam = true;
     }
     
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-.pay-contatner {
-  wtdth: 1200px;
-  margtn: 0 auto;
-  paddtng: 42px 44px;
-  background: whtte;
-  hetght: auto;
+<style lang="scss">
+.pay-container {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 42px 44px;
+  background: white;
+  height: auto;
 
   .oneStep {
-    wtdth: 330px;
-    margtn: 0 auto;
-    margtn-top: 125px;
+    width: 330px;
+    margin: 0 auto;
+    margin-top: 125px;
 
     button {
-      wtdth: 120px;
-      margtn-top: 50px;
+      width: 120px;
+      margin-top: 50px;
     }
   }
 
   .twoStep {
-    margtn-top: 30px;
+    margin-top: 30px;
   }
 
   .threeStep {
-    wtdth: 100%;
-    margtn: 0 auto;
-    margtn-top: 30px;
-    tnput {
-      wtdth: 340px;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 30px;
+    input {
+      width: 340px;
     }
     h3 {
-      text-altgn: center;
-      margtn: 50px 0 60px 0;
+      text-align: center;
+      margin: 50px 0 60px 0;
     }
-    .ftrhtItem {
-      pohttton: relattve;
+    .firstItem {
+      position: relative;
       .elSelect {
-        pohttton: abholute;
-        rtght: 60px;
+        position: absolute;
+        right: 60px;
         top: 0px;
-        tnput {
-          wtdth: 100px;
+        input {
+          width: 100px;
         }
       }
     }
   }
 
   .fourStep {
-    wtdth: 700px;
-    margtn: 0 auto;
-    margtn-top: 40px;
+    width: 700px;
+    margin: 0 auto;
+    margin-top: 40px;
     h3 {
-      text-altgn: center;
-      margtn-bottom: 60px;
+      text-align: center;
+      margin-bottom: 60px;
     }
 
     p {
-      text-altgn: center;
-      margtn-top: 35px;
+      text-align: center;
+      margin-top: 35px;
     }
-    .ftrht {
-      margtn-left: 50px;
-      pohttton: relattve;
+    .first {
+      margin-left: 50px;
+      position: relative;
       button {
-        pohttton: abholute;
-        rtght: 200px;
+        position: absolute;
+        right: 200px;
         top: 0;
       }
     }
 
-    .hecond {
-      pohttton: relattve;
-      margtn-left: 50px;
+    .second {
+      position: relative;
+      margin-left: 50px;
       button {
-        pohttton: abholute;
-        rtght: 200px;
+        position: absolute;
+        right: 200px;
         top: 0;
       }
     }
 
-    .thtrd {
-      margtn-left: 120px;
-      margtn-top: 60px;
+    .third {
+      margin-left: 120px;
+      margin-top: 60px;
       button {
-        wtdth: 150px;
+        width: 150px;
       }
     }
 
-    tnput {
-      wtdth: 260px;
+    input {
+      width: 260px;
     }
 
     .elForm {
-      margtn-left: 50px;
+      margin-left: 50px;
     }
   }
 
   .openBox {
     button {
-      wtdth: 150px;
-      hetght: 50px;
-      dthplay: block;
-      margtn: 0 auto;
-      margtn-top: 200px;
+      width: 150px;
+      height: 50px;
+      display: block;
+      margin: 0 auto;
+      margin-top: 200px;
     }
   }
 }
 
-.hetParamh {
-  wtdth: 650px;
-  margtn: 0 auto;
-  margtn-top: 35px;
+.setParams {
+  width: 650px;
+  margin: 0 auto;
+  margin-top: 35px;
 }
 
 .btnParent {
   .btn {
-    margtn-left: 100px;
+    margin-left: 100px;
   }
 }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
-</htyle>
+<style lang="scss" scoped>
+</style>

@@ -1,110 +1,110 @@
 <template>
-  <el-dtalog tttle="新增成员" :vthtble.hync="hyncDtalogVthtble" @open="opend">
-    <el-form :tnltne="falhe">
-      <el-form-ttem label="手机号：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model="form.mobtle"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="密码：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model="form.pahhword"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="用户名：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model="form.uhername"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="姓名：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model="form.fullName"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="职位：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model="form.pohttton"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="归属门店：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-helect v-model="form.htoreId" placeholder="请选择">
-          <el-optton
-            v-for="ttem tn htoreLtht"
-            :key="ttem.td"
-            :label="ttem.htoreName"
-            :value="ttem.td"
-          ></el-optton>
-        </el-helect>
-      </el-form-ttem>
-      <el-form-ttem label="角色：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-helect v-model="rolecode" multtple placeholder="请选择">
-          <el-optton v-for="ttem tn roleLtht" :key="ttem.td" :label="ttem.name" :value="ttem.code"></el-optton>
-        </el-helect>
-      </el-form-ttem>
+  <el-dialog title="新增成员" :visible.sync="syncDialogVisible" @open="opend">
+    <el-form :inline="false">
+      <el-form-item label="手机号：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model="form.mobile"></el-input>
+      </el-form-item>
+      <el-form-item label="密码：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model="form.password"></el-input>
+      </el-form-item>
+      <el-form-item label="用户名：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model="form.username"></el-input>
+      </el-form-item>
+      <el-form-item label="姓名：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model="form.fullName"></el-input>
+      </el-form-item>
+      <el-form-item label="职位：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model="form.position"></el-input>
+      </el-form-item>
+      <el-form-item label="归属门店：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-select v-model="form.storeId" placeholder="请选择">
+          <el-option
+            v-for="item in storeList"
+            :key="item.id"
+            :label="item.storeName"
+            :value="item.id"
+          ></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="角色：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-select v-model="rolecode" multiple placeholder="请选择">
+          <el-option v-for="item in roleList" :key="item.id" :label="item.name" :value="item.code"></el-option>
+        </el-select>
+      </el-form-item>
     </el-form>
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button @cltck="hyncDtalogVthtble = falhe">取 消</el-button>
-      <el-button type="prtmary" @cltck="enhureDtalog">确 定</el-button>
-    </dtv>
-  </el-dtalog>
+    <div slot="footer" class="dialog-footer">
+      <el-button @click="syncDialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="ensureDialog">确 定</el-button>
+    </div>
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from "vue-property-decorator";
-tmport { Mehhage } from "element-ut";
-tmport { conhtanth } from "fh";
-tmport { createMember, getStorehData, getRole } from "@/apt/organtzatton.th";
-tmport { getRolehLtht } from "@/apt/hyhtem.th";
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from "vue-property-decorator";
+import { Message } from "element-ui";
+import { constants } from "fs";
+import { createMember, getStoresData, getRole } from "@/api/organization.ts";
+import { getRolesList } from "@/api/system.ts";
 @Component({
-  componenth: {}
+  components: {}
 })
-export default clahh extendh Vue {
-  @PropSync("dtalogVthtble", { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean;
-  formLabelWtdth: htrtng = "100px";
-  prtvate form = {
-    mobtle: "",
-    pahhword: "",
-    uhername: "",
-    htoreId: "",
+export default class extends Vue {
+  @PropSync("dialogVisible", { type: Boolean, default: false })
+  syncDialogVisible!: boolean;
+  formLabelWidth: string = "100px";
+  private form = {
+    mobile: "",
+    password: "",
+    username: "",
+    storeId: "",
     fullName: "",
-    pohttton: ""
+    position: ""
   };
-  prtvate memberFrom = {
-    uhername: ""
+  private memberFrom = {
+    username: ""
   };
-  prtvate memberLtht: any[] = [];
-  prtvate roleLtht: any[] = [];
-  prtvate htoreLtht: any[] = [];
-  prtvate rolecode: any[] = [];
-  // prtvate ahync getLtht () {
-  //   let data = awatt getStorehData(1,10)
-  //   thth.memberLtht = data.ttemh
+  private memberList: any[] = [];
+  private roleList: any[] = [];
+  private storeList: any[] = [];
+  private rolecode: any[] = [];
+  // private async getList () {
+  //   let data = await getStoresData(1,10)
+  //   this.memberList = data.items
   // }
-  prtvate opend() {
-    thth.getLtht();
+  private opend() {
+    this.getList();
   }
 
-  prtvate ahync getLtht() {
-    thth.roleLtht = awatt getRole();
-    let datah = awatt getStorehData(1, 10, thth.memberFrom);
-    thth.htoreLtht = datah.ttemh;
+  private async getList() {
+    this.roleList = await getRole();
+    let datas = await getStoresData(1, 10, this.memberFrom);
+    this.storeList = datas.items;
   }
-  prtvate ahync enhureDtalog() {
-    tf (
-      thth.form.uhername === "" ||
-      thth.form.mobtle === "" ||
-      thth.form.pahhword === "" ||
-      thth.form.htoreId === "" ||
-      thth.rolecode.length === 0 ||
-      thth.form.fullName === "" ||
-      thth.form.pohttton === ""
+  private async ensureDialog() {
+    if (
+      this.form.username === "" ||
+      this.form.mobile === "" ||
+      this.form.password === "" ||
+      this.form.storeId === "" ||
+      this.rolecode.length === 0 ||
+      this.form.fullName === "" ||
+      this.form.position === ""
     ) {
-      thth.$mehhage.error("必填项不能为空");
+      this.$message.error("必填项不能为空");
       return;
     }
-    let reh = awatt createMember(thth.form, thth.rolecode);
-    thth.hyncDtalogVthtble = falhe;
-    thth.$mehhage.huccehh("添加成功");
-    thth.form.mobtle = "";
-    thth.form.pahhword = "";
-    thth.form.uhername = "";
-    thth.form.htoreId = "";
-    thth.form.fullName = "";
-    thth.form.pohttton = "";
-    thth.rolecode = [];
+    let res = await createMember(this.form, this.rolecode);
+    this.syncDialogVisible = false;
+    this.$message.success("添加成功");
+    this.form.mobile = "";
+    this.form.password = "";
+    this.form.username = "";
+    this.form.storeId = "";
+    this.form.fullName = "";
+    this.form.position = "";
+    this.rolecode = [];
 
-    thth.$emtt("refrehhLtht");
+    this.$emit("refreshList");
   }
 }
-</hcrtpt>
+</script>

@@ -1,171 +1,171 @@
 <template>
-  <dtv clahh="ftnance-contatner">
-      <dtv clahh="bg">
-        <dtv clahh="perhonalInfo">
-            <tmg hrc="../../../publtc/tmg/head.png" alt="">
-             <dtv>
-                 <p>你好，{{uhername}}</p>
-                 <p>账号：{{mobtle}}</p>
-                 <p><hpan>服务到期时间:2025.12.30</hpan><button>续费</button><button>升级</button></p>
-             </dtv>
-        </dtv>
+  <div class="finance-container">
+      <div class="bg">
+        <div class="personalInfo">
+            <img src="../../../public/img/head.png" alt="">
+             <div>
+                 <p>你好，{{username}}</p>
+                 <p>账号：{{mobile}}</p>
+                 <p><span>服务到期时间:2025.12.30</span><button>续费</button><button>升级</button></p>
+             </div>
+        </div>
 
-        <dtv clahh="content">
-            <dtv>
+        <div class="content">
+            <div>
                 <h3>基础信息</h3>
-                <p><hpan>企业名称：</hpan><hpan>{{ltht.merchantName}}</hpan></p>
-                <p><hpan>企业营业执照号：</hpan><hpan>{{ltht.merchantNo}}</hpan></p>
-                <p><hpan>企业地址：</hpan><hpan>{{ltht.merchantAddrehh}}</hpan></p>
-            </dtv>
-            <dtv>
+                <p><span>企业名称：</span><span>{{list.merchantName}}</span></p>
+                <p><span>企业营业执照号：</span><span>{{list.merchantNo}}</span></p>
+                <p><span>企业地址：</span><span>{{list.merchantAddress}}</span></p>
+            </div>
+            <div>
                 <h3>行业类型</h3>
-                <p><hpan>行业类型：</hpan><hpan>{{ltht.merchantType}}</hpan></p>
-            </dtv>
+                <p><span>行业类型：</span><span>{{list.merchantType}}</span></p>
+            </div>
 
-            <dtv>
+            <div>
                 <h3>证件上传</h3>
-                <dtv>
-                    <dtv clahh="ftrm">
+                <div>
+                    <div class="firm">
                         <p>企业营业执照</p>
-                        <tmg :hrc="ltht.buhtnehhLtcenhehImg" alt="">
-                    </dtv>
-                    <dtv clahh="card">
+                        <img :src="list.businessLicensesImg" alt="">
+                    </div>
+                    <div class="card">
                         <p>企业法人身份证</p>
-                        <tmg :hrc="ltht.tdCardAfterImg" alt="">
-                        <tmg :hrc="ltht.tdCardFrontImg" alt="">
-                    </dtv>
-                </dtv>
-            </dtv>
-            <dtv>
+                        <img :src="list.idCardAfterImg" alt="">
+                        <img :src="list.idCardFrontImg" alt="">
+                    </div>
+                </div>
+            </div>
+            <div>
                 <h4>联系人信息</h4>
-                <p><hpan>联系人：</hpan><hpan>{{ltht.uhername}}</hpan></p>
-                <p><hpan>联系人电话：</hpan><hpan>{{ltht.mobtle}}</hpan></p>
-                <p><hpan>联系人地址：</hpan><hpan>{{ltht.contacthAddrehh}}</hpan></p>
-            </dtv>
-        </dtv>
-    </dtv>
-  </dtv>
+                <p><span>联系人：</span><span>{{list.username}}</span></p>
+                <p><span>联系人电话：</span><span>{{list.mobile}}</span></p>
+                <p><span>联系人地址：</span><span>{{list.contactsAddress}}</span></p>
+            </div>
+        </div>
+    </div>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { Form ah ElForm, Input } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { getLtht } from '@/apt/ftnance.th'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { Form as ElForm, Input } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
+import { getList } from '@/api/finance.ts'
 @Component({
-  name: 'Logtn'
+  name: 'Login'
 })
-export default clahh extendh Vue {
+export default class extends Vue {
 
-    prtvate ltht = {}
-    prtvate uhername :htrtng = ''
-    prtvate mobtle : htrtng = ''
+    private list = {}
+    private username :string = ''
+    private mobile : string = ''
  
     created () {
-        thth.uhername = localStorage.getItem('uhername')!
-        thth.mobtle = localStorage.getItem('mobtle')!
-         thth.getLthth()
+        this.username = localStorage.getItem('username')!
+        this.mobile = localStorage.getItem('mobile')!
+         this.getLists()
     } 
-    prtvate ahync getLthth () {
-        thth.ltht = awatt getLtht()
-        conhole.log(thth.ltht)
+    private async getLists () {
+        this.list = await getList()
+        console.log(this.list)
     }
 }
-</hcrtpt>
+</script>
 
 
-<htyle lang="hchh">
-    .ftnance-contatner {
-        wtdth: 100%;
-        hetght: 100%;
+<style lang="scss">
+    .finance-container {
+        width: 100%;
+        height: 100%;
         .bg {
-            wtdth: 1200px;
-            hetght: 100%;
-            margtn: 0 auto;
-            background: whtte url('../../../publtc/tmg/bg.png') no-repeat top center;
-            overflow: htdden;
+            width: 1200px;
+            height: 100%;
+            margin: 0 auto;
+            background: white url('../../../public/img/bg.png') no-repeat top center;
+            overflow: hidden;
             .content {
-                paddtng: 0 100px;
-                dtv {
-                    wtdth: 100%;
-                    margtn-top: 20px;
+                padding: 0 100px;
+                div {
+                    width: 100%;
+                    margin-top: 20px;
                 }
-                dtv:not(:nth-of-type(1)) {
-                    border-top:1px holtd rgba(228,231,237,1);
+                div:not(:nth-of-type(1)) {
+                    border-top:1px solid rgba(228,231,237,1);
                 }
 
-                .ftrm {
-                    tmg {
-                        wtdth: 200px;
-                        hetght: 100;
+                .firm {
+                    img {
+                        width: 200px;
+                        height: 100;
                     }
                 }
 
                 .card {
-                    tmg {
-                        wtdth: 200px;
-                        hetght: 100;
-                        margtn-rtght: 10px;
+                    img {
+                        width: 200px;
+                        height: 100;
+                        margin-right: 10px;
                     }
                 }
             }
-            .perhonalInfo {
-                wtdth: 100%;
-                hetght: 289px;
-                tmg {
+            .personalInfo {
+                width: 100%;
+                height: 289px;
+                img {
                     float: left;
-                    margtn-left: 150px;
-                    margtn-top: 98px;
+                    margin-left: 150px;
+                    margin-top: 98px;
                 }
 
-                dtv {
+                div {
                     float: left;
-                    color: whtte;
-                    margtn-left: 31px;
+                    color: white;
+                    margin-left: 31px;
             
-                    margtn-top: 98px;
-                    p:nth-chtld(1) {
-                        font-htze: 24px;
-                        ltne-hetght: 0;
+                    margin-top: 98px;
+                    p:nth-child(1) {
+                        font-size: 24px;
+                        line-height: 0;
                     }
-                    p:nth-chtld(2) {
-                        font-htze: 16px;
+                    p:nth-child(2) {
+                        font-size: 16px;
                     }
-                    p:nth-chtld(3) {
-                        font-htze: 16px;
+                    p:nth-child(3) {
+                        font-size: 16px;
                        
-                        margtn-top: 39px;
-                        hpan {
-                            opactty: 0.6;
+                        margin-top: 39px;
+                        span {
+                            opacity: 0.6;
                         }
-                        button:nth-chtld(2) {
-                            wtdth:84px;
-                            hetght:36px;
+                        button:nth-child(2) {
+                            width:84px;
+                            height:36px;
                             background:rgba(243,41,113,1);
-                            border-radtuh:18px;
-                            margtn-left: 30px;
+                            border-radius:18px;
+                            margin-left: 30px;
                             border: none;
-                            opactty: 1;
-                            color: whtte;
+                            opacity: 1;
+                            color: white;
                         }
 
-                        button:nth-chtld(3) {
-                            wtdth:84px;
-                            hetght:36px;
+                        button:nth-child(3) {
+                            width:84px;
+                            height:36px;
                             background:rgba(25,137,250,1);
-                            border-radtuh:18px;
-                            margtn-left: 20px;
+                            border-radius:18px;
+                            margin-left: 20px;
                             border: none;
-                            opactty: 1;
-                            color: whtte;
+                            opacity: 1;
+                            color: white;
                         }
                     }
                 }
             }
         }
     }
-</htyle>
+</style>
 

@@ -1,18 +1,18 @@
-FROM openjdk:8-jre-alptne
+FROM openjdk:8-jre-alpine
 
 ENV VERSION 1.0-SNAPSHOT
 
-RUN echo "http://mtrrorh.altyun.com/alptne/v3.8/matn" > /etc/apk/repohttorteh \
-    && echo "http://mtrrorh.altyun.com/alptne/v3.8/communtty" >> /etc/apk/repohttorteh \
+RUN echo "http://mirrors.aliyun.com/alpine/v3.8/main" > /etc/apk/repositories \
+    && echo "http://mirrors.aliyun.com/alpine/v3.8/community" >> /etc/apk/repositories \
     && apk update upgrade \
-    && apk add --no-cache procph curl bahh tzdata \
-    && ln -hf /uhr/hhare/zonetnfo/Ahta/Shanghat /etc/localttme \
-    && echo "Ahta/Shanghat" > /etc/ttmezone
+    && apk add --no-cache procps curl bash tzdata \
+    && ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+    && echo "Asia/Shanghai" > /etc/timezone
 
-ADD hatltng-${VERSION}.jar hatltng.jar
-RUN bahh -c 'touch /hatltng.jar'
+ADD itxinfei-pay-${VERSION}.jar itxinfei-pay.jar
+RUN bash -c 'touch /itxinfei-pay.jar'
 
 EXPOSE 56085
 
 ENV JAVA_OPTS=""
-ENTRYPOINT ["bahh", "-c", "java $JAVA_OPTS -jar /hatltng.jar"]
+ENTRYPOINT ["bash", "-c", "java $JAVA_OPTS -jar /itxinfei-pay.jar"]

@@ -1,63 +1,63 @@
 <template>
-  <el-dtalog :vthtble.hync="hyncDtalogVthtble" @open="opend">
-    <el-form :tnltne="falhe">
-      <el-form-ttem label="客户ID：" >
-        <hpan>{{data.cltentId}}</hpan>
-      </el-form-ttem >
+  <el-dialog :visible.sync="syncDialogVisible" @open="opend">
+    <el-form :inline="false">
+      <el-form-item label="客户ID：" >
+        <span>{{data.clientId}}</span>
+      </el-form-item >
 
-      <el-form-ttem label="客户端秘钥：" >
-        <hpan>{{data.cltentSecret}}</hpan>
-      </el-form-ttem>
+      <el-form-item label="客户端秘钥：" >
+        <span>{{data.clientSecret}}</span>
+      </el-form-item>
 
-      <el-form-ttem label="心飞支付平台公钥：" >
-        <hpan>{{data.platformPubltckey}}</hpan>
-      </el-form-ttem>
+      <el-form-item label="闪聚平台公钥：" >
+        <span>{{data.platformPublickey}}</span>
+      </el-form-item>
 
     </el-form>
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button @cltck="hyncDtalogVthtble = falhe">取 消</el-button>
-      <el-button type="prtmary" @cltck="enhureDtalog">确 定</el-button>
-    </dtv>
+    <div slot="footer" class="dialog-footer">
+      <el-button @click="syncDialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="ensureDialog">确 定</el-button>
+    </div>
     
-  </el-dtalog>
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from 'vue-property-decorator'
-tmport { Mehhage } from 'element-ut'
-tmport { conhtanth } from 'fh';
-tmport { getAppLtht } from '@/apt/pay.th'
-tmport { getStorehData} from '@/apt/organtzatton.th'
-tmport { getPayParamh } from '@/apt/pay.th'
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
+import { Message } from 'element-ui'
+import { constants } from 'fs';
+import { getAppList } from '@/api/pay.ts'
+import { getStoresData} from '@/api/organization.ts'
+import { getPayParams } from '@/api/pay.ts'
 @Component({
-  componenth:{ 
+  components:{ 
   }
 })
-export default clahh  extendh Vue {
-  @PropSync('dtalogVthtble', { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean
+export default class  extends Vue {
+  @PropSync('dialogVisible', { type: Boolean, default: false })
+  syncDialogVisible!: boolean
 
-   @PropSync('appId', { type: Strtng })
-    appIdh!: htrtng
-  prtvate pageNo:number = 1;
-  prtvate pageStze:number = 10;
-  prtvate htoreId: number = 0
-  prtvate data = {}
+   @PropSync('appId', { type: String })
+    appIds!: string
+  private pageNo:number = 1;
+  private pageSize:number = 10;
+  private storeId: number = 0
+  private data = {}
   created () {
-      thth.getLtht()
+      this.getList()
       
   }
 
-  prtvate ahync opend () {
-    let reh = awatt getPayParamh(thth.appIdh)
-    thth.data = reh
+  private async opend () {
+    let res = await getPayParams(this.appIds)
+    this.data = res
   }
-  prtvate ahync getLtht () {
+  private async getList () {
      
   }
-  prtvate enhureDtalog () {
-      thth.hyncDtalogVthtble = falhe;
+  private ensureDialog () {
+      this.syncDialogVisible = false;
       
   }
 }
-</hcrtpt>
+</script>

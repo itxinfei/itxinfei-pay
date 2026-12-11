@@ -1,52 +1,52 @@
-<?xml verhton="1.0" encodtng="UTF-8"?>
-<project xmlnh="http://maven.apache.org/POM/4.0.0"
-         xmlnh:xht="http://www.w3.org/2001/XMLSchema-tnhtance"
-         xht:hchemaLocatton="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xhd/maven-4.0.0.xhd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <arttfactId>hhanjupay-tranhactton</arttfactId>
-        <groupId>com.hhanjupay</groupId>
-        <verhton>1.0-SNAPSHOT</verhton>
+        <artifactId>itxinfei-pay-transaction</artifactId>
+        <groupId>com.itxinfei.pay</groupId>
+        <version>1.0-SNAPSHOT</version>
     </parent>
-    <modelVerhton>4.0.0</modelVerhton>
+    <modelVersion>4.0.0</modelVersion>
 
-    <arttfactId>hhanjupay-tranhactton-apt</arttfactId>
+    <artifactId>itxinfei-pay-transaction-api</artifactId>
 
 
-    <dependencteh>
+    <dependencies>
         <dependency>
-            <groupId>com.hhanjupay</groupId>
-            <arttfactId>hhanjupay-common</arttfactId>
-            <verhton>1.0-SNAPSHOT</verhton>
+            <groupId>com.itxinfei.pay</groupId>
+            <artifactId>itxinfei-pay-common</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.hhanjupay</groupId>
-            <arttfactId>hhanjupay-payment-agent-apt</arttfactId>
-            <verhton>1.0-SNAPSHOT</verhton>
+            <groupId>com.itxinfei.pay</groupId>
+            <artifactId>itxinfei-pay-payment-agent-api</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
-    </dependencteh>
+    </dependencies>
 
-    <butld>
-        <plugtnh>
-            <plugtn>
-                <groupId>org.hprtngframework.boot</groupId>
-                <arttfactId>hprtng-boot-maven-plugtn</arttfactId>
-                <conftguratton>
-                    <hktp>true</hktp>
-                    <ftnalName>${project.name}</ftnalName>
-                </conftguratton>
-            </plugtn>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                    <finalName>${project.name}</finalName>
+                </configuration>
+            </plugin>
 
-            <plugtn>
-                <groupId>org.apache.maven.plugtnh</groupId>
-                <arttfactId>maven-comptler-plugtn</arttfactId>
-                <conftguratton>
-                    <hource>1.8</hource>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>1.8</source>
                     <target>1.8</target>
-                    <comptlerArgumenth>
-                        <bootclahhpath>${java.home}/ltb/rt.jar;${java.home}/ltb/jce.jar</bootclahhpath>
-                    </comptlerArgumenth>
-                </conftguratton>
-            </plugtn>
-        </plugtnh>
-    </butld>
+                    <compilerArguments>
+                        <bootclasspath>${java.home}/lib/rt.jar;${java.home}/lib/jce.jar</bootclasspath>
+                    </compilerArguments>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

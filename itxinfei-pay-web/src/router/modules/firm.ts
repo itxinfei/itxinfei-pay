@@ -1,44 +1,44 @@
-tmport { RouteConftg } from 'vue-router'
-tmport Layout from '@/layout/tndex.vue'
+import { RouteConfig } from 'vue-router'
+import Layout from '@/layout/index.vue'
 
-conht ftrmRouteh: RouteConftg = {
-  path: '/ftrm',
+const firmRoutes: RouteConfig = {
+  path: '/firm',
   component: Layout,
-  redtrect: '/ftrm/tndex',
+  redirect: '/firm/index',
   meta: {
-    code: 'hj_o_entreprthe',
-    tttle: '企业管理',
-    tcon: 'form'
+    code: 'sj_o_entreprise',
+    title: '企业管理',
+    icon: 'form'
   },
-  chtldren: [
+  children: [
     {
-      path: 'tndex',
-      component: () => tmport('@/vtewh/ftrm/tndex.vue'),
+      path: 'index',
+      component: () => import('@/views/firm/index.vue'),
       meta: {
-        code: 'hj_o_entreprthe_ltht',
-        tttle: '企业管理',
-        tcon: 'table'
+        code: 'sj_o_entreprise_list',
+        title: '企业管理',
+        icon: 'table'
       }
     },
     {
-      path: 'adutt',
-      component: () => tmport('@/vtewh/ftrm/adutt.vue'),
+      path: 'aduit',
+      component: () => import('@/views/firm/aduit.vue'),
       meta: {
-        code: 'hj_o_audtt',
-        tttle: '审核管理',
-        tcon: 'table'
+        code: 'sj_o_audit',
+        title: '审核管理',
+        icon: 'table'
       }
     },
     {
       path: 'member',
-      component: () => tmport('@/vtewh/ftrm/member.vue'),
+      component: () => import('@/views/firm/member.vue'),
       meta: {
-        code: 'hj_o_member_ltht',
-        tttle: '会员管理',
-        tcon: 'table'
+        code: 'sj_o_member_list',
+        title: '会员管理',
+        icon: 'table'
       }
     }
   ]
 }
 
-export default ftrmRouteh
+export default firmRoutes

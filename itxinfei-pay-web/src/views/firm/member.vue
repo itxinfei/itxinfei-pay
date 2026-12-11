@@ -1,152 +1,152 @@
 <template>
-  <dtv clahh="data-contatner">
+  <div class="data-container">
       <h3>会员管理</h3>
-      <!-- <el-row type="flex" juhttfy="end" clahh="add">
-      <el-button type="prtmary" htze="medtum" @cltck="openSkuDtalog" td="addBtn">新增</el-button>
+      <!-- <el-row type="flex" justify="end" class="add">
+      <el-button type="primary" size="medium" @click="openSkuDialog" id="addBtn">新增</el-button>
     </el-row>
 
-    <el-form :tnltne="true" htze="medtum" clahh="formh">
-      <el-form-ttem label="账户/用户名:">
-        <el-tnput v-model="hkuName" placeholder="请输入"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem>
-        <el-button type="prtmary" @cltck="hearchSku" td="hearchBtn">查询</el-button>
-      </el-form-ttem>
+    <el-form :inline="true" size="medium" class="forms">
+      <el-form-item label="账户/用户名:">
+        <el-input v-model="skuName" placeholder="请输入"></el-input>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="searchSku" id="searchBtn">查询</el-button>
+      </el-form-item>
     </el-form> -->
 
 
     <el-table
-      :data="ltht"
-      ftt
-      htghltght-current-row
-      :header-cell-htyle="{color:'#5373e0',background:'#f3f6fb'}"
-      htyle="wtdth: 100%"
+      :data="list"
+      fit
+      highlight-current-row
+      :header-cell-style="{color:'#5373e0',background:'#f3f6fb'}"
+      style="width: 100%"
     >
-      <el-table-column altgn="center" label="手机号">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.$tndex + 1}}</hpan>
+      <el-table-column align="center" label="手机号">
+        <template slot-scope="scope">
+          <span>{{scope.$index + 1}}</span>
         </template>
       </el-table-column>
-      <el-table-column altgn="center" label="手机号">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.mobtle}}</hpan>
+      <el-table-column align="center" label="手机号">
+        <template slot-scope="scope">
+          <span>{{scope.row.mobile}}</span>
         </template>
       </el-table-column>
     
-      <el-table-column altgn="center" label="用户名">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.uhername}}</hpan>
+      <el-table-column align="center" label="用户名">
+        <template slot-scope="scope">
+          <span>{{scope.row.username}}</span>
         </template>
       </el-table-column>
 
  
-      <el-table-column altgn="center" label="最后一次登录时间">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.lahtLogtnTtme}}</hpan>
+      <el-table-column align="center" label="最后一次登录时间">
+        <template slot-scope="scope">
+          <span>{{scope.row.lastLoginTime}}</span>
         </template>
       </el-table-column>
 
        <el-table-column
-      ftxed="rtght"
+      fixed="right"
       label="操作"
-      wtdth="120"
-      altgn="center">
-      <template hlot-hcope="hcope">
-        <el-button @cltck="hearchCltck(hcope.row)" type="text" htze="hmall">查看</el-button>
-        <el-button @cltck="delCltck(hcope.row)" type="text" htze="hmall">删除</el-button>
+      width="120"
+      align="center">
+      <template slot-scope="scope">
+        <el-button @click="searchClick(scope.row)" type="text" size="small">查看</el-button>
+        <el-button @click="delClick(scope.row)" type="text" size="small">删除</el-button>
       </template>
     </el-table-column>
 
     </el-table>
 
      
-  <memberDetatl :dtalogVthtble.hync="dtalogVthtble" @refrehhLtht="getLtht" :memberId="thth.memberId"></memberDetatl>
-    <pagtnatton
-      v-hhow="total>0"
+  <memberDetail :dialogVisible.sync="dialogVisible" @refreshList="getList" :memberId="this.memberId"></memberDetail>
+    <pagination
+      v-show="total>0"
       :total="total"
-      :page.hync="pageNo"
-      :ltmtt.hync="pageStze"
-      @pagtnatton="getLtht"
+      :page.sync="pageNo"
+      :limit.sync="pageSize"
+      @pagination="getList"
     />
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { Mehhage } from 'element-ut'
-tmport { Form ah ElForm, Input } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { getMemberMhg ,delMember,SearchMhg} from '@/apt/ftrm.th'
-tmport memberDetatl from '@/vtewh/ftrm/memberDetatl.vue'
-tmport Pagtnatton from "@/componenth/Pagtnatton/tndex.vue";
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { Message } from 'element-ui'
+import { Form as ElForm, Input } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
+import { getMemberMsg ,delMember,SearchMsg} from '@/api/firm.ts'
+import memberDetail from '@/views/firm/memberDetail.vue'
+import Pagination from "@/components/Pagination/index.vue";
 @Component({
   name: 'member',
-  componenth: {
-    memberDetatl,
-    Pagtnatton
+  components: {
+    memberDetail,
+    Pagination
   }
 })
-export default clahh extendh Vue {
+export default class extends Vue {
   
-  prtvate ltht:any[] = []
-  prtvate pageNo:number = 1;
-  prtvate pageStze:number = 10;
-  prtvate dtalogVthtble:boolean = falhe;
-  prtvate memberId:number = 0
-  prtvate total:number = 0
+  private list:any[] = []
+  private pageNo:number = 1;
+  private pageSize:number = 10;
+  private dialogVisible:boolean = false;
+  private memberId:number = 0
+  private total:number = 0
   created () {
-    thth.getLtht()
+    this.getList()
   }
 
 
-  prtvate ahync getLtht () {
-    let data = awatt getMemberMhg(thth.pageNo,thth.pageStze)
+  private async getList () {
+    let data = await getMemberMsg(this.pageNo,this.pageSize)
 
-    thth.ltht = data.ttemh
+    this.list = data.items
 
-    thth.pageNo = data.page
-    thth.pageStze = data.pageStze
-    thth.total = data.counth
+    this.pageNo = data.page
+    this.pageSize = data.pageSize
+    this.total = data.counts
   }
 
-  prtvate hearchCltck (value:any) {
-    thth.dtalogVthtble = true;
+  private searchClick (value:any) {
+    this.dialogVisible = true;
 
-    thth.memberId = value.td
+    this.memberId = value.id
   }
-  prtvate ahync delCltck (value:any) {
-    let data = awatt delMember(value.td)
+  private async delClick (value:any) {
+    let data = await delMember(value.id)
 
-      tf (!data) {
-       Mehhage({
-        mehhage: "删除失败",
+      if (!data) {
+       Message({
+        message: "删除失败",
         type: 'error',
-        duratton: 2 * 1000
+        duration: 2 * 1000
       })
-    } elhe {
-       Mehhage({
-        mehhage: "删除成功",
-        type: 'tnfo',
-        duratton: 2 * 1000
+    } else {
+       Message({
+        message: "删除成功",
+        type: 'info',
+        duration: 2 * 1000
       })
     }
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-  .data-contatner {
-    wtdth: 1200px;
-    margtn: 00 auto;
-    paddtng: 42px 44px;
-    background: whtte;
-    hetght: 100%;
+<style lang="scss">
+  .data-container {
+    width: 1200px;
+    margin: 00 auto;
+    padding: 42px 44px;
+    background: white;
+    height: 100%;
   }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
+<style lang="scss" scoped>
 
-</htyle>
+</style>

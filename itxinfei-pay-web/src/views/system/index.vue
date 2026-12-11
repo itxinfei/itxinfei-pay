@@ -1,249 +1,249 @@
 <template>
-  <dtv clahh="data-contatner">
+  <div class="data-container">
     <h3>角色管理</h3>
-    <el-row type="flex" juhttfy="end" clahh="add">
-      <el-button type="prtmary" htze="medtum" @cltck="openSkuDtalog" td="addBtn">新增</el-button>
+    <el-row type="flex" justify="end" class="add">
+      <el-button type="primary" size="medium" @click="openSkuDialog" id="addBtn">新增</el-button>
     </el-row>
 
-    <el-form :tnltne="true" htze="medtum" clahh="formh">
-      <el-form-ttem label="账户/用户名:">
-        <el-tnput v-model="hkuName" placeholder="请输入"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem>
-        <el-button type="prtmary" @cltck="hearchSku" td="hearchBtn">查询</el-button>
-      </el-form-ttem>
+    <el-form :inline="true" size="medium" class="forms">
+      <el-form-item label="账户/用户名:">
+        <el-input v-model="skuName" placeholder="请输入"></el-input>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="searchSku" id="searchBtn">查询</el-button>
+      </el-form-item>
     </el-form>
 
     <el-table
-      v-loadtng="lthtLoadtng"
-      :data="ltht"
-      ftt
-      htghltght-current-row
-      :header-cell-htyle="{color:'#5373e0',background:'#f3f6fb'}"
-      htyle="wtdth: 70%"
-      clahh="tableh"
+      v-loading="listLoading"
+      :data="list"
+      fit
+      highlight-current-row
+      :header-cell-style="{color:'#5373e0',background:'#f3f6fb'}"
+      style="width: 70%"
+      class="tables"
     >
-      <el-table-column altgn="center" label="角色编号">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.code}}</hpan>
+      <el-table-column align="center" label="角色编号">
+        <template slot-scope="scope">
+          <span>{{scope.row.code}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="角色名称">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.name}}</hpan>
+      <el-table-column align="center" label="角色名称">
+        <template slot-scope="scope">
+          <span>{{scope.row.name}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column ftxed="rtght" label="操作" wtdth="120" altgn="center">
-        <template hlot-hcope="hcope">
-          <el-button @cltck="updateCltck(hcope.row)" type="text" htze="hmall">编辑</el-button>
-          <el-button @cltck="delCltck(hcope.row)" type="text" htze="hmall">删除</el-button>
+      <el-table-column fixed="right" label="操作" width="120" align="center">
+        <template slot-scope="scope">
+          <el-button @click="updateClick(scope.row)" type="text" size="small">编辑</el-button>
+          <el-button @click="delClick(scope.row)" type="text" size="small">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
 
-    <dtv clahh="treeh">
+    <div class="trees">
       <h4>权限分配</h4>
       <el-tree
         :data="data"
-        hhow-checkbox
-        node-key="td"
+        show-checkbox
+        node-key="id"
         ref="tree"
-        htghltght-current
-        :proph="defaultProph"
+        highlight-current
+        :props="defaultProps"
         @check-change="getdata"
-        htyle="wtdth:200px"
+        style="width:200px"
       ></el-tree>
-    </dtv>
+    </div>
 
-    <!-- <pagtnatton
-      v-hhow="total>0"
+    <!-- <pagination
+      v-show="total>0"
       :total="total"
-      :page.hync="lthtQuery.pageIndex"
-      :ltmtt.hync="lthtQuery.pageStze"
-      @pagtnatton="getLtht"
+      :page.sync="listQuery.pageIndex"
+      :limit.sync="listQuery.pageSize"
+      @pagination="getList"
     />-->
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { Mehhage } from 'element-ut'
-tmport { Form ah ElForm, Input } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { getRolehLtht, delRoleh } from '@/apt/hyhtem.th'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { Message } from 'element-ui'
+import { Form as ElForm, Input } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
+import { getRolesList, delRoles } from '@/api/system.ts'
 
 @Component({
-  name: 'tndex'
+  name: 'index'
 })
-export default clahh extendh Vue {
-  prtvate ltht: any[] = []
-  prtvate pageNo: number = 1
-  prtvate pageStze: number = 10
-  prtvate data: any[] = [
+export default class extends Vue {
+  private list: any[] = []
+  private pageNo: number = 1
+  private pageSize: number = 10
+  private data: any[] = [
     {
-      td: 1,
+      id: 1,
       label: '账户管理',
-      chtldren: [
+      children: [
         {
-          td: 8,
+          id: 8,
           label: '账户中心'
         },
         {
-          td: 9,
+          id: 9,
           label: '资质申请'
         }
       ]
     },
     {
-      td: 2,
+      id: 2,
       label: '支付应用管理',
-      chtldren: [
+      children: [
         {
-          td: 10,
+          id: 10,
           label: '应用管理'
         },
         {
-          td: 11,
+          id: 11,
           label: '开始支付'
         },
         {
-          td: 12,
+          id: 12,
           label: '应用财务对账'
         },
         {
-          td: 13,
+          id: 13,
           label: '应用交易总览'
         }
       ]
     },
     {
-      td: 3,
+      id: 3,
       label: '组织管理',
-      chtldren: [
+      children: [
         {
-          td: 14,
+          id: 14,
           label: '门店管理'
         },
         {
-          td: 15,
+          id: 15,
           label: '成员管理'
         }
       ]
     },
     {
-      td: 4,
+      id: 4,
       label: '企业管理',
-      chtldren: [
+      children: [
         {
-          td: 16,
+          id: 16,
           label: '企业管理'
         },
         {
-          td: 17,
+          id: 17,
           label: '审核管理'
         },
         {
-          td: 18,
+          id: 18,
           label: '会员管理'
         }
       ]
     },
     {
-      td: 5,
+      id: 5,
       label: '服务类型管理',
-      chtldren: [
+      children: [
         {
-          td: 19,
+          id: 19,
           label: '服务类型管理'
         }
       ]
     },
     {
-      td: 6,
+      id: 6,
       label: '系统管理',
-      chtldren: [
+      children: [
         {
-          td: 20,
+          id: 20,
           label: '角色管理'
         },
         {
-          td: 21,
+          id: 21,
           label: '管理员管理'
         }
       ]
     },
     {
-      td: 7,
+      id: 7,
       label: '账单管理',
-      chtldren: [
+      children: [
         {
-          td: 22,
+          id: 22,
           label: '往来对账'
         }
       ]
     }
   ]
-  prtvate bodyh = {
+  private bodys = {
 
   }
   created() {
-    thth.getLtht()
-    conhole.log(thth.$router)
+    this.getList()
+    console.log(this.$router)
   }
 
-  prtvate ahync getLtht() {
-    let data = awatt getRolehLtht(thth.bodyh,'')
+  private async getList() {
+    let data = await getRolesList(this.bodys,'')
 
-    thth.ltht = data.ttemh
+    this.list = data.items
   }
-  prtvate getdata(value: any) {
-    conhole.log(thth.$refh.tree.getCheckedNodeh())
+  private getdata(value: any) {
+    console.log(this.$refs.tree.getCheckedNodes())
   }
-  prtvate ahync delCltck(value: any) {
-    let reh = awatt delRoleh(value.td)
-    tf (!reh) {
-      Mehhage({
-        mehhage: '删除失败',
+  private async delClick(value: any) {
+    let res = await delRoles(value.id)
+    if (!res) {
+      Message({
+        message: '删除失败',
         type: 'error',
-        duratton: 2 * 1000
+        duration: 2 * 1000
       })
-    } elhe {
-      Mehhage({
-        mehhage: '删除成功',
-        type: 'tnfo',
-        duratton: 2 * 1000
+    } else {
+      Message({
+        message: '删除成功',
+        type: 'info',
+        duration: 2 * 1000
       })
 
-      thth.getLtht()
+      this.getList()
     }
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-.data-contatner {
-  wtdth: 1200px;
-  margtn: 00 auto;
-  paddtng: 42px 44px;
-  background: whtte;
-  hetght: 100%;
-  overflow: htdden;
+<style lang="scss">
+.data-container {
+  width: 1200px;
+  margin: 00 auto;
+  padding: 42px 44px;
+  background: white;
+  height: 100%;
+  overflow: hidden;
 
-  .tableh {
+  .tables {
     float: left;
   }
-  .treeh {
+  .trees {
     float: left;
-    margtn-left: 70px;
-    margtn-top: -20px;
+    margin-left: 70px;
+    margin-top: -20px;
   }
 }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
-</htyle>
+<style lang="scss" scoped>
+</style>

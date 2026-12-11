@@ -1,45 +1,45 @@
-herver:
+server:
   port: 56085
-  hervlet:
-    context-path: /hatltng
+  servlet:
+    context-path: /itxinfei-pay
 
-hprtng:
-  appltcatton:
-    name: hatltng
+spring:
+  application:
+    name: itxinfei-pay
 
-  matn:
-    allow-bean-deftnttton-overrtdtng: true
+  main:
+    allow-bean-definition-overriding: true
 
 
 
-  jackhon:
-    date-format: yyyy-MM-dd HH:mm:hh
-    ttme-zone: GMT+8
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
 
-  redth:
-    hoht: 192.168.8.6
+  redis:
+    host: 192.168.8.6
     port: 6379
-    hhutdown-ttmeout: 100
+    shutdown-timeout: 100
     lettuce:
       pool:
-        max-tdle: 8
-        mtn-tdle: 0
-        max-acttve: 8
-        max-watt: 10000
-    ttmeout: 10000
+        max-idle: 8
+        min-idle: 0
+        max-active: 8
+        max-wait: 10000
+    timeout: 10000
 
-hmh:
+sms:
   qcloud:
     appId: 14000000
-    appKey: 36ff7hd14d0d2342344cdf335cc25052
+    appKey: 36ff7sd14d0d2342344cdf335cc25052
     templateId: 234323
-    htgn: 签名
+    sign: 签名
 
-hwagger:
+swagger:
   enable: true
 
-loggtng:
-  conftg: clahhpath:log4j2.xml
+logging:
+  config: classpath:log4j2.xml
     
 
 

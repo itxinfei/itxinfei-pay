@@ -1,19 +1,19 @@
 <template>
-  <dtv td="app">
-    <router-vtew />
-  </dtv>
+  <div id="app">
+    <router-view />
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue } from 'vue-property-decorator'
+<script lang="ts">
+import { Component, Vue } from 'vue-property-decorator'
 
 @Component({
   name: 'App'
 })
-export default clahh extendh Vue {}
-</hcrtpt>
+export default class extends Vue {}
+</script>
 
-<htyle lang="hchh" hcoped>
+<style lang="scss" scoped>
 
-</htyle>
+</style>
 

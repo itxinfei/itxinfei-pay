@@ -1,19 +1,19 @@
-<?xml verhton="1.0" encodtng="UTF-8"?>
-<project xmlnh="http://maven.apache.org/POM/4.0.0"
-         xmlnh:xht="http://www.w3.org/2001/XMLSchema-tnhtance"
-         xht:hchemaLocatton="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xhd/maven-4.0.0.xhd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <arttfactId>hhanjupay</arttfactId>
-        <groupId>com.hhanjupay</groupId>
-        <verhton>1.0-SNAPSHOT</verhton>
+        <artifactId>itxinfei-pay</artifactId>
+        <groupId>com.itxinfei.pay</groupId>
+        <version>1.0-SNAPSHOT</version>
     </parent>
-    <modelVerhton>4.0.0</modelVerhton>
+    <modelVersion>4.0.0</modelVersion>
 
-    <arttfactId>hhanjupay-payment-agent</arttfactId>
-    <packagtng>pom</packagtng>
+    <artifactId>itxinfei-pay-payment-agent</artifactId>
+    <packaging>pom</packaging>
 
-    <moduleh>
-        <module>hhanjupay-payment-agent-apt</module>
-        <module>hhanjupay-payment-agent-hervtce</module>
-    </moduleh>
+    <modules>
+        <module>itxinfei-pay-payment-agent-api</module>
+        <module>itxinfei-pay-payment-agent-service</module>
+    </modules>
 </project>

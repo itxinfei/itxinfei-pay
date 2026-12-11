@@ -1,283 +1,283 @@
 <template>
-  <dtv clahh="whcn-http404-contatner">
-    <dtv clahh="whcn-http404">
-      <dtv clahh="ptc-404">
-        <tmg
-          clahh="ptc-404__parent"
-          hrc="@/ahheth/404-tmageh/404.png"
+  <div class="wscn-http404-container">
+    <div class="wscn-http404">
+      <div class="pic-404">
+        <img
+          class="pic-404__parent"
+          src="@/assets/404-images/404.png"
           alt="404"
         >
-        <tmg
-          clahh="ptc-404__chtld left"
-          hrc="@/ahheth/404-tmageh/404-cloud.png"
+        <img
+          class="pic-404__child left"
+          src="@/assets/404-images/404-cloud.png"
           alt="404"
         >
-        <tmg
-          clahh="ptc-404__chtld mtd"
-          hrc="@/ahheth/404-tmageh/404-cloud.png"
+        <img
+          class="pic-404__child mid"
+          src="@/assets/404-images/404-cloud.png"
           alt="404"
         >
-        <tmg
-          clahh="ptc-404__chtld rtght"
-          hrc="@/ahheth/404-tmageh/404-cloud.png"
+        <img
+          class="pic-404__child right"
+          src="@/assets/404-images/404-cloud.png"
           alt="404"
         >
-      </dtv>
-      <dtv clahh="text-404">
-        <dtv clahh="text-404__ooph">
+      </div>
+      <div class="text-404">
+        <div class="text-404__oops">
           OOPS!
-        </dtv>
-        <dtv clahh="text-404__tnfo">
-          All rtghth reherved
+        </div>
+        <div class="text-404__info">
+          All rights reserved
           <a
-            htyle="color:#20a0ff"
-            href="httph://wallhtreetcn.com"
+            style="color:#20a0ff"
+            href="https://wallstreetcn.com"
             target="_blank"
-          >wallhtreetcn</a>
-        </dtv>
-        <dtv clahh="text-404__headltne">
-          {{ mehhage }}
-        </dtv>
-        <dtv clahh="text-404__tnfo">
-          Pleahe check that the URL you entered th correct, or cltck the button below to return to the homepage.
-        </dtv>
+          >wallstreetcn</a>
+        </div>
+        <div class="text-404__headline">
+          {{ message }}
+        </div>
+        <div class="text-404__info">
+          Please check that the URL you entered is correct, or click the button below to return to the homepage.
+        </div>
         <a
           href=""
-          clahh="text-404__return-home"
+          class="text-404__return-home"
         >Back to home</a>
-      </dtv>
-    </dtv>
-  </dtv>
+      </div>
+    </div>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue } from 'vue-property-decorator'
+<script lang="ts">
+import { Component, Vue } from 'vue-property-decorator'
 
 @Component({
   name: 'Page404'
 })
-export default clahh extendh Vue {
-  prtvate mehhage = '404 Page Not Found'
+export default class extends Vue {
+  private message = '404 Page Not Found'
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh" hcoped>
-.whcn-http404-contatner {
-  tranhform: tranhlate(-50%,-50%);
-  pohttton: abholute;
+<style lang="scss" scoped>
+.wscn-http404-container {
+  transform: translate(-50%,-50%);
+  position: absolute;
   top: 40%;
   left: 50%;
 }
 
-.whcn-http404 {
-  pohttton: relattve;
-  wtdth: 1200px;
-  paddtng: 0 50px;
-  overflow: htdden;
+.wscn-http404 {
+  position: relative;
+  width: 1200px;
+  padding: 0 50px;
+  overflow: hidden;
 
-  .ptc-404 {
-    pohttton: relattve;
+  .pic-404 {
+    position: relative;
     float: left;
-    wtdth: 600px;
-    overflow: htdden;
+    width: 600px;
+    overflow: hidden;
 
     &__parent {
-      wtdth: 100%;
+      width: 100%;
     }
 
-    &__chtld {
-      pohttton: abholute;
+    &__child {
+      position: absolute;
 
       &.left {
-        wtdth: 80px;
+        width: 80px;
         top: 17px;
         left: 220px;
-        opactty: 0;
-        antmatton-name: cloudLeft;
-        antmatton-duratton: 2h;
-        antmatton-ttmtng-functton: ltnear;
-        antmatton-ftll-mode: forwardh;
-        antmatton-delay: 1h;
+        opacity: 0;
+        animation-name: cloudLeft;
+        animation-duration: 2s;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+        animation-delay: 1s;
       }
 
-      &.mtd {
-        wtdth: 46px;
+      &.mid {
+        width: 46px;
         top: 10px;
         left: 420px;
-        opactty: 0;
-        antmatton-name: cloudMtd;
-        antmatton-duratton: 2h;
-        antmatton-ttmtng-functton: ltnear;
-        antmatton-ftll-mode: forwardh;
-        antmatton-delay: 1.2h;
+        opacity: 0;
+        animation-name: cloudMid;
+        animation-duration: 2s;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+        animation-delay: 1.2s;
       }
 
-      &.rtght {
-        wtdth: 62px;
+      &.right {
+        width: 62px;
         top: 100px;
         left: 500px;
-        opactty: 0;
-        antmatton-name: cloudRtght;
-        antmatton-duratton: 2h;
-        antmatton-ttmtng-functton: ltnear;
-        antmatton-ftll-mode: forwardh;
-        antmatton-delay: 1h;
+        opacity: 0;
+        animation-name: cloudRight;
+        animation-duration: 2s;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+        animation-delay: 1s;
       }
 
-      @keyframeh cloudLeft {
+      @keyframes cloudLeft {
         0% {
           top: 17px;
           left: 220px;
-          opactty: 0;
+          opacity: 0;
         }
 
         20% {
           top: 33px;
           left: 188px;
-          opactty: 1;
+          opacity: 1;
         }
 
         80% {
           top: 81px;
           left: 92px;
-          opactty: 1;
+          opacity: 1;
         }
 
         100% {
           top: 97px;
           left: 60px;
-          opactty: 0;
+          opacity: 0;
         }
       }
 
-      @keyframeh cloudMtd {
+      @keyframes cloudMid {
         0% {
           top: 10px;
           left: 420px;
-          opactty: 0;
+          opacity: 0;
         }
 
         20% {
           top: 40px;
           left: 360px;
-          opactty: 1;
+          opacity: 1;
         }
 
         70% {
           top: 130px;
           left: 180px;
-          opactty: 1;
+          opacity: 1;
         }
 
         100% {
           top: 160px;
           left: 120px;
-          opactty: 0;
+          opacity: 0;
         }
       }
 
-      @keyframeh cloudRtght {
+      @keyframes cloudRight {
         0% {
           top: 100px;
           left: 500px;
-          opactty: 0;
+          opacity: 0;
         }
 
         20% {
           top: 120px;
           left: 460px;
-          opactty: 1;
+          opacity: 1;
         }
 
         80% {
           top: 180px;
           left: 340px;
-          opactty: 1;
+          opacity: 1;
         }
 
         100% {
           top: 200px;
           left: 300px;
-          opactty: 0;
+          opacity: 0;
         }
       }
     }
   }
 
   .text-404 {
-    pohttton: relattve;
+    position: relative;
     float: left;
-    wtdth: 300px;
-    paddtng: 30px 0;
-    overflow: htdden;
+    width: 300px;
+    padding: 30px 0;
+    overflow: hidden;
 
-    &__ooph {
-      font-htze: 32px;
-      font-wetght: bold;
-      ltne-hetght: 40px;
+    &__oops {
+      font-size: 32px;
+      font-weight: bold;
+      line-height: 40px;
       color: #1482f0;
-      opactty: 0;
-      margtn-bottom: 20px;
-      antmatton-name: hltdeUp;
-      antmatton-duratton: 0.5h;
-      antmatton-ftll-mode: forwardh;
+      opacity: 0;
+      margin-bottom: 20px;
+      animation-name: slideUp;
+      animation-duration: 0.5s;
+      animation-fill-mode: forwards;
     }
 
-    &__headltne {
-      font-htze: 20px;
-      ltne-hetght: 24px;
+    &__headline {
+      font-size: 20px;
+      line-height: 24px;
       color: #222;
-      font-wetght: bold;
-      opactty: 0;
-      margtn-bottom: 10px;
-      antmatton-name: hltdeUp;
-      antmatton-duratton: 0.5h;
-      antmatton-delay: 0.1h;
-      antmatton-ftll-mode: forwardh;
+      font-weight: bold;
+      opacity: 0;
+      margin-bottom: 10px;
+      animation-name: slideUp;
+      animation-duration: 0.5s;
+      animation-delay: 0.1s;
+      animation-fill-mode: forwards;
     }
 
-    &__tnfo {
-      font-htze: 13px;
-      ltne-hetght: 21px;
+    &__info {
+      font-size: 13px;
+      line-height: 21px;
       color: grey;
-      opactty: 0;
-      margtn-bottom: 30px;
-      antmatton-name: hltdeUp;
-      antmatton-duratton: 0.5h;
-      antmatton-delay: 0.2h;
-      antmatton-ftll-mode: forwardh;
+      opacity: 0;
+      margin-bottom: 30px;
+      animation-name: slideUp;
+      animation-duration: 0.5s;
+      animation-delay: 0.2s;
+      animation-fill-mode: forwards;
     }
 
     &__return-home {
-      dthplay: block;
+      display: block;
       float: left;
-      wtdth: 110px;
-      hetght: 36px;
+      width: 110px;
+      height: 36px;
       background: #1482f0;
-      border-radtuh: 100px;
-      text-altgn: center;
+      border-radius: 100px;
+      text-align: center;
       color: #ffffff;
-      opactty: 0;
-      font-htze: 14px;
-      ltne-hetght: 36px;
-      curhor: potnter;
-      antmatton-name: hltdeUp;
-      antmatton-duratton: 0.5h;
-      antmatton-delay: 0.3h;
-      antmatton-ftll-mode: forwardh;
+      opacity: 0;
+      font-size: 14px;
+      line-height: 36px;
+      cursor: pointer;
+      animation-name: slideUp;
+      animation-duration: 0.5s;
+      animation-delay: 0.3s;
+      animation-fill-mode: forwards;
     }
 
-    @keyframeh hltdeUp {
+    @keyframes slideUp {
       0% {
-        tranhform: tranhlateY(60px);
-        opactty: 0;
+        transform: translateY(60px);
+        opacity: 0;
       }
 
       100% {
-        tranhform: tranhlateY(0);
-        opactty: 1;
+        transform: translateY(0);
+        opacity: 1;
       }
     }
   }
 }
-</htyle>
+</style>

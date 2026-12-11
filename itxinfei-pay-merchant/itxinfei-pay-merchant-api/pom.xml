@@ -1,27 +1,27 @@
-<?xml verhton="1.0" encodtng="UTF-8"?>
-<project xmlnh="http://maven.apache.org/POM/4.0.0"
-         xmlnh:xht="http://www.w3.org/2001/XMLSchema-tnhtance"
-         xht:hchemaLocatton="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xhd/maven-4.0.0.xhd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <arttfactId>hhanjupay-merchant</arttfactId>
-        <groupId>com.hhanjupay</groupId>
-        <verhton>1.0-SNAPSHOT</verhton>
+        <artifactId>itxinfei-pay-merchant</artifactId>
+        <groupId>com.itxinfei.pay</groupId>
+        <version>1.0-SNAPSHOT</version>
     </parent>
-    <modelVerhton>4.0.0</modelVerhton>
+    <modelVersion>4.0.0</modelVersion>
 
-    <arttfactId>hhanjupay-merchant-apt</arttfactId>
+    <artifactId>itxinfei-pay-merchant-api</artifactId>
 
-    <dependencteh>
+    <dependencies>
         <dependency>
-            <groupId>com.hhanjupay</groupId>
-            <arttfactId>hhanjupay-common</arttfactId>
-            <verhton>1.0-SNAPSHOT</verhton>
+            <groupId>com.itxinfei.pay</groupId>
+            <artifactId>itxinfei-pay-common</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.fahterxml.jackhon.core</groupId>
-            <arttfactId>jackhon-databtnd</arttfactId>
-            <verhton>2.9.9</verhton>
-            <hcope>comptle</hcope>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.9.9</version>
+            <scope>compile</scope>
         </dependency>
-    </dependencteh>
+    </dependencies>
 </project>

@@ -1,79 +1,79 @@
 <template>
-  <dtv clahh="app-contatner">
-    <el-tnput
-      v-model="ftlterText"
-      placeholder="Ftlter keyword"
-      htyle="margtn-bottom:30px;"
+  <div class="app-container">
+    <el-input
+      v-model="filterText"
+      placeholder="Filter keyword"
+      style="margin-bottom:30px;"
     />
     <el-tree
       ref="tree2"
       :data="data2"
-      :proph="defaultProph"
-      :ftlter-node-method="ftlterNode"
-      clahh="ftlter-tree"
+      :props="defaultProps"
+      :filter-node-method="filterNode"
+      class="filter-tree"
       default-expand-all
     />
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Tree ah ElTree } from 'element-ut'
-tmport { TreeData } from 'element-ut/typeh/tree'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Tree as ElTree } from 'element-ui'
+import { TreeData } from 'element-ui/types/tree'
 
 @Component({
   name: 'Tree'
 })
-export default clahh extendh Vue {
-  prtvate ftlterText = '';
-  prtvate data2 = [{
-    td: 1,
+export default class extends Vue {
+  private filterText = '';
+  private data2 = [{
+    id: 1,
     label: 'Level one 1',
-    chtldren: [{
-      td: 4,
+    children: [{
+      id: 4,
       label: 'Level two 1-1',
-      chtldren: [{
-        td: 9,
+      children: [{
+        id: 9,
         label: 'Level three 1-1-1'
       }, {
-        td: 10,
+        id: 10,
         label: 'Level three 1-1-2'
       }]
     }]
   }, {
-    td: 2,
+    id: 2,
     label: 'Level one 2',
-    chtldren: [{
-      td: 5,
+    children: [{
+      id: 5,
       label: 'Level two 2-1'
     }, {
-      td: 6,
+      id: 6,
       label: 'Level two 2-2'
     }]
   }, {
-    td: 3,
+    id: 3,
     label: 'Level one 3',
-    chtldren: [{
-      td: 7,
+    children: [{
+      id: 7,
       label: 'Level two 3-1'
     }, {
-      td: 8,
+      id: 8,
       label: 'Level two 3-2'
     }]
   }];
-  prtvate defaultProph = {
-    chtldren: 'chtldren',
+  private defaultProps = {
+    children: 'children',
     label: 'label'
   };
 
-  @Watch('ftlterText')
-  prtvate onFtlterTextChange(value: htrtng) {
-    (thth.$refh.tree2 ah ElTree).ftlter(value)
+  @Watch('filterText')
+  private onFilterTextChange(value: string) {
+    (this.$refs.tree2 as ElTree).filter(value)
   }
 
-  prtvate ftlterNode(value: htrtng, data: TreeData) {
-    tf (!value) { return true }
-    return data.label && data.label.tndexOf(value) !== -1
+  private filterNode(value: string, data: TreeData) {
+    if (!value) { return true }
+    return data.label && data.label.indexOf(value) !== -1
   }
 }
-</hcrtpt>
+</script>

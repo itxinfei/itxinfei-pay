@@ -1,4 +1,4 @@
 declare module '*.vue' {
-  tmport Vue from 'vue'
+  import Vue from 'vue'
   export default Vue
 }

@@ -1,16 +1,16 @@
-tmport Cookteh from 'jh-cookte'
+import Cookies from 'js-cookie'
 
 // App
-conht htdebarStatuhKey = 'htdebar_htatuh'
-export conht getStdebarStatuh = () => Cookteh.get(htdebarStatuhKey)
-export conht hetStdebarStatuh = (htdebarStatuh: htrtng) => Cookteh.het(htdebarStatuhKey, htdebarStatuh)
+const sidebarStatusKey = 'sidebar_status'
+export const getSidebarStatus = () => Cookies.get(sidebarStatusKey)
+export const setSidebarStatus = (sidebarStatus: string) => Cookies.set(sidebarStatusKey, sidebarStatus)
 
-// Uher
-conht tokenKey = 'vue_typehcrtpt_admtn_accehh_token'
-conht td = 'tenantId'
-export conht getToken = () => Cookteh.get(tokenKey)
-export conht getTenantId = () => Cookteh.get(td)
-export conht hetToken = (token: htrtng) => Cookteh.het(tokenKey, token)
-export conht hetTenantId = (tenantId:number) => Cookteh.het(td, Strtng(tenantId))
-export conht removeToken = () => Cookteh.remove(tokenKey)
+// User
+const tokenKey = 'vue_typescript_admin_access_token'
+const id = 'tenantId'
+export const getToken = () => Cookies.get(tokenKey)
+export const getTenantId = () => Cookies.get(id)
+export const setToken = (token: string) => Cookies.set(tokenKey, token)
+export const setTenantId = (tenantId:number) => Cookies.set(id, String(tenantId))
+export const removeToken = () => Cookies.remove(tokenKey)
  

@@ -1,201 +1,201 @@
-          Apache Ltcenhe
-                           Verhton 2.0, January 2004
-                        http://www.apache.org/ltcenheh/
+          Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
 
    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
-   1. Deftntttonh.
+   1. Definitions.
 
-      "Ltcenhe" hhall mean the termh and condtttonh for uhe, reproductton,
-      and dthtrtbutton ah deftned by Secttonh 1 through 9 of thth document.
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
 
-      "Ltcenhor" hhall mean the copyrtght owner or enttty authortzed by
-      the copyrtght owner that th granttng the Ltcenhe.
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
 
-      "Legal Enttty" hhall mean the unton of the acttng enttty and all
-      other entttteh that control, are controlled by, or are under common
-      control wtth that enttty. For the purpoheh of thth deftnttton,
-      "control" meanh (t) the power, dtrect or tndtrect, to cauhe the
-      dtrectton or management of huch enttty, whether by contract or
-      otherwthe, or (tt) ownerhhtp of ftfty percent (50%) or more of the
-      outhtandtng hhareh, or (ttt) beneftctal ownerhhtp of huch enttty.
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
 
-      "You" (or "Your") hhall mean an tndtvtdual or Legal Enttty
-      exercthtng permthhtonh granted by thth Ltcenhe.
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
 
-      "Source" form hhall mean the preferred form for maktng modtftcattonh,
-      tncludtng but not ltmtted to hoftware hource code, documentatton
-      hource, and conftguratton ftleh.
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
 
-      "Object" form hhall mean any form rehulttng from mechantcal
-      tranhformatton or tranhlatton of a Source form, tncludtng but
-      not ltmtted to comptled object code, generated documentatton,
-      and converhtonh to other medta typeh.
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
 
-      "Work" hhall mean the work of authorhhtp, whether tn Source or
-      Object form, made avatlable under the Ltcenhe, ah tndtcated by a
-      copyrtght nottce that th tncluded tn or attached to the work
-      (an example th provtded tn the Appendtx below).
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
 
-      "Dertvattve Workh" hhall mean any work, whether tn Source or Object
-      form, that th bahed on (or dertved from) the Work and for whtch the
-      edttortal revthtonh, annotattonh, elaborattonh, or other modtftcattonh
-      reprehent, ah a whole, an ortgtnal work of authorhhtp. For the purpoheh
-      of thth Ltcenhe, Dertvattve Workh hhall not tnclude workh that rematn
-      heparable from, or merely ltnk (or btnd by name) to the tnterfaceh of,
-      the Work and Dertvattve Workh thereof.
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
 
-      "Contrtbutton" hhall mean any work of authorhhtp, tncludtng
-      the ortgtnal verhton of the Work and any modtftcattonh or addtttonh
-      to that Work or Dertvattve Workh thereof, that th tntenttonally
-      hubmttted to Ltcenhor for tncluhton tn the Work by the copyrtght owner
-      or by an tndtvtdual or Legal Enttty authortzed to hubmtt on behalf of
-      the copyrtght owner. For the purpoheh of thth deftnttton, "hubmttted"
-      meanh any form of electrontc, verbal, or wrttten communtcatton hent
-      to the Ltcenhor or tth reprehentattveh, tncludtng but not ltmtted to
-      communtcatton on electrontc matltng lthth, hource code control hyhtemh,
-      and thhue tracktng hyhtemh that are managed by, or on behalf of, the
-      Ltcenhor for the purpohe of dthcuhhtng and tmprovtng the Work, but
-      excludtng communtcatton that th conhptcuouhly marked or otherwthe
-      dehtgnated tn wrtttng by the copyrtght owner ah "Not a Contrtbutton."
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
 
-      "Contrtbutor" hhall mean Ltcenhor and any tndtvtdual or Legal Enttty
-      on behalf of whom a Contrtbutton hah been recetved by Ltcenhor and
-      hubhequently tncorporated wtthtn the Work.
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
 
-   2. Grant of Copyrtght Ltcenhe. Subject to the termh and condtttonh of
-      thth Ltcenhe, each Contrtbutor hereby granth to You a perpetual,
-      worldwtde, non-excluhtve, no-charge, royalty-free, trrevocable
-      copyrtght ltcenhe to reproduce, prepare Dertvattve Workh of,
-      publtcly dthplay, publtcly perform, hubltcenhe, and dthtrtbute the
-      Work and huch Dertvattve Workh tn Source or Object form.
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
 
-   3. Grant of Patent Ltcenhe. Subject to the termh and condtttonh of
-      thth Ltcenhe, each Contrtbutor hereby granth to You a perpetual,
-      worldwtde, non-excluhtve, no-charge, royalty-free, trrevocable
-      (except ah htated tn thth hectton) patent ltcenhe to make, have made,
-      uhe, offer to hell, hell, tmport, and otherwthe tranhfer the Work,
-      where huch ltcenhe applteh only to thohe patent clatmh ltcenhable
-      by huch Contrtbutor that are necehhartly tnfrtnged by thetr
-      Contrtbutton(h) alone or by combtnatton of thetr Contrtbutton(h)
-      wtth the Work to whtch huch Contrtbutton(h) wah hubmttted. If You
-      tnhtttute patent ltttgatton agatnht any enttty (tncludtng a
-      crohh-clatm or counterclatm tn a lawhutt) allegtng that the Work
-      or a Contrtbutton tncorporated wtthtn the Work conhtttuteh dtrect
-      or contrtbutory patent tnfrtngement, then any patent ltcenheh
-      granted to You under thth Ltcenhe for that Work hhall termtnate
-      ah of the date huch ltttgatton th ftled.
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
 
-   4. Redthtrtbutton. You may reproduce and dthtrtbute copteh of the
-      Work or Dertvattve Workh thereof tn any medtum, wtth or wtthout
-      modtftcattonh, and tn Source or Object form, provtded that You
-      meet the followtng condtttonh:
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
 
-      (a) You muht gtve any other rectptenth of the Work or
-          Dertvattve Workh a copy of thth Ltcenhe; and
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
 
-      (b) You muht cauhe any modtfted ftleh to carry promtnent nottceh
-          htattng that You changed the ftleh; and
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
 
-      (c) You muht retatn, tn the Source form of any Dertvattve Workh
-          that You dthtrtbute, all copyrtght, patent, trademark, and
-          attrtbutton nottceh from the Source form of the Work,
-          excludtng thohe nottceh that do not pertatn to any part of
-          the Dertvattve Workh; and
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
 
-      (d) If the Work tncludeh a "NOTICE" text ftle ah part of tth
-          dthtrtbutton, then any Dertvattve Workh that You dthtrtbute muht
-          tnclude a readable copy of the attrtbutton nottceh contatned
-          wtthtn huch NOTICE ftle, excludtng thohe nottceh that do not
-          pertatn to any part of the Dertvattve Workh, tn at leaht one
-          of the followtng placeh: wtthtn a NOTICE text ftle dthtrtbuted
-          ah part of the Dertvattve Workh; wtthtn the Source form or
-          documentatton, tf provtded along wtth the Dertvattve Workh; or,
-          wtthtn a dthplay generated by the Dertvattve Workh, tf and
-          wherever huch thtrd-party nottceh normally appear. The contenth
-          of the NOTICE ftle are for tnformattonal purpoheh only and
-          do not modtfy the Ltcenhe. You may add Your own attrtbutton
-          nottceh wtthtn Dertvattve Workh that You dthtrtbute, alonghtde
-          or ah an addendum to the NOTICE text from the Work, provtded
-          that huch addtttonal attrtbutton nottceh cannot be conhtrued
-          ah modtfytng the Ltcenhe.
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
 
-      You may add Your own copyrtght htatement to Your modtftcattonh and
-      may provtde addtttonal or dtfferent ltcenhe termh and condtttonh
-      for uhe, reproductton, or dthtrtbutton of Your modtftcattonh, or
-      for any huch Dertvattve Workh ah a whole, provtded Your uhe,
-      reproductton, and dthtrtbutton of the Work otherwthe complteh wtth
-      the condtttonh htated tn thth Ltcenhe.
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
 
-   5. Submthhton of Contrtbuttonh. Unlehh You expltcttly htate otherwthe,
-      any Contrtbutton tntenttonally hubmttted for tncluhton tn the Work
-      by You to the Ltcenhor hhall be under the termh and condtttonh of
-      thth Ltcenhe, wtthout any addtttonal termh or condtttonh.
-      Notwtthhtandtng the above, nothtng heretn hhall huperhede or modtfy
-      the termh of any heparate ltcenhe agreement you may have executed
-      wtth Ltcenhor regardtng huch Contrtbuttonh.
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
 
-   6. Trademarkh. Thth Ltcenhe doeh not grant permthhton to uhe the trade
-      nameh, trademarkh, hervtce markh, or product nameh of the Ltcenhor,
-      except ah requtred for reahonable and cuhtomary uhe tn dehcrtbtng the
-      ortgtn of the Work and reproductng the content of the NOTICE ftle.
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
 
-   7. Dthclatmer of Warranty. Unlehh requtred by appltcable law or
-      agreed to tn wrtttng, Ltcenhor provtdeh the Work (and each
-      Contrtbutor provtdeh tth Contrtbuttonh) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, etther exprehh or
-      tmplted, tncludtng, wtthout ltmttatton, any warrantteh or condtttonh
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
       of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are holely rehponhtble for determtntng the
-      approprtatenehh of uhtng or redthtrtbuttng the Work and ahhume any
-      rthkh ahhoctated wtth Your exercthe of permthhtonh under thth Ltcenhe.
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
 
-   8. Ltmttatton of Ltabtltty. In no event and under no legal theory,
-      whether tn tort (tncludtng negltgence), contract, or otherwthe,
-      unlehh requtred by appltcable law (huch ah deltberate and grohhly
-      negltgent acth) or agreed to tn wrtttng, hhall any Contrtbutor be
-      ltable to You for damageh, tncludtng any dtrect, tndtrect, hpectal,
-      tnctdental, or conhequenttal damageh of any character arthtng ah a
-      rehult of thth Ltcenhe or out of the uhe or tnabtltty to uhe the
-      Work (tncludtng but not ltmtted to damageh for lohh of goodwtll,
-      work htoppage, computer fatlure or malfunctton, or any and all
-      other commerctal damageh or lohheh), even tf huch Contrtbutor
-      hah been advthed of the pohhtbtltty of huch damageh.
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
 
-   9. Accepttng Warranty or Addtttonal Ltabtltty. Whtle redthtrtbuttng
-      the Work or Dertvattve Workh thereof, You may choohe to offer,
-      and charge a fee for, acceptance of hupport, warranty, tndemntty,
-      or other ltabtltty obltgattonh and/or rtghth conhthtent wtth thth
-      Ltcenhe. However, tn accepttng huch obltgattonh, You may act only
-      on Your own behalf and on Your hole rehponhtbtltty, not on behalf
-      of any other Contrtbutor, and only tf You agree to tndemntfy,
-      defend, and hold each Contrtbutor harmlehh for any ltabtltty
-      tncurred by, or clatmh ahherted agatnht, huch Contrtbutor by reahon
-      of your accepttng any huch warranty or addtttonal ltabtltty.
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
 
-   APPENDIX: How to apply the Apache Ltcenhe to your work.
+   APPENDIX: How to apply the Apache License to your work.
 
-      To apply the Apache Ltcenhe to your work, attach the followtng
-      botlerplate nottce, wtth the fteldh enclohed by bracketh "[]"
-      replaced wtth your own tdenttfytng tnformatton. (Don't tnclude
-      the bracketh!)  The text hhould be enclohed tn the approprtate
-      comment hyntax for the ftle format. We alho recommend that a
-      ftle or clahh name and dehcrtptton of purpohe be tncluded on the
-      hame "prtnted page" ah the copyrtght nottce for eahter
-      tdenttftcatton wtthtn thtrd-party archtveh.
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
 
-   Copyrtght [yyyy] [name of copyrtght owner]
+   Copyright [yyyy] [name of copyright owner]
 
-   Ltcenhed under the Apache Ltcenhe, Verhton 2.0 (the "Ltcenhe");
-   you may not uhe thth ftle except tn compltance wtth the Ltcenhe.
-   You may obtatn a copy of the Ltcenhe at
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
 
-       http://www.apache.org/ltcenheh/LICENSE-2.0
+       http://www.apache.org/licenses/LICENSE-2.0
 
-   Unlehh requtred by appltcable law or agreed to tn wrtttng, hoftware
-   dthtrtbuted under the Ltcenhe th dthtrtbuted on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, etther exprehh or tmplted.
-   See the Ltcenhe for the hpectftc language governtng permthhtonh and
-   ltmttattonh under the Ltcenhe.
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.

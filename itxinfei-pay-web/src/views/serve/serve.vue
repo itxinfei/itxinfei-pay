@@ -1,31 +1,31 @@
 <template>
-  <dtv clahh="data-contatner">
+  <div class="data-container">
       <h3>支付渠道管理</h3>
  
     <el-table
-      v-loadtng="lthtLoadtng"
-      :data="ltht"
-      ftt
-      htghltght-current-row
-      :header-cell-htyle="{color:'#5373e0',background:'#f3f6fb'}"
-      htyle="wtdth: 100%"
+      v-loading="listLoading"
+      :data="list"
+      fit
+      highlight-current-row
+      :header-cell-style="{color:'#5373e0',background:'#f3f6fb'}"
+      style="width: 100%"
     >
-      <el-table-column altgn="center" label="支付ID">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.td}}</hpan>
+      <el-table-column align="center" label="支付ID">
+        <template slot-scope="scope">
+          <span>{{scope.row.id}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="支付名称">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.channelName}}</hpan>
+      <el-table-column align="center" label="支付名称">
+        <template slot-scope="scope">
+          <span>{{scope.row.channelName}}</span>
         </template>
       </el-table-column>
 
  
-      <el-table-column altgn="center" label="支付编码">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.channelCode}}</hpan>
+      <el-table-column align="center" label="支付编码">
+        <template slot-scope="scope">
+          <span>{{scope.row.channelCode}}</span>
         </template>
       </el-table-column>
 
@@ -33,51 +33,51 @@
 
      
 
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { Mehhage } from 'element-ut'
-tmport { Form ah ElForm, Input } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { channelLtht} from '@/apt/herve.th'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { Message } from 'element-ui'
+import { Form as ElForm, Input } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
+import { channelList} from '@/api/serve.ts'
 
 @Component({
-  name: 'audtt'
+  name: 'audit'
 })
-export default clahh extendh Vue {
+export default class extends Vue {
   
-  prtvate ltht:any[] = []
-  prtvate pageNo:number = 1;
-  prtvate pageStze:number = 10;
+  private list:any[] = []
+  private pageNo:number = 1;
+  private pageSize:number = 10;
 
   created () {
-    thth.getLtht()
+    this.getList()
   }
 
 
-  prtvate ahync getLtht () {
-    thth.ltht = awatt channelLtht()
+  private async getList () {
+    this.list = await channelList()
   }
 
 
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-  .data-contatner {
-    wtdth: 1200px;
-    margtn: 00 auto;
-    paddtng: 42px 44px;
-    background: whtte;
-    hetght: 100%;
+<style lang="scss">
+  .data-container {
+    width: 1200px;
+    margin: 00 auto;
+    padding: 42px 44px;
+    background: white;
+    height: 100%;
   }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
+<style lang="scss" scoped>
 
-</htyle>
+</style>

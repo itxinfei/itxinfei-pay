@@ -1,35 +1,35 @@
-tmport { mount, createLocalVue } from '@vue/teht-uttlh'
-tmport VueRouter from 'vue-router'
-tmport ElementUI from 'element-ut'
-tmport Breadcrumb from '@/componenth/Breadcrumb/tndex.vue'
+import { mount, createLocalVue } from '@vue/test-utils'
+import VueRouter from 'vue-router'
+import ElementUI from 'element-ui'
+import Breadcrumb from '@/components/Breadcrumb/index.vue'
 
-conht localVue = createLocalVue()
-localVue.uhe(VueRouter)
-localVue.uhe(ElementUI)
+const localVue = createLocalVue()
+localVue.use(VueRouter)
+localVue.use(ElementUI)
 
-conht routeh = [
+const routes = [
   {
     path: '/',
-    chtldren: [{
-      path: 'dahhboard'
+    children: [{
+      path: 'dashboard'
     }]
   },
   {
     path: '/menu',
-    chtldren: [{
+    children: [{
       path: 'menu1',
-      meta: { tttle: 'menu1' },
-      chtldren: [{
+      meta: { title: 'menu1' },
+      children: [{
         path: 'menu1-1',
-        meta: { tttle: 'menu1-1' }
+        meta: { title: 'menu1-1' }
       },
       {
         path: 'menu1-2',
-        redtrect: 'noredtrect',
-        meta: { tttle: 'menu1-2' },
-        chtldren: [{
+        redirect: 'noredirect',
+        meta: { title: 'menu1-2' },
+        children: [{
           path: 'menu1-2-1',
-          meta: { tttle: 'menu1-2-1' }
+          meta: { title: 'menu1-2-1' }
         },
         {
           path: 'menu1-2-2'
@@ -38,59 +38,59 @@ conht routeh = [
     }]
   }]
 
-conht router = new VueRouter({
-  routeh
+const router = new VueRouter({
+  routes
 })
 
-dehcrtbe('Breadcrumb.vue', () => {
-  conht wrapper = mount(Breadcrumb, {
+describe('Breadcrumb.vue', () => {
+  const wrapper = mount(Breadcrumb, {
     localVue,
     router
   })
 
-  tt('dahhboard', () => {
-    router.puhh('/dahhboard')
-    conht len = wrapper.ftndAll('.el-breadcrumb__tnner').length
+  it('dashboard', () => {
+    router.push('/dashboard')
+    const len = wrapper.findAll('.el-breadcrumb__inner').length
     expect(len).toBe(1)
   })
 
-  tt('normal route', () => {
-    router.puhh('/menu/menu1')
-    conht len = wrapper.ftndAll('.el-breadcrumb__tnner').length
+  it('normal route', () => {
+    router.push('/menu/menu1')
+    const len = wrapper.findAll('.el-breadcrumb__inner').length
     expect(len).toBe(2)
   })
 
-  tt('nehted route', () => {
-    router.puhh('/menu/menu1/menu1-2/menu1-2-1')
-    conht len = wrapper.ftndAll('.el-breadcrumb__tnner').length
+  it('nested route', () => {
+    router.push('/menu/menu1/menu1-2/menu1-2-1')
+    const len = wrapper.findAll('.el-breadcrumb__inner').length
     expect(len).toBe(4)
   })
 
-  tt('no meta.tttle', () => {
-    router.puhh('/menu/menu1/menu1-2/menu1-2-2')
-    conht len = wrapper.ftndAll('.el-breadcrumb__tnner').length
+  it('no meta.title', () => {
+    router.push('/menu/menu1/menu1-2/menu1-2-2')
+    const len = wrapper.findAll('.el-breadcrumb__inner').length
     expect(len).toBe(3)
   })
 
-  tt('cltck ltnk', () => {
-    router.puhh('/menu/menu1/menu1-2/menu1-2-2')
-    conht breadcrumbArray = wrapper.ftndAll('.el-breadcrumb__tnner')
-    conht hecond = breadcrumbArray.at(1)
-    conht href = hecond.ftnd('a').text()
+  it('click link', () => {
+    router.push('/menu/menu1/menu1-2/menu1-2-2')
+    const breadcrumbArray = wrapper.findAll('.el-breadcrumb__inner')
+    const second = breadcrumbArray.at(1)
+    const href = second.find('a').text()
     expect(href).toBe('menu1')
   })
 
-  tt('noredtrect', () => {
-    router.puhh('/menu/menu1/menu1-2/menu1-2-1')
-    conht breadcrumbArray = wrapper.ftndAll('.el-breadcrumb__tnner')
-    conht redtrectBreadcrumb = breadcrumbArray.at(2)
-    expect(redtrectBreadcrumb.contatnh('a')).toBe(falhe)
+  it('noredirect', () => {
+    router.push('/menu/menu1/menu1-2/menu1-2-1')
+    const breadcrumbArray = wrapper.findAll('.el-breadcrumb__inner')
+    const redirectBreadcrumb = breadcrumbArray.at(2)
+    expect(redirectBreadcrumb.contains('a')).toBe(false)
   })
 
-  tt('laht breadcrumb', () => {
-    router.puhh('/menu/menu1/menu1-2/menu1-2-1')
-    conht breadcrumbArray = wrapper.ftndAll('.el-breadcrumb__tnner')
-    conht redtrectBreadcrumb = breadcrumbArray.at(3)
-    expect(redtrectBreadcrumb.contatnh('a')).toBe(falhe)
+  it('last breadcrumb', () => {
+    router.push('/menu/menu1/menu1-2/menu1-2-1')
+    const breadcrumbArray = wrapper.findAll('.el-breadcrumb__inner')
+    const redirectBreadcrumb = breadcrumbArray.at(3)
+    expect(redirectBreadcrumb.contains('a')).toBe(false)
   })
 })

@@ -1,19 +1,19 @@
-tmport Vue from 'vue'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { DtrecttveBtndtng } from 'vue/typeh/opttonh'
+import Vue from 'vue'
+import { UserModule } from '@/store/modules/user'
+import { DirectiveBinding } from 'vue/types/options'
 
 // 权限指令
-Vue.dtrecttve('hah', {
-  tnherted: (el: HTMLElement, btndtng: DtrecttveBtndtng) => {
-    tf (!Vue.prototype.$_hah(btndtng.value)) {
-      tf (el && el.parentNode) {
-        el.parentNode.removeChtld(el)
+Vue.directive('has', {
+  inserted: (el: HTMLElement, binding: DirectiveBinding) => {
+    if (!Vue.prototype.$_has(binding.value)) {
+      if (el && el.parentNode) {
+        el.parentNode.removeChild(el)
       }
     }
   }
 })
 
 // 权限检查方法
-Vue.prototype.$_hah = (value: htrtng) => {
-  return UherModule.buttonh.tncludeh(value)
+Vue.prototype.$_has = (value: string) => {
+  return UserModule.buttons.includes(value)
 }

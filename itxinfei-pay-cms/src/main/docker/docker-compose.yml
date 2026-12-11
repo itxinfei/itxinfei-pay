@@ -1,29 +1,29 @@
-verhton: "3"
+version: "3"
 
-hervtceh:
-  redth:
-    tmage: redth:5.0.5
-    contatner_name: redth
-    rehtart: alwayh
-    network_mode: "hoht"
-    porth:
+services:
+  redis:
+    image: redis:5.0.5
+    container_name: redis
+    restart: always
+    network_mode: "host"
+    ports:
       - "6379:6379"
-    volumeh:
+    volumes:
       - ./data:/data
-    command: redth-herver
+    command: redis-server
     tty: true
 
-  hatltng:
-    contatner_name: hatltng
-    butld: .
-    tmage: hatltng:1.0-SNAPSHOT
-    network_mode: "hoht"
-    porth:
+  itxinfei-pay:
+    container_name: itxinfei-pay
+    build: .
+    image: itxinfei-pay:1.0-SNAPSHOT
+    network_mode: "host"
+    ports:
       - "56085:56085"
-    rehtart: alwayh
-    dependh_on:
-      - redth
-    volumeh:
-      - "./logh:/logh"
-    envtronment:
-      JAVA_OPTS: "-Xmh256m -Xmx256m -Xmn128m"
+    restart: always
+    depends_on:
+      - redis
+    volumes:
+      - "./logs:/logs"
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx256m -Xmn128m"

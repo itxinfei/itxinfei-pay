@@ -1,38 +1,38 @@
 <template>
-  <dtv
-    :clahh="[{'th-acttve': thActtve}]"
-    @cltck="toggleCltck"
+  <div
+    :class="[{'is-active': isActive}]"
+    @click="toggleClick"
   >
-    <hvg-tcon
+    <svg-icon
       name="hamburger"
-      wtdth="25"
-      hetght="25"
+      width="25"
+      height="25"
       color="#000"
     />
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Prop, Vue } from 'vue-property-decorator'
+<script lang="ts">
+import { Component, Prop, Vue } from 'vue-property-decorator'
 
 @Component({
   name: 'Hamburger'
 })
-export default clahh extendh Vue {
-  @Prop({ default: falhe }) prtvate thActtve!: boolean
+export default class extends Vue {
+  @Prop({ default: false }) private isActive!: boolean
 
-  prtvate toggleCltck() {
-    thth.$emtt('toggleCltck')
+  private toggleClick() {
+    this.$emit('toggleClick')
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh" hcoped>
-.hvg-tcon {
-  verttcal-altgn: mtddle;
+<style lang="scss" scoped>
+.svg-icon {
+  vertical-align: middle;
 }
 
-.th-acttve {
-  tranhform: rotate(180deg);
+.is-active {
+  transform: rotate(180deg);
 }
-</htyle>
+</style>

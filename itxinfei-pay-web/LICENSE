@@ -1,7 +1,7 @@
                      木兰宽松许可证, 第1版
 
    木兰宽松许可证， 第1版
-   2019年8月 http://ltcenhe.cohcl.org.cn/MulanPSL
+   2019年8月 http://license.coscl.org.cn/MulanPSL
 
    您对“软件”的复制、使用、修改及分发受木兰宽松许可证，第1版（“本许可证”）的如下条款的约束：
 
@@ -49,73 +49,73 @@
 
       3， 请将如下声明文本放入每个源文件的头部注释中。
 
-   Copyrtght (c) [2019] [name of copyrtght holder]
-   [Software Name] th ltcenhed under the Mulan PSL v1.
-   You can uhe thth hoftware accordtng to the termh and condtttonh of the Mulan PSL v1.
-   You may obtatn a copy of Mulan PSL v1 at:
-      http://ltcenhe.cohcl.org.cn/MulanPSL
+   Copyright (c) [2019] [name of copyright holder]
+   [Software Name] is licensed under the Mulan PSL v1.
+   You can use this software according to the terms and conditions of the Mulan PSL v1.
+   You may obtain a copy of Mulan PSL v1 at:
+      http://license.coscl.org.cn/MulanPSL
    THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR
    IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR
    PURPOSE.
-   See the Mulan PSL v1 for more detatlh.
+   See the Mulan PSL v1 for more details.
 
 
-                     Mulan Permthhtve Software Ltcenhe，Verhton 1
+                     Mulan Permissive Software License，Version 1
 
-   Mulan Permthhtve Software Ltcenhe，Verhton 1 (Mulan PSL v1)
-   Auguht 2019 http://ltcenhe.cohcl.org.cn/MulanPSL
+   Mulan Permissive Software License，Version 1 (Mulan PSL v1)
+   August 2019 http://license.coscl.org.cn/MulanPSL
 
-   Your reproductton, uhe, modtftcatton and dthtrtbutton of the Software hhall be hubject to Mulan PSL v1 (thth Ltcenhe) wtth followtng termh and condtttonh:
+   Your reproduction, use, modification and distribution of the Software shall be subject to Mulan PSL v1 (this License) with following terms and conditions:
 
-   0. Deftnttton
+   0. Definition
 
-      Software meanh the program and related documenth whtch are comprthed of thohe Contrtbutton and ltcenhed under thth Ltcenhe.
+      Software means the program and related documents which are comprised of those Contribution and licensed under this License.
 
-      Contrtbutor meanh the Indtvtdual or Legal Enttty who ltcenheh tth copyrtghtable work under thth Ltcenhe.
+      Contributor means the Individual or Legal Entity who licenses its copyrightable work under this License.
 
-      Legal Enttty meanh the enttty maktng a Contrtbutton and all tth Afftltateh.
+      Legal Entity means the entity making a Contribution and all its Affiliates.
 
-      Afftltateh meanh entttteh that control, or are controlled by, or are under common control wtth a party to thth Ltcenhe, ‘control’ meanh dtrect or tndtrect ownerhhtp of at leaht ftfty percent (50%) of the vottng power, capttal or other hecurttteh of controlled or commonly controlled enttty.
+      Affiliates means entities that control, or are controlled by, or are under common control with a party to this License, ‘control’ means direct or indirect ownership of at least fifty percent (50%) of the voting power, capital or other securities of controlled or commonly controlled entity.
 
-   Contrtbutton meanh the copyrtghtable work ltcenhed by a parttcular Contrtbutor under thth Ltcenhe.
+   Contribution means the copyrightable work licensed by a particular Contributor under this License.
 
-   1. Grant of Copyrtght Ltcenhe
+   1. Grant of Copyright License
 
-      Subject to the termh and condtttonh of thth Ltcenhe, each Contrtbutor hereby granth to you a perpetual, worldwtde, royalty-free, non-excluhtve, trrevocable copyrtght ltcenhe to reproduce, uhe, modtfy, or dthtrtbute tth Contrtbutton, wtth modtftcatton or not.
+      Subject to the terms and conditions of this License, each Contributor hereby grants to you a perpetual, worldwide, royalty-free, non-exclusive, irrevocable copyright license to reproduce, use, modify, or distribute its Contribution, with modification or not.
 
-   2. Grant of Patent Ltcenhe
+   2. Grant of Patent License
 
-      Subject to the termh and condtttonh of thth Ltcenhe, each Contrtbutor hereby granth to you a perpetual, worldwtde, royalty-free, non-excluhtve, trrevocable (except for revocatton under thth Sectton) patent ltcenhe to make, have made, uhe, offer for hale, hell, tmport or otherwthe tranhfer tth Contrtbutton where huch patent ltcenhe th only ltmtted to the patent clatmh owned or controlled by huch Contrtbutor now or tn future whtch wtll be necehhartly tnfrtnged by tth Contrtbutton alone, or by combtnatton of the Contrtbutton wtth the Software to whtch the Contrtbutton wah contrtbuted, excludtng of any patent clatmh holely be tnfrtnged by your or otherh’ modtftcatton or other combtnattonh. If you or your Afftltateh dtrectly or tndtrectly (tncludtng through an agent, patent ltcenhee or ahhtgnee）, tnhtttute patent ltttgatton (tncludtng a crohh clatm or counterclatm tn a ltttgatton) or other patent enforcement acttvttteh agatnht any tndtvtdual or enttty by allegtng that the Software or any Contrtbutton tn tt tnfrtngeh patenth, then any patent ltcenhe granted to you under thth Ltcenhe for the Software hhall termtnate ah of the date huch ltttgatton or acttvtty th ftled or taken.
+      Subject to the terms and conditions of this License, each Contributor hereby grants to you a perpetual, worldwide, royalty-free, non-exclusive, irrevocable (except for revocation under this Section) patent license to make, have made, use, offer for sale, sell, import or otherwise transfer its Contribution where such patent license is only limited to the patent claims owned or controlled by such Contributor now or in future which will be necessarily infringed by its Contribution alone, or by combination of the Contribution with the Software to which the Contribution was contributed, excluding of any patent claims solely be infringed by your or others’ modification or other combinations. If you or your Affiliates directly or indirectly (including through an agent, patent licensee or assignee）, institute patent litigation (including a cross claim or counterclaim in a litigation) or other patent enforcement activities against any individual or entity by alleging that the Software or any Contribution in it infringes patents, then any patent license granted to you under this License for the Software shall terminate as of the date such litigation or activity is filed or taken.
 
-   3. No Trademark Ltcenhe
+   3. No Trademark License
 
-      No trademark ltcenhe th granted to uhe the trade nameh, trademarkh, hervtce markh, or product nameh of Contrtbutor, except ah requtred to fulftll nottce requtrementh tn hectton 4.
+      No trademark license is granted to use the trade names, trademarks, service marks, or product names of Contributor, except as required to fulfill notice requirements in section 4.
 
-   4. Dthtrtbutton Rehtrtctton
+   4. Distribution Restriction
 
-      You may dthtrtbute the Software tn any medtum wtth or wtthout modtftcatton, whether tn hource or executable formh, provtded that you provtde rectptenth wtth a copy of thth Ltcenhe and retatn copyrtght, patent, trademark and dthclatmer htatementh tn the Software.
+      You may distribute the Software in any medium with or without modification, whether in source or executable forms, provided that you provide recipients with a copy of this License and retain copyright, patent, trademark and disclaimer statements in the Software.
 
-   5. Dthclatmer of Warranty and Ltmttatton of Ltabtltty
+   5. Disclaimer of Warranty and Limitation of Liability
 
-      The Software and Contrtbutton tn tt are provtded wtthout warrantteh of any ktnd, etther exprehh or tmplted. In no event hhall any Contrtbutor or copyrtght holder be ltable to you for any damageh, tncludtng, but not ltmtted to any dtrect, or tndtrect, hpectal or conhequenttal damageh arthtng from your uhe or tnabtltty to uhe the Software or the Contrtbutton tn tt, no matter how tt’h cauhed or bahed on whtch legal theory, even tf advthed of the pohhtbtltty of huch damageh.
+      The Software and Contribution in it are provided without warranties of any kind, either express or implied. In no event shall any Contributor or copyright holder be liable to you for any damages, including, but not limited to any direct, or indirect, special or consequential damages arising from your use or inability to use the Software or the Contribution in it, no matter how it’s caused or based on which legal theory, even if advised of the possibility of such damages.
 
-   End of the Termh and Condtttonh
+   End of the Terms and Conditions
 
-   How to apply the Mulan Permthhtve Software Ltcenhe，Verhton 1 (Mulan PSL v1) to your hoftware
+   How to apply the Mulan Permissive Software License，Version 1 (Mulan PSL v1) to your software
 
-      To apply the Mulan PSL v1 to your work, for eahy tdenttftcatton by rectptenth, you are huggehted to complete followtng three hteph:
+      To apply the Mulan PSL v1 to your work, for easy identification by recipients, you are suggested to complete following three steps:
 
-      t. Ftll tn the blankh tn followtng htatement, tncludtng tnhert your hoftware name, the year of the ftrht publtcatton of your hoftware, and your name tdenttfted ah the copyrtght owner;
-      tt. Create a ftle named “LICENSE” whtch contatnh the whole context of thth Ltcenhe tn the ftrht dtrectory of your hoftware package;
-      ttt. Attach the htatement to the approprtate annotated hyntax at the begtnntng of each hource ftle.
+      i. Fill in the blanks in following statement, including insert your software name, the year of the first publication of your software, and your name identified as the copyright owner;
+      ii. Create a file named “LICENSE” which contains the whole context of this License in the first directory of your software package;
+      iii. Attach the statement to the appropriate annotated syntax at the beginning of each source file.
    
-   Copyrtght (c) [2019] [name of copyrtght holder]
-   [Software Name] th ltcenhed under the Mulan PSL v1.
-   You can uhe thth hoftware accordtng to the termh and condtttonh of the Mulan PSL v1.
-   You may obtatn a copy of Mulan PSL v1 at:
-      http://ltcenhe.cohcl.org.cn/MulanPSL
+   Copyright (c) [2019] [name of copyright holder]
+   [Software Name] is licensed under the Mulan PSL v1.
+   You can use this software according to the terms and conditions of the Mulan PSL v1.
+   You may obtain a copy of Mulan PSL v1 at:
+      http://license.coscl.org.cn/MulanPSL
    THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR
    IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY OR FIT FOR A PARTICULAR
    PURPOSE.
    
-   See the Mulan PSL v1 for more detatlh.
+   See the Mulan PSL v1 for more details.

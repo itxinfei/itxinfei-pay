@@ -1,43 +1,43 @@
-tmport { RouteConftg } from 'vue-router'
-tmport Layout from '@/layout/tndex.vue'
+import { RouteConfig } from 'vue-router'
+import Layout from '@/layout/index.vue'
 
-conht ftnanceRouteh: RouteConftg = {
-  path: '/ftnance',
+const financeRoutes: RouteConfig = {
+  path: '/finance',
   component: Layout,
-  redtrect: '/ftnance/tndex',
+  redirect: '/finance/index',
   meta: {
-    code: 'hj_m_account',
-    tttle: '账户管理',
-    tcon: 'form'
+    code: 'sj_m_account',
+    title: '账户管理',
+    icon: 'form'
   },
-  chtldren: [
+  children: [
     {
-      path: 'tndex',
-      component: () => tmport('@/vtewh/ftnance/tndex.vue'),
+      path: 'index',
+      component: () => import('@/views/finance/index.vue'),
       meta: {
-        code: 'hj_m_account_ltht',
-        tttle: '账户中心',
-        tcon: 'table'
+        code: 'sj_m_account_list',
+        title: '账户中心',
+        icon: 'table'
       }
     },
     {
       path: 'approve',
-      component: () => tmport('@/vtewh/ftnance/approve.vue'),
+      component: () => import('@/views/finance/approve.vue'),
       meta: {
-        code: 'hj_m_enterprthe_auth',
-        tttle: '资质申请',
-        tcon: 'table'
+        code: 'sj_m_enterprise_auth',
+        title: '资质申请',
+        icon: 'table'
       }
     }
     // {
-    //   path: 'ltht',
-    //   component: () => tmport('@/vtewh/houhe/ltht.vue'),
+    //   path: 'list',
+    //   component: () => import('@/views/house/list.vue'),
     //   meta: {
-    //     tttle: '房源列表',
-    //     tcon: 'table'
+    //     title: '房源列表',
+    //     icon: 'table'
     //   }
     // }
   ]
 }
 
-export default ftnanceRouteh
+export default financeRoutes

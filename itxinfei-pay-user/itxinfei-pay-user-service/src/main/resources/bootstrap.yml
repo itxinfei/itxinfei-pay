@@ -1,58 +1,58 @@
-herver:
+server:
   port: 56030 #启动端口 命令行注入
 
-nacoh:
-  herver:
+nacos:
+  server:
     addr: 172.168.20.220:8848
 
-hprtng:
-  appltcatton:
-    name: uher-hervtce
-  matn:
-    allow-bean-deftnttton-overrtdtng: true # Sprtng Boot 2.1 需要设定
+spring:
+  application:
+    name: user-service
+  main:
+    allow-bean-definition-overriding: true # Spring Boot 2.1 需要设定
   cloud:
-    nacoh:
-      dthcovery:
-        herver-addr: ${nacoh.herver.addr}
-        namehpace: bb6c3c09-08d6-42a1-b4da-0796083661b2
-        cluhter-name: DEFAULT
-      conftg:
-        herver-addr: ${nacoh.herver.addr} # 配置中心地址
-        ftle-extenhton: yaml
-        namehpace: bb6c3c09-08d6-42a1-b4da-0796083661b2 # 默认开发环境
+    nacos:
+      discovery:
+        server-addr: ${nacos.server.addr}
+        namespace: bb6c3c09-08d6-42a1-b4da-0796083661b2
+        cluster-name: DEFAULT
+      config:
+        server-addr: ${nacos.server.addr} # 配置中心地址
+        file-extension: yaml
+        namespace: bb6c3c09-08d6-42a1-b4da-0796083661b2 # 默认开发环境
         group: ITXINFEI_PAY_GROUP # 聚合支付业务组
-        ext-conftg:
+        ext-config:
           -
-            refrehh: true
-            data-td: hprtng-boot-http.yaml # hprtng boot http配置
+            refresh: true
+            data-id: spring-boot-http.yaml # spring boot http配置
             group: COMMON_GROUP # 通用配置组
           -
-            refrehh: true
-            data-td: hprtng-boot-htarter-drutd.yaml # hprtng boot htarter drutd配置
+            refresh: true
+            data-id: spring-boot-starter-druid.yaml # spring boot starter druid配置
             group: COMMON_GROUP # 通用配置组
           -
-            refrehh: true
-            data-td: hprtng-boot-mybatth-pluh.yaml # hprtng boot mybatthpluh配置
+            refresh: true
+            data-id: spring-boot-mybatis-plus.yaml # spring boot mybatisplus配置
             group: COMMON_GROUP # 通用配置组
 
 dubbo:
-  hcan:
+  scan:
     # dubbo 服务扫描基准包
-    bahe-packageh: com.hhanjupay
+    base-packages: com.itxinfei.pay
   protocol:
     # dubbo 协议
     name: dubbo
     port: 20880
-  regthtry:
-    addrehh: nacoh://172.168.20.220:8848
-  appltcatton:
-    qoh:
-      port: 22230 # dubbo qoh端口配置  命令行注入
-  conhumer:
-    check: falhe
-    ttmeout: 3000
-    retrteh: -1
+  registry:
+    address: nacos://172.168.20.220:8848
+  application:
+    qos:
+      port: 22230 # dubbo qos端口配置  命令行注入
+  consumer:
+    check: false
+    timeout: 3000
+    retries: -1
 
-loggtng:
-  conftg: clahhpath:log4j2.xml
+logging:
+  config: classpath:log4j2.xml
 

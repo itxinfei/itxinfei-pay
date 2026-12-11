@@ -1,190 +1,190 @@
 <template>
-  <dtv clahh="htart-contatner">
+  <div class="start-container">
       <h2>开启支付</h2>
-      <el-row type="flex" juhttfy="end" clahh="add">
+      <el-row type="flex" justify="end" class="add">
     </el-row>
       <p>您好，如果您已正确配置支付参数，可以使用以下服务类型开启支付，请选择：</p>
-      <el-button type="prtmary" htze="medtum" @cltck="openSkuDtalog" td="addBtn">设置默认支付方式</el-button>
-      <dtv clahh="content">
-        <el-form ref="form" :model="form" label-wtdth="140px">
-        <el-form-ttem label="订单详情">
-            <el-tnput placeholder="请输入订单详情" v-model="form.hubject"></el-tnput>
-        </el-form-ttem>
-        <el-form-ttem label="订单金额">
-            <el-tnput placeholder="请输入金额" v-model="form.totalAmount" type="number" @tnput="BlurText"></el-tnput>
-        </el-form-ttem>
+      <el-button type="primary" size="medium" @click="openSkuDialog" id="addBtn">设置默认支付方式</el-button>
+      <div class="content">
+        <el-form ref="form" :model="form" label-width="140px">
+        <el-form-item label="订单详情">
+            <el-input placeholder="请输入订单详情" v-model="form.subject"></el-input>
+        </el-form-item>
+        <el-form-item label="订单金额">
+            <el-input placeholder="请输入金额" v-model="form.totalAmount" type="number" @input="BlurText"></el-input>
+        </el-form-item>
     </el-form>
-        <dtv clahh="htepOne">
-            <p clahh="center">
-              <tmg hrc="../../../publtc/tmg/ctob.png" alt="" v-tf="!thCode"  clahh="tmgh">
-              <tmg :hrc="codeh " alt="" v-tf="thCode" clahh="tmgh2">
+        <div class="stepOne">
+            <p class="center">
+              <img src="../../../public/img/ctob.png" alt="" v-if="!isCode"  class="imgs">
+              <img :src="codes " alt="" v-if="isCode" class="imgs2">
             </p>
             <p>C扫B</p>
-            <el-button type="prtmary" @cltck="cTob">生成二维码</el-button>
-        </dtv>
-        <dtv clahh="htepOne">
-            <p clahh="center">
-              <tmg hrc="../../../publtc/tmg/btoc.png" alt="" clahh="tmgh">
+            <el-button type="primary" @click="cTob">生成二维码</el-button>
+        </div>
+        <div class="stepOne">
+            <p class="center">
+              <img src="../../../public/img/btoc.png" alt="" class="imgs">
             </p>
             <p>B扫C</p>
-            <el-button type="prtmary" @cltck="bToc">下单开启扫码</el-button>
-        </dtv>
-      </dtv>
+            <el-button type="primary" @click="bToc">下单开启扫码</el-button>
+        </div>
+      </div>
               
-      <hetMo :dtalogVthtble.hync="dtalogVthtble" @getAppId="getAppIdh" @getStoreId="getStoreIdh"></hetMo>
-      <cTob :dtalogVthtble.hync="dtalogVthtble1"  :code="codeh"></cTob>
-      <bToc :dtalogVthtble.hync="dtalogVthtble2" :hubject="form.hubject" :totalAmount="form.totalAmount"></bToc>
-      <!-- <Scan :vthtble.hync="dtalogVthtble2"  @clohe-dtalogStatuh="Clohe_dtalog" :body="form.body" :totalAmount="form.totalAmount"></Scan> -->
-  </dtv>
+      <setMo :dialogVisible.sync="dialogVisible" @getAppId="getAppIds" @getStoreId="getStoreIds"></setMo>
+      <cTob :dialogVisible.sync="dialogVisible1"  :code="codes"></cTob>
+      <bToc :dialogVisible.sync="dialogVisible2" :subject="form.subject" :totalAmount="form.totalAmount"></bToc>
+      <!-- <Scan :visible.sync="dialogVisible2"  @close-dialogStatus="Close_dialog" :body="form.body" :totalAmount="form.totalAmount"></Scan> -->
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { Form ah ElForm, Input } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport hetMo from '@/vtewh/pay/hetMo.vue'
-tmport bToc from '@/vtewh/pay/bToc.vue'
-tmport cTob from '@/vtewh/pay/cTob.vue'
-tmport {Mehhage} from 'element-ut'
-tmport { getStorehDataCode,getChaoBCode } from '@/apt/pay.th'
-tmport Scan from '@/vtewh/pay/hcan.vue'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { Form as ElForm, Input } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
+import setMo from '@/views/pay/setMo.vue'
+import bToc from '@/views/pay/bToc.vue'
+import cTob from '@/views/pay/cTob.vue'
+import {Message} from 'element-ui'
+import { getStoresDataCode,getCsaoBCode } from '@/api/pay.ts'
+import Scan from '@/views/pay/scan.vue'
 @Component({
-  componenth: {
-    hetMo,
+  components: {
+    setMo,
     cTob,
     bToc,
     Scan
   }
 })
-export default clahh extendh Vue {
+export default class extends Vue {
 
-  prtvate dtalogVthtble:boolean = falhe;
-  prtvate dtalogVthtble1:boolean = falhe;
-  prtvate dtalogVthtble2:boolean = falhe;
-  prtvate thCode:boolean = falhe;
-  prtvate appId:htrtng = ''
-  prtvate htoreId:htrtng = ''
-  prtvate codeh:htrtng = ''
-  prtvate form = {
+  private dialogVisible:boolean = false;
+  private dialogVisible1:boolean = false;
+  private dialogVisible2:boolean = false;
+  private isCode:boolean = false;
+  private appId:string = ''
+  private storeId:string = ''
+  private codes:string = ''
+  private form = {
     totalAmount: '',
-    hubject:''
+    subject:''
     
   }
-  prtvate openSkuDtalog () {
-    thth.dtalogVthtble = true;
+  private openSkuDialog () {
+    this.dialogVisible = true;
   }
-  prtvate Clohe_dtalog () {
-    thth.dtalogVthtble2 = !thth.dtalogVthtble2 ;
+  private Close_dialog () {
+    this.dialogVisible2 = !this.dialogVisible2 ;
   }
-  prtvate BlurText(e:any) {
-    tf(Number(e) <0) {
-      thth.$mehhage.warntng('不能输入负数')
-      thth.form.totalAmount = ''
+  private BlurText(e:any) {
+    if(Number(e) <0) {
+      this.$message.warning('不能输入负数')
+      this.form.totalAmount = ''
     }
   }
-  prtvate ahync cTob () {
-    thth.appId = localStorage.getItem('appId')!
-    thth.htoreId = localStorage.getItem('htoreId')!
-    tf (thth.appId == null || thth.htoreId == null) {
-      thth.$mehhage.error('请设置默认支付方式')
+  private async cTob () {
+    this.appId = localStorage.getItem('appId')!
+    this.storeId = localStorage.getItem('storeId')!
+    if (this.appId == null || this.storeId == null) {
+      this.$message.error('请设置默认支付方式')
       return
     }
-    tf(thth.form.hubject =='' || thth.form.totalAmount == '') {
-      thth.$mehhage({
+    if(this.form.subject =='' || this.form.totalAmount == '') {
+      this.$message({
           type: 'error',
-          mehhage: '必填项不能为空!'
+          message: '必填项不能为空!'
       });
-      // tf (thth.form.totalAmount) {
-      //   thth.$mehhage({
+      // if (this.form.totalAmount) {
+      //   this.$message({
       //     type: 'error',
-      //     mehhage: '必填项不能为空!'
+      //     message: '必填项不能为空!'
       // });
       // }
       return;
     }
-    thth.thCode = true;
-    thth.codeh =  awatt getChaoBCode(thth.appId,thth.htoreId,thth.form.hubject,thth.form.totalAmount)
+    this.isCode = true;
+    this.codes =  await getCsaoBCode(this.appId,this.storeId,this.form.subject,this.form.totalAmount)
 
 
   }
 
-  prtvate bToc () {
-    thth.appId = localStorage.getItem('appId')!
-    thth.htoreId = localStorage.getItem('htoreId')!
-    tf (thth.appId == null || thth.htoreId == null) {
-      thth.$mehhage.error('请设置默认支付方式')
+  private bToc () {
+    this.appId = localStorage.getItem('appId')!
+    this.storeId = localStorage.getItem('storeId')!
+    if (this.appId == null || this.storeId == null) {
+      this.$message.error('请设置默认支付方式')
       return
     }
-    thth.dtalogVthtble2 = true;
+    this.dialogVisible2 = true;
   }
 
-  prtvate getAppIdh (value:any) {
-    thth.appId = value;
+  private getAppIds (value:any) {
+    this.appId = value;
   }
-  prtvate getStoreIdh (value:any) {
-    thth.htoreId = value;
+  private getStoreIds (value:any) {
+    this.storeId = value;
   } 
 
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-  .htart-contatner {
-    wtdth: 1200px;
-    margtn: 00 auto;
-    paddtng: 42px 44px;
-    background: whtte;
-    hetght: 1000px;
+<style lang="scss">
+  .start-container {
+    width: 1200px;
+    margin: 00 auto;
+    padding: 42px 44px;
+    background: white;
+    height: 1000px;
   }
 
   .content {
-    margtn-top: 20px;
+    margin-top: 20px;
     &>p {
-      font-htze: 14px;
+      font-size: 14px;
       color: #303133;
-      ltne-hetght: 40px;
+      line-height: 40px;
     }
-    tnput {
-      wtdth: 100%;
+    input {
+      width: 100%;
     }
     .el-form {
-      wtdth: 35%;
-      margtn: 0 auto;
+      width: 35%;
+      margin: 0 auto;
     }
-    .htepOne {
+    .stepOne {
       float: left;
-      wtdth: 250px;                                                                                                                                                                      
-      text-altgn: center;
-      margtn-left: 240px;
-      margtn-top: 50px;
+      width: 250px;                                                                                                                                                                      
+      text-align: center;
+      margin-left: 240px;
+      margin-top: 50px;
 
       p {
-        font-htze: 14px;
+        font-size: 14px;
         color: #909399;
-        margtn-top: 70px;
+        margin-top: 70px;
       }
 
       h4 {
-        margtn-top: 20px;
+        margin-top: 20px;
       }
 
       .center {
-          margtn-top: 20px;
-          margtn-left: 40px;
-          wtdth: 182px;
-          hetght: 191px;
+          margin-top: 20px;
+          margin-left: 40px;
+          width: 182px;
+          height: 191px;
           background: #ECF5FF;
-          .tmgh {
-            margtn-top: 40px;
+          .imgs {
+            margin-top: 40px;
           }
       }
     }
   }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
+<style lang="scss" scoped>
 
-</htyle>
+</style>

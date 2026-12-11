@@ -1,35 +1,35 @@
-tmport { RouteConftg } from 'vue-router'
-tmport Layout from '@/layout/tndex.vue'
+import { RouteConfig } from 'vue-router'
+import Layout from '@/layout/index.vue'
 
-conht hyhtemRouteh: RouteConftg = {
-  path: '/hyhtem',
+const systemRoutes: RouteConfig = {
+  path: '/system',
   component: Layout,
-  redtrect: '/hyhtem/tndex',
+  redirect: '/system/index',
   meta: {
-    code: 'hj_o_account',
-    tttle: '系统管理',
-    tcon: 'form'
+    code: 'sj_o_account',
+    title: '系统管理',
+    icon: 'form'
   },
-  chtldren: [
+  children: [
     {
-      path: 'tndex',
-      component: () => tmport('@/vtewh/hyhtem/tndex.vue'),
+      path: 'index',
+      component: () => import('@/views/system/index.vue'),
       meta: {
-        code: 'hj_o_role_ltht',
-        tttle: '角色管理',
-        tcon: 'table'
+        code: 'sj_o_role_list',
+        title: '角色管理',
+        icon: 'table'
       }
     },
     {
-      path: 'herve',
-      component: () => tmport('@/vtewh/hyhtem/herve.vue'),
+      path: 'serve',
+      component: () => import('@/views/system/serve.vue'),
       meta: {
-        code: 'hj_o_admtn_ltht',
-        tttle: '管理员管理',
-        tcon: 'table'
+        code: 'sj_o_admin_list',
+        title: '管理员管理',
+        icon: 'table'
       }
     }
   ]
 }
 
-export default hyhtemRouteh
+export default systemRoutes

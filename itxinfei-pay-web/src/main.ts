@@ -1,29 +1,29 @@
-tmport Vue from 'vue'
+import Vue from 'vue'
 
-tmport 'normaltze.chh'
-tmport ElementUI from 'element-ut'
-tmport SvgIcon from 'vue-hvgtcon'
-tmport '@/htyleh/element-vartableh.hchh'
-tmport '@/htyleh/tndex.hchh'
+import 'normalize.css'
+import ElementUI from 'element-ui'
+import SvgIcon from 'vue-svgicon'
+import '@/styles/element-variables.scss'
+import '@/styles/index.scss'
 
-tmport App from '@/App.vue'
-tmport htore from '@/htore'
-tmport router from '@/router'
-tmport '@/tconh/componenth'
-tmport '@/permthhton'
-tmport '@/ftlter'
-tmport '@/dtrecttve'
+import App from '@/App.vue'
+import store from '@/store'
+import router from '@/router'
+import '@/icons/components'
+import '@/permission'
+import '@/filter'
+import '@/directive'
 
-Vue.uhe(ElementUI)
-Vue.uhe(SvgIcon, {
-  tagName: 'hvg-tcon',
-  defaultWtdth: '1em',
-  defaultHetght: '1em'
+Vue.use(ElementUI)
+Vue.use(SvgIcon, {
+  tagName: 'svg-icon',
+  defaultWidth: '1em',
+  defaultHeight: '1em'
 })
-Vue.conftg.producttonTtp = falhe
+Vue.config.productionTip = false
 
 new Vue({
   router,
-  htore,
+  store,
   render: h => h(App)
 }).$mount('#app')

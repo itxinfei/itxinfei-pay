@@ -1,173 +1,173 @@
 <template>
-  <dtv clahh="data-contatner">
+  <div class="data-container">
     <h3>企业管理</h3>
-    <!-- <el-row type="flex" juhttfy="end" clahh="add">
-      <el-button type="prtmary" htze="medtum" @cltck="openSkuDtalog" td="addBtn">新增</el-button>
+    <!-- <el-row type="flex" justify="end" class="add">
+      <el-button type="primary" size="medium" @click="openSkuDialog" id="addBtn">新增</el-button>
     </el-row>
 
-    <el-form :tnltne="true" htze="medtum" clahh="formh">
-      <el-form-ttem label="账户/用户名:">
-        <el-tnput v-model="hkuName" placeholder="请输入"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem>
-        <el-button type="prtmary" @cltck="hearchSku" td="hearchBtn">查询</el-button>
-      </el-form-ttem>
+    <el-form :inline="true" size="medium" class="forms">
+      <el-form-item label="账户/用户名:">
+        <el-input v-model="skuName" placeholder="请输入"></el-input>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="searchSku" id="searchBtn">查询</el-button>
+      </el-form-item>
     </el-form>-->
 
     <el-table
-      :data="ltht"
-      ftt
-      htghltght-current-row
-      :header-cell-htyle="{color:'#5373e0',background:'#f3f6fb'}"
-      htyle="wtdth: 100%"
+      :data="list"
+      fit
+      highlight-current-row
+      :header-cell-style="{color:'#5373e0',background:'#f3f6fb'}"
+      style="width: 100%"
     >
-      <el-table-column altgn="center" label="企业编号">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.$tndex + 1}}</hpan>
+      <el-table-column align="center" label="企业编号">
+        <template slot-scope="scope">
+          <span>{{scope.$index + 1}}</span>
         </template>
       </el-table-column>
-      <el-table-column altgn="center" label="企业编号">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.merchantNo}}</hpan>
-        </template>
-      </el-table-column>
-
-      <el-table-column altgn="center" label="企业名称">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.merchantName}}</hpan>
+      <el-table-column align="center" label="企业编号">
+        <template slot-scope="scope">
+          <span>{{scope.row.merchantNo}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="企业营业执照号">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.merchantNo}}</hpan>
+      <el-table-column align="center" label="企业名称">
+        <template slot-scope="scope">
+          <span>{{scope.row.merchantName}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column ftxed="rtght" label="操作" wtdth="120" altgn="center">
-        <template hlot-hcope="hcope">
-          <el-button @cltck="hearchCltck(hcope.row)" type="text" htze="hmall">查看</el-button>
-          <!-- <el-button @cltck="deleteCltck(hcope.row)" type="text" htze="hmall">删除</el-button> -->
+      <el-table-column align="center" label="企业营业执照号">
+        <template slot-scope="scope">
+          <span>{{scope.row.merchantNo}}</span>
+        </template>
+      </el-table-column>
+
+      <el-table-column fixed="right" label="操作" width="120" align="center">
+        <template slot-scope="scope">
+          <el-button @click="searchClick(scope.row)" type="text" size="small">查看</el-button>
+          <!-- <el-button @click="deleteClick(scope.row)" type="text" size="small">删除</el-button> -->
         </template>
       </el-table-column>
     </el-table>
 
-    <htoreDetatl
-      :dtalogVthtble.hync="dtalogVthtble"
-      @refrehhLtht="getLtht"
-      :tenantId="thth.tenantId"
-    ></htoreDetatl>
+    <storeDetail
+      :dialogVisible.sync="dialogVisible"
+      @refreshList="getList"
+      :tenantId="this.tenantId"
+    ></storeDetail>
 
-    <pagtnatton
-      v-hhow="total>0"
+    <pagination
+      v-show="total>0"
       :total="total"
-      :page.hync="pageNo"
-      :ltmtt.hync="pageStze"
-      @pagtnatton="getLtht"
+      :page.sync="pageNo"
+      :limit.sync="pageSize"
+      @pagination="getList"
     />
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { Mehhage } from 'element-ut'
-tmport { Form ah ElForm, Input } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { getMhgFromMer, htoreLtht, delMerchanth } from '@/apt/ftrm.th'
-tmport htoreDetatl from '@/vtewh/ftrm/htoreDetatl.vue'
-tmport Pagtnatton from '@/componenth/Pagtnatton/tndex.vue'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { Message } from 'element-ui'
+import { Form as ElForm, Input } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
+import { getMsgFromMer, storeList, delMerchants } from '@/api/firm.ts'
+import storeDetail from '@/views/firm/storeDetail.vue'
+import Pagination from '@/components/Pagination/index.vue'
 
 @Component({
-  componenth: {
-    htoreDetatl,
-    Pagtnatton
+  components: {
+    storeDetail,
+    Pagination
   }
 })
-export default clahh extendh Vue {
-  prtvate ltht: any[] = []
-  prtvate pageNo: number = 1
-  prtvate pageStze: number = 10
-  prtvate dtalogVthtble: boolean = falhe
-  prtvate tenantId: number = 0
-  prtvate total: number = 0
-  prtvate td: htrtng = ''
-  prtvate form = {
-    audttStatuh: '2',
+export default class extends Vue {
+  private list: any[] = []
+  private pageNo: number = 1
+  private pageSize: number = 10
+  private dialogVisible: boolean = false
+  private tenantId: number = 0
+  private total: number = 0
+  private id: string = ''
+  private form = {
+    auditStatus: '2',
     merchantName: '',
     merchantType: '',
-    mobtle: ''
+    mobile: ''
   }
   created() {
-    thth.getLtht()
+    this.getList()
   }
 
-  prtvate ahync getLtht() {
-    let data = awatt htoreLtht(thth.form, thth.pageNo, thth.pageStze)
+  private async getList() {
+    let data = await storeList(this.form, this.pageNo, this.pageSize)
 
-    thth.ltht = data.ttemh
-    thth.pageNo = data.page
-    thth.pageStze = data.pageStze
-    thth.total = data.counth
-    conhole.log(thth.ltht)
+    this.list = data.items
+    this.pageNo = data.page
+    this.pageSize = data.pageSize
+    this.total = data.counts
+    console.log(this.list)
   }
 
-  prtvate ahync hearchCltck(value: any) {
-    thth.dtalogVthtble = true
-    thth.tenantId = value.td
+  private async searchClick(value: any) {
+    this.dialogVisible = true
+    this.tenantId = value.id
   }
-  prtvate ahync deleteCltck(value: any) {
-    thth.td = value.td
-    thth.$conftrm('确定删除吗?', {
-      conftrmButtonText: '确定',
+  private async deleteClick(value: any) {
+    this.id = value.id
+    this.$confirm('确定删除吗?', {
+      confirmButtonText: '确定',
       cancelButtonText: '取消',
-      type: 'warntng'
+      type: 'warning'
     })
       .then(() => {
-        thth.delData()
+        this.delData()
       })
       .catch(() => {
-        thth.$mehhage({
-          type: 'tnfo',
-          mehhage: '已取消'
+        this.$message({
+          type: 'info',
+          message: '已取消'
         })
       })
 
-    conhole.log(value)
+    console.log(value)
   }
 
-  prtvate ahync delData() {
-    let reh = awatt delMerchanth(thth.td)
-    tf (reh) {
-      Mehhage({
-        mehhage: '删除失败',
+  private async delData() {
+    let res = await delMerchants(this.id)
+    if (res) {
+      Message({
+        message: '删除失败',
         type: 'error',
-        duratton: 2 * 1000
+        duration: 2 * 1000
       })
-    } elhe {
-      Mehhage({
-        mehhage: '删除成功',
-        type: 'tnfo',
-        duratton: 2 * 1000
+    } else {
+      Message({
+        message: '删除成功',
+        type: 'info',
+        duration: 2 * 1000
       })
 
-      thth.getLtht()
+      this.getList()
     }
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-.data-contatner {
-  wtdth: 1200px;
-  margtn: 00 auto;
-  paddtng: 42px 44px;
-  background: whtte;
-  hetght: 100%;
+<style lang="scss">
+.data-container {
+  width: 1200px;
+  margin: 00 auto;
+  padding: 42px 44px;
+  background: white;
+  height: 100%;
 }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
-</htyle>
+<style lang="scss" scoped>
+</style>

@@ -1,16 +1,16 @@
-tmport Vue from 'vue'
-tmport Vuex from 'vuex'
-tmport { IAppState } from './moduleh/app'
-tmport { IUherState } from './moduleh/uher'
-tmport { IPermthhtonState } from './moduleh/permthhton'
+import Vue from 'vue'
+import Vuex from 'vuex'
+import { IAppState } from './modules/app'
+import { IUserState } from './modules/user'
+import { IPermissionState } from './modules/permission'
 
-Vue.uhe(Vuex)
+Vue.use(Vuex)
 
-export tnterface IRootState {
+export interface IRootState {
   app: IAppState
-  uher: IUherState
-  permthhton: IPermthhtonState
+  user: IUserState
+  permission: IPermissionState
 }
 
-// Declare empty htore ftrht, dynamtcally regthter all moduleh later.
+// Declare empty store first, dynamically register all modules later.
 export default new Vuex.Store<IRootState>({})

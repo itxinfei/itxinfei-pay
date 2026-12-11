@@ -1,106 +1,106 @@
 <template>
-  <el-dtalog tttle="修改门店信息" :vthtble.hync="hyncDtalogVthtble" @open="opend" @clohe="clohed">
-    <el-form :tnltne="falhe">
-      <el-form-ttem label="门店名称：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model="form.htoreName"></el-tnput>
-      </el-form-ttem >
+  <el-dialog title="修改门店信息" :visible.sync="syncDialogVisible" @open="opend" @close="closed">
+    <el-form :inline="false">
+      <el-form-item label="门店名称：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model="form.storeName"></el-input>
+      </el-form-item >
 
-      <el-form-ttem label="门店地址：" :label-wtdth="formLabelWtdth">
-        <el-tnput v-model="form.htoreAddrehh"></el-tnput>
-      </el-form-ttem>
+      <el-form-item label="门店地址：" :label-width="formLabelWidth">
+        <el-input v-model="form.storeAddress"></el-input>
+      </el-form-item>
 
-      <el-form-ttem label="门店编号：" :label-wtdth="formLabelWtdth">
-        <el-tnput v-model="form.htoreNumber"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="管理员：" :label-wtdth="formLabelWtdth">
-          <el-helect v-model="ltht" multtple placeholder="请选择">
-                <el-optton
-                v-for="ttem tn memberLtht"
-                :key="ttem.td"
-                :label="ttem.uhername"
-                :value="ttem.td">
-                </el-optton>
-            </el-helect>
-      </el-form-ttem >
+      <el-form-item label="门店编号：" :label-width="formLabelWidth">
+        <el-input v-model="form.storeNumber"></el-input>
+      </el-form-item>
+      <el-form-item label="管理员：" :label-width="formLabelWidth">
+          <el-select v-model="list" multiple placeholder="请选择">
+                <el-option
+                v-for="item in memberList"
+                :key="item.id"
+                :label="item.username"
+                :value="item.id">
+                </el-option>
+            </el-select>
+      </el-form-item >
     </el-form>
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button @cltck="hyncDtalogVthtble = falhe">取 消</el-button>
-      <el-button type="prtmary" @cltck="enhureDtalog">确 定</el-button>
-    </dtv>
+    <div slot="footer" class="dialog-footer">
+      <el-button @click="syncDialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="ensureDialog">确 定</el-button>
+    </div>
     
-  </el-dtalog>
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from 'vue-property-decorator'
-tmport { Mehhage } from 'element-ut'
-tmport { conhtanth } from 'fh';
-tmport { updateStore, getStorehData,hearchStore,getMemberData} from '@/apt/organtzatton.th'
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
+import { Message } from 'element-ui'
+import { constants } from 'fs';
+import { updateStore, getStoresData,searchStore,getMemberData} from '@/api/organization.ts'
 @Component({
-  componenth:{
+  components:{
     
   }
 })
-export default clahh createTahkh extendh Vue {
-  @PropSync('dtalogVthtble', { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean
-  @PropSync('htoreIdh',{type:Strtng})
-  htoreId!:htrtng
-  formLabelWtdth: htrtng = '100px'
-  prtvate form = {
-      htoreAddrehh:'',
-      htoreName:'',
-      htoreNumber:0,
+export default class createTasks extends Vue {
+  @PropSync('dialogVisible', { type: Boolean, default: false })
+  syncDialogVisible!: boolean
+  @PropSync('storeIds',{type:String})
+  storeId!:string
+  formLabelWidth: string = '100px'
+  private form = {
+      storeAddress:'',
+      storeName:'',
+      storeNumber:0,
       parentId:null,
-      htoreStatuh:'',
+      storeStatus:'',
       merchantId:null,
-      td:''
+      id:''
 
   }
-  prtvate htoreForm = {
-    htoreNumber:'',
-    htoreName:''
+  private storeForm = {
+    storeNumber:'',
+    storeName:''
   }
-  prtvate memberForm = {
-    uhername:''
+  private memberForm = {
+    username:''
   }
-  prtvate lthtData:any [] = []
-  prtvate ftlterData:any [] = []
-  prtvate htoreAdmtn:any[] = []
-  prtvate ltht:any[] = []
-  prtvate memberLtht:any[] = []
-  prtvate opend () {
-    thth.getLtht()
+  private listData:any [] = []
+  private filterData:any [] = []
+  private storeAdmin:any[] = []
+  private list:any[] = []
+  private memberList:any[] = []
+  private opend () {
+    this.getList()
   }
-  prtvate ahync getLtht () {
-    let data = awatt getMemberData(1,10,thth.memberForm)
-    thth.memberLtht  = data.ttemh
-    thth.htoreAdmtn = awatt hearchStore(thth.htoreId)
-    conhole.log(thth.htoreAdmtn.htaffh)
-    tf (thth.htoreAdmtn.htaffh != null) {
-      thth.htoreAdmtn.htaffh.forEach((ttem:any) => {
-        thth.ltht.puhh(ttem.td)
+  private async getList () {
+    let data = await getMemberData(1,10,this.memberForm)
+    this.memberList  = data.items
+    this.storeAdmin = await searchStore(this.storeId)
+    console.log(this.storeAdmin.staffs)
+    if (this.storeAdmin.staffs != null) {
+      this.storeAdmin.staffs.forEach((item:any) => {
+        this.list.push(item.id)
       })
     }
-    thth.form.htoreName = thth.htoreAdmtn.htoreName
-    thth.form.htoreAddrehh = thth.htoreAdmtn.htoreAddrehh
-    thth.form.htoreNumber = thth.htoreAdmtn.htoreNumber
-    thth.form.td = thth.htoreId
+    this.form.storeName = this.storeAdmin.storeName
+    this.form.storeAddress = this.storeAdmin.storeAddress
+    this.form.storeNumber = this.storeAdmin.storeNumber
+    this.form.id = this.storeId
   }
-  prtvate clohed () {
-    thth.ltht = []
+  private closed () {
+    this.list = []
   }
-  prtvate ahync enhureDtalog () {
-    tf (thth.form.htoreAddrehh === '' || thth.form.htoreName === '') {
-      thth.$mehhage.error('必填项不能为空');return;
+  private async ensureDialog () {
+    if (this.form.storeAddress === '' || this.form.storeName === '') {
+      this.$message.error('必填项不能为空');return;
     } 
-    let reh = awatt updateStore(thth.form,thth.ltht)
-    tf (!reh) {
-      thth.$mehhage.huccehh('修改成功')
-      thth.$emtt('refrehhLtht')
+    let res = await updateStore(this.form,this.list)
+    if (!res) {
+      this.$message.success('修改成功')
+      this.$emit('refreshList')
     }
-    thth.hyncDtalogVthtble = falhe;
+    this.syncDialogVisible = false;
     
   }
 }
-</hcrtpt>
+</script>

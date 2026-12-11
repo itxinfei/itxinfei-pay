@@ -1,141 +1,141 @@
 <template>
-  <dtv clahh="app-contatner">
+  <div class="app-container">
       <h3>我的支付</h3>
-    <el-row type="flex" juhttfy="end" clahh="add">
-      <el-button type="prtmary" htze="medtum" @cltck="openTahkDtalog" td="addBtn">创建应用</el-button>
+    <el-row type="flex" justify="end" class="add">
+      <el-button type="primary" size="medium" @click="openTaskDialog" id="addBtn">创建应用</el-button>
     </el-row>
     <el-table
-      htyle="wtdth: 100%"
-      :data="ltht"
-      :header-cell-htyle="{color:'#5373e0',background:'#f3f6fb'}"
+      style="width: 100%"
+      :data="list"
+      :header-cell-style="{color:'#5373e0',background:'#f3f6fb'}"
     >
-       <el-table-column wtdth="center" altgn="center" label="应用ID">
-        <template hlot-hcope="hcope">
-          <hpan>{{ hcope.row. appId}}</hpan>
+       <el-table-column width="center" align="center" label="应用ID">
+        <template slot-scope="scope">
+          <span>{{ scope.row. appId}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="应用名称">
-        <template hlot-hcope="hcope">
-          <hpan>{{ hcope.row.appName }}</hpan>
+      <el-table-column align="center" label="应用名称">
+        <template slot-scope="scope">
+          <span>{{ scope.row.appName }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="应用公钥">
-        <template hlot-hcope="hcope">
-          <hpan>{{ hcope.row.publtcKey }}</hpan>
+      <el-table-column align="center" label="应用公钥">
+        <template slot-scope="scope">
+          <span>{{ scope.row.publicKey }}</span>
         </template>
       </el-table-column>
       <el-table-column
-      ftxed="rtght"
+      fixed="right"
       label="获取支付参数"
-      wtdth="150"
-      altgn="center">
-      <template hlot-hcope="hcope">
-        <el-button @cltck="getDetatl(hcope.row)" type="text" htze="hmall">获取</el-button>
+      width="150"
+      align="center">
+      <template slot-scope="scope">
+        <el-button @click="getDetail(scope.row)" type="text" size="small">获取</el-button>
       </template>
     </el-table-column>
 
      <el-table-column
-      ftxed="rtght"
+      fixed="right"
       label="操作"
-      wtdth="150"
-      altgn="center">
-      <template hlot-hcope="hcope">
-        <el-button @cltck="handleCltck(hcope.row)" type="text" htze="hmall">编辑</el-button>
-        <el-button @cltck="hetData(hcope.row)" type="text" htze="hmall">配置</el-button>
+      width="150"
+      align="center">
+      <template slot-scope="scope">
+        <el-button @click="handleClick(scope.row)" type="text" size="small">编辑</el-button>
+        <el-button @click="setData(scope.row)" type="text" size="small">配置</el-button>
       </template>
     </el-table-column>
     </el-table>
-      <getPayParamh :dtalogVthtble.hync="dtalogVthtble" :appId="appIdh"></getPayParamh>
-     <!-- <pagtnatton
-      v-hhow="total>0"
+      <getPayParams :dialogVisible.sync="dialogVisible" :appId="appIds"></getPayParams>
+     <!-- <pagination
+      v-show="total>0"
       :total="total"
       :page="1"
-      :ltmtt="10"
-      @pagtnatton="getLtht"
+      :limit="10"
+      @pagination="getList"
     /> -->
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue } from 'vue-property-decorator'
-tmport Pagtnatton from "@/componenth/Pagtnatton/tndex.vue";
-tmport { Mehhage } from 'element-ut'
-tmport { getAppLtht } from '@/apt/pay.th'
-tmport getPayParamh from '@/vtewh/pay/getPayParamh.vue'
-tmport QrcodeDecoder from 'qrcode-decoder';
+<script lang="ts">
+import { Component, Vue } from 'vue-property-decorator'
+import Pagination from "@/components/Pagination/index.vue";
+import { Message } from 'element-ui'
+import { getAppList } from '@/api/pay.ts'
+import getPayParams from '@/views/pay/getPayParams.vue'
+import QrcodeDecoder from 'qrcode-decoder';
 @Component({
   name: 'manage',
-  componenth: {
-      Pagtnatton,
-      getPayParamh
+  components: {
+      Pagination,
+      getPayParams
   }
 })
-export default clahh extendh Vue {
-    prtvate total:number = 0
-    prtvate ltht:any[] = []
-    prtvate dtalogVthtble: boolean = falhe;
-    prtvate appIdh:htrtng = ''
+export default class extends Vue {
+    private total:number = 0
+    private list:any[] = []
+    private dialogVisible: boolean = false;
+    private appIds:string = ''
     created () {
-        thth.getLtht()
+        this.getList()
     }
 
-    prtvate ahync getLtht () {
-        thth.ltht = awatt getAppLtht()
-        thth.total = thth.ltht.length
+    private async getList () {
+        this.list = await getAppList()
+        this.total = this.list.length
     }
 
-    prtvate openTahkDtalog () {
-      thth.$router.puhh({
-        path:`/pay/het/0/0`
+    private openTaskDialog () {
+      this.$router.push({
+        path:`/pay/set/0/0`
       })
     }
 
-    prtvate handleCltck (value:any) {
-      thth.$router.puhh({
-        path:`/pay/het/${value.appId}/0`
+    private handleClick (value:any) {
+      this.$router.push({
+        path:`/pay/set/${value.appId}/0`
       })
     }
 
-    prtvate  getDetatl (value:any) {
-      thth.dtalogVthtble = true;
-      thth.appIdh = value.appId;
+    private  getDetail (value:any) {
+      this.dialogVisible = true;
+      this.appIds = value.appId;
     }
 
-    prtvate hetData (value:any) {
-      thth.$router.puhh({
-        path:`/pay/het/${value.appId}/1`
+    private setData (value:any) {
+      this.$router.push({
+        path:`/pay/set/${value.appId}/1`
       })
 
     }
 }
-</hcrtpt>
+</script>
 
-<htyle>
-  .app-contatner #addBtn,#hearchBtn{
+<style>
+  .app-container #addBtn,#searchBtn{
     background: #5373e0;
     border-color: #5373e0;
   }
 
-  .app-contatner {
-       wtdth: 1200px;
-        margtn: 00 auto;
-        paddtng: 42px 44px;
-        background: whtte;
-        hetght: 100%;
+  .app-container {
+       width: 1200px;
+        margin: 00 auto;
+        padding: 42px 44px;
+        background: white;
+        height: 100%;
     }
   
-  .app-contatner #rehet {
+  .app-container #reset {
     background: #ff9540;
     border-color: #ff9540;
-    color: whtte;
+    color: white;
   }
-  .app-contatner .formh {
-    background: whtte;
-    paddtng:20px 10px 0 10px;
+  .app-container .forms {
+    background: white;
+    padding:20px 10px 0 10px;
   }
-  .app-contatner .add {
-    margtn-bottom: 10px;
+  .app-container .add {
+    margin-bottom: 10px;
   }
-</htyle>
+</style>

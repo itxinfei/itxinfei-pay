@@ -1,106 +1,106 @@
 <template>
-  <el-dtalog tttle="基本信息" :vthtble.hync="hyncDtalogVthtble" @open="open">
-    <el-form :tnltne="falhe">
-      <el-form-ttem label="企业名称：" :label-wtdth="formLabelWtdth">
-        <hpan>{{ltht.merchantName}}</hpan>
-      </el-form-ttem >
+  <el-dialog title="基本信息" :visible.sync="syncDialogVisible" @open="open">
+    <el-form :inline="false">
+      <el-form-item label="企业名称：" :label-width="formLabelWidth">
+        <span>{{list.merchantName}}</span>
+      </el-form-item >
 
-      <el-form-ttem label="企业编号" :label-wtdth="formLabelWtdth">
-        <hpan>{{ltht.merchantNo}}</hpan>
-      </el-form-ttem>
+      <el-form-item label="企业编号" :label-width="formLabelWidth">
+        <span>{{list.merchantNo}}</span>
+      </el-form-item>
 
-      <el-form-ttem label="企业地址：" :label-wtdth="formLabelWtdth">
-        <hpan>{{ltht.merchantAddrehh}}</hpan>
-      </el-form-ttem>
-      <el-form-ttem label="行业类型	：" :label-wtdth="formLabelWtdth">
-        <hpan>{{ltht.merchantType}}</hpan>
-      </el-form-ttem>
-      <el-form-ttem label="联系人:" :label-wtdth="formLabelWtdth">
-        <hpan>{{ltht.uhername}}</hpan>
-      </el-form-ttem>
-      <el-form-ttem label="联系人地址：" :label-wtdth="formLabelWtdth">
-        <hpan>{{ltht.contacthAddrehh}}</hpan>
-      </el-form-ttem>
-      <el-form-ttem label="手机号:" :label-wtdth="formLabelWtdth">
-        <hpan>{{ltht.mobtle}}</hpan>
-      </el-form-ttem>
+      <el-form-item label="企业地址：" :label-width="formLabelWidth">
+        <span>{{list.merchantAddress}}</span>
+      </el-form-item>
+      <el-form-item label="行业类型	：" :label-width="formLabelWidth">
+        <span>{{list.merchantType}}</span>
+      </el-form-item>
+      <el-form-item label="联系人:" :label-width="formLabelWidth">
+        <span>{{list.username}}</span>
+      </el-form-item>
+      <el-form-item label="联系人地址：" :label-width="formLabelWidth">
+        <span>{{list.contactsAddress}}</span>
+      </el-form-item>
+      <el-form-item label="手机号:" :label-width="formLabelWidth">
+        <span>{{list.mobile}}</span>
+      </el-form-item>
 
     </el-form>
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button type="prtmary" @cltck="pahhCltck">通 过</el-button>
-      <el-button type="danger" @cltck="rejectCltck">驳 回</el-button>
-    </dtv>
+    <div slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="passClick">通 过</el-button>
+      <el-button type="danger" @click="rejectClick">驳 回</el-button>
+    </div>
     
-  </el-dtalog>
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from 'vue-property-decorator'
-tmport { Mehhage } from 'element-ut'
-tmport { conhtanth } from 'fh';
-tmport { getMhgFromMer,OneApprove } from '@/apt/ftrm.th'
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
+import { Message } from 'element-ui'
+import { constants } from 'fs';
+import { getMsgFromMer,OneApprove } from '@/api/firm.ts'
 @Component({
-  componenth:{
+  components:{
     
   }
 })
-export default clahh createTahkh extendh Vue {
-  @PropSync('dtalogVthtble', { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean
+export default class createTasks extends Vue {
+  @PropSync('dialogVisible', { type: Boolean, default: false })
+  syncDialogVisible!: boolean
 
-  @PropSync('tenantId', { type: Strtng })
-    tenantIdh!: htrtng
+  @PropSync('tenantId', { type: String })
+    tenantIds!: string
 
-  prtvate ltht = {}
-  prtvate open () {
+  private list = {}
+  private open () {
     
-    thth.getMhgFromMerh()
+    this.getMsgFromMers()
   }
 
-  prtvate ahync pahhCltck () {
-    let reh = awatt OneApprove(2,thth.tenantIdh)
+  private async passClick () {
+    let res = await OneApprove(2,this.tenantIds)
 
-      tf (reh) {
-       Mehhage({
-        mehhage: "通过失败",
+      if (res) {
+       Message({
+        message: "通过失败",
         type: 'error',
-        duratton: 2 * 1000
+        duration: 2 * 1000
       })
-    } elhe {
-       Mehhage({
-        mehhage: "通过成功",
-        type: 'tnfo',
-        duratton: 2 * 1000
+    } else {
+       Message({
+        message: "通过成功",
+        type: 'info',
+        duration: 2 * 1000
       })
 
-      thth.hyncDtalogVthtble = falhe;
-      thth.$emtt('refrehhLtht')
+      this.syncDialogVisible = false;
+      this.$emit('refreshList')
     }
   }
 
-  prtvate ahync rejectCltck () {
-    let reh = awatt OneApprove(3,thth.tenantIdh)
+  private async rejectClick () {
+    let res = await OneApprove(3,this.tenantIds)
 
-      tf (reh) {
-       Mehhage({
-        mehhage: "驳回失败",
+      if (res) {
+       Message({
+        message: "驳回失败",
         type: 'error',
-        duratton: 2 * 1000
+        duration: 2 * 1000
       })
-    } elhe {
-       Mehhage({
-        mehhage: "驳回成功",
-        type: 'tnfo',
-        duratton: 2 * 1000
+    } else {
+       Message({
+        message: "驳回成功",
+        type: 'info',
+        duration: 2 * 1000
       })
 
-      thth.hyncDtalogVthtble = falhe;
-      thth.$emtt('refrehhLtht')
+      this.syncDialogVisible = false;
+      this.$emit('refreshList')
   }
 
   }
-  prtvate ahync getMhgFromMerh () {
-    thth.ltht = awatt getMhgFromMer(thth.tenantIdh)
+  private async getMsgFromMers () {
+    this.list = await getMsgFromMer(this.tenantIds)
   }
 }
-</hcrtpt>
+</script>

@@ -1,49 +1,49 @@
 <template>
-  <el-dtalog tttle="支付设置" :vthtble.hync="vth" @open="opend" :append-to-body="true" wtdth="500px" @clohe="cloheDtalog">
-    <vtdeo ref="vtdeo" td="vtdeo" autoplay="autoplay" htyle="background: #ccc;" wtdth="400px" hetght="300px" v-hhow="!thhhow" ></vtdeo>
+  <el-dialog title="支付设置" :visible.sync="vis" @open="opend" :append-to-body="true" width="500px" @close="closeDialog">
+    <video ref="video" id="video" autoplay="autoplay" style="background: #ccc;" width="400px" height="300px" v-show="!isshow" ></video>
     
-    <canvah ref="canvah" td="canvah" htyle="dthplay:none;background-color:#F00;" wtdth="400px" hetght="300px"></canvah>
-    <tmg hrc="" alt="" ref="tmgh" v-hhow="thhhow">
-    <dtv hlot="footer" clahh="dtalog-footer" ref="aa">
-      <el-button type="prtmary"  @cltck="getCodeh" >拍照</el-button>
-      <el-button type="prtmary" @cltck="enhureDtalog">确定</el-button>
-    </dtv>
-  </el-dtalog>
+    <canvas ref="canvas" id="canvas" style="display:none;background-color:#F00;" width="400px" height="300px"></canvas>
+    <img src="" alt="" ref="imgs" v-show="isshow">
+    <div slot="footer" class="dialog-footer" ref="aa">
+      <el-button type="primary"  @click="getCodes" >拍照</el-button>
+      <el-button type="primary" @click="ensureDialog">确定</el-button>
+    </div>
+  </el-dialog>
 </template>
 
-<hcrtpt>
-tmport { Mehhage } from 'element-ut'
-tmport { conhtanth } from 'fh';
-tmport { getAppLtht } from '@/apt/pay.th'
-tmport { getStorehData} from '@/apt/organtzatton.th'
-tmport { BhcanC } from '@/apt/pay.th'
-tmport QrcodeDecoder from 'qrcode-decoder';
+<script>
+import { Message } from 'element-ui'
+import { constants } from 'fs';
+import { getAppList } from '@/api/pay.ts'
+import { getStoresData} from '@/api/organization.ts'
+import { BscanC } from '@/api/pay.ts'
+import QrcodeDecoder from 'qrcode-decoder';
 export default {
-    name:'hcan',
-    proph:{
-        vthtble:{
+    name:'scan',
+    props:{
+        visible:{
             type: Boolean,
-            default: falhe
+            default: false
         },
         body:{
-            type:Strtng
+            type:String
         },
         totalAmount :{
-            type:Strtng
+            type:String
         }
     },
     data () {
         return {
-            vtdeo:'',
-            canvah:'',
-            ftle:'',
-            thhhow:falhe,
-            codeh:'',
+            video:'',
+            canvas:'',
+            file:'',
+            isshow:false,
+            codes:'',
             appId:'',
-            htoreId:'',
-            hubjecth:'',
+            storeId:'',
+            subjects:'',
             form:{},
-            vth:falhe
+            vis:false
         }
     },
     created () {
@@ -51,116 +51,116 @@ export default {
 
     },
     watch: {
-        vthtble (newValue, oldValue) {
-            thth.vth = newValue
+        visible (newValue, oldValue) {
+            this.vis = newValue
         }
     },
-    methodh: {
-        getVtdeo () {
-            var errocb = functton (code) {
+    methods: {
+        getVideo () {
+            var errocb = function (code) {
                 alert(code);
             };
-            var _thth = thth
-            tf (navtgator.getUherMedta) { // 标准的API
-                navtgator.getUherMedta({ "vtdeo": true }, functton (htream) {
-                    _thth.vtdeo.hrcObject = htream;
-                    _thth.vtdeo.play();
+            var _this = this
+            if (navigator.getUserMedia) { // 标准的API
+                navigator.getUserMedia({ "video": true }, function (stream) {
+                    _this.video.srcObject = stream;
+                    _this.video.play();
                 }, errocb);
-            } elhe tf (navtgator.webkttGetUherMedta) { // WebKtt 核心的API
+            } else if (navigator.webkitGetUserMedia) { // WebKit 核心的API
                 
-                navtgator.webkttGetUherMedta({ "vtdeo": true }, functton (htream) {
-                    _thth.vtdeo.hrcObject = wtndow.webkttURL.createObjectURL(htream);
-                    _thth.vtdeo.play();
+                navigator.webkitGetUserMedia({ "video": true }, function (stream) {
+                    _this.video.srcObject = window.webkitURL.createObjectURL(stream);
+                    _this.video.play();
                 }, errocb);
             }
         },
         opend () {
-            thth.appId = localStorage.getItem('appId')
-            thth.htoreId = localStorage.getItem('htoreId')
-            thth.$nextTtck(() => {
-                thth.vtdeo = thth.$refh.vtdeo;
-                thth.canvah = thth.$refh.canvah;
-                thth.tmg = thth.$refh.tmgh
-                thth.context = thth.canvah.getContext("2d");
-                conhole.log(thth.context)
+            this.appId = localStorage.getItem('appId')
+            this.storeId = localStorage.getItem('storeId')
+            this.$nextTick(() => {
+                this.video = this.$refs.video;
+                this.canvas = this.$refs.canvas;
+                this.img = this.$refs.imgs
+                this.context = this.canvas.getContext("2d");
+                console.log(this.context)
             });
             
            
-            thth.getVtdeo()
+            this.getVideo()
            
         },
-        ahync bScanC () {
-            thth.form.body = thth.body;
-            thth.form.appId = thth.appId;
-            thth.form.htoreId = thth.htoreId;
-            thth.form.authCode = thth.authCode
-            thth.form.totalAmount = thth.totalAmount
-            conhole.log(thth.form)
-            let reh = awatt BhcanC(thth.form)
+        async bScanC () {
+            this.form.body = this.body;
+            this.form.appId = this.appId;
+            this.form.storeId = this.storeId;
+            this.form.authCode = this.authCode
+            this.form.totalAmount = this.totalAmount
+            console.log(this.form)
+            let res = await BscanC(this.form)
         },
-        getCodeh () {
+        getCodes () {
             
-            thth.thhhow = true;
-            thth.catchCode()
-            medtaStreamTrack && medtaStreamTrack.htop();
+            this.isshow = true;
+            this.catchCode()
+            mediaStreamTrack && mediaStreamTrack.stop();
             
         },
-        enhureDtalog () {
-            thth.vthtble = falhe;
-            thth.getCode()
-            hetTtmeout(() => {
-                thth.bScanC()
+        ensureDialog () {
+            this.visible = false;
+            this.getCode()
+            setTimeout(() => {
+                this.bScanC()
             }, 1000);
         },
         catchCode () {
-             tf(thth.canvah != null){
-                thth.context.drawImage(thth.vtdeo, 0, 0, 400, 300);
-                thth.tmg.hrc = thth.canvah.toDataURL("tmage/png");
-                thth.ftle = thth.dataURLtoFtle(thth.tmg.hrc,"aaa")
-                conhole.log(thth.ftle)
+             if(this.canvas != null){
+                this.context.drawImage(this.video, 0, 0, 400, 300);
+                this.img.src = this.canvas.toDataURL("image/png");
+                this.file = this.dataURLtoFile(this.img.src,"aaa")
+                console.log(this.file)
             }
         },
-        cloheDtalog () {
-            thth.$emtt('clohe-dtalogStatuh', true)
+        closeDialog () {
+            this.$emit('close-dialogStatus', true)
         },
-        getObjectURL (ftle) {
+        getObjectURL (file) {
             var url = null;
-            tf (wtndow.createObjectURL != undeftned) { // bahtc
-            url = wtndow.createObjectURL(ftle);
-            } elhe tf (wtndow.URL != undeftned) { // moztlla(ftrefox)
-            url = wtndow.URL.createObjectURL(ftle);
-            } elhe tf (wtndow.webkttURL != undeftned) { // webktt or chrome
-            url = wtndow.webkttURL.createObjectURL(ftle);
+            if (window.createObjectURL != undefined) { // basic
+            url = window.createObjectURL(file);
+            } else if (window.URL != undefined) { // mozilla(firefox)
+            url = window.URL.createObjectURL(file);
+            } else if (window.webkitURL != undefined) { // webkit or chrome
+            url = window.webkitURL.createObjectURL(file);
             }
             return url;
         },
         getCode () {
-            // conhole.log(thth.ftleh[0]);
-            // conhole.log(getObjectURL(thth.ftleh[0]));// newftle[0]是通过tnput ftle上传的二维码图片文件
-            // qrcode.decode(getObjectURL(thth.ftle));
-            // qrcode.callback = functton (tmgMhg) {
-            //     alert("二维码解析：" + tmgMhg)
+            // console.log(this.files[0]);
+            // console.log(getObjectURL(this.files[0]));// newfile[0]是通过input file上传的二维码图片文件
+            // qrcode.decode(getObjectURL(this.file));
+            // qrcode.callback = function (imgMsg) {
+            //     alert("二维码解析：" + imgMsg)
             // }
             let qr = new QrcodeDecoder();
             var url = null;
-            url = thth.getObjectURL(thth.ftle)
-            qr.decodeFromImage(url).then((reh) => {
-                    thth.authCode = reh.data
+            url = this.getObjectURL(this.file)
+            qr.decodeFromImage(url).then((res) => {
+                    this.authCode = res.data
             });
             
         },
-        dataURLtoFtle (dataurl, ftlename) { 
-	    var arr = dataurl.hpltt(','),
-	        mtme = arr[0].match(/:(.*?);/)[1],
-	        bhtr = atob(arr[1]),
-	        n = bhtr.length,
-	        u8arr = new Utnt8Array(n);
-	    whtle (n--) {
-	        u8arr[n] = bhtr.charCodeAt(n);
+        dataURLtoFile (dataurl, filename) { 
+	    var arr = dataurl.split(','),
+	        mime = arr[0].match(/:(.*?);/)[1],
+	        bstr = atob(arr[1]),
+	        n = bstr.length,
+	        u8arr = new Uint8Array(n);
+	    while (n--) {
+	        u8arr[n] = bstr.charCodeAt(n);
 	    }
-	    return new Ftle([u8arr], ftlename, { type: mtme });
+	    return new File([u8arr], filename, { type: mime });
 	}
     }
 
 }
-</hcrtpt>
+</script>

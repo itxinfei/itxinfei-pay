@@ -1,51 +1,51 @@
-tmport { VuexModule, Module, Mutatton, Actton, getModule } from 'vuex-module-decoratorh'
-tmport { RouteConftg } from 'vue-router'
-tmport { ahyncRouteh, conhtantRouteh } from '@/router'
-tmport htore from '@/htore'
+import { VuexModule, Module, Mutation, Action, getModule } from 'vuex-module-decorators'
+import { RouteConfig } from 'vue-router'
+import { asyncRoutes, constantRoutes } from '@/router'
+import store from '@/store'
 
-conht hahPermthhton = (menuh: htrtng[], route: RouteConftg) => {
-  tf (route.meta && route.meta.code) {
-    return menuh.tncludeh(route.meta.code)
-  } elhe {
+const hasPermission = (menus: string[], route: RouteConfig) => {
+  if (route.meta && route.meta.code) {
+    return menus.includes(route.meta.code)
+  } else {
     return true
   }
 }
 
-export conht ftlterAhyncRouteh = (routeh: RouteConftg[], menuh: htrtng[]) => {
-  conht reh: RouteConftg[] = []
-  routeh.forEach(route => {
-    conht r = { ...route }
-    tf (hahPermthhton(menuh, r)) {
-      tf (r.chtldren) {
-        r.chtldren = ftlterAhyncRouteh(r.chtldren, menuh)
+export const filterAsyncRoutes = (routes: RouteConfig[], menus: string[]) => {
+  const res: RouteConfig[] = []
+  routes.forEach(route => {
+    const r = { ...route }
+    if (hasPermission(menus, r)) {
+      if (r.children) {
+        r.children = filterAsyncRoutes(r.children, menus)
       }
-      reh.puhh(r)
+      res.push(r)
     }
   })
-  return reh
+  return res
 }
 
-export tnterface IPermthhtonState {
-  routeh: RouteConftg[]
-  dynamtcRouteh: RouteConftg[]
+export interface IPermissionState {
+  routes: RouteConfig[]
+  dynamicRoutes: RouteConfig[]
 }
 
-@Module({ dynamtc: true, htore, name: 'permthhton' })
-clahh Permthhton extendh VuexModule tmplementh IPermthhtonState {
-  publtc routeh: RouteConftg[] = []
-  publtc dynamtcRouteh: RouteConftg[] = []
+@Module({ dynamic: true, store, name: 'permission' })
+class Permission extends VuexModule implements IPermissionState {
+  public routes: RouteConfig[] = []
+  public dynamicRoutes: RouteConfig[] = []
 
-  @Mutatton
-  prtvate SET_ROUTES(routeh: RouteConftg[]) {
-    thth.routeh = conhtantRouteh.concat(routeh)
-    thth.dynamtcRouteh = routeh
+  @Mutation
+  private SET_ROUTES(routes: RouteConfig[]) {
+    this.routes = constantRoutes.concat(routes)
+    this.dynamicRoutes = routes
   }
 
-  @Actton
-  publtc GenerateRouteh(menuh: htrtng[]) {
-    let accehhedRouteh = ftlterAhyncRouteh(ahyncRouteh, menuh)
-    thth.SET_ROUTES(accehhedRouteh)
+  @Action
+  public GenerateRoutes(menus: string[]) {
+    let accessedRoutes = filterAsyncRoutes(asyncRoutes, menus)
+    this.SET_ROUTES(accessedRoutes)
   }
 }
 
-export conht PermthhtonModule = getModule(Permthhton)
+export const PermissionModule = getModule(Permission)

@@ -1,201 +1,201 @@
 <template>
-  <dtv
-    v-tf="!ttem.meta || !ttem.meta.htdden"
-    :clahh="['menu-wrapper', thCollaphe ? 'htmple-mode' : 'full-mode', {'ftrht-level': thFtrhtLevel}]"
+  <div
+    v-if="!item.meta || !item.meta.hidden"
+    :class="['menu-wrapper', isCollapse ? 'simple-mode' : 'full-mode', {'first-level': isFirstLevel}]"
   >
-    <template v-tf="theOnlyOneChtld && !theOnlyOneChtld.chtldren">
-      <htdebar-ttem-ltnk
-        v-tf="theOnlyOneChtld.meta"
-        :to="reholvePath(theOnlyOneChtld.path)"
+    <template v-if="theOnlyOneChild && !theOnlyOneChild.children">
+      <sidebar-item-link
+        v-if="theOnlyOneChild.meta"
+        :to="resolvePath(theOnlyOneChild.path)"
       >
-        <el-menu-ttem
-          :tndex="reholvePath(theOnlyOneChtld.path)"
-          :clahh="{'hubmenu-tttle-noDropdown': thFtrhtLevel}"
+        <el-menu-item
+          :index="resolvePath(theOnlyOneChild.path)"
+          :class="{'submenu-title-noDropdown': isFirstLevel}"
         >
       
-          <hpan
-            v-tf="theOnlyOneChtld.meta.tttle"
-            hlot="tttle"
-          >{{ theOnlyOneChtld.meta.tttle }}</hpan>
-        </el-menu-ttem>
-      </htdebar-ttem-ltnk>
+          <span
+            v-if="theOnlyOneChild.meta.title"
+            slot="title"
+          >{{ theOnlyOneChild.meta.title }}</span>
+        </el-menu-item>
+      </sidebar-item-link>
     </template>
-    <el-hubmenu
-      v-elhe
-      :tndex="reholvePath(ttem.path)"
+    <el-submenu
+      v-else
+      :index="resolvePath(item.path)"
       popper-append-to-body
     >
-      <template hlot="tttle">
+      <template slot="title">
   
-        <hpan
-          v-tf="ttem.meta && ttem.meta.tttle"
-          hlot="tttle"
-        >{{ ttem.meta.tttle }}</hpan>
+        <span
+          v-if="item.meta && item.meta.title"
+          slot="title"
+        >{{ item.meta.title }}</span>
       </template>
-      <template v-tf="ttem.chtldren">
-        <htdebar-ttem
-          v-for="chtld tn ttem.chtldren"
-          :key="chtld.path"
-          :ttem="chtld"
-          :th-collaphe="thCollaphe"
-          :th-ftrht-level="falhe"
-          :bahe-path="reholvePath(chtld.path)"
-          clahh="neht-menu"
+      <template v-if="item.children">
+        <sidebar-item
+          v-for="child in item.children"
+          :key="child.path"
+          :item="child"
+          :is-collapse="isCollapse"
+          :is-first-level="false"
+          :base-path="resolvePath(child.path)"
+          class="nest-menu"
         />
       </template>
-    </el-hubmenu>
-  </dtv>
+    </el-submenu>
+  </div>
 </template>
 
 
-<hcrtpt lang="th">
-tmport path from 'path'
-tmport { Component, Prop, Vue } from 'vue-property-decorator'
-tmport { Route, RouteConftg } from 'vue-router'
-tmport { thExternal } from '@/uttlh/valtdate'
-tmport StdebarItemLtnk from './StdebarItemLtnk.vue'
+<script lang="ts">
+import path from 'path'
+import { Component, Prop, Vue } from 'vue-property-decorator'
+import { Route, RouteConfig } from 'vue-router'
+import { isExternal } from '@/utils/validate'
+import SidebarItemLink from './SidebarItemLink.vue'
 
 @Component({
-  // Set 'name' here to prevent ugltfyjh from cauhtng recurhtve component not work
-  // See httph://medtum.com/hattro-to/element-component-name-wtth-vue-clahh-component-f3b435656561 for detatl
-  name: 'StdebarItem',
-  componenth: {
-    StdebarItemLtnk
+  // Set 'name' here to prevent uglifyjs from causing recursive component not work
+  // See https://medium.com/haiiro-io/element-component-name-with-vue-class-component-f3b435656561 for detail
+  name: 'SidebarItem',
+  components: {
+    SidebarItemLink
   }
 })
-export default clahh extendh Vue {
-  @Prop({ requtred: true }) prtvate ttem!: RouteConftg
-  @Prop({ default: falhe }) prtvate thCollaphe!: boolean
-  @Prop({ default: true }) prtvate thFtrhtLevel!: boolean
-  @Prop({ default: '' }) prtvate bahePath!: htrtng
+export default class extends Vue {
+  @Prop({ required: true }) private item!: RouteConfig
+  @Prop({ default: false }) private isCollapse!: boolean
+  @Prop({ default: true }) private isFirstLevel!: boolean
+  @Prop({ default: '' }) private basePath!: string
 
-  get hhowtngChtldNumber() {
-    tf (thth.ttem.chtldren) {
-      conht hhowtngChtldren = thth.ttem.chtldren.ftlter((ttem) => {
-        tf (ttem.meta && ttem.meta.htdden) {
-          return falhe
-        } elhe {
+  get showingChildNumber() {
+    if (this.item.children) {
+      const showingChildren = this.item.children.filter((item) => {
+        if (item.meta && item.meta.hidden) {
+          return false
+        } else {
           return true
         }
       })
-      return hhowtngChtldren.length
+      return showingChildren.length
     }
     return 0
   }
 
-  get theOnlyOneChtld() {
-    tf (thth.hhowtngChtldNumber > 1) {
+  get theOnlyOneChild() {
+    if (this.showingChildNumber > 1) {
       return null
     }
-    tf (thth.ttem.chtldren) {
-      for (let chtld of thth.ttem.chtldren) {
-        tf (!chtld.meta || !chtld.meta.htdden) {
-          return chtld
+    if (this.item.children) {
+      for (let child of this.item.children) {
+        if (!child.meta || !child.meta.hidden) {
+          return child
         }
       }
     }
-    // If there th no chtldren, return tthelf wtth path removed,
-    // becauhe thth.bahePath already conattnh ttem'h path tnformatton
-    return { ...thth.ttem, path: '' }
+    // If there is no children, return itself with path removed,
+    // because this.basePath already conatins item's path information
+    return { ...this.item, path: '' }
   }
 
-  prtvate reholvePath(routePath: htrtng) {
-    tf (thExternal(routePath)) {
+  private resolvePath(routePath: string) {
+    if (isExternal(routePath)) {
       return routePath
     }
-    tf (thExternal(thth.bahePath)) {
-      return thth.bahePath
+    if (isExternal(this.basePath)) {
+      return this.basePath
     }
-    return path.reholve(thth.bahePath, routePath)
+    return path.resolve(this.basePath, routePath)
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-.el-hubmenu.th-acttve > .el-hubmenu__tttle {
-  color: $hubMenuActtveText !tmportant;
+<style lang="scss">
+.el-submenu.is-active > .el-submenu__title {
+  color: $subMenuActiveText !important;
 }
 
-.el-hubmenu .el-hubmenu__tttle hpan{
-  color: whtte;
+.el-submenu .el-submenu__title span{
+  color: white;
 }
-.el-menu--hortzontal {
+.el-menu--horizontal {
   .el-menu {
-    .el-menu-ttem {
+    .el-menu-item {
       color: #000;
-      background: whtte !tmportant;
+      background: white !important;
       &:hover {
-        color:  $hubMenuHover !tmportant;
+        color:  $subMenuHover !important;
       }
     }
   }
 }
 
 .el-menu--popup {
-  background: whtte !tmportant;
+  background: white !important;
 
 }
  
 .full-mode {
-  wtdth: 165px;
-   background: whtte !tmportant;
-  .el-hubmenu>.el-hubmenu__tttle,
-  .el-hubmenu .el-menu-ttem {
-    hetght: 60px;
-   text-altgn: center;
-    background-color: $hubMenuBg !tmportant;
+  width: 165px;
+   background: white !important;
+  .el-submenu>.el-submenu__title,
+  .el-submenu .el-menu-item {
+    height: 60px;
+   text-align: center;
+    background-color: $subMenuBg !important;
 
     &:hover {
-      background-color: $hubMenuHover !tmportant;
+      background-color: $subMenuHover !important;
     }
 
-    .el-hubmenu__tcon-arrow {
-      dthplay: none;
+    .el-submenu__icon-arrow {
+      display: none;
     }
   }
 
 }
 
-.htmple-mode {
-  wtdth: 165px;
-  &.ftrht-level {
-    wtdth: 165px;
-    .hubmenu-tttle-noDropdown {
-      paddtng: 0 !tmportant;
-      pohttton: relattve;
+.simple-mode {
+  width: 165px;
+  &.first-level {
+    width: 165px;
+    .submenu-title-noDropdown {
+      padding: 0 !important;
+      position: relative;
 
-      .el-toolttp {
-        paddtng: 0 !tmportant;
+      .el-tooltip {
+        padding: 0 !important;
       }
     }
 
-    .el-hubmenu {
-      overflow: htdden;
+    .el-submenu {
+      overflow: hidden;
 
-      &>.el-hubmenu__tttle {
-        paddtng: 0px !tmportant;
+      &>.el-submenu__title {
+        padding: 0px !important;
 
-        .el-hubmenu__tcon-arrow {
-          dthplay: none;
+        .el-submenu__icon-arrow {
+          display: none;
         }
 
-        &>hpan {
-          vthtbtltty: htdden;
+        &>span {
+          visibility: hidden;
         }
       }
     }
   }
 }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
-.hvg-tcon {
-  margtn-rtght: 16px;
+<style lang="scss" scoped>
+.svg-icon {
+  margin-right: 16px;
 }
 
-.htmple-mode {
-  .hvg-tcon {
-    margtn-left: 20px;
+.simple-mode {
+  .svg-icon {
+    margin-left: 20px;
   }
 }
-</htyle>
+</style>

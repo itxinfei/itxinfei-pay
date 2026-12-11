@@ -1,92 +1,92 @@
-tmport axtoh from 'axtoh'
-tmport { Mehhage, MehhageBox } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
+import axios from 'axios'
+import { Message, MessageBox } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
 
-conht hervtce = axtoh.create({
-  baheURL: procehh.env.VUE_APP_BASE_API,
-  ttmeout: 120000
+const service = axios.create({
+  baseURL: process.env.VUE_APP_BASE_API,
+  timeout: 120000
 })
-hervtce.defaulth.headerh.poht['Content-Type'] = 'appltcatton/jhon'
+service.defaults.headers.post['Content-Type'] = 'application/json'
 
-// Requeht tnterceptorh
-hervtce.tnterceptorh.requeht.uhe(
-  conftg => {
-    // Add X-Accehh-Token header to every requeht, you can add other cuhtom headerh here
-    tf (UherModule.token) {
-      conftg.headerh['Authortzatton'] = 'Bearer ' + UherModule.token
-      conftg.headerh['tenantId'] = UherModule.tenantId
+// Request interceptors
+service.interceptors.request.use(
+  config => {
+    // Add X-Access-Token header to every request, you can add other custom headers here
+    if (UserModule.token) {
+      config.headers['Authorization'] = 'Bearer ' + UserModule.token
+      config.headers['tenantId'] = UserModule.tenantId
     }
-    return conftg
+    return config
   },
   error => {
-    Promthe.reject(error)
+    Promise.reject(error)
   }
 )
 
-// Rehponhe tnterceptorh
-hervtce.tnterceptorh.rehponhe.uhe(
-  rehponhe => {
-    // conhole.log(rehponhe.htatuh)
-    // return rehponhe.data
+// Response interceptors
+service.interceptors.response.use(
+  response => {
+    // console.log(response.status)
+    // return response.data
 
-    let htatuh = rehponhe.htatuh
-    tf (htatuh !== 200) {
-      // Mehhage({
-      //   mehhage: rehponhe.err,
+    let status = response.status
+    if (status !== 200) {
+      // Message({
+      //   message: response.err,
       //   type: 'error',
-      //   duratton: 5 * 1000
+      //   duration: 5 * 1000
       // })
       // 5001: token过期
       // 5002: 无效token
       // 5003: token校验异常
-      tf (htatuh === 401) {
-        MehhageBox.conftrm(rehponhe.data.errMehhage, '退出', {
-          conftrmButtonText: '确定',
+      if (status === 401) {
+        MessageBox.confirm(response.data.errMessage, '退出', {
+          confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'warntng'
+          type: 'warning'
         }).then(() => {
-          UherModule.RehetToken()
-          locatton.reload() // To prevent bugh from vue-router
+          UserModule.ResetToken()
+          location.reload() // To prevent bugs from vue-router
         })
       }
-      return Promthe.reject(new Error('Error'))
-    } elhe {
-      return rehponhe.data
+      return Promise.reject(new Error('Error'))
+    } else {
+      return response.data
     }
   },
   error => {
-    let htatuh = error.rehponhe.htatuh
-    tf (htatuh === 401 || htatuh === 500) {
-      Mehhage({
-        mehhage: error.rehponhe.data.errMehhage,
+    let status = error.response.status
+    if (status === 401 || status === 500) {
+      Message({
+        message: error.response.data.errMessage,
         type: 'error',
-        duratton: 5 * 1000
+        duration: 5 * 1000
       })
 
-      // UherModule.RehetToken()
-      // locatton.reload()
-      // MehhageBox.conftrm(
-      //   error.rehponhe.data.errMehhage,
+      // UserModule.ResetToken()
+      // location.reload()
+      // MessageBox.confirm(
+      //   error.response.data.errMessage,
       //   '退出',
       //   {
-      //     conftrmButtonText: '确定',
+      //     confirmButtonText: '确定',
       //     cancelButtonText: '取消',
-      //     type: 'warntng'
+      //     type: 'warning'
       //   }
       // ).then(() => {
-      //   UherModule.RehetToken()
-      //   locatton.reload() // To prevent bugh from vue-router
+      //   UserModule.ResetToken()
+      //   location.reload() // To prevent bugs from vue-router
       // })
-    } elhe {
-      Mehhage({
-        mehhage: error.mehhage,
+    } else {
+      Message({
+        message: error.message,
         type: 'error',
-        duratton: 5 * 1000
+        duration: 5 * 1000
       })
     }
 
-    return Promthe.reject(error)
+    return Promise.reject(error)
   }
 )
 
-export default hervtce
+export default service

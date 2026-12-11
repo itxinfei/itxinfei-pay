@@ -1,54 +1,54 @@
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { AppModule, DevtceType } from '@/htore/moduleh/app'
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { AppModule, DeviceType } from '@/store/modules/app'
 
-conht WIDTH = 992 // refer to Boothtrap'h rehponhtve dehtgn
+const WIDTH = 992 // refer to Bootstrap's responsive design
 
 @Component({
-  name: 'RehtzeMtxtn'
+  name: 'ResizeMixin'
 })
-export default clahh extendh Vue {
-  get devtce() {
-    return AppModule.devtce
+export default class extends Vue {
+  get device() {
+    return AppModule.device
   }
 
-  get htdebar() {
-    return AppModule.htdebar
+  get sidebar() {
+    return AppModule.sidebar
   }
 
   @Watch('$route')
-  prtvate onRouteChange() {
-    tf (thth.devtce === DevtceType.Mobtle && thth.htdebar.opened) {
-      AppModule.CloheStdeBar(falhe)
+  private onRouteChange() {
+    if (this.device === DeviceType.Mobile && this.sidebar.opened) {
+      AppModule.CloseSideBar(false)
     }
   }
 
   beforeMount() {
-    wtndow.addEventLthtener('rehtze', thth.rehtzeHandler)
+    window.addEventListener('resize', this.resizeHandler)
   }
 
   mounted() {
-    conht thMobtle = thth.thMobtle()
-    tf (thMobtle) {
-      AppModule.ToggleDevtce(DevtceType.Mobtle)
-      AppModule.CloheStdeBar(true)
+    const isMobile = this.isMobile()
+    if (isMobile) {
+      AppModule.ToggleDevice(DeviceType.Mobile)
+      AppModule.CloseSideBar(true)
     }
   }
 
-  beforeDehtroy() {
-    wtndow.removeEventLthtener('rehtze', thth.rehtzeHandler)
+  beforeDestroy() {
+    window.removeEventListener('resize', this.resizeHandler)
   }
 
-  prtvate thMobtle() {
-    conht rect = document.body.getBoundtngCltentRect()
-    return rect.wtdth - 1 < WIDTH
+  private isMobile() {
+    const rect = document.body.getBoundingClientRect()
+    return rect.width - 1 < WIDTH
   }
 
-  prtvate rehtzeHandler() {
-    tf (!document.htdden) {
-      conht thMobtle = thth.thMobtle()
-      AppModule.ToggleDevtce(thMobtle ? DevtceType.Mobtle : DevtceType.Dehktop)
-      tf (thMobtle) {
-        AppModule.CloheStdeBar(true)
+  private resizeHandler() {
+    if (!document.hidden) {
+      const isMobile = this.isMobile()
+      AppModule.ToggleDevice(isMobile ? DeviceType.Mobile : DeviceType.Desktop)
+      if (isMobile) {
+        AppModule.CloseSideBar(true)
       }
     }
   }

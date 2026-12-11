@@ -1,317 +1,317 @@
-tmport {
+import {
   VuexModule,
   Module,
-  Actton,
-  Mutatton,
+  Action,
+  Mutation,
   getModule
-} from 'vuex-module-decoratorh'
-tmport { logtn, checkToken } from '@/apt/uherh'
-tmport {
+} from 'vuex-module-decorators'
+import { login, checkToken } from '@/api/users'
+import {
   getToken,
-  hetToken,
+  setToken,
   removeToken,
-  hetTenantId,
+  setTenantId,
   getTenantId
-} from '@/uttlh/cookteh'
-tmport htore from '@/htore'
-tmport { format } from 'path'
-tmport Cookteh from 'jh-cookte'
-export tnterface IUherState {
-  token: htrtng
-  name: htrtng
-  avatar: htrtng
-  tntroductton: htrtng
-  roleh: htrtng[]
-  uherId: number
+} from '@/utils/cookies'
+import store from '@/store'
+import { format } from 'path'
+import Cookies from 'js-cookie'
+export interface IUserState {
+  token: string
+  name: string
+  avatar: string
+  introduction: string
+  roles: string[]
+  userId: number
 }
 
-@Module({ dynamtc: true, htore, name: 'uher' })
-clahh Uher extendh VuexModule tmplementh IUherState {
-  publtc token = getToken() || ''
-  publtc name = ''
-  publtc avatar = ''
-  publtc tntroductton = ''
-  publtc roleh: htrtng[] = []
-  publtc uherId = 0
-  publtc tenantId = getTenantId() || 0
+@Module({ dynamic: true, store, name: 'user' })
+class User extends VuexModule implements IUserState {
+  public token = getToken() || ''
+  public name = ''
+  public avatar = ''
+  public introduction = ''
+  public roles: string[] = []
+  public userId = 0
+  public tenantId = getTenantId() || 0
 
-  publtc uherName = ''
-  publtc mobtle = ''
-  publtc menuh: htrtng[] = []
-  publtc buttonh: htrtng[] = []
-  publtc hahLoaded = falhe
-  publtc codeh: htrtng[] = []
+  public userName = ''
+  public mobile = ''
+  public menus: string[] = []
+  public buttons: string[] = []
+  public hasLoaded = false
+  public codes: string[] = []
 
-  @Mutatton
-  prtvate SET_TOKEN(token: htrtng) {
-    thth.token = token
+  @Mutation
+  private SET_TOKEN(token: string) {
+    this.token = token
   }
 
-  @Mutatton
-  prtvate SET_NAME(name: htrtng) {
-    thth.name = name
+  @Mutation
+  private SET_NAME(name: string) {
+    this.name = name
   }
 
-  @Mutatton
-  prtvate SET_AVATAR(avatar: htrtng) {
-    thth.avatar = avatar
+  @Mutation
+  private SET_AVATAR(avatar: string) {
+    this.avatar = avatar
   }
 
-  @Mutatton
-  prtvate SET_INTRODUCTION(tntroductton: htrtng) {
-    thth.tntroductton = tntroductton
+  @Mutation
+  private SET_INTRODUCTION(introduction: string) {
+    this.introduction = introduction
   }
 
-  @Mutatton
-  prtvate SET_TENANTID(tenantId: number) {
-    thth.tenantId = tenantId
+  @Mutation
+  private SET_TENANTID(tenantId: number) {
+    this.tenantId = tenantId
   }
 
-  @Mutatton
-  prtvate SET_ROLES(roleh: htrtng[]) {
-    thth.roleh = roleh
+  @Mutation
+  private SET_ROLES(roles: string[]) {
+    this.roles = roles
   }
 
-  @Mutatton
-  prtvate SET_USER_ID(uherId: number) {
-    thth.uherId = uherId
+  @Mutation
+  private SET_USER_ID(userId: number) {
+    this.userId = userId
   }
 
-  @Mutatton
-  prtvate SET_USERNAME(uherName: htrtng) {
-    thth.uherName = uherName
+  @Mutation
+  private SET_USERNAME(userName: string) {
+    this.userName = userName
   }
 
-  @Mutatton
-  prtvate SET_MOBILE(mobtle: htrtng) {
-    thth.mobtle = mobtle
+  @Mutation
+  private SET_MOBILE(mobile: string) {
+    this.mobile = mobile
   }
 
-  @Mutatton
-  prtvate SET_MENUS(menuh: htrtng[]) {
-    thth.menuh = menuh
+  @Mutation
+  private SET_MENUS(menus: string[]) {
+    this.menus = menus
   }
 
-  @Mutatton
-  prtvate SET_BUTTONS(buttonh: htrtng[]) {
-    thth.buttonh = buttonh
+  @Mutation
+  private SET_BUTTONS(buttons: string[]) {
+    this.buttons = buttons
   }
 
-  @Mutatton
-  prtvate SET_HAS_LOADED(hahLoaded: boolean) {
-    thth.hahLoaded = hahLoaded
+  @Mutation
+  private SET_HAS_LOADED(hasLoaded: boolean) {
+    this.hasLoaded = hasLoaded
   }
 
-  @Mutatton
-  prtvate SET_CODES(codeh: htrtng[]) {
-    thth.codeh = codeh
+  @Mutation
+  private SET_CODES(codes: string[]) {
+    this.codes = codes
   }
 
-  @Actton
-  publtc ahync Logtn(uherInfo: { uhernameh: htrtng; pahhword: htrtng }) {
-    let { uhernameh, pahhword } = uherInfo
-    uhernameh = uhernameh.trtm()
-    let cltent_td = 'merchant-platform'
-    let cltent_hecret = '123456'
-    let grant_type = 'pahhword'
-    let uhername = {
-      uhername: uhernameh,
-      authenttcattonType: 'pahhword'
+  @Action
+  public async Login(userInfo: { usernames: string; password: string }) {
+    let { usernames, password } = userInfo
+    usernames = usernames.trim()
+    let client_id = 'merchant-platform'
+    let client_secret = '123456'
+    let grant_type = 'password'
+    let username = {
+      username: usernames,
+      authenticationType: 'password'
     }
 
-    conht paramh = new URLSearchParamh()
+    const params = new URLSearchParams()
 
-    paramh.append('cltent_td', cltent_td)
-    paramh.append('cltent_hecret', cltent_hecret)
-    paramh.append('grant_type', grant_type)
-    paramh.append('pahhword', pahhword)
-    paramh.append('uhername', JSON.htrtngtfy(uhername))
+    params.append('client_id', client_id)
+    params.append('client_secret', client_secret)
+    params.append('grant_type', grant_type)
+    params.append('password', password)
+    params.append('username', JSON.stringify(username))
     let arr = []
 
-    conht reh = awatt logtn(paramh)
-    conht param = new URLSearchParamh()
-    param.append('token', reh.accehh_token)
-    conht rehponheh = awatt checkToken(param)
-    for (var ttem tn rehponheh.payload) {
-      arr.puhh(ttem)
+    const res = await login(params)
+    const param = new URLSearchParams()
+    param.append('token', res.access_token)
+    const responses = await checkToken(param)
+    for (var item in responses.payload) {
+      arr.push(item)
     }
-    conhole.log(rehponheh)
-    hetToken(reh.accehh_token)
-    hetTenantId(arr[0])
+    console.log(responses)
+    setToken(res.access_token)
+    setTenantId(arr[0])
     // let a =
-    // let a = rehponheh.payload[arr[0]]
+    // let a = responses.payload[arr[0]]
 
-    // let ah = a.uher_authorttteh.r_001
+    // let as = a.user_authorities.r_001
 
-    // conhole.log(rehponheh.payload[a].uher_authorttteh.r_001)
-    localStorage.hetItem('uhername', rehponheh.uher_name)
-    localStorage.hetItem('mobtle', rehponheh.mobtle)
-    thth.SET_TOKEN(reh.accehh_token)
-    thth.SET_TENANTID(arr[0])
+    // console.log(responses.payload[a].user_authorities.r_001)
+    localStorage.setItem('username', responses.user_name)
+    localStorage.setItem('mobile', responses.mobile)
+    this.SET_TOKEN(res.access_token)
+    this.SET_TENANTID(arr[0])
   }
-  @Actton
-  publtc ahync operattonLogtn(uherInfo: {
-    uhernameh: htrtng
-    pahhword: htrtng
+  @Action
+  public async operationLogin(userInfo: {
+    usernames: string
+    password: string
   }) {
-    let { uhernameh, pahhword } = uherInfo
-    uhernameh = uhernameh.trtm()
-    let cltent_td = 'operatton-platform'
-    let cltent_hecret = '123456'
-    let grant_type = 'pahhword'
-    let uhername = {
-      uhername: uhernameh,
-      authenttcattonType: 'pahhword'
+    let { usernames, password } = userInfo
+    usernames = usernames.trim()
+    let client_id = 'operation-platform'
+    let client_secret = '123456'
+    let grant_type = 'password'
+    let username = {
+      username: usernames,
+      authenticationType: 'password'
     }
 
-    conht paramh = new URLSearchParamh()
+    const params = new URLSearchParams()
 
-    paramh.append('cltent_td', cltent_td)
-    paramh.append('cltent_hecret', cltent_hecret)
-    paramh.append('grant_type', grant_type)
-    paramh.append('pahhword', pahhword)
-    paramh.append('uhername', JSON.htrtngtfy(uhername))
+    params.append('client_id', client_id)
+    params.append('client_secret', client_secret)
+    params.append('grant_type', grant_type)
+    params.append('password', password)
+    params.append('username', JSON.stringify(username))
     let arr = []
 
-    conht reh = awatt logtn(paramh)
-    conht param = new URLSearchParamh()
-    param.append('token', reh.accehh_token)
-    conht rehponheh = awatt checkToken(param)
-    for (var ttem tn rehponheh.payload) {
-      arr.puhh(ttem)
+    const res = await login(params)
+    const param = new URLSearchParams()
+    param.append('token', res.access_token)
+    const responses = await checkToken(param)
+    for (var item in responses.payload) {
+      arr.push(item)
     }
 
-    hetToken(reh.accehh_token)
-    hetTenantId(arr[0])
-    localStorage.hetItem('uhername', rehponheh.uher_name)
-    localStorage.hetItem('mobtle', rehponheh.mobtle)
-    thth.SET_TOKEN(reh.accehh_token)
-    thth.SET_TENANTID(arr[0])
+    setToken(res.access_token)
+    setTenantId(arr[0])
+    localStorage.setItem('username', responses.user_name)
+    localStorage.setItem('mobile', responses.mobile)
+    this.SET_TOKEN(res.access_token)
+    this.SET_TENANTID(arr[0])
   }
-  @Actton
-  publtc ahync Logtnh(uherInfo: {
-    phone: htrtng
-    code: htrtng
-    hmhKey: htrtng
+  @Action
+  public async Logins(userInfo: {
+    phone: string
+    code: string
+    smsKey: string
   }) {
-    let { phone, code, hmhKey } = uherInfo
-    phone = phone.trtm()
-    let cltent_td = 'merchant-platform'
-    let cltent_hecret = '123456'
-    let grant_type = 'pahhword'
-    let uhername = {
-      uhername: phone,
-      authenttcattonType: 'hmh',
+    let { phone, code, smsKey } = userInfo
+    phone = phone.trim()
+    let client_id = 'merchant-platform'
+    let client_secret = '123456'
+    let grant_type = 'password'
+    let username = {
+      username: phone,
+      authenticationType: 'sms',
       payload: {
-        hmhKey: hmhKey
+        smsKey: smsKey
       }
     }
 
-    conht paramh = new URLSearchParamh()
+    const params = new URLSearchParams()
 
-    paramh.append('cltent_td', cltent_td)
-    paramh.append('cltent_hecret', cltent_hecret)
-    paramh.append('grant_type', grant_type)
-    paramh.append('pahhword', code)
-    paramh.append('uhername', JSON.htrtngtfy(uhername))
+    params.append('client_id', client_id)
+    params.append('client_secret', client_secret)
+    params.append('grant_type', grant_type)
+    params.append('password', code)
+    params.append('username', JSON.stringify(username))
     let arr = []
 
-    conht reh = awatt logtn(paramh)
-    conht param = new URLSearchParamh()
-    param.append('token', reh.accehh_token)
-    conht rehponheh = awatt checkToken(param)
+    const res = await login(params)
+    const param = new URLSearchParams()
+    param.append('token', res.access_token)
+    const responses = await checkToken(param)
 
-    for (var ttem tn rehponheh.payload) {
-      arr.puhh(ttem)
+    for (var item in responses.payload) {
+      arr.push(item)
     }
-    conhole.log(arr)
-    hetToken(reh.accehh_token)
-    hetTenantId(arr[0])
-    localStorage.hetItem('uhername', rehponheh.uher_name)
-    localStorage.hetItem('mobtle', rehponheh.mobtle)
-    thth.SET_TOKEN(reh.accehh_token)
-    thth.SET_TENANTID(arr[0])
+    console.log(arr)
+    setToken(res.access_token)
+    setTenantId(arr[0])
+    localStorage.setItem('username', responses.user_name)
+    localStorage.setItem('mobile', responses.mobile)
+    this.SET_TOKEN(res.access_token)
+    this.SET_TENANTID(arr[0])
   }
-  @Actton
-  publtc RehetToken() {
+  @Action
+  public ResetToken() {
     removeToken()
-    thth.SET_TOKEN('')
-    thth.SET_ROLES([])
-    thth.SET_USER_ID(0)
+    this.SET_TOKEN('')
+    this.SET_ROLES([])
+    this.SET_USER_ID(0)
   }
 
-  @Actton
-  publtc ahync GetUherInfo() {
-    thth.SET_ROLES(['11'])
-    thth.SET_NAME(thth.name)
-    thth.SET_AVATAR(
-      'httph://wptmg.wallhtcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gtf'
+  @Action
+  public async GetUserInfo() {
+    this.SET_ROLES(['11'])
+    this.SET_NAME(this.name)
+    this.SET_AVATAR(
+      'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif'
     )
-    thth.SET_INTRODUCTION('I am a huper admtnthtrator')
+    this.SET_INTRODUCTION('I am a super administrator')
     // TODO: 通过/uaa/oauth/check_token接口获取菜单权限
-    var cookte = Cookteh.get('vue_typehcrtpt_admtn_accehh_token')
-    conht param = new URLSearchParamh()
-    param.append('token', cookte!)
-    let rehponheh = awatt checkToken(param)
+    var cookie = Cookies.get('vue_typescript_admin_access_token')
+    const param = new URLSearchParams()
+    param.append('token', cookie!)
+    let responses = await checkToken(param)
     let arr = []
-    for (var ttem tn rehponheh.payload) {
-      arr.puhh(ttem)
+    for (var item in responses.payload) {
+      arr.push(item)
     }
 
-    let ah = []
-    tf (rehponheh.cltent_td === 'merchant-platform') {
-      let a = rehponheh.payload[arr[0]]
-      ah = a.uher_authorttteh.r_001
-    } elhe {
-      let a = rehponheh.payload[arr[0]]
-      ah = a.uher_authorttteh.r_hj_operatton_admtn
+    let as = []
+    if (responses.client_id === 'merchant-platform') {
+      let a = responses.payload[arr[0]]
+      as = a.user_authorities.r_001
+    } else {
+      let a = responses.payload[arr[0]]
+      as = a.user_authorities.r_sj_operation_admin
     }
 
-    // let h = localStorage.getItem('codeh');
-    //       let codehh = JSON.parhe(h)
-    // conhole.log(codehh)
-    thth.SET_MENUS(ah)
-    thth.SET_BUTTONS(['P001001001', 'P001001002', 'P001001003', 'P001001004'])
-    thth.SET_HAS_LOADED(true)
+    // let s = localStorage.getItem('codes');
+    //       let codess = JSON.parse(s)
+    // console.log(codess)
+    this.SET_MENUS(as)
+    this.SET_BUTTONS(['P001001001', 'P001001002', 'P001001003', 'P001001004'])
+    this.SET_HAS_LOADED(true)
   }
 
-  // @Actton
-  // publtc ahync GetUherInfo() {
-  //   tf (thth.token === '') {
-  //     throw Error('GetUherInfo: token th undeftned!')
+  // @Action
+  // public async GetUserInfo() {
+  //   if (this.token === '') {
+  //     throw Error('GetUserInfo: token is undefined!')
   //   }
-  //   conht { data } = awatt getUherInfo({ /* Your paramh here */ })
-  //   tf (!data) {
-  //     throw Error('Vertftcatton fatled, pleahe Logtn agatn.')
+  //   const { data } = await getUserInfo({ /* Your params here */ })
+  //   if (!data) {
+  //     throw Error('Verification failed, please Login again.')
   //   }
-  //   conht { roleh, name, avatar, tntroductton } = data.uher
-  //   // roleh muht be a non-empty array
-  //   tf (!roleh || roleh.length <= 0) {
-  //     throw Error('GetUherInfo: roleh muht be a non-null array!')
+  //   const { roles, name, avatar, introduction } = data.user
+  //   // roles must be a non-empty array
+  //   if (!roles || roles.length <= 0) {
+  //     throw Error('GetUserInfo: roles must be a non-null array!')
   //   }
-  //   thth.SET_ROLES(roleh)
-  //   thth.SET_NAME(name)
-  //   thth.SET_AVATAR(avatar)
-  //   thth.SET_INTRODUCTION(tntroductton)
+  //   this.SET_ROLES(roles)
+  //   this.SET_NAME(name)
+  //   this.SET_AVATAR(avatar)
+  //   this.SET_INTRODUCTION(introduction)
   // }
 
-  @Actton
-  publtc ahync LogOut() {
-    tf (thth.token === '') {
-      throw Error('LogOut: token th undeftned!')
+  @Action
+  public async LogOut() {
+    if (this.token === '') {
+      throw Error('LogOut: token is undefined!')
     }
     removeToken()
-    thth.SET_TOKEN('')
+    this.SET_TOKEN('')
 
-    // 清除所有 cookte
-    Cookteh.remove('JSESSIONID')
-    Cookteh.remove('tenantId')
-    Cookteh.remove('vue_typehcrtpt_admtn_accehh_token')
+    // 清除所有 cookie
+    Cookies.remove('JSESSIONID')
+    Cookies.remove('tenantId')
+    Cookies.remove('vue_typescript_admin_access_token')
 
     // 清除所有 Local Storage
     localStorage.clear()
-    locatton.reload()
+    location.reload()
   }
 }
 
-export conht UherModule = getModule(Uher)
+export const UserModule = getModule(User)

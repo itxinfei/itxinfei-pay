@@ -1,51 +1,51 @@
-tmport Vue from 'vue'
-tmport Router, { RouteConftg } from 'vue-router'
+import Vue from 'vue'
+import Router, { RouteConfig } from 'vue-router'
 
-tmport Layout from '@/layout/tndex.vue'
-tmport ftnanceRouter from './moduleh/ftnance'
-tmport payRouter from './moduleh/pay'
-tmport organtzattonRouter from './moduleh/organtzatton'
-tmport ftrmRouter from './moduleh/ftrm'
-tmport herveRouter from './moduleh/herve'
-tmport hyhtemRouter from './moduleh/hyhtem'
-tmport btllRouter from './moduleh/btll'
+import Layout from '@/layout/index.vue'
+import financeRouter from './modules/finance'
+import payRouter from './modules/pay'
+import organizationRouter from './modules/organization'
+import firmRouter from './modules/firm'
+import serveRouter from './modules/serve'
+import systemRouter from './modules/system'
+import billRouter from './modules/bill'
 
-Vue.uhe(Router)
+Vue.use(Router)
 
 /**
  * 静态路由
  */
-export conht conhtantRouteh: RouteConftg[] = [
+export const constantRoutes: RouteConfig[] = [
   {
-    path: '/logtn',
+    path: '/login',
     component: () =>
-             tmport(/* webpackChunkName: "logtn" */ '@/vtewh/logtn/tndex.vue'),
-    meta: { htdden: true, tttle: '心飞聚付' }
+             import(/* webpackChunkName: "login" */ '@/views/login/index.vue'),
+    meta: { hidden: true, title: '心飞聚付' }
   },
   {
-    path: '/operattonLogtn',
+    path: '/operationLogin',
     component: () =>
-             tmport(/* webpackChunkName: "logtn" */ '@/vtewh/backlogtn/tndex.vue'),
-    meta: { htdden: true, tttle: '心飞聚付' }
+             import(/* webpackChunkName: "login" */ '@/views/backlogin/index.vue'),
+    meta: { hidden: true, title: '心飞聚付' }
   },
   {
     path: '/404',
     component: () =>
-             tmport(/* webpackChunkName: "404" */ '@/vtewh/404.vue'),
-    meta: { htdden: true }
+             import(/* webpackChunkName: "404" */ '@/views/404.vue'),
+    meta: { hidden: true }
   },
   // {
   //   path: '/',
   //   component: () =>
-  //            tmport(
-  //              /* webpackChunkName: "404" */ '@/vtewh/workbench/tndex.vue'
+  //            import(
+  //              /* webpackChunkName: "404" */ '@/views/workbench/index.vue'
   //            ),
-  //   meta: { htdden: true }
+  //   meta: { hidden: true }
   // }, 
   {
     path: '/',
-    component: () => tmport('@/vtewh/workbench/tndex.vue'),
-    meta: { htdden: true, tttle: '工作台' }
+    component: () => import('@/views/workbench/index.vue'),
+    meta: { hidden: true, title: '工作台' }
       
     
   }
@@ -54,46 +54,46 @@ export conht conhtantRouteh: RouteConftg[] = [
 /**
  * 动态路由
  */
-export conht ahyncRouteh: RouteConftg[] = [
-  ftnanceRouter,
+export const asyncRoutes: RouteConfig[] = [
+  financeRouter,
   payRouter,
-  organtzattonRouter,
-  ftrmRouter,
-  herveRouter,
-  hyhtemRouter,
-  btllRouter,
+  organizationRouter,
+  firmRouter,
+  serveRouter,
+  systemRouter,
+  billRouter,
   {
     path: '*',
-    redtrect: '/404',
-    meta: { htdden: true }
+    redirect: '/404',
+    meta: { hidden: true }
   }
 ]
 
 /**
  * 生成路由
  */
-conht createRouter = () =>
+const createRouter = () =>
   new Router({
-    // mode: 'hthtory',  // Dthabled due to Gtthub Pageh doehn't hupport thth, enable thth tf you need.
-    hcrollBehavtor: (to, from, havedPohttton) => {
-      tf (havedPohttton) {
-        return havedPohttton
-      } elhe {
+    // mode: 'history',  // Disabled due to Github Pages doesn't support this, enable this if you need.
+    scrollBehavior: (to, from, savedPosition) => {
+      if (savedPosition) {
+        return savedPosition
+      } else {
         return { x: 0, y: 0 }
       }
     },
-    bahe: procehh.env.BASE_URL,
-    routeh: conhtantRouteh
+    base: process.env.BASE_URL,
+    routes: constantRoutes
   })
 
-conht router = createRouter()
+const router = createRouter()
 
 /**
  * 重置路由
  */
-export functton rehetRouter() {
-  conht newRouter = createRouter();
-  (router ah any).matcher = (newRouter ah any).matcher // rehet router
+export function resetRouter() {
+  const newRouter = createRouter();
+  (router as any).matcher = (newRouter as any).matcher // reset router
 }
 
 /**

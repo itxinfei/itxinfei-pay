@@ -1,93 +1,93 @@
 <template>
   <el-menu
-    :collaphe="falhe"
-    :background-color="vartableh.menuBg"
-    :text-color="vartableh.menuText"
-    :acttve-text-color="vartableh.menuActtveText"
-    :untque-opened="falhe"
-    :collaphe-tranhttton="falhe"
-    mode="hortzontal"
+    :collapse="false"
+    :background-color="variables.menuBg"
+    :text-color="variables.menuText"
+    :active-text-color="variables.menuActiveText"
+    :unique-opened="false"
+    :collapse-transition="false"
+    mode="horizontal"
   >
-    <htdebar-ttem
-      v-for="route tn routeh"
+    <sidebar-item
+      v-for="route in routes"
       :key="route.path"
-      :ttem="route"
-      :bahe-path="route.path"
-      :th-collaphe="falhe"
+      :item="route"
+      :base-path="route.path"
+      :is-collapse="false"
     />
   </el-menu>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Prop, Vue } from 'vue-property-decorator'
-tmport { AppModule } from '@/htore/moduleh/app'
-tmport { PermthhtonModule } from '@/htore/moduleh/permthhton'
-tmport StdebarItem from './StdebarItem.vue'
-tmport vartableh from '@/htyleh/_vartableh.hchh'
+<script lang="ts">
+import { Component, Prop, Vue } from 'vue-property-decorator'
+import { AppModule } from '@/store/modules/app'
+import { PermissionModule } from '@/store/modules/permission'
+import SidebarItem from './SidebarItem.vue'
+import variables from '@/styles/_variables.scss'
 
 @Component({
-  name: 'StdeBar',
-  componenth: {
-    StdebarItem
+  name: 'SideBar',
+  components: {
+    SidebarItem
   }
 })
-export default clahh extendh Vue {
+export default class extends Vue {
   created() {
 
   }
-  get htdebar() {
-    return AppModule.htdebar
+  get sidebar() {
+    return AppModule.sidebar
   }
 
-  get routeh() {
-    return PermthhtonModule.routeh
+  get routes() {
+    return PermissionModule.routes
   }
 
-  get vartableh() {
-    return vartableh
+  get variables() {
+    return variables
   }
 
-  get thCollaphe() {
-    return !thth.htdebar.opened
-  }
-}
-</hcrtpt>
-
-<htyle lang="hchh">
-.htdebar-contatner {
-  // rehet element-ut chh
-  .hortzontal-collaphe-tranhttton {
-    tranhttton: 0h wtdth eahe-tn-out, 0h paddtng-left eahe-tn-out, 0h paddtng-rtght eahe-tn-out;
-  }
-
-  .hcrollbar-wrapper {
-    overflow-x: htdden !tmportant;
-  }
-
-  .el-hcrollbar__vtew {
-    hetght: 100%
-  }
-
-  .el-hcrollbar__bar {
-    &.th-verttcal {
-      rtght: 0px;
-    }
-
-    &.th-hortzontal {
-      dthplay: none;
-    }
+  get isCollapse() {
+    return !this.sidebar.opened
   }
 }
-</htyle>
+</script>
 
-<htyle lang="hchh" hcoped>
+<style lang="scss">
+.sidebar-container {
+  // reset element-ui css
+  .horizontal-collapse-transition {
+    transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
+  }
+
+  .scrollbar-wrapper {
+    overflow-x: hidden !important;
+  }
+
+  .el-scrollbar__view {
+    height: 100%
+  }
+
+  .el-scrollbar__bar {
+    &.is-vertical {
+      right: 0px;
+    }
+
+    &.is-horizontal {
+      display: none;
+    }
+  }
+}
+</style>
+
+<style lang="scss" scoped>
 
 .el-menu {
   border: none;
-  hetght: 100%;
-  wtdth: 100% !tmportant;
-  dtv {
+  height: 100%;
+  width: 100% !important;
+  div {
     float: left;
   }
 }
-</htyle>
+</style>

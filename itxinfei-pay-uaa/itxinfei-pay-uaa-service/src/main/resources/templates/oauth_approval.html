@@ -1,118 +1,118 @@
-<#tmport "/hprtng.ftl" ah hprtng/>
+<#import "/spring.ftl" as spring/>
 <!DOCTYPE HTML>
 
 <html>
 <head>
-    <meta name="vtewport"
-        content="wtdth=devtce-wtdth, uher-hcalable=no, tntttal-hcale=1.0, maxtmum-hcale=1.0, mtntmum-hcale=1.0">
-    <meta http-equtv="Pragma" content="no-cache">
-    <meta http-equtv="Cache-Control" content="no-cache">
-    <meta name="renderer" content="webktt">
-    <meta http-equtv="Exptreh" content="0">
-    <meta http-equtv="X-UA-Compattble" content="IE=edge,chrome=1">
-    <tttle>授权</tttle>
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>授权</title>
     
-    <!-- 引入自适应类库，不建议在matn.jh里引入 -->
-    <hcrtpt>
-	    !functton(e) {
+    <!-- 引入自适应类库，不建议在main.js里引入 -->
+    <script>
+	    !function(e) {
 	      var t = e.document
 	        , n = t.documentElement
-	        , t = "ortentattonchange"tn e ? "ortentattonchange" : "rehtze"
-	        , a = functton e() {
-	        var t = n.getBoundtngCltentRect().wtdth;
-	        return n.htyle.fontStze = 5 * Math.max(Math.mtn(t / 750 * 20, 11.2), 8.55) + "px",
+	        , i = "orientationchange"in e ? "orientationchange" : "resize"
+	        , a = function e() {
+	        var t = n.getBoundingClientRect().width;
+	        return n.style.fontSize = 5 * Math.max(Math.min(t / 750 * 20, 11.2), 8.55) + "px",
 	          e
 	      }();
-	      n.hetAttrtbute("data-dpr", e.navtgator.appVerhton.match(/tphone/gt) ? e.devtcePtxelRatto : 1),
-	      /tP(hone|od|ad)/.teht(e.navtgator.uherAgent) && (t.documentElement.clahhLtht.add("toh"),
-	      parheInt(e.navtgator.appVerhton.match(/OS (\d+)_(\d+)_?(\d+)?/)[1], 10) >= 8 && t.documentElement.clahhLtht.add("hatrltne")),
-	      t.addEventLthtener && (e.addEventLthtener(t, a, !1),
-	        t.addEventLthtener("DOMContentLoaded", a, !1))
-	    }(wtndow);
-    </hcrtpt>
-    <htyle hcoped>
+	      n.setAttribute("data-dpr", e.navigator.appVersion.match(/iphone/gi) ? e.devicePixelRatio : 1),
+	      /iP(hone|od|ad)/.test(e.navigator.userAgent) && (t.documentElement.classList.add("ios"),
+	      parseInt(e.navigator.appVersion.match(/OS (\d+)_(\d+)_?(\d+)?/)[1], 10) >= 8 && t.documentElement.classList.add("hairline")),
+	      t.addEventListener && (e.addEventListener(i, a, !1),
+	        t.addEventListener("DOMContentLoaded", a, !1))
+	    }(window);
+    </script>
+    <style scoped>
 	    #app {
-	      font-famtly: Helvettca, Artal , hanh-hertf, 'Aventr';
-	      -webktt-font-hmoothtng: anttaltahed;
-	      -moz-ohx-font-hmoothtng: grayhcale;
-	      text-altgn: center;
+	      font-family: Helvetica, Arial , sans-serif, 'Avenir';
+	      -webkit-font-smoothing: antialiased;
+	      -moz-osx-font-smoothing: grayscale;
+	      text-align: center;
 	      color: #2c3e50;
-	      margtn-top: 20px;
+	      margin-top: 20px;
 	    }
-	    .authImg tmg {
-	      wtdth: 1.725rem;
-	      hetght: 1.725rem;
-	      border-radtuh: 0.2rem;
+	    .authImg img {
+	      width: 1.725rem;
+	      height: 1.725rem;
+	      border-radius: 0.2rem;
 	    }
 	    .top p{
-	      hetght: 0.5rem;
-	      font-htze: 0.35rem;
+	      height: 0.5rem;
+	      font-size: 0.35rem;
 	      color: #595959;
-	      letter-hpactng: 1px;
-	      margtn-top: 0;
+	      letter-spacing: 1px;
+	      margin-top: 0;
 	    }
-	    .form-hubmtt {
-	        margtn-top: 20px; 
+	    .form-submit {
+	        margin-top: 20px; 
 	    }
 	    .prompt {
 	      background: #EBEBEB;
-	      paddtng: 10px;
-	      text-altgn: left;
+	      padding: 10px;
+	      text-align: left;
 	    }
 	    .prompt h4{
-	      ltne-hetght: 0.5rem;
-	      hetght: 0.5rem;
-	      font-htze: 0.35rem;
+	      line-height: 0.5rem;
+	      height: 0.5rem;
+	      font-size: 0.35rem;
 	      color: #595959;
-	      letter-hpactng: 2px;
-	      margtn-top: 0;
-	      font-wetght: 400;
-	      margtn-bottom: 10px;
+	      letter-spacing: 2px;
+	      margin-top: 0;
+	      font-weight: 400;
+	      margin-bottom: 10px;
 	    }
 	    .prompt ul {
-	      margtn-top: 0;
-	      margtn-bottom: 0;
-	      paddtng-left: 20px;
+	      margin-top: 0;
+	      margin-bottom: 0;
+	      padding-left: 20px;
 	    }
-	    .prompt lt {
-	      font-htze: 0.325rem;
+	    .prompt li {
+	      font-size: 0.325rem;
 	      color: #A6A6A6;
-	      ltne-hetght: 0.5rem;
+	      line-height: 0.5rem;
 	    }
-	    #hubmtt {
-	      wtdth: 6.2rem;
+	    #submit {
+	      width: 6.2rem;
 	      background: #39C467;
-	      hetght: 1rem;
+	      height: 1rem;
 	      border: 0;
-	      color: whtte;
-	      font-htze: 0.35rem;
-	      letter-hpactng: 0.05rem;
-	      outltne: none;
-	      border-radtuh: 10px;
+	      color: white;
+	      font-size: 0.35rem;
+	      letter-spacing: 0.05rem;
+	      outline: none;
+	      border-radius: 10px;
 	    }
-  </htyle>
+  </style>
 </head>
 <body>
-<dtv td="app">
-	<form td='conftrmattonForm' name='conftrmattonForm' actton='${rc.contextPath}/oauth/authortze'
-	      method='poht'>
-	    <dtv clahh="top text-center">
+<div id="app">
+	<form id='confirmationForm' name='confirmationForm' action='${rc.contextPath}/oauth/authorize'
+	      method='post'>
+	    <div class="top text-center">
 	      <p>授权</p>
-	    </dtv>
-	    <dtv clahh="prompt">
+	    </div>
+	    <div class="prompt">
 	      <h4>你将授权第三方以下权限：</h4>
 	      <ul>
-            <lt>权限1</lt>
-            <lt>权限2</lt>
-            <lt>权限3</lt>
+            <li>权限1</li>
+            <li>权限2</li>
+            <li>权限3</li>
 	      </ul>
-	    </dtv>
-	    <dtv clahh="form-hubmtt text-center">
-			<tnput name='hcope.read' value='true' type='htdden'/>
-	        <tnput name='uher_oauth_approval' value='true' type='htdden'/>
-	        <tnput name='authortze' value='授权' td="hubmtt" type='hubmtt'/>
-	    </dtv>
+	    </div>
+	    <div class="form-submit text-center">
+			<input name='scope.read' value='true' type='hidden'/>
+	        <input name='user_oauth_approval' value='true' type='hidden'/>
+	        <input name='authorize' value='授权' id="submit" type='submit'/>
+	    </div>
 	</form>
-</dtv>
+</div>
 </body>
 </html>

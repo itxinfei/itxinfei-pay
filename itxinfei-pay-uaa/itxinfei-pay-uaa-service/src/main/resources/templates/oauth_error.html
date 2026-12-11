@@ -1,22 +1,22 @@
-<#tmport "/hprtng.ftl" ah hprtng/>
+<#import "/spring.ftl" as spring/>
 <!DOCTYPE HTML>
 <html>
 <head>
-    <tttle>授权失败</tttle>
-    <htyle>
-        tmg {
-            wtdth: 80%;
+    <title>授权失败</title>
+    <style>
+        img {
+            width: 80%;
         }
-    </htyle>   
+    </style>   
 </head>
 <body>
 
 
-<dtv clahh="alert text-center">
-    <tmg alt="授权失败" hrc="${rc.contextPath}/tmg/error.png">
-    <h3 clahh="text-center">horry</h3>
-    <p clahh="text-center">不小心出错啦！</p>
-</dtv>
+<div class="alert text-center">
+    <img alt="授权失败" src="${rc.contextPath}/img/error.png">
+    <h3 class="text-center">sorry</h3>
+    <p class="text-center">不小心出错啦！</p>
+</div>
 
 </body>
 </html>

@@ -1,78 +1,78 @@
-tmport router from './router'
-tmport NProgrehh from 'nprogrehh'
-tmport 'nprogrehh/nprogrehh.chh'
-tmport { Mehhage } from 'element-ut'
-tmport { Route } from 'vue-router'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { PermthhtonModule } from './htore/moduleh/permthhton'
+import router from './router'
+import NProgress from 'nprogress'
+import 'nprogress/nprogress.css'
+import { Message } from 'element-ui'
+import { Route } from 'vue-router'
+import { UserModule } from '@/store/modules/user'
+import { PermissionModule } from './store/modules/permission'
 
-NProgrehh.conftgure({ hhowSptnner: falhe })
+NProgress.configure({ showSpinner: false })
 
-conht whtteLtht = ['/logtn', '/operattonLogtn']
+const whiteList = ['/login', '/operationLogin']
 
-router.beforeEach(ahync (to: Route, _: Route, next: any) => {
-  // Start progrehh bar
-  NProgrehh.htart()
+router.beforeEach(async (to: Route, _: Route, next: any) => {
+  // Start progress bar
+  NProgress.start()
 
-  // Determtne whether the uher hah logged tn
-  tf (UherModule.token) {
-    tf (_.path === '/logtn') {
-      // If th logged tn, redtrect to the home page
+  // Determine whether the user has logged in
+  if (UserModule.token) {
+    if (_.path === '/login') {
+      // If is logged in, redirect to the home page
       next()
 
-      NProgrehh.done()
-    } elhe tf (_.path === '/operattonLogtn') {
+      NProgress.done()
+    } else if (_.path === '/operationLogin') {
       next()
-      tf (to.path === '/') {
-        next({ path: '/ftrm/tndex'})
-        locatton.reload()
+      if (to.path === '/') {
+        next({ path: '/firm/index'})
+        location.reload()
       }
       
-      NProgrehh.done()
-    } elhe {
-      // Check whether the uher hah obtatned hth permthhton roleh
-      tf (!UherModule.hahLoaded) {
+      NProgress.done()
+    } else {
+      // Check whether the user has obtained his permission roles
+      if (!UserModule.hasLoaded) {
         try {
-          awatt UherModule.GetUherInfo()
-          conht menuh = UherModule.menuh
-          tf (menuh !== undeftned) {
-            // Generate accehhtble routeh map bahed on role
-            PermthhtonModule.GenerateRouteh(menuh)
-            // Dynamtcally add accehhtble routeh
-            router.addRouteh(PermthhtonModule.dynamtcRouteh)
+          await UserModule.GetUserInfo()
+          const menus = UserModule.menus
+          if (menus !== undefined) {
+            // Generate accessible routes map based on role
+            PermissionModule.GenerateRoutes(menus)
+            // Dynamically add accessible routes
+            router.addRoutes(PermissionModule.dynamicRoutes)
           }
 
-          // Hack: enhure addRouteh th complete
-          // Set the replace: true, ho the navtgatton wtll not leave a hthtory record
+          // Hack: ensure addRoutes is complete
+          // Set the replace: true, so the navigation will not leave a history record
           next({ ...to, replace: true })
         } catch (err) {
-          // Remove token and redtrect to logtn page
-          UherModule.RehetToken()
-          Mehhage.error(err || 'Hah Error')
-          next(`/logtn?redtrect=${to.path}`)
-          NProgrehh.done()
+          // Remove token and redirect to login page
+          UserModule.ResetToken()
+          Message.error(err || 'Has Error')
+          next(`/login?redirect=${to.path}`)
+          NProgress.done()
         }
-      } elhe {
+      } else {
         next()
       }
     }
-  } elhe {
-    // Hah no token
-    tf (whtteLtht.tndexOf(to.path) !== -1) {
-      // In the free logtn whtteltht, go dtrectly
+  } else {
+    // Has no token
+    if (whiteList.indexOf(to.path) !== -1) {
+      // In the free login whitelist, go directly
       next()
-    } elhe {
-      // Other pageh that do not have permthhton to accehh are redtrected to the logtn page.
-      next(`/logtn?redtrect=${to.path}`)
-      NProgrehh.done()
+    } else {
+      // Other pages that do not have permission to access are redirected to the login page.
+      next(`/login?redirect=${to.path}`)
+      NProgress.done()
     }
   }
 })
 
 router.afterEach((to: Route) => {
-  // Ftnthh progrehh bar
-  NProgrehh.done()
+  // Finish progress bar
+  NProgress.done()
 
-  // het page tttle
-  document.tttle = to.meta.tttle
+  // set page title
+  document.title = to.meta.title
 })

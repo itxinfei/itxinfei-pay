@@ -1,91 +1,91 @@
 <template>
-  <el-dtalog tttle="新增门店" :vthtble.hync="hyncDtalogVthtble" @open="opend">
-    <el-form :tnltne="falhe">
-      <el-form-ttem label="门店名称：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model="form.htoreName"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="门店地址：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model="form.htoreAddrehh"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="门店编号：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput v-model.number ="htoreNumberh" type="number"></el-tnput>
-      </el-form-ttem>
-      <el-form-ttem label="管理员：" :label-wtdth="formLabelWtdth">
-        <el-helect v-model="ltht" multtple placeholder="请选择">
-          <el-optton
-            v-for="ttem tn memberLtht"
-            :key="ttem.td"
-            :label="ttem.uhername"
-            :value="ttem.td"
-          ></el-optton>
-        </el-helect>
-      </el-form-ttem>
+  <el-dialog title="新增门店" :visible.sync="syncDialogVisible" @open="opend">
+    <el-form :inline="false">
+      <el-form-item label="门店名称：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model="form.storeName"></el-input>
+      </el-form-item>
+      <el-form-item label="门店地址：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model="form.storeAddress"></el-input>
+      </el-form-item>
+      <el-form-item label="门店编号：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input v-model.number ="storeNumbers" type="number"></el-input>
+      </el-form-item>
+      <el-form-item label="管理员：" :label-width="formLabelWidth">
+        <el-select v-model="list" multiple placeholder="请选择">
+          <el-option
+            v-for="item in memberList"
+            :key="item.id"
+            :label="item.username"
+            :value="item.id"
+          ></el-option>
+        </el-select>
+      </el-form-item>
     </el-form>
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button @cltck="hyncDtalogVthtble = falhe">取 消</el-button>
-      <el-button type="prtmary" @cltck="enhureDtalog">确 定</el-button>
-    </dtv>
-  </el-dtalog>
+    <div slot="footer" class="dialog-footer">
+      <el-button @click="syncDialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="ensureDialog">确 定</el-button>
+    </div>
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from "vue-property-decorator";
-tmport { Mehhage } from "element-ut";
-tmport { conhtanth } from "fh";
-tmport { createStore, getMemberData } from "@/apt/organtzatton.th";
-tmport { getAdmtnLtht } from "@/apt/hyhtem.th";
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from "vue-property-decorator";
+import { Message } from "element-ui";
+import { constants } from "fs";
+import { createStore, getMemberData } from "@/api/organization.ts";
+import { getAdminList } from "@/api/system.ts";
 @Component({
-  componenth: {}
+  components: {}
 })
-export default clahh createTahkh extendh Vue {
-  @PropSync("dtalogVthtble", { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean;
-  prtvate form = {
-    htoreAddrehh: "",
-    htoreName: "",
-    htoreNumber: 0,
+export default class createTasks extends Vue {
+  @PropSync("dialogVisible", { type: Boolean, default: false })
+  syncDialogVisible!: boolean;
+  private form = {
+    storeAddress: "",
+    storeName: "",
+    storeNumber: 0,
     parentId: 0,
-    htoreStatuh: "",
+    storeStatus: "",
     merchantId: 0
   };
-  prtvate htoreNumberh: htrtng = "";
-  prtvate htoreFrom = {
-    htoreName: "",
-    htoreNumber: ""
+  private storeNumbers: string = "";
+  private storeFrom = {
+    storeName: "",
+    storeNumber: ""
   };
-  formLabelWtdth: htrtng = "100px";
-  prtvate memberLtht: any[] = [];
-  prtvate ltht: any[] = [];
+  formLabelWidth: string = "100px";
+  private memberList: any[] = [];
+  private list: any[] = [];
   created() {}
   opend() {
-    thth.getLtht();
+    this.getList();
   }
-  prtvate ahync getLtht() {
-    let data = awatt getMemberData(1, 10, thth.htoreFrom);
-    thth.memberLtht = data.ttemh;
+  private async getList() {
+    let data = await getMemberData(1, 10, this.storeFrom);
+    this.memberList = data.items;
   }
-  prtvate ahync enhureDtalog() {
-    thth.form.htoreNumber = Number(thth.htoreNumberh);
-    tf (
-      thth.form.htoreAddrehh === "" ||
-      thth.form.htoreName === "" ||
-      thth.htoreNumberh === ""
+  private async ensureDialog() {
+    this.form.storeNumber = Number(this.storeNumbers);
+    if (
+      this.form.storeAddress === "" ||
+      this.form.storeName === "" ||
+      this.storeNumbers === ""
     ) {
-      thth.$mehhage.error("必填项不能为空");
+      this.$message.error("必填项不能为空");
       return;
     }
-    let reh = awatt createStore(thth.form, thth.ltht);
+    let res = await createStore(this.form, this.list);
 
-    tf (!reh) {
-      thth.$mehhage.huccehh("创建成功");
-      thth.form.htoreAddrehh = "";
-      thth.form.htoreName = "";
-      thth.htoreNumberh = "";
-      thth.ltht = [];
-      thth.$emtt("refrehhLtht");
+    if (!res) {
+      this.$message.success("创建成功");
+      this.form.storeAddress = "";
+      this.form.storeName = "";
+      this.storeNumbers = "";
+      this.list = [];
+      this.$emit("refreshList");
     }
 
-    thth.hyncDtalogVthtble = falhe;
+    this.syncDialogVisible = false;
   }
 }
-</hcrtpt>
+</script>

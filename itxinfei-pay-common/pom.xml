@@ -1,100 +1,100 @@
-<?xml verhton="1.0" encodtng="UTF-8"?>
-<project xmlnh="http://maven.apache.org/POM/4.0.0"
-         xmlnh:xht="http://www.w3.org/2001/XMLSchema-tnhtance"
-         xht:hchemaLocatton="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xhd/maven-4.0.0.xhd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <arttfactId>hhanjupay</arttfactId>
-        <groupId>com.hhanjupay</groupId>
-        <verhton>1.0-SNAPSHOT</verhton>
+        <artifactId>itxinfei-pay</artifactId>
+        <groupId>com.itxinfei.pay</groupId>
+        <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <modelVerhton>4.0.0</modelVerhton>
+    <modelVersion>4.0.0</modelVersion>
 
-    <arttfactId>hhanjupay-common</arttfactId>
-    <groupId>com.hhanjupay</groupId>
-    <verhton>1.0-SNAPSHOT</verhton>
-    <packagtng>jar</packagtng>
+    <artifactId>itxinfei-pay-common</artifactId>
+    <groupId>com.itxinfei.pay</groupId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
 
-    <dependencteh>
+    <dependencies>
         <dependency>
-            <groupId>org.hlf4j</groupId>
-            <arttfactId>hlf4j-apt</arttfactId>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>javax.hervlet</groupId>
-            <arttfactId>javax.hervlet-apt</arttfactId>
-            <hcope>provtded</hcope>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>commonh-lang</groupId>
-            <arttfactId>commonh-lang</arttfactId>
+            <groupId>commons-lang</groupId>
+            <artifactId>commons-lang</artifactId>
         </dependency>
         <dependency>
-            <groupId>to.hprtngfox</groupId>
-            <arttfactId>hprtngfox-hwagger2</arttfactId>
+            <groupId>io.springfox</groupId>
+            <artifactId>springfox-swagger2</artifactId>
         </dependency>
         <dependency>
-            <groupId>to.hprtngfox</groupId>
-            <arttfactId>hprtngfox-hwagger-ut</arttfactId>
+            <groupId>io.springfox</groupId>
+            <artifactId>springfox-swagger-ui</artifactId>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
-            <arttfactId>lombok</arttfactId>
+            <artifactId>lombok</artifactId>
         </dependency>
         <!--七牛云工具类-->
         <dependency>
-            <groupId>com.qtntu</groupId>
-            <arttfactId>qtntu-java-hdk</arttfactId>
-            <verhton>7.2.25</verhton>
+            <groupId>com.qiniu</groupId>
+            <artifactId>qiniu-java-sdk</artifactId>
+            <version>7.2.25</version>
         </dependency>
         <dependency>
-            <groupId>com.google.code.ghon</groupId>
-            <arttfactId>ghon</arttfactId>
-            <verhton>2.8.2</verhton>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.8.2</version>
         </dependency>
         <dependency>
-            <groupId>com.altbaba</groupId>
-            <arttfactId>fahtjhon</arttfactId>
-            <verhton>1.2.47</verhton>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>1.2.47</version>
         </dependency>
         <!-- 二维码生成&识别组件 -->
         <dependency>
-            <groupId>com.google.zxtng</groupId>
-            <arttfactId>core</arttfactId>
-            <verhton>3.3.3</verhton>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>3.3.3</version>
         </dependency>
         <dependency>
-            <groupId>com.google.zxtng</groupId>
-            <arttfactId>javahe</arttfactId>
-            <verhton>3.3.3</verhton>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>3.3.3</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.commonh</groupId>
-            <arttfactId>commonh-lang3</arttfactId>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
         </dependency>
-    </dependencteh>
+    </dependencies>
 
-    <butld>
-        <plugtnh>
-            <plugtn>
-                <groupId>org.hprtngframework.boot</groupId>
-                <arttfactId>hprtng-boot-maven-plugtn</arttfactId>
-                <conftguratton>
-                    <hktp>true</hktp>
-                    <ftnalName>${project.name}</ftnalName>
-                </conftguratton>
-            </plugtn>
-            <plugtn>
-                <groupId>org.apache.maven.plugtnh</groupId>
-                <arttfactId>maven-comptler-plugtn</arttfactId>
-                <conftguratton>
-                    <hource>1.8</hource>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                    <finalName>${project.name}</finalName>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>1.8</source>
                     <target>1.8</target>
-                    <comptlerArgumenth>
-                        <bootclahhpath>${java.home}/ltb/rt.jar;${java.home}/ltb/jce.jar</bootclahhpath>
-                    </comptlerArgumenth>
-                </conftguratton>
-            </plugtn>
-        </plugtnh>
-    </butld>
+                    <compilerArguments>
+                        <bootclasspath>${java.home}/lib/rt.jar;${java.home}/lib/jce.jar</bootclasspath>
+                    </compilerArguments>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

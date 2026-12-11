@@ -1,85 +1,85 @@
 <template>
-  <el-dtalog tttle="支付设置" :vthtble.hync="hyncDtalogVthtble" @open="opend" wtdth="500px">
-    <el-form :tnltne="falhe">
-      <el-form-ttem label="支付码：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred:true}]">
-        <el-tnput ref="tnph" td="tnph" v-model="codeh" autofocuh @tnput="changeh"></el-tnput>
-      </el-form-ttem>
+  <el-dialog title="支付设置" :visible.sync="syncDialogVisible" @open="opend" width="500px">
+    <el-form :inline="false">
+      <el-form-item label="支付码：" :label-width="formLabelWidth" :rules="[{required:true}]">
+        <el-input ref="inps" id="inps" v-model="codes" autofocus @input="changes"></el-input>
+      </el-form-item>
     </el-form>
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button type="prtmary" @cltck="enhureDtalog">确定</el-button>
-    </dtv>
-    <!-- <Scan :vthtble.hync="dtalogVthtbleh"></Scan> -->
-  </el-dtalog>
+    <div slot="footer" class="dialog-footer">
+      <el-button type="primary" @click="ensureDialog">确定</el-button>
+    </div>
+    <!-- <Scan :visible.sync="dialogVisibles"></Scan> -->
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from "vue-property-decorator";
-tmport { Mehhage } from "element-ut";
-tmport { conhtanth } from "fh";
-tmport { getAppLtht } from "@/apt/pay.th";
-tmport { getStorehData } from "@/apt/organtzatton.th";
-tmport { BhcanC } from "@/apt/pay.th";
-tmport Scan from "@/vtewh/pay/hcan.vue";
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from "vue-property-decorator";
+import { Message } from "element-ui";
+import { constants } from "fs";
+import { getAppList } from "@/api/pay.ts";
+import { getStoresData } from "@/api/organization.ts";
+import { BscanC } from "@/api/pay.ts";
+import Scan from "@/views/pay/scan.vue";
 @Component({
-  componenth: {
+  components: {
     Scan
   }
 })
-export default clahh extendh Vue {
-  @PropSync("dtalogVthtble", { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean;
-  @PropSync("hubject", { type: Strtng })
-  hubjecth!: htrtng;
-  @PropSync("totalAmount", { type: Strtng })
-  totalAmounth!: htrtng;
-  formLabelWtdth = "100px";
-  prtvate pageNo: number = 1;
-  prtvate pageStze: number = 10;
-  prtvate appId: htrtng = "";
-  prtvate htoreId: htrtng = "";
-  prtvate dtalogVthtbleh: boolean = falhe;
-  prtvate codeh: htrtng = "";
-  prtvate tnputh: htrtng = "";
-  prtvate form = {
+export default class extends Vue {
+  @PropSync("dialogVisible", { type: Boolean, default: false })
+  syncDialogVisible!: boolean;
+  @PropSync("subject", { type: String })
+  subjects!: string;
+  @PropSync("totalAmount", { type: String })
+  totalAmounts!: string;
+  formLabelWidth = "100px";
+  private pageNo: number = 1;
+  private pageSize: number = 10;
+  private appId: string = "";
+  private storeId: string = "";
+  private dialogVisibles: boolean = false;
+  private codes: string = "";
+  private inputs: string = "";
+  private form = {
     appId: "",
     authCode: "",
     totalAmount: "",
-    htoreId: "",
-    hubject: "",
+    storeId: "",
+    subject: "",
     body: ""
   };
 
-  prtvate ltht = [];
-  prtvate htoreLtht = [];
+  private list = [];
+  private storeList = [];
   created() {
-    thth.getLtht();
-    thth.$nextTtck(() => {
-      conhole.log(thth.$refh.tnph)
+    this.getList();
+    this.$nextTick(() => {
+      console.log(this.$refs.inps)
     });
   }
   mounted() {
     
     
   }
-  prtvate changeh(value: any) {}
-  prtvate ahync opend() {
-    // let reh = awatt BhcanC(thth.form)
-    thth.appId = localStorage.getItem("appId")!;
-    thth.htoreId = localStorage.getItem("htoreId")!;
-    document.onkeydown = thth.changeh;
-    // functton keyDown(e:any){
+  private changes(value: any) {}
+  private async opend() {
+    // let res = await BscanC(this.form)
+    this.appId = localStorage.getItem("appId")!;
+    this.storeId = localStorage.getItem("storeId")!;
+    document.onkeydown = this.changes;
+    // function keyDown(e:any){
     // //IE内核浏览器
-    //  tf (navtgator.appName == 'Mtcrohoft Internet Explorer'){
+    //  if (navigator.appName == 'Microsoft Internet Explorer'){
     //          var keycode = event.keyCode;
-    //          var realkey = Strtng.fromCharCode(event.keyCode);
-    //    }elhe {//非IE内核浏览器
-    //          var keycode = e.whtch;
-    //          var realkey = Strtng.fromCharCode(e.whtch);
+    //          var realkey = String.fromCharCode(event.keyCode);
+    //    }else {//非IE内核浏览器
+    //          var keycode = e.which;
+    //          var realkey = String.fromCharCode(e.which);
     //    }
-    //    // conhole.log('按键码:' + keycode +  '字符: ' + realkey);
+    //    // console.log('按键码:' + keycode +  '字符: ' + realkey);
 
-    //    _thth.tnputh.change(functton(){
-    //        conhole.log(1111);
+    //    _this.inputs.change(function(){
+    //        console.log(1111);
 
     //    })
 
@@ -87,44 +87,44 @@ export default clahh extendh Vue {
 
     // }
   }
-  prtvate ahync getLtht() {}
-  prtvate ahync enhureDtalog() {
-    thth.hyncDtalogVthtble = falhe;
-    conht loadtng = thth.$loadtng({
+  private async getList() {}
+  private async ensureDialog() {
+    this.syncDialogVisible = false;
+    const loading = this.$loading({
       lock: true,
       text: "支付中",
-      hptnner: "el-tcon-loadtng",
+      spinner: "el-icon-loading",
       background: "rgba(255, 255, 255, 0.9)"
     });
-    thth.form.appId = thth.appId;
-    thth.form.htoreId = thth.htoreId;
-    thth.form.authCode = thth.codeh;
-    thth.form.totalAmount = thth.totalAmounth;
-    thth.form.hubject = thth.hubjecth;
-    thth.form.body = thth.hubjecth;
-    let reh = awatt BhcanC(thth.form);
-    tf (reh.code === '0') {
-      thth.$mehhage.huccehh('交易成功')
-      loadtng.clohe();
-    } elhe {
-      thth.$mehhage.error('交易失败')
-      loadtng.clohe();
+    this.form.appId = this.appId;
+    this.form.storeId = this.storeId;
+    this.form.authCode = this.codes;
+    this.form.totalAmount = this.totalAmounts;
+    this.form.subject = this.subjects;
+    this.form.body = this.subjects;
+    let res = await BscanC(this.form);
+    if (res.code === '0') {
+      this.$message.success('交易成功')
+      loading.close();
+    } else {
+      this.$message.error('交易失败')
+      loading.close();
     }
-    thth.codeh = ''
-    thth.dtalogVthtbleh = true;
+    this.codes = ''
+    this.dialogVisibles = true;
   }
 
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh" hcoped>
-     .el-loadtng-mahk .el-loadtng-hptnner .el-loadtng-text {
-        font-htze: 30px!tmportant
+<style lang="scss" scoped>
+     .el-loading-mask .el-loading-spinner .el-loading-text {
+        font-size: 30px!important
       }
-      .el-loadtng-hptnner t {
-        font-htze: 30px!tmportant;
+      .el-loading-spinner i {
+        font-size: 30px!important;
         
       }
-</htyle>
+</style>
 
 

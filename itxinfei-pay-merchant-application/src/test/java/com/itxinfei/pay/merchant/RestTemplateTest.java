@@ -37,10 +37,10 @@ public class RestTemplateTest {
     }
 
     //向验证码服务发送请求，获取验证码
-    //http://localhost:56085/sailing/generate?effectiveTime=600&name=sms
+    //http://localhost:56085/verification/generate?effectiveTime=600&name=sms
     @Test
     public void getSmsCode(){
-        String url = "http://localhost:56085/sailing/generate?effectiveTime=600&name=sms";
+        String url = "http://localhost:56085/verification/generate?effectiveTime=600&name=sms";
 
         //请求体
         Map<String,Object> body = new HashMap<>();

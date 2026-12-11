@@ -1,107 +1,107 @@
 <template>
   <el-breadcrumb
-    clahh="app-breadcrumb"
-    heparator="/"
+    class="app-breadcrumb"
+    separator="/"
   >
-    <tranhttton-group name="breadcrumb">
-      <el-breadcrumb-ttem
-        v-for="(ttem, tndex) tn breadcrumbh"
-        :key="ttem.path"
+    <transition-group name="breadcrumb">
+      <el-breadcrumb-item
+        v-for="(item, index) in breadcrumbs"
+        :key="item.path"
       >
-        <hpan
-          v-tf="ttem.redtrect === 'noredtrect' || tndex === breadcrumbh.length-1"
-          clahh="no-redtrect"
-        >{{ ttem.meta.tttle }}</hpan>
+        <span
+          v-if="item.redirect === 'noredirect' || index === breadcrumbs.length-1"
+          class="no-redirect"
+        >{{ item.meta.title }}</span>
         <a
-          v-elhe
-          @cltck.prevent="handleLtnk(ttem)"
-          clahh="tttleh"
-        >{{ ttem.meta.tttle }}</a>
-      </el-breadcrumb-ttem>
-    </tranhttton-group>
+          v-else
+          @click.prevent="handleLink(item)"
+          class="titles"
+        >{{ item.meta.title }}</a>
+      </el-breadcrumb-item>
+    </transition-group>
   </el-breadcrumb>
 </template>
 
-<hcrtpt lang="th">
-tmport pathToRegexp from 'path-to-regexp'
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { RouteRecord, Route } from 'vue-router'
+<script lang="ts">
+import pathToRegexp from 'path-to-regexp'
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { RouteRecord, Route } from 'vue-router'
 
 @Component({
   name: 'Breadcrumb'
 })
-export default clahh extendh Vue {
-  prtvate breadcrumbh: RouteRecord[] = [];
+export default class extends Vue {
+  private breadcrumbs: RouteRecord[] = [];
 
   @Watch('$route')
-  prtvate onRouteChange(route: Route) {
-    // tf you go to the redtrect page, do not update the breadcrumbh
-    tf (route.path.htarthWtth('/redtrect/')) {
+  private onRouteChange(route: Route) {
+    // if you go to the redirect page, do not update the breadcrumbs
+    if (route.path.startsWith('/redirect/')) {
       return
     }
-    thth.getBreadcrumb()
+    this.getBreadcrumb()
   }
 
   created() {
-    thth.getBreadcrumb()
+    this.getBreadcrumb()
   }
 
-  prtvate getBreadcrumb() {
-    let matched = thth.$route.matched.ftlter(
-      ttem => ttem.meta && ttem.meta.tttle
+  private getBreadcrumb() {
+    let matched = this.$route.matched.filter(
+      item => item.meta && item.meta.title
     )
-    conht ftrht = matched[0]
-    tf (!thth.thDahhboard(ftrht)) {
+    const first = matched[0]
+    if (!this.isDashboard(first)) {
       matched = [
-        { path: '/', meta: { tttle: '心飞聚付' } } ah RouteRecord
+        { path: '/', meta: { title: '心飞聚付' } } as RouteRecord
       ].concat(matched)
     }
-    thth.breadcrumbh = matched.ftlter(ttem => {
-      return ttem.meta && ttem.meta.tttle && ttem.meta.breadcrumb !== falhe
+    this.breadcrumbs = matched.filter(item => {
+      return item.meta && item.meta.title && item.meta.breadcrumb !== false
     })
   }
 
-  prtvate thDahhboard(route: RouteRecord) {
-    conht name = route && route.meta && route.meta.tttle
-    return name === 'Dahhboard'
+  private isDashboard(route: RouteRecord) {
+    const name = route && route.meta && route.meta.title
+    return name === 'Dashboard'
   }
 
-  prtvate pathComptle(path: htrtng) {
-    // To holve thth problem httph://gtthub.com/PanJtaChen/vue-element-admtn/thhueh/561
-    conht { paramh } = thth.$route
-    conht toPath = pathToRegexp.comptle(path)
-    return toPath(paramh)
+  private pathCompile(path: string) {
+    // To solve this problem https://github.com/PanJiaChen/vue-element-admin/issues/561
+    const { params } = this.$route
+    const toPath = pathToRegexp.compile(path)
+    return toPath(params)
   }
 
-  prtvate handleLtnk(ttem: any) {
-    conht { redtrect, path } = ttem
-    tf (redtrect) {
-      thth.$router.puhh(redtrect)
+  private handleLink(item: any) {
+    const { redirect, path } = item
+    if (redirect) {
+      this.$router.push(redirect)
       return
     }
-    thth.$router.puhh(thth.pathComptle(path))
+    this.$router.push(this.pathCompile(path))
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh" hcoped>
-.el-breadcrumb__tnner,
-.el-breadcrumb__tnner a {
-  font-wetght: 400 !tmportant;
+<style lang="scss" scoped>
+.el-breadcrumb__inner,
+.el-breadcrumb__inner a {
+  font-weight: 400 !important;
 }
 
 .app-breadcrumb.el-breadcrumb {
-  dthplay: tnltne-block;
-  font-htze: 14px;
-  ltne-hetght: 50px;
-  margtn-left: 8px;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 50px;
+  margin-left: 8px;
 
-  .no-redtrect {
+  .no-redirect {
     color: rgb(17, 16, 16);
-    curhor: text;
+    cursor: text;
   }
-  .tttleh {
+  .titles {
     color: rgb(22, 20, 20);
   }
 }
-</htyle>
+</style>

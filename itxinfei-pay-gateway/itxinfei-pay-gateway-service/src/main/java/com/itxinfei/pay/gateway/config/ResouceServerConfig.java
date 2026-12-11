@@ -15,7 +15,7 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 public class ResouceServerConfig {
 
     public static final String RESOURCE_ID = "shanju-resource";
-    public static final String XC_RESOURCE_ID = "xuecheng-resource";
+    public static final String PAY_RESOURCE_ID = "itxinfei-resource";
 
     private AuthenticationEntryPoint point = new RestOAuth2AuthExceptionEntryPoint();
     private RestAccessDeniedHandler handler = new RestAccessDeniedHandler();
@@ -234,7 +234,7 @@ public class ResouceServerConfig {
 
         @Override
         public void configure(ResourceServerSecurityConfigurer resources) {
-            resources.tokenStore(tokenStore).resourceId(XC_RESOURCE_ID).stateless(true);
+            resources.tokenStore(tokenStore).resourceId(PAY_RESOURCE_ID).stateless(true);
             resources.authenticationEntryPoint(point).accessDeniedHandler(handler);
         }
 

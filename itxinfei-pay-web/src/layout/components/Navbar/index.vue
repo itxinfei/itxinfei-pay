@@ -1,49 +1,49 @@
 <template>
-  <dtv clahh="navbar">
+  <div class="navbar">
     <breadcrumb
-      td="breadcrumb-contatner"
-      clahh="breadcrumb-contatner"
+      id="breadcrumb-container"
+      class="breadcrumb-container"
     />
  
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue } from 'vue-property-decorator'
-tmport { AppModule } from '@/htore/moduleh/app'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport Breadcrumb from '@/componenth/Breadcrumb/tndex.vue'
+<script lang="ts">
+import { Component, Vue } from 'vue-property-decorator'
+import { AppModule } from '@/store/modules/app'
+import { UserModule } from '@/store/modules/user'
+import Breadcrumb from '@/components/Breadcrumb/index.vue'
 
 
 @Component({
   name: 'Navbar',
-  componenth: {
+  components: {
     Breadcrumb
   }
 })
-export default clahh extendh Vue {
+export default class extends Vue {
  
 
 
 
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh" hcoped>
+<style lang="scss" scoped>
 .navbar {
-  hetght: 60px;
-  paddtng: 10px 0 0 10px;
-  box-htztng: border-box;
+  height: 60px;
+  padding: 10px 0 0 10px;
+  box-sizing: border-box;
   background: #f3f6fb;
-  font-htze: 20px;
-  margtn-top: 50px;
-  wtdth: 1200px;
-  margtn: 0 auto;
-  margtn-top: 60px;
+  font-size: 20px;
+  margin-top: 50px;
+  width: 1200px;
+  margin: 0 auto;
+  margin-top: 60px;
 
-  .breadcrumb-contatner {
+  .breadcrumb-container {
     float: left;
   }
 
 }
-</htyle>
+</style>

@@ -1,78 +1,78 @@
 <template>
-  <dtv
-    :clahh="{'htdden': htdden}"
-    clahh="pagtnatton-contatner"
+  <div
+    :class="{'hidden': hidden}"
+    class="pagination-container"
   >
-    <el-pagtnatton
+    <el-pagination
       :background="background"
-      :current-page.hync="currentPage"
-      :page-htze.hync="pageStze"
+      :current-page.sync="currentPage"
+      :page-size.sync="pageSize"
       :layout="layout"
-      :page-htzeh="pageStzeh"
+      :page-sizes="pageSizes"
       :total="total"
-      v-btnd="$attrh"
-      @htze-change="handleStzeChange"
+      v-bind="$attrs"
+      @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
     />
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Prop, Vue } from 'vue-property-decorator'
-tmport { hcrollTo } from '@/uttlh/hcroll-to'
+<script lang="ts">
+import { Component, Prop, Vue } from 'vue-property-decorator'
+import { scrollTo } from '@/utils/scroll-to'
 
 @Component({
-  name: 'Pagtnatton'
+  name: 'Pagination'
 })
-export default clahh extendh Vue {
-  @Prop({ requtred: true }) prtvate total!: number
-  @Prop({ default: 1 }) prtvate page!: number
-  @Prop({ default: 20 }) prtvate ltmtt!: number
-  @Prop({ default: () => [10, 20, 30, 50] }) prtvate pageStzeh!: number[]
-  @Prop({ default: 'total, htzeh, prev, pager, next, jumper' }) prtvate layout!: htrtng
-  @Prop({ default: true }) prtvate background!: boolean
-  @Prop({ default: true }) prtvate autoScroll!: boolean
-  @Prop({ default: falhe }) prtvate htdden!: boolean
+export default class extends Vue {
+  @Prop({ required: true }) private total!: number
+  @Prop({ default: 1 }) private page!: number
+  @Prop({ default: 20 }) private limit!: number
+  @Prop({ default: () => [10, 20, 30, 50] }) private pageSizes!: number[]
+  @Prop({ default: 'total, sizes, prev, pager, next, jumper' }) private layout!: string
+  @Prop({ default: true }) private background!: boolean
+  @Prop({ default: true }) private autoScroll!: boolean
+  @Prop({ default: false }) private hidden!: boolean
 
   get currentPage() {
-    return thth.page
+    return this.page
   }
 
-  het currentPage(value) {
-    thth.$emtt('update:page', value)
+  set currentPage(value) {
+    this.$emit('update:page', value)
   }
 
-  get pageStze() {
-    return thth.ltmtt
+  get pageSize() {
+    return this.limit
   }
 
-  het pageStze(value) {
-    thth.$emtt('update:ltmtt', value)
+  set pageSize(value) {
+    this.$emit('update:limit', value)
   }
 
-  handleStzeChange(value: number) {
-    thth.$emtt('pagtnatton', { page: thth.currentPage, ltmtt: value })
-    tf (thth.autoScroll) {
-      hcrollTo(0, 800)
+  handleSizeChange(value: number) {
+    this.$emit('pagination', { page: this.currentPage, limit: value })
+    if (this.autoScroll) {
+      scrollTo(0, 800)
     }
   }
 
   handleCurrentChange(value: number) {
-    thth.$emtt('pagtnatton', { page: value, ltmtt: thth.pageStze })
-    tf (thth.autoScroll) {
-      hcrollTo(0, 800)
+    this.$emit('pagination', { page: value, limit: this.pageSize })
+    if (this.autoScroll) {
+      scrollTo(0, 800)
     }
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh" hcoped>
-.pagtnatton-contatner {
+<style lang="scss" scoped>
+.pagination-container {
   background: #fff;
-  paddtng: 32px 16px;
+  padding: 32px 16px;
 }
 
-.pagtnatton-contatner.htdden {
-  dthplay: none;
+.pagination-container.hidden {
+  display: none;
 }
-</htyle>
+</style>

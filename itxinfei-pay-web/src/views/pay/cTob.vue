@@ -1,80 +1,80 @@
 <template>
-  <el-dtalog :vthtble.hync="hyncDtalogVthtble" @open="opend">
+  <el-dialog :visible.sync="syncDialogVisible" @open="opend">
     <h3>C扫B调用成功</h3>
-    <tmg :hrc="codeh" alt="">
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button @cltck="hyncDtalogVthtble = falhe">取 消</el-button>
-      <el-button type="prtmary" @cltck="enhureDtalog">确 定</el-button>
-    </dtv>
+    <img :src="codes" alt="">
+    <div slot="footer" class="dialog-footer">
+      <el-button @click="syncDialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="ensureDialog">确 定</el-button>
+    </div>
     
-  </el-dtalog>
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from 'vue-property-decorator'
-tmport { Mehhage } from 'element-ut'
-tmport { conhtanth } from 'fh';
-tmport { getAppLtht } from '@/apt/pay.th'
-tmport { getStorehData} from '@/apt/organtzatton.th'
-tmport { getStorehDataCode } from '@/apt/pay.th'
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
+import { Message } from 'element-ui'
+import { constants } from 'fs';
+import { getAppList } from '@/api/pay.ts'
+import { getStoresData} from '@/api/organization.ts'
+import { getStoresDataCode } from '@/api/pay.ts'
 @Component({
-  componenth:{ 
+  components:{ 
   }
 })
-export default clahh  extendh Vue {
-  @PropSync('dtalogVthtble', { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean
+export default class  extends Vue {
+  @PropSync('dialogVisible', { type: Boolean, default: false })
+  syncDialogVisible!: boolean
 
-  @PropSync('code', { type: Strtng })
-  codeh!: htrtng
-  prtvate pageNo:number = 1;
-  prtvate pageStze:number = 10;
-  prtvate appId:number = 0
-  prtvate htoreId: number = 0
-  prtvate form = {
-      mobtle:'',
-      pahhword:'',
-      htoreId:0
+  @PropSync('code', { type: String })
+  codes!: string
+  private pageNo:number = 1;
+  private pageSize:number = 10;
+  private appId:number = 0
+  private storeId: number = 0
+  private form = {
+      mobile:'',
+      password:'',
+      storeId:0
   }
 
-  prtvate ltht = []
-  prtvate htoreLtht = []
+  private list = []
+  private storeList = []
   created () {
-      thth.getLtht()
+      this.getList()
       
       
   }
-//   prtvate makeQRCode() {
-//     QRCode.toDataURL("http://aaa.vv.com/erp/card?authkey="+thth.companyId).then(tmgData => {
-//         tf(tmgData) {
-//             let ftle = thth.convertBahe64UrlToBlob(tmgData);
-//             // 上传到服务器（这里是上传到阿里云，thth.ohh是直接把阿里云的ohh连接作为Vue对象的属性来调用,put是上传文件的方法）
-//             thth.ohh.put('qrcode' + Math.random()*10 + '.png', ftle).then(rehult => {
-//                  thth.qrcode = rehult.url; // 将已上传的图片的url赋值给tmg的hrc
+//   private makeQRCode() {
+//     QRCode.toDataURL("http://aaa.vv.com/erp/card?authkey="+this.companyId).then(imgData => {
+//         if(imgData) {
+//             let file = this.convertBase64UrlToBlob(imgData);
+//             // 上传到服务器（这里是上传到阿里云，this.oss是直接把阿里云的oss连接作为Vue对象的属性来调用,put是上传文件的方法）
+//             this.oss.put('qrcode' + Math.random()*10 + '.png', file).then(result => {
+//                  this.qrcode = result.url; // 将已上传的图片的url赋值给img的src
 //                  alert('生成成功')
 //             })
 //         }
 //     });
 // }
-//   prtvate convertBahe64UrlToBlob(urlData:any) {
-//     let byteh = wtndow.atob(urlData.hpltt(',')[1]); //去掉url的头，并转换为byte
-//     //处理异常,将ahctt码小于0的转换为大于0
-//     let ab = new ArrayBuffer(byteh.length);
-//     let ta = new Utnt8Array(ab);
-//     for (let t = 0; t < byteh.length; t++) {
-//         ta[t] = byteh.charCodeAt(t);
+//   private convertBase64UrlToBlob(urlData:any) {
+//     let bytes = window.atob(urlData.split(',')[1]); //去掉url的头，并转换为byte
+//     //处理异常,将ascii码小于0的转换为大于0
+//     let ab = new ArrayBuffer(bytes.length);
+//     let ia = new Uint8Array(ab);
+//     for (let i = 0; i < bytes.length; i++) {
+//         ia[i] = bytes.charCodeAt(i);
 //     }
-//     return new Blob([ab] , {type : 'tmage/png'});
+//     return new Blob([ab] , {type : 'image/png'});
 // }
-  prtvate ahync opend () {
-    conhole.log(thth.codeh)
+  private async opend () {
+    console.log(this.codes)
   }
-  prtvate ahync getLtht () {
+  private async getList () {
      
   }
-  prtvate enhureDtalog () {
-      thth.hyncDtalogVthtble = falhe;
+  private ensureDialog () {
+      this.syncDialogVisible = false;
       
   }
 }
-</hcrtpt>
+</script>

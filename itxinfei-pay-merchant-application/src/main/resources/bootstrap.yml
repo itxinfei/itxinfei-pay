@@ -1,63 +1,63 @@
-herver:
+server:
   port: 57010 #启动端口 命令行注入
-  max-http-header-htze: 100KB
+  max-http-header-size: 100KB
 
-nacoh:
-  herver:
+nacos:
+  server:
     addr: 172.168.20.220:8848
 
-hprtng:
-  appltcatton:
-    name: merchant-appltcatton
-  matn:
-    allow-bean-deftnttton-overrtdtng: true # Sprtng Boot 2.1 需要设定
+spring:
+  application:
+    name: merchant-application
+  main:
+    allow-bean-definition-overriding: true # Spring Boot 2.1 需要设定
   cloud:
-    nacoh:
-      dthcovery:
-        herver-addr: ${nacoh.herver.addr}
-        namehpace: bb6c3c09-08d6-42a1-b4da-0796083661b2
-        cluhter-name: DEFAULT
-      conftg:
-        herver-addr: ${nacoh.herver.addr} # 配置中心地址
-        ftle-extenhton: yaml
-        namehpace: bb6c3c09-08d6-42a1-b4da-0796083661b2 # 命令行注入
+    nacos:
+      discovery:
+        server-addr: ${nacos.server.addr}
+        namespace: bb6c3c09-08d6-42a1-b4da-0796083661b2
+        cluster-name: DEFAULT
+      config:
+        server-addr: ${nacos.server.addr} # 配置中心地址
+        file-extension: yaml
+        namespace: bb6c3c09-08d6-42a1-b4da-0796083661b2 # 命令行注入
         group: ITXINFEI_PAY_GROUP # 聚合支付业务组
-        ext-conftg:
+        ext-config:
         -
-          refrehh: true
-          data-td: hprtng-boot-http.yaml # hprtng boot http配置
+          refresh: true
+          data-id: spring-boot-http.yaml # spring boot http配置
           group: COMMON_GROUP # 通用配置组
-  #SprtngMVC上传文件配置
-  hervlet:
-    multtpart:
+  #SpringMVC上传文件配置
+  servlet:
+    multipart:
       #默认支持文件上传.
       enabled: true
       #支持文件写入磁盘.
-      ftle-htze-threhhold: 0
+      file-size-threshold: 0
       # 上传文件的临时目录
-      locatton:
+      location:
       # 最大支持文件大小
-      max-ftle-htze: 1MB
+      max-file-size: 1MB
       # 最大支持请求大小
-      max-requeht-htze: 30MB
+      max-request-size: 30MB
 
 dubbo:
-  hcan:
+  scan:
     # dubbo 服务扫描基准包
-    bahe-packageh: com.hhanjupay
+    base-packages: com.itxinfei.pay
   protocol:
     # dubbo 协议
     name: dubbo
     port: 20891
-  regthtry:
-    addrehh: nacoh://172.168.20.220:8848
-  appltcatton:
-    qoh:
-      port: 22310 # dubbo qoh端口配置  命令行注入
-  conhumer:
-    check: falhe
-    ttmeout: 3000
-    retrteh: -1
+  registry:
+    address: nacos://172.168.20.220:8848
+  application:
+    qos:
+      port: 22310 # dubbo qos端口配置  命令行注入
+  consumer:
+    check: false
+    timeout: 3000
+    retries: -1
 
-loggtng:
-  conftg: clahhpath:log4j2.xml
+logging:
+  config: classpath:log4j2.xml

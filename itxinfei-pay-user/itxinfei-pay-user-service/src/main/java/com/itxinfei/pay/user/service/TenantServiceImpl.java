@@ -617,7 +617,7 @@ public class TenantServiceImpl implements TenantService {
     private RestTemplate restTemplate;
 
     //@Value("${sms.url}")
-    @Value("http://localhost:56085/sailing")
+    @Value("http://localhost:56085/verification")
     private String smsUrl;
 
     // @Value("${sms.effectiveTime}")

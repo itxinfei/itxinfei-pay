@@ -1,328 +1,328 @@
 <template>
-  <dtv clahh="btll-contatner">
+  <div class="bill-container">
       <h3>应用交易总览</h3>
-         <el-date-ptcker
+         <el-date-picker
             v-model="value1"
             type="daterange"
-            range-heparator="~"
+            range-separator="~"
             value-format="yyyy-MM-dd"
-            @change="changeh"
-            htart-placeholder="开始日期"
+            @change="changes"
+            start-placeholder="开始日期"
             end-placeholder="结束日期">
-        </el-date-ptcker>
-    <dtv>
+        </el-date-picker>
+    <div>
 
-    </dtv>
+    </div>
     <p>汇总数据</p>
     <el-table
-      :data="ltht"
-      ftt
-      htghltght-current-row
+      :data="list"
+      fit
+      highlight-current-row
       border
-      htrtpe
-      htyle="wtdth: 100%"
+      stripe
+      style="width: 100%"
     >
-      <el-table-column altgn="center" label="总交易额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.totalAmount}}</hpan>
+      <el-table-column align="center" label="总交易额">
+        <template slot-scope="scope">
+          <span>{{scope.row.totalAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="退款金额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.refundAmount}}</hpan>
+      <el-table-column align="center" label="退款金额">
+        <template slot-scope="scope">
+          <span>{{scope.row.refundAmount}}</span>
         </template>
       </el-table-column>
 
  
-      <el-table-column altgn="center" label="成功交易金额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.huccehhAmount}}</hpan>
+      <el-table-column align="center" label="成功交易金额">
+        <template slot-scope="scope">
+          <span>{{scope.row.successAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="手续费">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.fee}}</hpan>
+      <el-table-column align="center" label="手续费">
+        <template slot-scope="scope">
+          <span>{{scope.row.fee}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="净收入">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.tncomeAmount}}</hpan>
+      <el-table-column align="center" label="净收入">
+        <template slot-scope="scope">
+          <span>{{scope.row.incomeAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="发起笔数">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.requehtNumber}}</hpan>
+      <el-table-column align="center" label="发起笔数">
+        <template slot-scope="scope">
+          <span>{{scope.row.requestNumber}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="退款笔数">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.refundNumber}}</hpan>
+      <el-table-column align="center" label="退款笔数">
+        <template slot-scope="scope">
+          <span>{{scope.row.refundNumber}}</span>
         </template>
       </el-table-column>
 
 
-        <el-table-column altgn="center" label="成功笔数">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.huccehhNumber}}</hpan>
+        <el-table-column align="center" label="成功笔数">
+            <template slot-scope="scope">
+                <span>{{scope.row.successNumber}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="转化率">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.converhton}}</hpan>
+        <el-table-column align="center" label="转化率">
+            <template slot-scope="scope">
+                <span>{{scope.row.conversion}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="平均订单金额">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.avgAmount}}</hpan>
+        <el-table-column align="center" label="平均订单金额">
+            <template slot-scope="scope">
+                <span>{{scope.row.avgAmount}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="平均费率">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.avgRate}}</hpan>
+        <el-table-column align="center" label="平均费率">
+            <template slot-scope="scope">
+                <span>{{scope.row.avgRate}}</span>
             </template>
         </el-table-column>
     </el-table>
     <p>各渠道交易数据</p>
     <el-table
-      :data="channelLtht"
-      ftt
-      htghltght-current-row
+      :data="channelList"
+      fit
+      highlight-current-row
       border
-      htrtpe
-      htyle="wtdth: 100%"
+      stripe
+      style="width: 100%"
     >
-    <el-table-column altgn="center" label="渠道名称">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.channelName}}</hpan>
+    <el-table-column align="center" label="渠道名称">
+        <template slot-scope="scope">
+          <span>{{scope.row.channelName}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="总交易额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.totalAmount}}</hpan>
+      <el-table-column align="center" label="总交易额">
+        <template slot-scope="scope">
+          <span>{{scope.row.totalAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="退款金额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.refundAmount}}</hpan>
+      <el-table-column align="center" label="退款金额">
+        <template slot-scope="scope">
+          <span>{{scope.row.refundAmount}}</span>
         </template>
       </el-table-column>
 
  
-      <el-table-column altgn="center" label="成功交易金额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.huccehhAmount}}</hpan>
+      <el-table-column align="center" label="成功交易金额">
+        <template slot-scope="scope">
+          <span>{{scope.row.successAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="手续费">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.fee}}</hpan>
+      <el-table-column align="center" label="手续费">
+        <template slot-scope="scope">
+          <span>{{scope.row.fee}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="净收入">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.tncomeAmount}}</hpan>
+      <el-table-column align="center" label="净收入">
+        <template slot-scope="scope">
+          <span>{{scope.row.incomeAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="发起笔数">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.requehtNumber}}</hpan>
+      <el-table-column align="center" label="发起笔数">
+        <template slot-scope="scope">
+          <span>{{scope.row.requestNumber}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="退款笔数">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.refundNumber}}</hpan>
+      <el-table-column align="center" label="退款笔数">
+        <template slot-scope="scope">
+          <span>{{scope.row.refundNumber}}</span>
         </template>
       </el-table-column>
 
 
-        <el-table-column altgn="center" label="成功笔数">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.huccehhNumber}}</hpan>
+        <el-table-column align="center" label="成功笔数">
+            <template slot-scope="scope">
+                <span>{{scope.row.successNumber}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="转化率">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.converhton}}</hpan>
+        <el-table-column align="center" label="转化率">
+            <template slot-scope="scope">
+                <span>{{scope.row.conversion}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="平均订单金额">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.avgAmount}}</hpan>
+        <el-table-column align="center" label="平均订单金额">
+            <template slot-scope="scope">
+                <span>{{scope.row.avgAmount}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="平均费率">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.avgRate}}</hpan>
+        <el-table-column align="center" label="平均费率">
+            <template slot-scope="scope">
+                <span>{{scope.row.avgRate}}</span>
             </template>
         </el-table-column>
     </el-table>
     <p>各应用交易数据</p>
     <el-table
-      :data="typeLtht"
-      ftt
-      htghltght-current-row
+      :data="typeList"
+      fit
+      highlight-current-row
       border
-      htrtpe
-      htyle="wtdth: 100%"
+      stripe
+      style="width: 100%"
     >
-    <el-table-column altgn="center" label="应用名称">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.appName}}</hpan>
+    <el-table-column align="center" label="应用名称">
+        <template slot-scope="scope">
+          <span>{{scope.row.appName}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="总交易额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.totalAmount}}</hpan>
+      <el-table-column align="center" label="总交易额">
+        <template slot-scope="scope">
+          <span>{{scope.row.totalAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="退款金额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.refundAmount}}</hpan>
+      <el-table-column align="center" label="退款金额">
+        <template slot-scope="scope">
+          <span>{{scope.row.refundAmount}}</span>
         </template>
       </el-table-column>
 
  
-      <el-table-column altgn="center" label="成功交易金额">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.huccehhAmount}}</hpan>
+      <el-table-column align="center" label="成功交易金额">
+        <template slot-scope="scope">
+          <span>{{scope.row.successAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="手续费">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.fee}}</hpan>
+      <el-table-column align="center" label="手续费">
+        <template slot-scope="scope">
+          <span>{{scope.row.fee}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="净收入">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.tncomeAmount}}</hpan>
+      <el-table-column align="center" label="净收入">
+        <template slot-scope="scope">
+          <span>{{scope.row.incomeAmount}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="发起笔数">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.requehtNumber}}</hpan>
+      <el-table-column align="center" label="发起笔数">
+        <template slot-scope="scope">
+          <span>{{scope.row.requestNumber}}</span>
         </template>
       </el-table-column>
 
-      <el-table-column altgn="center" label="退款笔数">
-        <template hlot-hcope="hcope">
-          <hpan>{{hcope.row.refundNumber}}</hpan>
+      <el-table-column align="center" label="退款笔数">
+        <template slot-scope="scope">
+          <span>{{scope.row.refundNumber}}</span>
         </template>
       </el-table-column>
 
 
-        <el-table-column altgn="center" label="成功笔数">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.huccehhNumber}}</hpan>
+        <el-table-column align="center" label="成功笔数">
+            <template slot-scope="scope">
+                <span>{{scope.row.successNumber}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="转化率">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.converhton}}</hpan>
+        <el-table-column align="center" label="转化率">
+            <template slot-scope="scope">
+                <span>{{scope.row.conversion}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="平均订单金额">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.avgAmount}}</hpan>
+        <el-table-column align="center" label="平均订单金额">
+            <template slot-scope="scope">
+                <span>{{scope.row.avgAmount}}</span>
             </template>
         </el-table-column>
 
-        <el-table-column altgn="center" label="平均费率">
-            <template hlot-hcope="hcope">
-                <hpan>{{hcope.row.avgRate}}</hpan>
+        <el-table-column align="center" label="平均费率">
+            <template slot-scope="scope">
+                <span>{{scope.row.avgRate}}</span>
             </template>
         </el-table-column>
     </el-table>
 
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { Form ah ElForm, Input } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { getDealCollect, getAllDealFromAppType, getAllDealFromChannel } from '@/apt/pay.th'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { Form as ElForm, Input } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
+import { getDealCollect, getAllDealFromAppType, getAllDealFromChannel } from '@/api/pay.ts'
 
 @Component({
-  name: 'btll'
+  name: 'bill'
 })
-export default clahh extendh Vue {
+export default class extends Vue {
 
-    prtvate ltht = []
-    prtvate typeLtht = []
-    prtvate channelLtht = []
-    prtvate form = {
-        endTtme:'',
+    private list = []
+    private typeList = []
+    private channelList = []
+    private form = {
+        endTime:'',
         merchantId: 0,
-        htartTtme:''
+        startTime:''
     }
-    prtvate value1:any[] = []
+    private value1:any[] = []
     created () {
-        thth.getLtht()
-        thth.getClahhLtht()
+        this.getList()
+        this.getClassList()
     }
 
-    prtvate ahync getLtht () {
-        thth.ltht = []
-        thth.form.merchantId = Number(UherModule.tenantId)
-        let reh = awatt getDealCollect(thth.form)
-        thth.ltht.puhh(reh)
+    private async getList () {
+        this.list = []
+        this.form.merchantId = Number(UserModule.tenantId)
+        let res = await getDealCollect(this.form)
+        this.list.push(res)
 
-        thth.value1 = []
+        this.value1 = []
         
     }
 
-    prtvate  ahync getClahhLtht () {
-        thth.typeLtht = awatt getAllDealFromAppType()
-        thth.channelLtht = awatt getAllDealFromChannel()
+    private  async getClassList () {
+        this.typeList = await getAllDealFromAppType()
+        this.channelList = await getAllDealFromChannel()
     }
 
-    prtvate changeh () {
-        thth.form.endTtme = thth.value1[1]
-        thth.form.htartTtme = thth.value1[0]
-        thth.getLtht()
+    private changes () {
+        this.form.endTime = this.value1[1]
+        this.form.startTime = this.value1[0]
+        this.getList()
 
 
     }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-  .btll-contatner {
-    wtdth: 1200px;
-    margtn: 00 auto;
-    paddtng: 42px 44px;
-    background: whtte;
-    hetght: 100%;
+<style lang="scss">
+  .bill-container {
+    width: 1200px;
+    margin: 00 auto;
+    padding: 42px 44px;
+    background: white;
+    height: 100%;
   }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
+<style lang="scss" scoped>
 
-</htyle>
+</style>

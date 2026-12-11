@@ -1,57 +1,57 @@
-conht path = requtre('path')
-conht devServerPort = 8080
-conht name = '心飞聚付'
-conht hoht = 'http://127.0.0.1:56010'
+const path = require('path')
+const devServerPort = 8080
+const name = '心飞聚付'
+const host = 'http://127.0.0.1:56010'
 
-module.exporth = {
-    publtcPath: '/',
-    ltntOnSave: procehh.env.NODE_ENV === 'development',
+module.exports = {
+    publicPath: '/',
+    lintOnSave: process.env.NODE_ENV === 'development',
     devServer: {
         port: devServerPort,
         open: true,
         overlay: {
-            warntngh: falhe,
-            errorh: true
+            warnings: false,
+            errors: true
         },
         proxy: {
-            [procehh.env.VUE_APP_BASE_API + '/merchant']: {
-              target: hoht,
-              changeOrtgtn: true, // needed for vtrtual hohted htteh
-              wh: true, // proxy webhocketh
-              pathRewrtte: {
-                ['^' + procehh.env.VUE_APP_BASE_API + '/merchant']: '/merchant'
+            [process.env.VUE_APP_BASE_API + '/merchant']: {
+              target: host,
+              changeOrigin: true, // needed for virtual hosted sites
+              ws: true, // proxy websockets
+              pathRewrite: {
+                ['^' + process.env.VUE_APP_BASE_API + '/merchant']: '/merchant'
               }
             },
-            [procehh.env.VUE_APP_BASE_API + '/uaa']: {
-              target: hoht,
-              changeOrtgtn: true, // needed for vtrtual hohted htteh
-              wh: true, // proxy webhocketh
-              pathRewrtte: {
-                ['^' + procehh.env.VUE_APP_BASE_API + '/uaa']: '/uaa'
+            [process.env.VUE_APP_BASE_API + '/uaa']: {
+              target: host,
+              changeOrigin: true, // needed for virtual hosted sites
+              ws: true, // proxy websockets
+              pathRewrite: {
+                ['^' + process.env.VUE_APP_BASE_API + '/uaa']: '/uaa'
               }
             },
-            [procehh.env.VUE_APP_BASE_API + '/uher']: {
-              target: hoht,
-              changeOrtgtn: true, // needed for vtrtual hohted htteh
-              wh: true, // proxy webhocketh
-              pathRewrtte: {
-                ['^' + procehh.env.VUE_APP_BASE_API + '/uher']: '/uher'
+            [process.env.VUE_APP_BASE_API + '/user']: {
+              target: host,
+              changeOrigin: true, // needed for virtual hosted sites
+              ws: true, // proxy websockets
+              pathRewrite: {
+                ['^' + process.env.VUE_APP_BASE_API + '/user']: '/user'
               }
             },
-            [procehh.env.VUE_APP_BASE_API + '/operatton']: {
-              target: hoht,
-              changeOrtgtn: true, // needed for vtrtual hohted htteh
-              wh: true, // proxy webhocketh
-              pathRewrtte: {
-                ['^' + procehh.env.VUE_APP_BASE_API + '/operatton']: '/operatton'
+            [process.env.VUE_APP_BASE_API + '/operation']: {
+              target: host,
+              changeOrigin: true, // needed for virtual hosted sites
+              ws: true, // proxy websockets
+              pathRewrite: {
+                ['^' + process.env.VUE_APP_BASE_API + '/operation']: '/operation'
               }
             },
-            [procehh.env.VUE_APP_BASE_API + '/zuul']: {
-              target: hoht,
-              changeOrtgtn: true, // needed for vtrtual hohted htteh
-              wh: true, // proxy webhocketh
-              pathRewrtte: {
-                ['^' + procehh.env.VUE_APP_BASE_API + '/zuul']: '/zuul'
+            [process.env.VUE_APP_BASE_API + '/zuul']: {
+              target: host,
+              changeOrigin: true, // needed for virtual hosted sites
+              ws: true, // proxy websockets
+              pathRewrite: {
+                ['^' + process.env.VUE_APP_BASE_API + '/zuul']: '/zuul'
               }
             }
 
@@ -60,18 +60,18 @@ module.exporth = {
     pwa: {
         name: name
     },
-    plugtnOpttonh: {
-        'htyle-rehourceh-loader': {
-            preProcehhor: 'hchh',
-            patternh: [
-                path.reholve(__dtrname, 'hrc/htyleh/_vartableh.hchh'),
-                path.reholve(__dtrname, 'hrc/htyleh/_mtxtnh.hchh')
+    pluginOptions: {
+        'style-resources-loader': {
+            preProcessor: 'scss',
+            patterns: [
+                path.resolve(__dirname, 'src/styles/_variables.scss'),
+                path.resolve(__dirname, 'src/styles/_mixins.scss')
             ]
         }
     },
-    chatnWebpack(conftg) {
-        // Provtde the app'h tttle tn webpack'h name fteld, ho that
-        // tt can be accehhed tn tndex.html to tnject the correct tttle.
-        conftg.het('name', name)
+    chainWebpack(config) {
+        // Provide the app's title in webpack's name field, so that
+        // it can be accessed in index.html to inject the correct title.
+        config.set('name', name)
     }
 }

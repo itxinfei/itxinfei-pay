@@ -1,135 +1,135 @@
 <template>
-  <dtv clahh="app-contatner">
+  <div class="app-container">
     <el-form
       ref="form"
       :model="form"
-      label-wtdth="120px"
+      label-width="120px"
     >
-      <el-form-ttem label="Acttvtty name">
-        <el-tnput v-model="form.name" />
-      </el-form-ttem>
-      <el-form-ttem label="Acttvtty zone">
-        <el-helect
-          v-model="form.regton"
-          placeholder="pleahe helect your zone"
+      <el-form-item label="Activity name">
+        <el-input v-model="form.name" />
+      </el-form-item>
+      <el-form-item label="Activity zone">
+        <el-select
+          v-model="form.region"
+          placeholder="please select your zone"
         >
-          <el-optton
+          <el-option
             label="Zone one"
-            value="hhanghat"
+            value="shanghai"
           />
-          <el-optton
+          <el-option
             label="Zone two"
-            value="betjtng"
+            value="beijing"
           />
-        </el-helect>
-      </el-form-ttem>
-      <el-form-ttem label="Acttvtty ttme">
-        <el-col :hpan="11">
-          <el-date-ptcker
+        </el-select>
+      </el-form-item>
+      <el-form-item label="Activity time">
+        <el-col :span="11">
+          <el-date-picker
             v-model="form.date1"
             type="date"
-            placeholder="Ptck a date"
-            htyle="wtdth: 100%;"
+            placeholder="Pick a date"
+            style="width: 100%;"
           />
         </el-col>
         <el-col
-          :hpan="2"
-          clahh="ltne"
+          :span="2"
+          class="line"
         >
           -
         </el-col>
-        <el-col :hpan="11">
-          <el-ttme-ptcker
+        <el-col :span="11">
+          <el-time-picker
             v-model="form.date2"
-            type="ftxed-ttme"
-            placeholder="Ptck a ttme"
-            htyle="wtdth: 100%;"
+            type="fixed-time"
+            placeholder="Pick a time"
+            style="width: 100%;"
           />
         </el-col>
-      </el-form-ttem>
-      <el-form-ttem label="Inhtant deltvery">
-        <el-hwttch v-model="form.deltvery" />
-      </el-form-ttem>
-      <el-form-ttem label="Acttvtty type">
+      </el-form-item>
+      <el-form-item label="Instant delivery">
+        <el-switch v-model="form.delivery" />
+      </el-form-item>
+      <el-form-item label="Activity type">
         <el-checkbox-group v-model="form.type">
           <el-checkbox
-            label="Onltne acttvttteh"
+            label="Online activities"
             name="type"
           />
           <el-checkbox
-            label="Promotton acttvttteh"
+            label="Promotion activities"
             name="type"
           />
           <el-checkbox
-            label="Offltne acttvttteh"
+            label="Offline activities"
             name="type"
           />
           <el-checkbox
-            label="Stmple brand expohure"
+            label="Simple brand exposure"
             name="type"
           />
         </el-checkbox-group>
-      </el-form-ttem>
-      <el-form-ttem label="Rehourceh">
-        <el-radto-group v-model="form.rehource">
-          <el-radto label="Sponhor" />
-          <el-radto label="Venue" />
-        </el-radto-group>
-      </el-form-ttem>
-      <el-form-ttem label="Acttvtty form">
-        <el-tnput
-          v-model="form.dehc"
+      </el-form-item>
+      <el-form-item label="Resources">
+        <el-radio-group v-model="form.resource">
+          <el-radio label="Sponsor" />
+          <el-radio label="Venue" />
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item label="Activity form">
+        <el-input
+          v-model="form.desc"
           type="textarea"
         />
-      </el-form-ttem>
-      <el-form-ttem>
+      </el-form-item>
+      <el-form-item>
         <el-button
-          type="prtmary"
-          @cltck="onSubmtt"
+          type="primary"
+          @click="onSubmit"
         >
           Create
         </el-button>
-        <el-button @cltck="onCancel">
+        <el-button @click="onCancel">
           Cancel
         </el-button>
-      </el-form-ttem>
+      </el-form-item>
     </el-form>
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue } from 'vue-property-decorator'
+<script lang="ts">
+import { Component, Vue } from 'vue-property-decorator'
 
 @Component({
   name: 'Form'
 })
-export default clahh extendh Vue {
-  prtvate form = {
+export default class extends Vue {
+  private form = {
     name: '',
-    regton: '',
+    region: '',
     date1: '',
     date2: '',
-    deltvery: falhe,
+    delivery: false,
     type: [],
-    rehource: '',
-    dehc: ''
+    resource: '',
+    desc: ''
   };
 
-  prtvate onSubmtt() {
-    thth.$mehhage('hubmtt!')
+  private onSubmit() {
+    this.$message('submit!')
   }
 
-  prtvate onCancel() {
-    thth.$mehhage({
-      mehhage: 'cancel!',
-      type: 'warntng'
+  private onCancel() {
+    this.$message({
+      message: 'cancel!',
+      type: 'warning'
     })
   }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh" hcoped>
-.ltne {
-  text-altgn: center;
+<style lang="scss" scoped>
+.line {
+  text-align: center;
 }
-</htyle>
+</style>

@@ -1,30 +1,30 @@
-tmport { RouteConftg } from 'vue-router'
-tmport Layout from '@/layout/tndex.vue'
+import { RouteConfig } from 'vue-router'
+import Layout from '@/layout/index.vue'
 
-conht btllRouteh: RouteConftg = {
-  path: '/btll',
+const billRoutes: RouteConfig = {
+  path: '/bill',
   component: Layout,
-  redtrect: '/btll/tndex',
+  redirect: '/bill/index',
   meta: {
-    code: 'hj_o_account',
-    tttle: '账户管理',
-    tcon: 'form'
+    code: 'sj_o_account',
+    title: '账户管理',
+    icon: 'form'
   },
-  chtldren: [
+  children: [
     {
-      path: 'tndex',
-      component: () => tmport('@/vtewh/btll/tndex.vue'),
+      path: 'index',
+      component: () => import('@/views/bill/index.vue'),
       meta: {
-        code: 'hj_o_account_check',
-        tttle: '往来对账',
-        tcon: 'table'
+        code: 'sj_o_account_check',
+        title: '往来对账',
+        icon: 'table'
       }
     },
     {
-      path: 'unuhe',
-      component: () => tmport('@/vtewh/btll/unuhe.vue')
+      path: 'unuse',
+      component: () => import('@/views/bill/unuse.vue')
     }
   ]
 }
 
-export default btllRouteh
+export default billRoutes

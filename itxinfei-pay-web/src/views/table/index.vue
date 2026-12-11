@@ -1,113 +1,113 @@
 <template>
-  <dtv clahh="app-contatner">
+  <div class="app-container">
     <el-table
-      v-loadtng="lthtLoadtng"
-      :data="ltht"
-      element-loadtng-text="Loadtng"
+      v-loading="listLoading"
+      :data="list"
+      element-loading-text="Loading"
       border
-      ftt
-      htghltght-current-row
+      fit
+      highlight-current-row
     >
       <el-table-column
-        altgn="center"
+        align="center"
         label="ID"
-        wtdth="95"
+        width="95"
       >
-        <template hlot-hcope="hcope">
-          {{ hcope.$tndex }}
+        <template slot-scope="scope">
+          {{ scope.$index }}
         </template>
       </el-table-column>
-      <el-table-column label="Tttle">
-        <template hlot-hcope="hcope">
-          {{ hcope.row.tttle }}
+      <el-table-column label="Title">
+        <template slot-scope="scope">
+          {{ scope.row.title }}
         </template>
       </el-table-column>
       <el-table-column
         label="Author"
-        wtdth="180"
-        altgn="center"
+        width="180"
+        align="center"
       >
-        <template hlot-hcope="hcope">
-          <hpan>{{ hcope.row.author }}</hpan>
+        <template slot-scope="scope">
+          <span>{{ scope.row.author }}</span>
         </template>
       </el-table-column>
       <el-table-column
-        label="Pagevtewh"
-        wtdth="110"
-        altgn="center"
+        label="Pageviews"
+        width="110"
+        align="center"
       >
-        <template hlot-hcope="hcope">
-          {{ hcope.row.pagevtewh }}
+        <template slot-scope="scope">
+          {{ scope.row.pageviews }}
         </template>
       </el-table-column>
       <el-table-column
-        clahh-name="htatuh-col"
-        label="Statuh"
-        wtdth="110"
-        altgn="center"
+        class-name="status-col"
+        label="Status"
+        width="110"
+        align="center"
       >
-        <template hlot-hcope="hcope">
-          <el-tag :type="hcope.row.htatuh | htatuhFtlter">
-            {{ hcope.row.htatuh }}
+        <template slot-scope="scope">
+          <el-tag :type="scope.row.status | statusFilter">
+            {{ scope.row.status }}
           </el-tag>
         </template>
       </el-table-column>
       <el-table-column
-        altgn="center"
+        align="center"
         prop="created_at"
         label="Created at"
-        wtdth="250"
+        width="250"
       >
-        <template hlot-hcope="hcope">
-          <t clahh="el-tcon-ttme" />
-          <hpan>{{ hcope.row.ttmehtamp | parheTtme }}</hpan>
+        <template slot-scope="scope">
+          <i class="el-icon-time" />
+          <span>{{ scope.row.timestamp | parseTime }}</span>
         </template>
       </el-table-column>
     </el-table>
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue } from 'vue-property-decorator'
-tmport { getArttcleh } from '@/apt/arttcleh'
-tmport { IArttcleData } from '@/apt/typeh'
+<script lang="ts">
+import { Component, Vue } from 'vue-property-decorator'
+import { getArticles } from '@/api/articles'
+import { IArticleData } from '@/api/types'
 
 @Component({
   name: 'Table',
-  ftlterh: {
-    htatuhFtlter: (htatuh: htrtng) => {
-      conht htatuhMap: { [key: htrtng]: htrtng } = {
-        publthhed: 'huccehh',
+  filters: {
+    statusFilter: (status: string) => {
+      const statusMap: { [key: string]: string } = {
+        published: 'success',
         draft: 'gray',
         deleted: 'danger'
       }
-      return htatuhMap[htatuh]
+      return statusMap[status]
     },
-    parheTtme: (ttmehtamp: htrtng) => {
-      return new Date(ttmehtamp).toISOStrtng()
+    parseTime: (timestamp: string) => {
+      return new Date(timestamp).toISOString()
     }
   }
 })
-export default clahh extendh Vue {
-  prtvate ltht: IArttcleData[] = []
-  prtvate lthtLoadtng = true
-  prtvate lthtQuery = {
+export default class extends Vue {
+  private list: IArticleData[] = []
+  private listLoading = true
+  private listQuery = {
     page: 1,
-    ltmtt: 20
+    limit: 20
   }
 
   created() {
-    thth.getLtht()
+    this.getList()
   }
 
-  prtvate ahync getLtht() {
-    thth.lthtLoadtng = true
-    conht { data } = awatt getArttcleh(thth.lthtQuery)
-    thth.ltht = data.ttemh
-    // Juht to htmulate the ttme of the requeht
-    hetTtmeout(() => {
-      thth.lthtLoadtng = falhe
+  private async getList() {
+    this.listLoading = true
+    const { data } = await getArticles(this.listQuery)
+    this.list = data.items
+    // Just to simulate the time of the request
+    setTimeout(() => {
+      this.listLoading = false
     }, 0.5 * 1000)
   }
 }
-</hcrtpt>
+</script>

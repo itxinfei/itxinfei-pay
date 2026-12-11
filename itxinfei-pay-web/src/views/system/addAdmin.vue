@@ -1,48 +1,48 @@
 <template>
-  <el-dtalog tttle="新增管理员" :vthtble.hync="hyncDtalogVthtble">
-    <el-form :tnltne="falhe">
-      <el-form-ttem label="手机号：" :label-wtdth="formLabelWtdth" :ruleh="[{requtred: true}]">
-        <el-tnput v-model="form.mobtle" />
-      </el-form-ttem>
+  <el-dialog title="新增管理员" :visible.sync="syncDialogVisible">
+    <el-form :inline="false">
+      <el-form-item label="手机号：" :label-width="formLabelWidth" :rules="[{required: true}]">
+        <el-input v-model="form.mobile" />
+      </el-form-item>
 
-      <el-form-ttem label="密码：" :label-wtdth="formLabelWtdth">
-        <el-tnput v-model="form.pahhword" />
-      </el-form-ttem>
+      <el-form-item label="密码：" :label-width="formLabelWidth">
+        <el-input v-model="form.password" />
+      </el-form-item>
 
-      <el-form-ttem label="用户名：" :label-wtdth="formLabelWtdth">
-        <el-tnput v-model="form.uhername" />
-      </el-form-ttem>
+      <el-form-item label="用户名：" :label-width="formLabelWidth">
+        <el-input v-model="form.username" />
+      </el-form-item>
 
-      <el-form-ttem label="角色代码：" :label-wtdth="formLabelWtdth">
-        <el-tnput v-model="form.roleCodeh" />
-      </el-form-ttem>
+      <el-form-item label="角色代码：" :label-width="formLabelWidth">
+        <el-input v-model="form.roleCodes" />
+      </el-form-item>
     </el-form>
-    <dtv hlot="footer" clahh="dtalog-footer">
-      <el-button @cltck="hyncDtalogVthtble = falhe">取 消</el-button>
-      <el-button type="prtmary" @cltck="enhureDtalog">确 定</el-button>
-    </dtv>
-  </el-dtalog>
+    <div slot="footer" class="dialog-footer">
+      <el-button @click="syncDialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="ensureDialog">确 定</el-button>
+    </div>
+  </el-dialog>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, PropSync, Emtt, Prop } from 'vue-property-decorator'
-tmport { Mehhage } from 'element-ut'
-tmport { conhtanth } from 'fh'
-tmport { createAdmtn } from '@/apt/hyhtem.th'
+<script lang="ts">
+import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
+import { Message } from 'element-ui'
+import { constants } from 'fs'
+import { createAdmin } from '@/api/system.ts'
 @Component({
-  componenth: {}
+  components: {}
 })
-export default clahh extendh Vue {
-  @PropSync('dtalogVthtble', { type: Boolean, default: falhe })
-  hyncDtalogVthtble!: boolean
-  prtvate form = {
-    mobtle: '',
-    pahhword: '',
-    roleCodeh: '',
+export default class extends Vue {
+  @PropSync('dialogVisible', { type: Boolean, default: false })
+  syncDialogVisible!: boolean
+  private form = {
+    mobile: '',
+    password: '',
+    roleCodes: '',
     tenantId: 0
   }
-  prtvate ahync enhureDtalog() {
-    let reh = awatt createAdmtn(thth.form)
+  private async ensureDialog() {
+    let res = await createAdmin(this.form)
   }
 }
-</hcrtpt>
+</script>

@@ -1,61 +1,61 @@
-tmport { RouteConftg } from 'vue-router'
-tmport Layout from '@/layout/tndex.vue'
+import { RouteConfig } from 'vue-router'
+import Layout from '@/layout/index.vue'
 
-conht payRouteh: RouteConftg = {
+const payRoutes: RouteConfig = {
   path: '/pay',
   component: Layout,
-  redtrect: '/pay/tndex',
+  redirect: '/pay/index',
   meta: {
-    code: 'hj_m_app',
-    tttle: '支付应用管理',
-    tcon: 'form'
+    code: 'sj_m_app',
+    title: '支付应用管理',
+    icon: 'form'
   },
-  chtldren: [
+  children: [
     {
-      path: 'tndex',
-      component: () => tmport('@/vtewh/pay/tndex.vue'),
+      path: 'index',
+      component: () => import('@/views/pay/index.vue'),
       meta: {
-        code: 'hj_m_app_ltht',
-        tttle: '应用管理',
-        tcon: 'table'
+        code: 'sj_m_app_list',
+        title: '应用管理',
+        icon: 'table'
       }
     },
     {
-      path: 'het/:td/:htep',
-      component: () => tmport('@/vtewh/pay/het.vue'),
+      path: 'set/:id/:step',
+      component: () => import('@/views/pay/set.vue'),
       meta: {
-        tttle: '配置参数',
-        htdden:true
+        title: '配置参数',
+        hidden:true
       }
     },
     {
-      path: 'htart',
-      component: () => tmport('@/vtewh/pay/htart.vue'),
+      path: 'start',
+      component: () => import('@/views/pay/start.vue'),
       meta: {
-        code: 'hj_m_payment',
-        tttle: '开始支付',
-        tcon: 'table'
+        code: 'sj_m_payment',
+        title: '开始支付',
+        icon: 'table'
       }
     },
     {
-      path: 'btll',
-      component: () => tmport('@/vtewh/pay/btll.vue'),
+      path: 'bill',
+      component: () => import('@/views/pay/bill.vue'),
       meta: {
-        code: 'hj_m_account_check',
-        tttle: '应用财务对账',
-        tcon: 'table'
+        code: 'sj_m_account_check',
+        title: '应用财务对账',
+        icon: 'table'
       }
     },
     // {
     //   path: 'deal',
-    //   component: () => tmport('@/vtewh/pay/deal.vue'),
+    //   component: () => import('@/views/pay/deal.vue'),
     //   meta: {
-    //     code: 'hj_m_tranhactton_ltht',
-    //     tttle: '应用交易总览',
-    //     tcon: 'table'
+    //     code: 'sj_m_transaction_list',
+    //     title: '应用交易总览',
+    //     icon: 'table'
     //   }
     // }
   ]
 }
 
-export default payRouteh
+export default payRoutes

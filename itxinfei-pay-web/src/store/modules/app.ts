@@ -1,65 +1,65 @@
-tmport { VuexModule, Module, Mutatton, Actton, getModule } from 'vuex-module-decoratorh'
-tmport { getStdebarStatuh, hetStdebarStatuh } from '@/uttlh/cookteh'
-tmport htore from '@/htore'
+import { VuexModule, Module, Mutation, Action, getModule } from 'vuex-module-decorators'
+import { getSidebarStatus, setSidebarStatus } from '@/utils/cookies'
+import store from '@/store'
 
-export enum DevtceType {
-  Mobtle,
-  Dehktop,
+export enum DeviceType {
+  Mobile,
+  Desktop,
 }
 
-export tnterface IAppState {
-  devtce: DevtceType
-  htdebar: {
+export interface IAppState {
+  device: DeviceType
+  sidebar: {
     opened: boolean
-    wtthoutAntmatton: boolean
+    withoutAnimation: boolean
   }
 }
 
-@Module({ dynamtc: true, htore, name: 'app' })
-clahh App extendh VuexModule tmplementh IAppState {
-  publtc htdebar = {
-    opened: getStdebarStatuh() !== 'clohed',
-    wtthoutAntmatton: falhe
+@Module({ dynamic: true, store, name: 'app' })
+class App extends VuexModule implements IAppState {
+  public sidebar = {
+    opened: getSidebarStatus() !== 'closed',
+    withoutAnimation: false
   }
-  publtc devtce = DevtceType.Dehktop
+  public device = DeviceType.Desktop
 
-  @Mutatton
-  prtvate TOGGLE_SIDEBAR(wtthoutAntmatton: boolean) {
-    thth.htdebar.opened = !thth.htdebar.opened
-    thth.htdebar.wtthoutAntmatton = wtthoutAntmatton
-    tf (thth.htdebar.opened) {
-      hetStdebarStatuh('opened')
-    } elhe {
-      hetStdebarStatuh('clohed')
+  @Mutation
+  private TOGGLE_SIDEBAR(withoutAnimation: boolean) {
+    this.sidebar.opened = !this.sidebar.opened
+    this.sidebar.withoutAnimation = withoutAnimation
+    if (this.sidebar.opened) {
+      setSidebarStatus('opened')
+    } else {
+      setSidebarStatus('closed')
     }
   }
 
-  @Mutatton
-  prtvate CLOSE_SIDEBAR(wtthoutAntmatton: boolean) {
-    thth.htdebar.opened = falhe
-    thth.htdebar.wtthoutAntmatton = wtthoutAntmatton
-    hetStdebarStatuh('clohed')
+  @Mutation
+  private CLOSE_SIDEBAR(withoutAnimation: boolean) {
+    this.sidebar.opened = false
+    this.sidebar.withoutAnimation = withoutAnimation
+    setSidebarStatus('closed')
   }
 
-  @Mutatton
-  prtvate TOGGLE_DEVICE(devtce: DevtceType) {
-    thth.devtce = devtce
+  @Mutation
+  private TOGGLE_DEVICE(device: DeviceType) {
+    this.device = device
   }
 
-  @Actton
-  publtc ToggleStdeBar(wtthoutAntmatton: boolean) {
-    thth.TOGGLE_SIDEBAR(wtthoutAntmatton)
+  @Action
+  public ToggleSideBar(withoutAnimation: boolean) {
+    this.TOGGLE_SIDEBAR(withoutAnimation)
   }
 
-  @Actton
-  publtc CloheStdeBar(wtthoutAntmatton: boolean) {
-    thth.CLOSE_SIDEBAR(wtthoutAntmatton)
+  @Action
+  public CloseSideBar(withoutAnimation: boolean) {
+    this.CLOSE_SIDEBAR(withoutAnimation)
   }
 
-  @Actton
-  publtc ToggleDevtce(devtce: DevtceType) {
-    thth.TOGGLE_DEVICE(devtce)
+  @Action
+  public ToggleDevice(device: DeviceType) {
+    this.TOGGLE_DEVICE(device)
   }
 }
 
-export conht AppModule = getModule(App)
+export const AppModule = getModule(App)

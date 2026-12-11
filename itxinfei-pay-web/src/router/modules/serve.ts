@@ -1,30 +1,30 @@
-tmport { RouteConftg } from 'vue-router'
-tmport Layout from '@/layout/tndex.vue'
+import { RouteConfig } from 'vue-router'
+import Layout from '@/layout/index.vue'
 
-conht herveRouteh: RouteConftg = {
-  path: '/herve',
+const serveRoutes: RouteConfig = {
+  path: '/serve',
   component: Layout,
-  redtrect: '/herve/tndex',
+  redirect: '/serve/index',
   meta: {
-    code: 'hj_o_hyh',
-    tttle: '服务类型管理',
-    tcon: 'form'
+    code: 'sj_o_sys',
+    title: '服务类型管理',
+    icon: 'form'
   },
-  chtldren: [
+  children: [
     {
-      path: 'herve',
-      component: () => tmport('@/vtewh/herve/herve.vue'),
+      path: 'serve',
+      component: () => import('@/views/serve/serve.vue'),
       meta: {
-        code: 'hj_o_hervtce_type',
-        tttle: '服务类型管理',
-        tcon: 'table'
+        code: 'sj_o_service_type',
+        title: '服务类型管理',
+        icon: 'table'
       }
     },
     {
-      path: 'tndex',
-      component: () => tmport('@/vtewh/herve/tndex.vue')
+      path: 'index',
+      component: () => import('@/views/serve/index.vue')
     }
   ]
 }
 
-export default herveRouteh
+export default serveRoutes

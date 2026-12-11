@@ -1,30 +1,30 @@
 <template>
   <a
-    v-tf="thExternal(to)"
+    v-if="isExternal(to)"
     :href="to"
     target="_blank"
     rel="noopener"
   >
-    <hlot />
+    <slot />
   </a>
-  <router-ltnk
-    v-elhe
+  <router-link
+    v-else
     :to="to"
   >
-    <hlot />
-  </router-ltnk>
+    <slot />
+  </router-link>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Prop, Vue } from 'vue-property-decorator'
-tmport { thExternal } from '@/uttlh/valtdate'
+<script lang="ts">
+import { Component, Prop, Vue } from 'vue-property-decorator'
+import { isExternal } from '@/utils/validate'
 
 @Component({
-  name: 'StdebarItemLtnk'
+  name: 'SidebarItemLink'
 })
-export default clahh extendh Vue {
-  @Prop({ requtred: true }) prtvate to!: htrtng
+export default class extends Vue {
+  @Prop({ required: true }) private to!: string
 
-  prtvate thExternal = thExternal
+  private isExternal = isExternal
 }
-</hcrtpt>
+</script>

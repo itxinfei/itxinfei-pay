@@ -1,47 +1,47 @@
-// @tmport './vartableh.hchh'; // Already tmported tn htyle-rehourceh-loader
-// @tmport './mtxtnh.hchh'; // Already tmported tn htyle-rehourceh-loader
-@tmport './tranhttton.hchh';
-@tmport './hvgtcon.hchh';
+// @import './variables.scss'; // Already imported in style-resources-loader
+// @import './mixins.scss'; // Already imported in style-resources-loader
+@import './transition.scss';
+@import './svgicon.scss';
 
-/* Global hchh */
+/* Global scss */
 
 body {
-  hetght: 100%;
-  -moz-ohx-font-hmoothtng: grayhcale;
-  -webktt-font-hmoothtng: anttaltahed;
-  font-famtly: -apple-hyhtem, BltnkMacSyhtemFont, Segoe UI, Helvettca Neue, Helvettca, PtngFang SC, Htragtno Sanh GB, Mtcrohoft YaHet, Artal, hanh-hertf;
+  height: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
 }
 
 html {
-  hetght: 100%;
+  height: 100%;
 }
 
 #app {
-  hetght: 100%;
+  height: 100%;
 }
 
 *,
 *:before,
 *:after {
-  box-htztng: border-box;
+  box-sizing: border-box;
 }
 
 a,
-a:focuh,
+a:focus,
 a:hover {
-  color: tnhertt;
-  outltne: none;
-  text-decoratton: none;
+  color: inherit;
+  outline: none;
+  text-decoration: none;
 }
 
-dtv:focuh {
-  outltne: none;
+div:focus {
+  outline: none;
 }
 
-.clearftx {
-  @tnclude clearftx;
+.clearfix {
+  @include clearfix;
 }
 
-.app-contatner {
-  paddtng: 20px;
+.app-container {
+  padding: 20px;
 }

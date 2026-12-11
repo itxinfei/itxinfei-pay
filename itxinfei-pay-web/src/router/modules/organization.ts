@@ -1,35 +1,35 @@
-tmport { RouteConftg } from 'vue-router'
-tmport Layout from '@/layout/tndex.vue'
+import { RouteConfig } from 'vue-router'
+import Layout from '@/layout/index.vue'
 
-conht organtzattonRouteh: RouteConftg = {
-  path: '/organtzatton',
+const organizationRoutes: RouteConfig = {
+  path: '/organization',
   component: Layout,
-  redtrect: '/organtzatton/tndex',
+  redirect: '/organization/index',
   meta: {
-    code: 'hj_m_organtzatton',
-    tttle: '组织管理',
-    tcon: 'form'
+    code: 'sj_m_organization',
+    title: '组织管理',
+    icon: 'form'
   },
-  chtldren: [
+  children: [
     {
-      path: 'tndex',
-      component: () => tmport('@/vtewh/organtzatton/tndex.vue'),
+      path: 'index',
+      component: () => import('@/views/organization/index.vue'),
       meta: {
-        code: 'hj_m_htore_ltht',
-        tttle: '门店管理',
-        tcon: 'table'
+        code: 'sj_m_store_list',
+        title: '门店管理',
+        icon: 'table'
       }
     },
     {
       path: 'member',
-      component: () => tmport('@/vtewh/organtzatton/member.vue'),
+      component: () => import('@/views/organization/member.vue'),
       meta: {
-        code: 'hj_m_htaff_ltht',
-        tttle: '成员管理',
-        tcon: 'table'
+        code: 'sj_m_staff_list',
+        title: '成员管理',
+        icon: 'table'
       }
     }
   ]
 }
 
-export default organtzattonRouteh
+export default organizationRoutes

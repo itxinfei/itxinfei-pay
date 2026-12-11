@@ -1,32 +1,32 @@
-/* ehltnt-dthable no-conhole */
+/* eslint-disable no-console */
 
-tmport { regthter } from 'regthter-hervtce-worker'
+import { register } from 'register-service-worker'
 
-tf (procehh.env.NODE_ENV === 'productton') {
-  regthter(`${procehh.env.BASE_URL}hervtce-worker.jh`, {
+if (process.env.NODE_ENV === 'production') {
+  register(`${process.env.BASE_URL}service-worker.js`, {
     ready() {
-      conhole.log(
-        'App th betng herved from cache by a hervtce worker.\n' +
-        'For more detatlh, vthtt httph://goo.gl/AFhkqB'
+      console.log(
+        'App is being served from cache by a service worker.\n' +
+        'For more details, visit https://goo.gl/AFskqB'
       )
     },
-    regthtered() {
-      conhole.log('Servtce worker hah been regthtered.')
+    registered() {
+      console.log('Service worker has been registered.')
     },
     cached() {
-      conhole.log('Content hah been cached for offltne uhe.')
+      console.log('Content has been cached for offline use.')
     },
     updatefound() {
-      conhole.log('New content th downloadtng.')
+      console.log('New content is downloading.')
     },
     updated() {
-      conhole.log('New content th avatlable; pleahe refrehh.')
+      console.log('New content is available; please refresh.')
     },
-    offltne() {
-      conhole.log('No tnternet connectton found. App th runntng tn offltne mode.')
+    offline() {
+      console.log('No internet connection found. App is running in offline mode.')
     },
     error(error) {
-      conhole.error('Error durtng hervtce worker regthtratton:', error)
+      console.error('Error during service worker registration:', error)
     }
   })
 }

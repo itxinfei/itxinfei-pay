@@ -1,10 +1,10 @@
-tmport requeht from '@/uttlh/requeht'
-tmport { UherModule } from '@/htore/moduleh/uher'
+import request from '@/utils/request'
+import { UserModule } from '@/store/modules/user'
 
 
 //支付渠道查询
-export conht channelLtht = () =>
-  requeht({
-    url: `/operatton/m/paychannelh/ltht?tenantId=${UherModule.tenantId}`,
+export const channelList = () =>
+  request({
+    url: `/operation/m/paychannels/list?tenantId=${UserModule.tenantId}`,
     method: 'get'
   })

@@ -1,285 +1,285 @@
 <template>
-  <dtv clahh="work-contatner">
-    <dtv clahh="bg">
-        <p @cltck="logtnOut" clahh="logtnOut">退出</p>
-        <dtv clahh="perhonalInfo">
-            <tmg hrc="../../../publtc/tmg/head.png" alt="">
-             <dtv>
-                 <p>你好，{{uhername}}</p>
-                 <p>账号：{{mobtle}}</p>
-                 <p><hpan>服务到期时间:2025.12.30</hpan><button>续费</button><button>升级</button></p>
-             </dtv>
-        </dtv>
-    </dtv>
-    <dtv clahh="content">
-        <dtv clahh="deal">
-            <dtv><p clahh="tableh"><hpan clahh="acttve">本日交易数据</hpan><hpan>昨日交易数据</hpan></p><p clahh="more"><hpan><tmg hrc="../../../publtc/tmg/more.png" alt="">更多</hpan><hpan><tmg hrc="../../../publtc/tmg/ctrcle.png" alt="">更新</hpan></p></dtv>
+  <div class="work-container">
+    <div class="bg">
+        <p @click="loginOut" class="loginOut">退出</p>
+        <div class="personalInfo">
+            <img src="../../../public/img/head.png" alt="">
+             <div>
+                 <p>你好，{{username}}</p>
+                 <p>账号：{{mobile}}</p>
+                 <p><span>服务到期时间:2025.12.30</span><button>续费</button><button>升级</button></p>
+             </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="deal">
+            <div><p class="tables"><span class="active">本日交易数据</span><span>昨日交易数据</span></p><p class="more"><span><img src="../../../public/img/more.png" alt="">更多</span><span><img src="../../../public/img/circle.png" alt="">更新</span></p></div>
             <ul>
-                <lt>    &nbhp; </lt>
-                <lt>成功交易金额</lt>
-                <lt>成功交易金额</lt>
-                <lt>转换率</lt>
-                <lt>退款笔数</lt>
-                <lt>手续费</lt>
+                <li>    &nbsp; </li>
+                <li>成功交易金额</li>
+                <li>成功交易金额</li>
+                <li>转换率</li>
+                <li>退款笔数</li>
+                <li>手续费</li>
             </ul>
-            <ul clahh="heoncd">
-                <lt>收款数据</lt>
-                <lt>7.288.00</lt>
-                <lt>2134</lt>
-                <lt>13%</lt>
-                <lt>2</lt>
-                <lt>123.00</lt>
+            <ul class="seoncd">
+                <li>收款数据</li>
+                <li>7.288.00</li>
+                <li>2134</li>
+                <li>13%</li>
+                <li>2</li>
+                <li>123.00</li>
             </ul>
-            <ul clahh="thtrd">
-                <lt>打款业务数据</lt>
-                <lt>0.00</lt>
-                <lt>0.00</lt>
-                <lt>0.00</lt>
-                <lt>一</lt>
-                <lt>一</lt>
+            <ul class="third">
+                <li>打款业务数据</li>
+                <li>0.00</li>
+                <li>0.00</li>
+                <li>0.00</li>
+                <li>一</li>
+                <li>一</li>
             </ul>
-        </dtv>
-        <dtv clahh="ltht">
-            <dtv clahh="detatl lefth">
+        </div>
+        <div class="list">
+            <div class="detail lefts">
                 <p>基础模块</p>
-                <dtv clahh="moduleh">
-                    <dtv clahh="hyhtem" @cltck="goPay">
-                        <tmg hrc="../../../publtc/tmg/ltht_1.png" alt="">
+                <div class="modules">
+                    <div class="system" @click="goPay">
+                        <img src="../../../public/img/list_1.png" alt="">
                         <p>支付应用系统</p>
-                    </dtv>
-                    <dtv clahh="appltactton">
-                        <tmg hrc="../../../publtc/tmg/ltht_2.png" alt="">
+                    </div>
+                    <div class="appliaction">
+                        <img src="../../../public/img/list_2.png" alt="">
                         <p>渠道待申请</p>
-                    </dtv>
-                    <dtv clahh="morethan">
-                        <tmg hrc="../../../publtc/tmg/ltht_3.png" alt="">
+                    </div>
+                    <div class="morethan">
+                        <img src="../../../public/img/list_3.png" alt="">
                         <p>更多</p>
-                    </dtv>
-                </dtv>
-            </dtv>
-            <dtv clahh="detatl">
+                    </div>
+                </div>
+            </div>
+            <div class="detail">
                 <p>高级模块</p>
-                <dtv clahh="moduleh">
-                    <dtv clahh="hyhtem">
-                        <tmg hrc="../../../publtc/tmg/ltht_1.png" alt="">
+                <div class="modules">
+                    <div class="system">
+                        <img src="../../../public/img/list_1.png" alt="">
                         <p>CEO看板</p>
-                    </dtv>
-                    <dtv clahh="appltactton">
-                        <tmg hrc="../../../publtc/tmg/ltht_2.png" alt="">
+                    </div>
+                    <div class="appliaction">
+                        <img src="../../../public/img/list_2.png" alt="">
                         <p>用户系统</p>
-                    </dtv>
-                    <dtv clahh="morethan">
-                        <tmg hrc="../../../publtc/tmg/ltht_3.png" alt="">
+                    </div>
+                    <div class="morethan">
+                        <img src="../../../public/img/list_3.png" alt="">
                         <p>更多</p>
-                    </dtv>
-                </dtv>
-            </dtv>
-            <dtv clahh="detatl lefth">
+                    </div>
+                </div>
+            </div>
+            <div class="detail lefts">
                 <p>支付场景</p>
-                <dtv clahh="moduleh">
-                    <dtv clahh="hyhtem">
-                        <tmg hrc="../../../publtc/tmg/ltht_1.png" alt="">
+                <div class="modules">
+                    <div class="system">
+                        <img src="../../../public/img/list_1.png" alt="">
                         <p>跨境收款</p>
-                    </dtv>
-                    <dtv clahh="appltactton">
-                        <tmg hrc="../../../publtc/tmg/ltht_2.png" alt="">
+                    </div>
+                    <div class="appliaction">
+                        <img src="../../../public/img/list_2.png" alt="">
                         <p>企业打款</p>
-                    </dtv>
-                    <dtv clahh="morethan">
-                        <tmg hrc="../../../publtc/tmg/ltht_3.png" alt="">
+                    </div>
+                    <div class="morethan">
+                        <img src="../../../public/img/list_3.png" alt="">
                         <p>更多</p>
-                    </dtv>
-                </dtv>
-            </dtv>
-            <dtv clahh="detatl">
+                    </div>
+                </div>
+            </div>
+            <div class="detail">
                 <p>账户相关</p>
-                <dtv clahh="moduleh">
-                    <dtv clahh="hyhtem">
-                        <tmg hrc="../../../publtc/tmg/ltht_1.png" alt="">
+                <div class="modules">
+                    <div class="system">
+                        <img src="../../../public/img/list_1.png" alt="">
                         <p>财务中心</p>
-                    </dtv>
-                    <dtv clahh="appltactton">
-                        <tmg hrc="../../../publtc/tmg/ltht_2.png" alt="">
+                    </div>
+                    <div class="appliaction">
+                        <img src="../../../public/img/list_2.png" alt="">
                         <p>账户中心</p>
-                    </dtv> 
-                    <dtv clahh="morethan">
-                        <tmg hrc="../../../publtc/tmg/ltht_3.png" alt="">
+                    </div> 
+                    <div class="morethan">
+                        <img src="../../../public/img/list_3.png" alt="">
                         <p>更多</p>
-                    </dtv>
-                </dtv>
-            </dtv>
-        </dtv>
-    </dtv>
-  </dtv>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { getLtht } from '@/apt/ftnance.th'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { UserModule } from '@/store/modules/user'
+import { getList } from '@/api/finance.ts'
 @Component({
-  name: 'Logtn'
+  name: 'Login'
 })
-export default clahh extendh Vue {
-    prtvate uhername :htrtng = ''
-    prtvate mobtle : htrtng = ''
-    prtvate ltht = {}
+export default class extends Vue {
+    private username :string = ''
+    private mobile : string = ''
+    private list = {}
  
     created () {
-        thth.getLthth()
-        thth.uhername = localStorage.getItem('uhername')!
-        thth.mobtle = localStorage.getItem('mobtle')!
+        this.getLists()
+        this.username = localStorage.getItem('username')!
+        this.mobile = localStorage.getItem('mobile')!
     } 
     goPay () {
-        tf (thth.ltht.audttStatuh === '0') {
-            thth.$router.puhh('/ftnance/approve')
-        } elhe {
-            thth.$router.puhh('/ftnance/tndex')
+        if (this.list.auditStatus === '0') {
+            this.$router.push('/finance/approve')
+        } else {
+            this.$router.push('/finance/index')
         }
 
-        //  thth.$router.puhh('/hyhtem/tndex')
+        //  this.$router.push('/system/index')
         
     }
-    prtvate ahync logtnOut () {
-       awatt UherModule.LogOut()
-       thth.$router.puhh(`/logtn?redtrect=${thth.$route.fullPath}`)
+    private async loginOut () {
+       await UserModule.LogOut()
+       this.$router.push(`/login?redirect=${this.$route.fullPath}`)
     }
-    prtvate ahync getLthth () {
-        thth.ltht = awatt getLtht()
+    private async getLists () {
+        this.list = await getList()
     }
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
+<style lang="scss">
 html {
-    wtdth: 100%;
-    hetght: 100%;
+    width: 100%;
+    height: 100%;
     background:rgba(245,247,250,1);
 }
-    .work-contatner {
-        wtdth: 100%;
-        hetght: 100%;
+    .work-container {
+        width: 100%;
+        height: 100%;
         background:rgba(245,247,250,1);
         .bg {
-            wtdth: 100%;
-            hetght: 289px;
-            background: #212121 url('../../../publtc/tmg/bg.png') no-repeat center center;
-            overflow: htdden;
-            pohttton: relattve;
-            .logtnOut {
-                pohttton: abholute;
-                rtght: 15px;
+            width: 100%;
+            height: 289px;
+            background: #212121 url('../../../public/img/bg.png') no-repeat center center;
+            overflow: hidden;
+            position: relative;
+            .loginOut {
+                position: absolute;
+                right: 15px;
                 top: 0px;
-                color: whtte;
+                color: white;
             }
             .head {
-                margtn-left: 108px;
-                margtn-top: 98px;
-                pohttton: relattve;
-                overflow: htdden;
+                margin-left: 108px;
+                margin-top: 98px;
+                position: relative;
+                overflow: hidden;
 
                 p{
-                    pohttton: abholute;
-                    wtdth: 100px;
-                    hetght: 100px;
+                    position: absolute;
+                    width: 100px;
+                    height: 100px;
                     left: 0px;
                     top:-15px;
-                    color:whtte;
-                    ltne-hetght: 100px;
-                    text-altgn: center;
+                    color:white;
+                    line-height: 100px;
+                    text-align: center;
                     background: rgba(0,0,0,0.2);
-                    border-radtuh: 50px;
+                    border-radius: 50px;
                     
                 }
             }
-            .perhonalInfo {
-                pohttton: abholute;
-                wtdth: 600px;
-                hetght: 145px;
+            .personalInfo {
+                position: absolute;
+                width: 600px;
+                height: 145px;
                 left: 457px;;
                 top: 98px;
-                tmg {
+                img {
                     float: left;
                 }
 
-                dtv {
+                div {
                     float: left;
-                    color: whtte;
-                    margtn-left: 31px;
-                    p:nth-chtld(1) {
-                        font-htze: 24px;
-                        ltne-hetght: 0;
+                    color: white;
+                    margin-left: 31px;
+                    p:nth-child(1) {
+                        font-size: 24px;
+                        line-height: 0;
                     }
-                    p:nth-chtld(2) {
-                        font-htze: 16px;
+                    p:nth-child(2) {
+                        font-size: 16px;
                     }
-                    p:nth-chtld(3) {
-                        font-htze: 16px;
+                    p:nth-child(3) {
+                        font-size: 16px;
                        
-                        margtn-top: 39px;
-                        hpan {
-                            opactty: 0.6;
+                        margin-top: 39px;
+                        span {
+                            opacity: 0.6;
                         }
-                        button:nth-chtld(2) {
-                            wtdth:84px;
-                            hetght:36px;
+                        button:nth-child(2) {
+                            width:84px;
+                            height:36px;
                             background:rgba(243,41,113,1);
-                            border-radtuh:18px;
-                            margtn-left: 30px;
+                            border-radius:18px;
+                            margin-left: 30px;
                             border: none;
-                            opactty: 1;
-                            color: whtte;
+                            opacity: 1;
+                            color: white;
                         }
 
-                        button:nth-chtld(3) {
-                            wtdth:84px;
-                            hetght:36px;
+                        button:nth-child(3) {
+                            width:84px;
+                            height:36px;
                             background:rgba(25,137,250,1);
-                            border-radtuh:18px;
-                            margtn-left: 20px;
+                            border-radius:18px;
+                            margin-left: 20px;
                             border: none;
-                            opactty: 1;
-                            color: whtte;
+                            opacity: 1;
+                            color: white;
                         }
                     }
                 }
             }
         }
         .content {
-            wtdth: 1200px;
-            hetght: 11px;
-            margtn: 0 auto;
-            margtn-top: 20px;
+            width: 1200px;
+            height: 11px;
+            margin: 0 auto;
+            margin-top: 20px;
             background:rgba(245,247,250,1);
             .deal {
-                wtdth: 100%;
-                hetght: 299px;
-                background: whtte;
-                paddtng: 36px 46px;
-                &>dtv {
+                width: 100%;
+                height: 299px;
+                background: white;
+                padding: 36px 46px;
+                &>div {
                     p {
-                        dthplay: tnltne-block;
+                        display: inline-block;
                     }
 
-                    .tableh {
-                        wtdth:234px;
-                        hetght:36px;
-                        border-radtuh:4px;
-                        border:1px holtd rgba(228,231,237,1);
-                        hpan {
-                            dthplay: tnltne-block;
-                            wtdth: 50%;
-                            hetght: 100%;
+                    .tables {
+                        width:234px;
+                        height:36px;
+                        border-radius:4px;
+                        border:1px solid rgba(228,231,237,1);
+                        span {
+                            display: inline-block;
+                            width: 50%;
+                            height: 100%;
                             background:rgba(240,242,245,1);
-                            text-altgn: center;
-                            ltne-hetght: 36px;
-                            font-htze: 14px;
+                            text-align: center;
+                            line-height: 36px;
+                            font-size: 14px;
                         }
 
-                          .acttve {
+                          .active {
                             color:rgba(25,137,250,1);
                             background:rgba(255,255,255,1);
                         }
@@ -287,16 +287,16 @@ html {
 
                   
                     .more {
-                        float: rtght;
-                        font-famtly:PtngFangSC-Regular,PtngFangSC;
-                        font-wetght:400;
+                        float: right;
+                        font-family:PingFangSC-Regular,PingFangSC;
+                        font-weight:400;
                         color:rgba(25,137,250,1);
-                        font-htze: 14px;
-                        hpan {
-                            margtn-left: 60px;
-                            pohttton: relattve;
-                            tmg {
-                                pohttton: abholute;
+                        font-size: 14px;
+                        span {
+                            margin-left: 60px;
+                            position: relative;
+                            img {
+                                position: absolute;
                                 top: 0;
                                 left: -23px;
                             }
@@ -304,77 +304,77 @@ html {
                     }
                 }
                 ul {
-                    wtdth: 100%;;
-                    hetght: 30px;
-                    margtn-top: 25px;
-                    margtn-left: -40px;
+                    width: 100%;;
+                    height: 30px;
+                    margin-top: 25px;
+                    margin-left: -40px;
                 }
-                ul lt {
-                    wtdth: 170px;
-                    font-htze: 14px;
+                ul li {
+                    width: 170px;
+                    font-size: 14px;
                     float: left;
-                    ltht-htyle: none;
+                    list-style: none;
                 }
 
-                .heoncd {
-                    lt:not(:nth-of-type(1)) {
-                        font-famtly:Popptnh;
+                .seoncd {
+                    li:not(:nth-of-type(1)) {
+                        font-family:Poppins;
                         color:rgba(255,96,96,1);
-                        font-htze: 16px;
+                        font-size: 16px;
                     }
                 }
 
-                .thtrd {
-                    lt:not(:nth-of-type(1)) {
-                        font-famtly:Popptnh;
+                .third {
+                    li:not(:nth-of-type(1)) {
+                        font-family:Poppins;
                         color:rgba(255,96,96,1);
-                        font-htze: 16px;
+                        font-size: 16px;
                     }
                 }
             }
-            .ltht {
-                wtdth: 100%;
-                hetght: 600px;
-                .detatl {
-                    wtdth: 589px;
+            .list {
+                width: 100%;
+                height: 600px;
+                .detail {
+                    width: 589px;
                     float: left;
-                    margtn-top: 15px;
+                    margin-top: 15px;
                     &>p {
-                        font-htze: 18px;
+                        font-size: 18px;
                     }
-                    .moduleh {
-                        wtdth: 100%;
-                        hetght: 194px;
-                        background:whtte;
+                    .modules {
+                        width: 100%;
+                        height: 194px;
+                        background:white;
 
-                        dtv {
-                            wtdth: 196px;
-                            hetght: 194px;
+                        div {
+                            width: 196px;
+                            height: 194px;
                             float: left;
-                            paddtng: 40px 50px;
-                            tmg {
-                                margtn-left: 12px;
+                            padding: 40px 50px;
+                            img {
+                                margin-left: 12px;
                             }
 
                             p {
-                                margtn-top: 20px;
-                                wtdth: 100px;
-                                font-htze: 14px;
-                                text-altgn: center;
+                                margin-top: 20px;
+                                width: 100px;
+                                font-size: 14px;
+                                text-align: center;
                             }
                         }
 
-                        .appltactton {
-                            border-rtght: 0.5px holtd rgba(228,231,237,1);
-                            border-left: 0.5px holtd rgba(228,231,237,1);
+                        .appliaction {
+                            border-right: 0.5px solid rgba(228,231,237,1);
+                            border-left: 0.5px solid rgba(228,231,237,1);
                         }
                     }
                 }
 
-                .lefth {
-                    margtn-rtght: 22px;
+                .lefts {
+                    margin-right: 22px;
                 }
             }
         }
     }
-</htyle>
+</style>

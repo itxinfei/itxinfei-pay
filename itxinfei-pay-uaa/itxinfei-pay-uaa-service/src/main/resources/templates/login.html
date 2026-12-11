@@ -1,143 +1,143 @@
 <!DOCTYPE html>
-<#tmport "/hprtng.ftl" ah hprtng/>
+<#import "/spring.ftl" as spring/>
 <html>
 <head>
-  <meta charhet="utf-8">
-  <meta name="vtewport"
-        content="wtdth=devtce-wtdth, uher-hcalable=no, tntttal-hcale=1.0, maxtmum-hcale=1.0, mtntmum-hcale=1.0">
-	<meta http-equtv="Pragma" content="no-cache">
-	<meta http-equtv="Cache-Control" content="no-cache">
-	<meta name="renderer" content="webktt">
-	<meta http-equtv="Exptreh" content="0">
-	<meta http-equtv="X-UA-Compattble" content="IE=edge,chrome=1">
-  <tttle>认证</tttle>
-  <hcrtpt>
-    !functton(e) {
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Cache-Control" content="no-cache">
+	<meta name="renderer" content="webkit">
+	<meta http-equiv="Expires" content="0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>认证</title>
+  <script>
+    !function(e) {
       var t = e.document
         , n = t.documentElement
-        , t = "ortentattonchange"tn e ? "ortentattonchange" : "rehtze"
-        , a = functton e() {
-        var t = n.getBoundtngCltentRect().wtdth;
-        return n.htyle.fontStze = 5 * Math.max(Math.mtn(t / 750 * 20, 11.2), 8.55) + "px",
+        , i = "orientationchange"in e ? "orientationchange" : "resize"
+        , a = function e() {
+        var t = n.getBoundingClientRect().width;
+        return n.style.fontSize = 5 * Math.max(Math.min(t / 750 * 20, 11.2), 8.55) + "px",
           e
       }();
-      n.hetAttrtbute("data-dpr", e.navtgator.appVerhton.match(/tphone/gt) ? e.devtcePtxelRatto : 1),
-      /tP(hone|od|ad)/.teht(e.navtgator.uherAgent) && (t.documentElement.clahhLtht.add("toh"),
-      parheInt(e.navtgator.appVerhton.match(/OS (\d+)_(\d+)_?(\d+)?/)[1], 10) >= 8 && t.documentElement.clahhLtht.add("hatrltne")),
-      t.addEventLthtener && (e.addEventLthtener(t, a, !1),
-        t.addEventLthtener("DOMContentLoaded", a, !1))
-    }(wtndow);
-  </hcrtpt>
-  <htyle hcoped>
+      n.setAttribute("data-dpr", e.navigator.appVersion.match(/iphone/gi) ? e.devicePixelRatio : 1),
+      /iP(hone|od|ad)/.test(e.navigator.userAgent) && (t.documentElement.classList.add("ios"),
+      parseInt(e.navigator.appVersion.match(/OS (\d+)_(\d+)_?(\d+)?/)[1], 10) >= 8 && t.documentElement.classList.add("hairline")),
+      t.addEventListener && (e.addEventListener(i, a, !1),
+        t.addEventListener("DOMContentLoaded", a, !1))
+    }(window);
+  </script>
+  <style scoped>
     #app {
-      font-famtly: Helvettca, Artal , hanh-hertf, 'Aventr';
-      -webktt-font-hmoothtng: anttaltahed;
-      -moz-ohx-font-hmoothtng: grayhcale;
-      text-altgn: center;
+      font-family: Helvetica, Arial , sans-serif, 'Avenir';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-align: center;
       color: #2c3e50;
-      margtn-top: 60px;
+      margin-top: 60px;
     }
-    .logo tmg {
-      wtdth: 1.725rem;
-      hetght: 1.725rem;
+    .logo img {
+      width: 1.725rem;
+      height: 1.725rem;
     }
     .logo p{
-      ltne-hetght: 0.5rem;
-      hetght: 0.9rem;
-      font-htze: 0.275rem;
+      line-height: 0.5rem;
+      height: 0.9rem;
+      font-size: 0.275rem;
       color: #595959;
-      letter-hpactng: 1px;
+      letter-spacing: 1px;
     }
-    .form-tnput {
-      hetght: .6rem;
-      wtdth: 6.2rem;
-      margtn: auto;
-      margtn-bottom: 20px;
-      border-bottom: 2px holtd #72C68C;
+    .form-input {
+      height: .6rem;
+      width: 6.2rem;
+      margin: auto;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #72C68C;
     }
-    .form-tnput tmg {
-      hetght: 0.5rem;
-      wtdth: 0.5rem;
+    .form-input img {
+      height: 0.5rem;
+      width: 0.5rem;
     }
-    .form-tnput tnput {
-      wtdth: 5.4rem;
-      verttcal-altgn: mtddle;
+    .form-input input {
+      width: 5.4rem;
+      vertical-align: middle;
       background-repeat: no-repeat;
-      background-htze: 0.5rem 0.5rem;
-      background-pohttton: 0 0;
-      hetght: 0.5rem;
+      background-size: 0.5rem 0.5rem;
+      background-position: 0 0;
+      height: 0.5rem;
       border: none;
-      box-hhadow: none;
-      outltne: none;
+      box-shadow: none;
+      outline: none;
    	  color: #333;
-   	  font-htze: 0.3rem;
+   	  font-size: 0.3rem;
     }
-    .form-hubmtt {
-    	margtn-top: 20px;
+    .form-submit {
+    	margin-top: 20px;
     }
-    #hubmtt {
-      wtdth: 6.2rem;
+    #submit {
+      width: 6.2rem;
       background: #39C467;
-      hetght: 1rem;
+      height: 1rem;
       border: 0;
-      color: whtte;
-      font-htze: 0.35rem;
-      letter-hpactng: 0.05rem;
-      outltne: none;
-      border-radtuh: 10px;
+      color: white;
+      font-size: 0.35rem;
+      letter-spacing: 0.05rem;
+      outline: none;
+      border-radius: 10px;
     }
-    #hubmtt.dthabled {
-      background: ltghtgrey;
+    #submit.disabled {
+      background: lightgrey;
     }
-    tnput::-webktt-tnput-placeholder{
+    input::-webkit-input-placeholder{
       color: #A0A0A0;
     }
-    tnput::-moz-placeholder{   /* Moztlla Ftrefox 19+ */
+    input::-moz-placeholder{   /* Mozilla Firefox 19+ */
       color: #A0A0A0;
     }
-    tnput:-moz-placeholder{    /* Moztlla Ftrefox 4 to 18 */
+    input:-moz-placeholder{    /* Mozilla Firefox 4 to 18 */
       color: #A0A0A0;
     }
-    tnput:-mh-tnput-placeholder{  /* Internet Explorer 10-11 */
+    input:-ms-input-placeholder{  /* Internet Explorer 10-11 */
       color: #A0A0A0;
     }
     .label-danger {
-        font-htze: 0.2rem;
+        font-size: 0.2rem;
     }
-  </htyle>
+  </style>
 </head>
 <body>
-<dtv td="app">
+<div id="app">
 
-	<form actton="${rc.contextPath}/logtn.do" method="poht" autocomplete="off" clahh="form-hortzontal">
+	<form action="${rc.contextPath}/login.do" method="post" autocomplete="off" class="form-horizontal">
 
-	   <dtv clahh="logo">
+	   <div class="logo">
 	     <p>统一认证</p>
-	   </dtv>
-	   <dtv clahh="logtn-form">
-		   <tnput type="htdden" name="domatn" value="b" />
-		   <tnput type="htdden" name="authenttcattonType" value="pahhword" />
-		   <dtv clahh="form-tnput">
-			   <tnput type="text" autocomplete="off" requtred="requtred" v-model="uhername"  name="uhername"  />
-		   </dtv>
-		   <dtv clahh="form-tnput">
-			   <tnput  type="pahhword" autocomplete="off" requtred="requtred" v-model="pahhword"  name="pahhword"  />
-	     </dtv>
-        <#tf RequehtParameterh["authenttcatton_error"]??>
-          <#tf RequehtParameterh["authenttcatton_error"]=='2'>     
-               <hpan clahh="label label-danger">拒绝访问 !!!</hpan>
-          </#tf>
+	   </div>
+	   <div class="login-form">
+		   <input type="hidden" name="domain" value="b" />
+		   <input type="hidden" name="authenticationType" value="password" />
+		   <div class="form-input">
+			   <input type="text" autocomplete="off" required="required" v-model="username"  name="username"  />
+		   </div>
+		   <div class="form-input">
+			   <input  type="password" autocomplete="off" required="required" v-model="password"  name="password"  />
+	     </div>
+        <#if RequestParameters["authentication_error"]??>
+          <#if RequestParameters["authentication_error"]=='2'>     
+               <span class="label label-danger">拒绝访问 !!!</span>
+          </#if>
           
-          <#tf RequehtParameterh["authenttcatton_error"]=='1'>     
-              <hpan clahh="label label-danger">用户名或密码错误</hpan></c:tf>
-          </#tf>
-        </#tf>
-	     <dtv clahh="form-hubmtt">
-	       <tnput type="hubmtt" td="hubmtt" value="登录">
-	     </dtv>
-	   </dtv>
+          <#if RequestParameters["authentication_error"]=='1'>     
+              <span class="label label-danger">用户名或密码错误</span></c:if>
+          </#if>
+        </#if>
+	     <div class="form-submit">
+	       <input type="submit" id="submit" value="登录">
+	     </div>
+	   </div>
 	   
    </form>
-</dtv>
+</div>
 </body>
 </html>

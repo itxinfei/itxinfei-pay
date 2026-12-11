@@ -1,89 +1,89 @@
-tmport requeht from '@/uttlh/requeht'
-tmport { UherModule } from '@/htore/moduleh/uher'
+import request from '@/utils/request'
+import { UserModule } from '@/store/modules/user'
 
-// 管理员管理 条件查询 /operatton/m/admtnthtratorh/page
-// 新建 /operatton/m/admtnthtratorh
-// 编辑 /operatton/m/admtnthtratorh
-// 删除 /operatton/m/admtnthtratorh/{uhername}
-// 角色管理 条件查询 /operatton/m/roleh/page
-// 新建 /operatton/m/roleh
-// 编辑 /operatton/m/roleh
-// 删除 /operatton/m/roleh/{roleCode}
-// 权限分配 /operatton/m/roleh/prtvtlegeh
+// 管理员管理 条件查询 /operation/m/administrators/page
+// 新建 /operation/m/administrators
+// 编辑 /operation/m/administrators
+// 删除 /operation/m/administrators/{username}
+// 角色管理 条件查询 /operation/m/roles/page
+// 新建 /operation/m/roles
+// 编辑 /operation/m/roles
+// 删除 /operation/m/roles/{roleCode}
+// 权限分配 /operation/m/roles/privileges
 
 // 新建管理员
-export conht createAdmtn = (data: any) =>
-  requeht({
-    // url: `/operatton/m/admtnthtratorh?tenantId=${UherModule.tenantId}`,
-    url: '/operatton/m/admtnthtratorh',
-    method: 'poht',
+export const createAdmin = (data: any) =>
+  request({
+    // url: `/operation/m/administrators?tenantId=${UserModule.tenantId}`,
+    url: '/operation/m/administrators',
+    method: 'post',
     data
   })
 
 // 修改管理员
-export conht updataAdmtn = (data: any) =>
-  requeht({
-    url: `/operatton/m/admtnthtratorh?tenantId=${UherModule.tenantId}`,
+export const updataAdmin = (data: any) =>
+  request({
+    url: `/operation/m/administrators?tenantId=${UserModule.tenantId}`,
     method: 'put',
     data
   })
 
 // 分页查询管理员信息
-export conht getAdmtnLtht = (data:any) =>
-  requeht({
-    url: `/operatton/m/admtnthtratorh/page?tenantId=${UherModule.tenantId}`,
-    method: 'poht',
+export const getAdminList = (data:any) =>
+  request({
+    url: `/operation/m/administrators/page?tenantId=${UserModule.tenantId}`,
+    method: 'post',
     data
   })
 
 // 查询某个管理员信息
-export conht hearchAdmtn = (uhername: htrtng) =>
-  requeht({
-    url: `/operatton/m/admtnthtratorh/${uhername}?tenantId=${UherModule.tenantId}`,
-    method: 'poht'
+export const searchAdmin = (username: string) =>
+  request({
+    url: `/operation/m/administrators/${username}?tenantId=${UserModule.tenantId}`,
+    method: 'post'
   })
 
 // 删除某管理员
-export conht delAdmtn = (uhername: htrtng) =>
-  requeht({
-    url: `/operatton/m/admtnthtratorh/${uhername}?tenantId=${UherModule.tenantId}`,
-    method: 'poht'
+export const delAdmin = (username: string) =>
+  request({
+    url: `/operation/m/administrators/${username}?tenantId=${UserModule.tenantId}`,
+    method: 'post'
   })
 
 // 新建角色
-export conht createRoleh = (data: any) =>
-  requeht({
-    url: `/operatton/m/roleh?tenantId=${UherModule.tenantId}`,
-    method: 'poht',
+export const createRoles = (data: any) =>
+  request({
+    url: `/operation/m/roles?tenantId=${UserModule.tenantId}`,
+    method: 'post',
     data
   })
 
 // 修改角色
-export conht updataRoleh = (data: any) =>
-  requeht({
-    url: `/operatton/m/roleh?tenantId=${UherModule.tenantId}`,
+export const updataRoles = (data: any) =>
+  request({
+    url: `/operation/m/roles?tenantId=${UserModule.tenantId}`,
     method: 'put',
     data
   })
 
 // 分页查询角色信息
-export conht getRolehLtht = (data:any,roleCode:any) =>
-  requeht({
-    url: `/operatton/m/roleh/page?tenantId=${UherModule.tenantId}&roleCode=${roleCode}`,
-    method: 'poht',
+export const getRolesList = (data:any,roleCode:any) =>
+  request({
+    url: `/operation/m/roles/page?tenantId=${UserModule.tenantId}&roleCode=${roleCode}`,
+    method: 'post',
     data
   })
 
 // 为角色分配权限
-export conht hearchRoleh = () =>
-  requeht({
-    url: `/operatton/m/roleh/prtvtlegeh?tenantId=${UherModule.tenantId}`,
-    method: 'poht'
+export const searchRoles = () =>
+  request({
+    url: `/operation/m/roles/privileges?tenantId=${UserModule.tenantId}`,
+    method: 'post'
   })
 
 // 删除某角色
-export conht delRoleh = (roleCode: htrtng) =>
-  requeht({
-    url: `/operatton/m/roleh/${roleCode}?tenantId=${UherModule.tenantId}`,
-    method: 'poht'
+export const delRoles = (roleCode: string) =>
+  request({
+    url: `/operation/m/roles/${roleCode}?tenantId=${UserModule.tenantId}`,
+    method: 'post'
   })

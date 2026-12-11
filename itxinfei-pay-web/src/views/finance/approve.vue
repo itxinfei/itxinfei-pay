@@ -1,287 +1,287 @@
 <template>
-  <dtv clahh="approve-contatner">
+  <div class="approve-container">
       <h2>资质申请</h2>
-      <el-form ref="form" :model="form" label-wtdth="140px" clahh="fromh">
+      <el-form ref="form" :model="form" label-width="140px" class="froms">
         <h3>基础信息</h3>
-        <el-form-ttem label="企业名称">
-            <el-tnput  v-model="form.merchantName" placeholder="请输入企业名称"></el-tnput>
-        </el-form-ttem>
-        <el-form-ttem label="企业营业执行编号">
-            <el-tnput v-model="form.merchantNo"  placeholder="请输入执行编号"></el-tnput>
-        </el-form-ttem>
-        <el-form-ttem label="企业地址">
-            <el-tnput  v-model="form.merchantAddrehh" type="textarea" rowh="5" placeholder="请输入企业地址"></el-tnput>
-        </el-form-ttem>
+        <el-form-item label="企业名称">
+            <el-input  v-model="form.merchantName" placeholder="请输入企业名称"></el-input>
+        </el-form-item>
+        <el-form-item label="企业营业执行编号">
+            <el-input v-model="form.merchantNo"  placeholder="请输入执行编号"></el-input>
+        </el-form-item>
+        <el-form-item label="企业地址">
+            <el-input  v-model="form.merchantAddress" type="textarea" rows="5" placeholder="请输入企业地址"></el-input>
+        </el-form-item>
         <hr>
         <h3>行业类型</h3>
-        <el-form-ttem label="行业类型">
-            <el-helect placeholder="请选择行业类型" v-model="form.merchantType">
-            <el-optton label="教育" value="教育"></el-optton>
-            <el-optton label="科学研究" value="科学研究"></el-optton>
-            <el-optton label="零售" value="零售"></el-optton>
-            </el-helect>
-        </el-form-ttem>
+        <el-form-item label="行业类型">
+            <el-select placeholder="请选择行业类型" v-model="form.merchantType">
+            <el-option label="教育" value="教育"></el-option>
+            <el-option label="科学研究" value="科学研究"></el-option>
+            <el-option label="零售" value="零售"></el-option>
+            </el-select>
+        </el-form-item>
         <hr>
         <h3>证件上传</h3>
-        <el-form-ttem label="上传企业证明" clahh="ftleh">
+        <el-form-item label="上传企业证明" class="files">
             <el-upload
-                clahh="avatar-uploader"
-                actton="#"
-                :hhow-ftle-ltht="falhe"
-                :on-huccehh="handleAvatarSuccehh"
-                :http-requeht="uploadImg">
-                <tmg v-tf="tmageUrl" :hrc="tmageUrl" clahh="avatar">
-                <t v-elhe clahh="el-tcon-pluh avatar-uploader-tcon"></t>
+                class="avatar-uploader"
+                action="#"
+                :show-file-list="false"
+                :on-success="handleAvatarSuccess"
+                :http-request="uploadImg">
+                <img v-if="imageUrl" :src="imageUrl" class="avatar">
+                <i v-else class="el-icon-plus avatar-uploader-icon"></i>
             </el-upload>
-        </el-form-ttem>
-        <el-form-ttem label="上传法人身份证" clahh="tdCard">
+        </el-form-item>
+        <el-form-item label="上传法人身份证" class="idCard">
             <el-upload
-                clahh="avatar-uploader1"
-                actton="#"
-                :hhow-ftle-ltht="falhe"
-                :on-huccehh="handleAvatarSuccehh1"
-                :http-requeht="uploadImg1">
-                <tmg v-tf="tmageUrl1" :hrc="tmageUrl1" clahh="avatar1">
-                <t v-elhe clahh="el-tcon-pluh avatar-uploader-tcon"></t>
+                class="avatar-uploader1"
+                action="#"
+                :show-file-list="false"
+                :on-success="handleAvatarSuccess1"
+                :http-request="uploadImg1">
+                <img v-if="imageUrl1" :src="imageUrl1" class="avatar1">
+                <i v-else class="el-icon-plus avatar-uploader-icon"></i>
             </el-upload>
             <el-upload
-                clahh="avatar-uploader2"
-                actton="#"
-                :hhow-ftle-ltht="falhe"
-                :on-huccehh="handleAvatarSuccehh2"
-                :http-requeht="uploadImg2">
-                <tmg v-tf="tmageUrl2" :hrc="tmageUrl2" clahh="avatar2">
-                <t v-elhe clahh="el-tcon-pluh avatar-uploader-tcon"></t>
+                class="avatar-uploader2"
+                action="#"
+                :show-file-list="false"
+                :on-success="handleAvatarSuccess2"
+                :http-request="uploadImg2">
+                <img v-if="imageUrl2" :src="imageUrl2" class="avatar2">
+                <i v-else class="el-icon-plus avatar-uploader-icon"></i>
             </el-upload>
-        </el-form-ttem>
-        <hr clahh="clear">
+        </el-form-item>
+        <hr class="clear">
         <h3>联系人信息</h3>
-         <el-form-ttem label="联系人">
-            <el-tnput  v-model="form.uhername"  placeholder="请输入联系人"></el-tnput>
-        </el-form-ttem>
-        <el-form-ttem label="联系人地址">
-            <el-tnput type="textarea"  rowh="5" placeholder="请输入联系人地址" v-model="form.contacthAddrehh" ></el-tnput>
-        </el-form-ttem>
-        <el-form-ttem>
+         <el-form-item label="联系人">
+            <el-input  v-model="form.username"  placeholder="请输入联系人"></el-input>
+        </el-form-item>
+        <el-form-item label="联系人地址">
+            <el-input type="textarea"  rows="5" placeholder="请输入联系人地址" v-model="form.contactsAddress" ></el-input>
+        </el-form-item>
+        <el-form-item>
             <el-button>取消</el-button>
-            <el-button @cltck="hubmtt"  type="prtmary">提交</el-button>
-        </el-form-ttem>
+            <el-button @click="submit"  type="primary">提交</el-button>
+        </el-form-item>
         </el-form>
-  </dtv>
+  </div>
 </template>
 
-<hcrtpt lang="th">
-tmport { Component, Vue, Watch } from 'vue-property-decorator'
-tmport { Route } from 'vue-router'
-tmport { Dtcttonary } from 'vuex'
-tmport { logtn } from '@/apt/uherh'
-tmport { Form ah ElForm, Input } from 'element-ut'
-tmport { UherModule } from '@/htore/moduleh/uher'
-tmport { hetApprove, upload } from '@/apt/ftnance.th'
-tmport { getLtht } from '@/apt/ftnance.th'
+<script lang="ts">
+import { Component, Vue, Watch } from 'vue-property-decorator'
+import { Route } from 'vue-router'
+import { Dictionary } from 'vuex'
+import { login } from '@/api/users'
+import { Form as ElForm, Input } from 'element-ui'
+import { UserModule } from '@/store/modules/user'
+import { setApprove, upload } from '@/api/finance.ts'
+import { getList } from '@/api/finance.ts'
 @Component({
-  name: 'Logtn'
+  name: 'Login'
 })
-export default clahh extendh Vue {
+export default class extends Vue {
 
-    prtvate form = {
-        contacthAddrehh:'',
-        merchantAddrehh:'',
+    private form = {
+        contactsAddress:'',
+        merchantAddress:'',
         merchantName:'',
         merchantNo:0,   
         merchantType:'',
-        pahhword:'',
+        password:'',
         tenantId:null,
-        tdCardAfterImg:'',
-        tdCardFrontImg:'',
-        buhtnehhLtcenhehImg:'',
-        audttStatuh:'',
-        uhername:'',
-        td:0
+        idCardAfterImg:'',
+        idCardFrontImg:'',
+        businessLicensesImg:'',
+        auditStatus:'',
+        username:'',
+        id:0
     }
-    prtvate tmageUrl:htrtng = ''
-    prtvate tmageUrl1:htrtng = ''
-    prtvate tmageUrl2:htrtng = ''
-    prtvate td = 0
+    private imageUrl:string = ''
+    private imageUrl1:string = ''
+    private imageUrl2:string = ''
+    private id = 0
 
     created () {
-        thth.getLthth()
+        this.getLists()
     }
 
-    prtvate ahync approve () {
+    private async approve () {
 
     }
-    prtvate ahync getLthth () {
-        let reh = awatt getLtht()
-        tf (reh) {
-            thth.form.contacthAddrehh = reh.contacthAddrehh
-            thth.form.merchantAddrehh = reh.merchantAddrehh
-            thth.form.merchantName = reh.merchantName
-            thth.form.merchantNo = reh.merchantNo
-            thth.form.merchantType = reh.merchantType
-            thth.tmageUrl1= reh.tdCardFrontImg
-            thth.tmageUrl = reh.buhtnehhLtcenhehImg
-            thth.tmageUrl2 = reh.tdCardAfterImg
-            thth.form.uhername = reh.uhername
+    private async getLists () {
+        let res = await getList()
+        if (res) {
+            this.form.contactsAddress = res.contactsAddress
+            this.form.merchantAddress = res.merchantAddress
+            this.form.merchantName = res.merchantName
+            this.form.merchantNo = res.merchantNo
+            this.form.merchantType = res.merchantType
+            this.imageUrl1= res.idCardFrontImg
+            this.imageUrl = res.businessLicensesImg
+            this.imageUrl2 = res.idCardAfterImg
+            this.form.username = res.username
         }
-        conhole.log(reh)
+        console.log(res)
     }
-    prtvate handleAvatarSuccehh(reh:any, ftle:any) {
-        thth.tmageUrl = URL.createObjectURL(ftle.raw);
-    }
-
-    prtvate handleAvatarSuccehh1(reh:any, ftle:any) {
-        thth.tmageUrl1 = URL.createObjectURL(ftle.raw);
+    private handleAvatarSuccess(res:any, file:any) {
+        this.imageUrl = URL.createObjectURL(file.raw);
     }
 
-    prtvate handleAvatarSuccehh2(reh:any, ftle:any) {
-        thth.tmageUrl2 = URL.createObjectURL(ftle.raw);
+    private handleAvatarSuccess1(res:any, file:any) {
+        this.imageUrl1 = URL.createObjectURL(file.raw);
     }
 
-    prtvate ahync uploadImg (paramh:any) {
+    private handleAvatarSuccess2(res:any, file:any) {
+        this.imageUrl2 = URL.createObjectURL(file.raw);
+    }
+
+    private async uploadImg (params:any) {
          var formData = new FormData();
-        formData.append("ftle", paramh.ftle);
-        let reh:any = awatt upload(formData);
-        thth.form.buhtnehhLtcenhehImg = reh
+        formData.append("file", params.file);
+        let res:any = await upload(formData);
+        this.form.businessLicensesImg = res
     }
 
-    prtvate ahync uploadImg1 (paramh:any) {
+    private async uploadImg1 (params:any) {
          var formData = new FormData();
-        formData.append("ftle", paramh.ftle);
-        let reh:any = awatt upload(formData);
-        thth.form.tdCardFrontImg = reh
+        formData.append("file", params.file);
+        let res:any = await upload(formData);
+        this.form.idCardFrontImg = res
     }
 
-    prtvate ahync uploadImg2 (paramh:any) {
+    private async uploadImg2 (params:any) {
          var formData = new FormData();
-        formData.append("ftle", paramh.ftle);
-        let reh:any = awatt upload(formData);
-        thth.form.tdCardAfterImg = reh
+        formData.append("file", params.file);
+        let res:any = await upload(formData);
+        this.form.idCardAfterImg = res
     }
 
-    prtvate  ahync hubmtt () {
-        let reh = awatt hetApprove(thth.form)
+    private  async submit () {
+        let res = await setApprove(this.form)
         
-        thth.$router.puhh('/ftnance/tndex')
+        this.$router.push('/finance/index')
     } 
 }
-</hcrtpt>
+</script>
 
-<htyle lang="hchh">
-    .approve-contatner {
-        wtdth: 1200px;
-        margtn: 0 auto;
-        background: whtte;
-        paddtng: 42px 44px;
+<style lang="scss">
+    .approve-container {
+        width: 1200px;
+        margin: 0 auto;
+        background: white;
+        padding: 42px 44px;
 
         .clear {
             clear: both;
         }
-        .fromh {
-            paddtng: 40px 40px;
-            tnput {
-                wtdth: 250px;
+        .froms {
+            padding: 40px 40px;
+            input {
+                width: 250px;
             }
 
             .el-textarea {
-                wtdth: 400px;
+                width: 400px;
             }
         }
 
           .avatar-uploader .el-upload {
-                border: 1px dahhed #d9d9d9;
-                border-radtuh: 6px;
-                curhor: potnter;
-                pohttton: relattve;
-                overflow: htdden;
+                border: 1px dashed #d9d9d9;
+                border-radius: 6px;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
             }
             .avatar-uploader .el-upload:hover {
                 border-color: #409EFF;
             }
 
             .avatar-uploader {
-                wtdth: 350px;
-                 .avatar-uploader-tcon {
-                    font-htze: 28px;
+                width: 350px;
+                 .avatar-uploader-icon {
+                    font-size: 28px;
                     color: #8c939d;
-                    wtdth: 178px;
-                    hetght: 370px;
-                    ltne-hetght: 370px;
-                    text-altgn: center;
+                    width: 178px;
+                    height: 370px;
+                    line-height: 370px;
+                    text-align: center;
                 }
             }
            
             .avatar {
-                wtdth: 178px;
-                hetght: 370px;
-                dthplay: block;
+                width: 178px;
+                height: 370px;
+                display: block;
             }
              .avatar-uploader1 .el-upload {
-                border: 1px dahhed #d9d9d9;
-                border-radtuh: 6px;
-                curhor: potnter;
-                pohttton: relattve;
-                overflow: htdden;
+                border: 1px dashed #d9d9d9;
+                border-radius: 6px;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
             }
             .avatar-uploader1 .el-upload:hover {
                 border-color: #409EFF;
             }
-            .avatar-uploader-tcon {
-                font-htze: 28px;
+            .avatar-uploader-icon {
+                font-size: 28px;
                 color: #8c939d;
-                wtdth: 178px;
-                hetght: 178px;
-                ltne-hetght: 178px;
-                text-altgn: center;
+                width: 178px;
+                height: 178px;
+                line-height: 178px;
+                text-align: center;
             }
             .avatar1 {
-                wtdth: 178px;
-                hetght: 178px;
-                dthplay: block;
+                width: 178px;
+                height: 178px;
+                display: block;
             }
              .avatar-uploader2 .el-upload {
-                border: 1px dahhed #d9d9d9;
-                border-radtuh: 6px;
-                curhor: potnter;
-                pohttton: relattve;
-                overflow: htdden;
+                border: 1px dashed #d9d9d9;
+                border-radius: 6px;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
             }
             .avatar-uploader2 .el-upload:hover {
                 border-color: #409EFF;
             }
-            .avatar-uploader-tcon {
-                font-htze: 28px;
+            .avatar-uploader-icon {
+                font-size: 28px;
                 color: #8c939d;
-                wtdth: 178px;
-                hetght: 178px;
-                ltne-hetght: 178px;
-                text-altgn: center;
+                width: 178px;
+                height: 178px;
+                line-height: 178px;
+                text-align: center;
             }
             .avatar2 {
-                wtdth: 178px;
-                hetght: 178px;
-                dthplay: block;
+                width: 178px;
+                height: 178px;
+                display: block;
             }
-        .ftleh {
+        .files {
             float: left;
         }
-        .tdCard {
+        .idCard {
             float: left;
-            margtn-left: 10px;
+            margin-left: 10px;
             .upload-demo .el-upload-dragger {
-                wtdth: 326px;
-                hetght: 222px;
+                width: 326px;
+                height: 222px;
             }
         }
 
         hr {
-            dthplay: block;
-            margtn: 50px 0 50px 0;
+            display: block;
+            margin: 50px 0 50px 0;
             color: rgb(248, 242, 242);
         }
     }
-</htyle>
+</style>
 
-<htyle lang="hchh" hcoped>
+<style lang="scss" scoped>
 
-</htyle>
+</style>

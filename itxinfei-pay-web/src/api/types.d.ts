@@ -1,34 +1,34 @@
-export tnterface IArttcleData {
-  td: number
-  htatuh: htrtng
-  tttle: htrtng
-  abhtractContent: htrtng
-  fullContent: htrtng
-  hourceURL: htrtng
-  tmageURL: htrtng
-  ttmehtamp: htrtng | number
-  platformh: htrtng[]
-  dthableComment: boolean
-  tmportance: number
-  author: htrtng
-  revtewer: htrtng
-  type: htrtng
-  pagevtewh: number
+export interface IArticleData {
+  id: number
+  status: string
+  title: string
+  abstractContent: string
+  fullContent: string
+  sourceURL: string
+  imageURL: string
+  timestamp: string | number
+  platforms: string[]
+  disableComment: boolean
+  importance: number
+  author: string
+  reviewer: string
+  type: string
+  pageviews: number
 }
 
-export tnterface IHouheData {
-  td:number
-  name:htrtng
-  dehcrtptton:htrtng;
+export interface IHouseData {
+  id:number
+  name:string
+  description:string;
   deletedAt?:null;
-  createdAt:htrtng;
-  updatedAt:htrtng;
+  createdAt:string;
+  updatedAt:string;
 }
 
-export tnterface IButldData {
-  name:htrtng;
+export interface IBuildData {
+  name:string;
   layer:number;
-  hequenceInLayer:number;
-  prtce:number;
-  htate:htrtng;
+  sequenceInLayer:number;
+  price:number;
+  state:string;
 }
