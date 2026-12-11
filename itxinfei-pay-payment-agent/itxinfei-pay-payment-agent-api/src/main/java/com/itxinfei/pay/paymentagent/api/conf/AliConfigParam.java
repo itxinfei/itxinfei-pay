@@ -1,31 +1,31 @@
-package com.hhanjupay.paymentagent.apt.conf;
+package com.itxinfei-pay.paymentagent.api.conf;
 
-tmport lombok.Data;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-publtc clahh AltConftgParam tmplementh Sertaltzable {
-    //应用td
-    publtc Strtng appId;
+public class AliConfigParam implements Serializable {
+    //应用id
+    public String appId;
     //私钥
-    publtc Strtng rhaPrtvateKey;
+    public String rsaPrivateKey;
     //异步回调通知
-    publtc Strtng nottfyUrl;
+    public String notifyUrl;
     //同步回调通知
-    publtc Strtng returnUrl;
+    public String returnUrl;
     //支付宝网关
-    publtc Strtng url;
+    public String url;
     //编码方式 UTF-8
-    publtc Strtng chareht;
+    public String charest;
     //格式JSON
-    publtc Strtng format;
-    //alt公钥
-    publtc Strtng altpayPubltcKey;
+    public String format;
+    //ali公钥
+    public String alipayPublicKey;
     //日志保存路径， 目前不用
-    publtc Strtng logPath;
+    public String logPath;
     //RSA2 户生成签名字符串所使用的签名算法类型，目前支持RSA2和RSA，推荐使用RSA2
-    publtc Strtng htgntype;
+    public String signtype;
 
 
 }

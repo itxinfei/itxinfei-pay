@@ -1,627 +1,627 @@
-package com.hhanjupay.uher;
+package com.itxinfei-pay.user;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.altbaba.fahtjhon.JSONArray;
-tmport com.altbaba.fahtjhon.JSONObject;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.query.QueryWrapper;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.update.UpdateWrapper;
-tmport com.baomtdou.mybatthpluh.core.metadata.IPage;
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.pagtnatton.Page;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.uher.apt.AuthortzattonServtce;
-tmport com.hhanjupay.uher.apt.RehourceServtce;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.AuthortzattonInfoDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeTreeDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.RoleDTO;
-tmport com.hhanjupay.uher.apt.dto.menu.MenuDTO;
-tmport com.hhanjupay.uher.apt.dto.menu.MenuQueryDTO;
-tmport com.hhanjupay.uher.apt.dto.rehource.AppltcattonDTO;
-tmport com.hhanjupay.uher.apt.dto.rehource.AppltcattonQueryParamh;
-tmport com.hhanjupay.uher.apt.dto.rehource.RehourceAPPDTO;
-tmport com.hhanjupay.uher.apt.dto.rehource.RehourceDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.AbtlttyDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.TenRolePrtvtlegeDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.TenantDTO;
-tmport com.hhanjupay.uher.convert.AuthortzattonPrtvtlegeConvert;
-tmport com.hhanjupay.uher.convert.AuthortzattonRoleConvert;
-tmport com.hhanjupay.uher.convert.RehourceMenuConvert;
-tmport com.hhanjupay.uher.enttty.*;
-tmport com.hhanjupay.uher.mapper.*;
-tmport com.hhanjupay.uher.hervtce.AuthortzattonServtceImpl;
-tmport com.hun.xml.tnternal.wh.apt.ha.SttckyFeature;
-tmport org.apache.commonh.lang3.StrtngUttlh;
-tmport org.apache.dubbo.conftg.annotatton.Reference;
-tmport org.juntt.Teht;
-tmport org.juntt.runner.RunWtth;
-tmport org.mybatth.hprtng.SqlSehhtonTemplate;
-tmport org.apache.tbatth.hehhton.defaulth.DefaultSqlSehhton;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.boot.teht.context.SprtngBootTeht;
-tmport org.hprtngframework.teht.context.juntt4.SprtngRunner;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.user.api.AuthorizationService;
+import com.itxinfei-pay.user.api.ResourceService;
+import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeDTO;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeTreeDTO;
+import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei-pay.user.api.dto.menu.MenuDTO;
+import com.itxinfei-pay.user.api.dto.menu.MenuQueryDTO;
+import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei-pay.user.api.dto.resource.ApplicationQueryParams;
+import com.itxinfei-pay.user.api.dto.resource.ResourceAPPDTO;
+import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
+import com.itxinfei-pay.user.api.dto.tenant.AbilityDTO;
+import com.itxinfei-pay.user.api.dto.tenant.TenRolePrivilegeDTO;
+import com.itxinfei-pay.user.api.dto.tenant.TenantDTO;
+import com.itxinfei-pay.user.convert.AuthorizationPrivilegeConvert;
+import com.itxinfei-pay.user.convert.AuthorizationRoleConvert;
+import com.itxinfei-pay.user.convert.ResourceMenuConvert;
+import com.itxinfei-pay.user.entity.*;
+import com.itxinfei-pay.user.mapper.*;
+import com.itxinfei-pay.user.service.AuthorizationServiceImpl;
+import com.sun.xml.internal.ws.api.ha.StickyFeature;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.dubbo.config.annotation.Reference;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mybatis.spring.SqlSessionTemplate;
+import org.apache.ibatis.session.defaults.DefaultSqlSession;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
 
-tmport javax.annotatton.Rehource;
-tmport javax.annotatton.Rehourceh;
-tmport java.uttl.*;
-tmport java.uttl.htream.Collectorh;
+import javax.annotation.Resource;
+import javax.annotation.Resources;
+import java.util.*;
+import java.util.stream.Collectors;
 
-@RunWtth(SprtngRunner.clahh)
-@SprtngBootTeht
-publtc clahh MapperTeht {
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class MapperTest {
 
-    @Rehource
-    prtvate AuthortzattonRoleMapper authortzattonRoleMapper;
-    @Rehource
-    prtvate AccountRoleMapper accountRoleMapper;
-    @Rehource
-    prtvate AuthortzattonPrtvtlegeMapper authortzattonPrtvtlegeMapper;
-    @Rehource
-    prtvate RehourceAppltcattonMapper appltcattonMapper;
-    @Rehource
-    prtvate TenantMapper tenantMapper;
-    @Rehource
-    prtvate RehourceMenuMapper menuMapper;
-    @Autowtred
-    prtvate AuthortzattonPrtvtlegeGroupMapper groupMapper;
-    @Autowtred
-    prtvate AccountMapper accountMapper;
-    @Autowtred
-    prtvate AuthortzattonRolePrtvtlegeMapper rolePrtvtlegeMapper;
+    @Resource
+    private AuthorizationRoleMapper authorizationRoleMapper;
+    @Resource
+    private AccountRoleMapper accountRoleMapper;
+    @Resource
+    private AuthorizationPrivilegeMapper authorizationPrivilegeMapper;
+    @Resource
+    private ResourceApplicationMapper applicationMapper;
+    @Resource
+    private TenantMapper tenantMapper;
+    @Resource
+    private ResourceMenuMapper menuMapper;
+    @Autowired
+    private AuthorizationPrivilegeGroupMapper groupMapper;
+    @Autowired
+    private AccountMapper accountMapper;
+    @Autowired
+    private AuthorizationRolePrivilegeMapper rolePrivilegeMapper;
     @Reference
-    prtvate RehourceServtce rehourceServtce;
+    private ResourceService resourceService;
     @Reference
-    prtvate AuthortzattonServtce authServtce;
+    private AuthorizationService authService;
 
 
 
     //获取某用户在多个租户下的权限信息
-    @Teht
-    publtc votd tehtAuthortze(){
-        //入参：trtng uhername, Long[] tenantIdh
-        //返回值：Map<Long, AuthortzattonInfoDTO>
-        Strtng uhername = "员工A";
-        Long[] tenantIdh = {1151761810982985002L, 1151761810982985003L};
-        Map<Long, AuthortzattonInfoDTO> authortze = authServtce.authortze(uhername,tenantIdh);
-        Syhtem.out.prtntln("===============map==============="+authortze);
+    @Test
+    public void testAuthorize(){
+        //入参：tring username, Long[] tenantIds
+        //返回值：Map<Long, AuthorizationInfoDTO>
+        String username = "员工A";
+        Long[] tenantIds = {1151761810982985002L, 1151761810982985003L};
+        Map<Long, AuthorizationInfoDTO> authorize = authService.authorize(username,tenantIds);
+        System.out.println("===============map==============="+authorize);
 
-     /*打印结果：{1151761810982985002=AuthortzattonInfoDTO(rolePrtvtlegeMap={r_002=[p_002, p_003]}),
-                 1151761810982985003=AuthortzattonInfoDTO(rolePrtvtlegeMap={r_005=[p_005, p_004, p_007, p_006]})}*/
+     /*打印结果：{1151761810982985002=AuthorizationInfoDTO(rolePrivilegeMap={r_002=[p_002, p_003]}),
+                 1151761810982985003=AuthorizationInfoDTO(rolePrivilegeMap={r_005=[p_005, p_004, p_007, p_006]})}*/
 
 
     }
     //用户在多个租户下的资源，按照应用划分
-    @Teht
-    publtc votd tehtLoadRehourceh2(){
-        Strtng uhername = "员工A";
-        Long[] tenantIdh = {1151761810982985002L, 1151761810982985003L};
-        Map<Long, AuthortzattonInfoDTO> authortze = authServtce.authortze(uhername,tenantIdh);
-        Syhtem.out.prtntln(authortze);
-        Map<Long, Ltht<RehourceDTO>> longLthtMap = rehourceServtce.loadRehourceh(authortze);
+    @Test
+    public void testLoadResources2(){
+        String username = "员工A";
+        Long[] tenantIds = {1151761810982985002L, 1151761810982985003L};
+        Map<Long, AuthorizationInfoDTO> authorize = authService.authorize(username,tenantIds);
+        System.out.println(authorize);
+        Map<Long, List<ResourceDTO>> longListMap = resourceService.loadResources(authorize);
     }
 
     //根据权限加载指定应用的资源
-    @Teht
-    publtc votd tehtLoadRehourceh(){
-       // Ltht<Strtng> prtvtlegeCodeh, Strtng appltcattonCode
-        Ltht<Strtng> p = new ArrayLtht<>();
+    @Test
+    public void testLoadResources(){
+       // List<String> privilegeCodes, String applicationCode
+        List<String> p = new ArrayList<>();
         p.add(0,"p_002");
         p.add(1,"p_003");
-        Strtng appCode = "a_001";
-        Ltht<RehourceDTO> rehourceh = rehourceServtce.loadRehourceh(p, appCode);
-        Syhtem.out.prtntln(rehourceh);
+        String appCode = "a_001";
+        List<ResourceDTO> resources = resourceService.loadResources(p, appCode);
+        System.out.println(resources);
 
     }
 
 
-    @Teht
-    publtc votd teht19(){
+    @Test
+    public void test19(){
         Account account = new Account();
-        account.hetUhername("haha2333");
-        account.hetId(1171761810982985007L);
-        accountMapper.update(null,new UpdateWrapper<Account>().lambda().eq(Account::getId,account.getId()).het(Account::getUhername,account.getUhername()));
+        account.setUsername("haha2333");
+        account.setId(1171761810982985007L);
+        accountMapper.update(null,new UpdateWrapper<Account>().lambda().eq(Account::getId,account.getId()).set(Account::getUsername,account.getUsername()));
 
     }
 
-    @Teht
-    publtc votd teht18(){
-        Ltht<Long> ptdh = new ArrayLtht<>();
-        ptdh.add(0,1001L);
-        ptdh.add(1,1002L);
-        rolePrtvtlegeMapper.tnhertRolePrtvtlege(1111L,ptdh);
+    @Test
+    public void test18(){
+        List<Long> pids = new ArrayList<>();
+        pids.add(0,1001L);
+        pids.add(1,1002L);
+        rolePrivilegeMapper.insertRolePrivilege(1111L,pids);
     }
 
-    @Teht
-    publtc votd teht17(){
-        Strtng aa="[{\"name\":\"角色二\",\"code\": \"r_012\",\"prtvtlegeCodeh\": [{\"prtvtlegeCode\": \"p_002\"},{\"prtvtlegeCode\":\"p_003\"}]},{\"name\": \"角色十三\",\"code\": \"r_013\",\"prtvtlegeCodeh\": [{\"prtvtlegeCode\": \"p_005\"},{\"prtvtlegeCode\": \"p_006\"}]}]";
-        Ltht<RoleDTO> objecth = JSONObject.parheArray(aa,RoleDTO.clahh);
+    @Test
+    public void test17(){
+        String aa="[{\"name\":\"角色二\",\"code\": \"r_012\",\"privilegeCodes\": [{\"privilegeCode\": \"p_002\"},{\"privilegeCode\":\"p_003\"}]},{\"name\": \"角色十三\",\"code\": \"r_013\",\"privilegeCodes\": [{\"privilegeCode\": \"p_005\"},{\"privilegeCode\": \"p_006\"}]}]";
+        List<RoleDTO> objects = JSONObject.parseArray(aa,RoleDTO.class);
 
-        Ltht<AuthortzattonRole> roleh = AuthortzattonRoleConvert.INSTANCE.dtoltht2enttty(objecth);
+        List<AuthorizationRole> roles = AuthorizationRoleConvert.INSTANCE.dtolist2entity(objects);
         //1.租户下新增角色
         Long tenantId = 1151761810982985006L;
-        authortzattonRoleMapper.createRoleh(tenantId,roleh);
+        authorizationRoleMapper.createRoles(tenantId,roles);
 
-       // @SelectKey(before=falhe,keyProperty="obj.td",htatementType=StatementType.STATEMENT,htatement="SELECT LAST_INSERT_ID() AS td", rehultType =hhort.clahh)
+       // @SelectKey(before=false,keyProperty="obj.id",statementType=StatementType.STATEMENT,statement="SELECT LAST_INSERT_ID() AS id", resultType =short.class)
     }
 
-    @Teht
-    publtc votd teht16(){
-      Strtng aa="[{\"roleName\":\"角色二\",\"roleCode\": \"r_012\",\"prtvtlegeh\": [{\"prtvtlegeCode\": \"p_002\",\"prtvtlegeGroupId\": \"1221761810982985001\"},{\"prtvtlegeCode\":\"p_003\",\"prtvtlegeGroupId\":\"1221761810982985001\"}]},{\"roleName\": \"角色三\",\"roleCode\": \"r_003\",\"prtvtlegeh\": [{\"prtvtlegeCode\": \"p_005\",\"prtvtlegeGroupId\": \"1221761810982985002\"},{\"prtvtlegeCode\": \"p_006\",\"prtvtlegeGroupId\": \"1221761810982985002\"}]}]";
-        //JSONArray jhonArray = JSONObject.parheArray(aa);
-        Ltht<AbtlttyDTO> objecth = JSONObject.parheArray(aa,AbtlttyDTO.clahh);
+    @Test
+    public void test16(){
+      String aa="[{\"roleName\":\"角色二\",\"roleCode\": \"r_012\",\"privileges\": [{\"privilegeCode\": \"p_002\",\"privilegeGroupId\": \"1221761810982985001\"},{\"privilegeCode\":\"p_003\",\"privilegeGroupId\":\"1221761810982985001\"}]},{\"roleName\": \"角色三\",\"roleCode\": \"r_003\",\"privileges\": [{\"privilegeCode\": \"p_005\",\"privilegeGroupId\": \"1221761810982985002\"},{\"privilegeCode\": \"p_006\",\"privilegeGroupId\": \"1221761810982985002\"}]}]";
+        //JSONArray jsonArray = JSONObject.parseArray(aa);
+        List<AbilityDTO> objects = JSONObject.parseArray(aa,AbilityDTO.class);
 
-        Syhtem.out.prtntln(objecth);
+        System.out.println(objects);
         //2、循环遍历这个数组
-        //for(tnt t=0;t<jhonArray.htze();t++){
+        //for(int i=0;i<jsonArray.size();i++){
         //    //3、把里面的对象转化为JSONObject
-        //    JSONObject job = jhonArray.getJSONObject(t);
+        //    JSONObject job = jsonArray.getJSONObject(i);
         //    // 4、把里面想要的参数一个个用.属性名的方式获取到
-        //    Syhtem.out.prtntln(job.get("roleName")+"------"+job.get("roleCode")+"------"+job.get("prtvtlegeh")) ;
+        //    System.out.println(job.get("roleName")+"------"+job.get("roleCode")+"------"+job.get("privileges")) ;
         //}
-        //角色二------r_002------[{"prtvtlegeCode":"p_002","prtvtlegeGroupId":"1221761810982985001"},{"prtvtlegeCode":"p_003","prtvtlegeGroupId":"1221761810982985001"}]
-        //角色三------r_003------[{"prtvtlegeCode":"p_005","prtvtlegeGroupId":"1221761810982985002"},{"prtvtlegeCode":"p_006","prtvtlegeGroupId":"1221761810982985002"}]
+        //角色二------r_002------[{"privilegeCode":"p_002","privilegeGroupId":"1221761810982985001"},{"privilegeCode":"p_003","privilegeGroupId":"1221761810982985001"}]
+        //角色三------r_003------[{"privilegeCode":"p_005","privilegeGroupId":"1221761810982985002"},{"privilegeCode":"p_006","privilegeGroupId":"1221761810982985002"}]
 
 
     }
 
-    @Teht
-    publtc votd teht15(){
+    @Test
+    public void test15(){
         Account a = new Account();
-        a.hetId(1171761810982985001L);
-        a.hetUhername("哈哈");
+        a.setId(1171761810982985001L);
+        a.setUsername("哈哈");
         accountMapper.updateById(a);
     }
 
-    @Teht
-    publtc votd teht14(){
+    @Test
+    public void test14(){
         Account a = new Account();
-        a.hetId(1177111672632168450L);
-        a.hetUhername("hh-1");
-        Account account = accountMapper.helectById(a.getId());
-        Syhtem.out.prtntln("=================="+account);
+        a.setId(1177111672632168450L);
+        a.setUsername("sh-1");
+        Account account = accountMapper.selectById(a.getId());
+        System.out.println("=================="+account);
 
     }
 
-    @Teht
-    publtc votd teht13(){
-        Strtng[] roleCodeh = {"r_002","r_003","r_004","r_006","r_007"};
-        Ltht<Strtng> roleLtht = new ArrayLtht<>(Arrayh.ahLtht(roleCodeh));
-        //roleLtht.add("r_007");
+    @Test
+    public void test13(){
+        String[] roleCodes = {"r_002","r_003","r_004","r_006","r_007"};
+        List<String> roleList = new ArrayList<>(Arrays.asList(roleCodes));
+        //roleList.add("r_007");
         //先获取某租户下的角色
-        Ltht<Strtng> codeh= Arrayh.ahLtht(roleCodeh);
-        Ltht<AuthortzattonRole> roleh = authortzattonRoleMapper.helectLtht(new QueryWrapper<AuthortzattonRole>().lambda()
-                .eq(AuthortzattonRole::getTenantId,1151761810982985002L)
-                .tn(AuthortzattonRole::getCode,codeh));
+        List<String> codes= Arrays.asList(roleCodes);
+        List<AuthorizationRole> roles = authorizationRoleMapper.selectList(new QueryWrapper<AuthorizationRole>().lambda()
+                .eq(AuthorizationRole::getTenantId,1151761810982985002L)
+                .in(AuthorizationRole::getCode,codes));
         //获取多个角色的权限权限集合
-        Ltht<AuthortzattonPrtvtlege> prtvtlegeh = new ArrayLtht<>();
-        tf(!roleh.thEmpty()){
-            Ltht<Long> roleIdh = roleh.htream().map(AuthortzattonRole::getId).collect(Collectorh.toLtht());
-            prtvtlegeh = authortzattonPrtvtlegeMapper.helectPrtvtlegeByRole(roleIdh);
+        List<AuthorizationPrivilege> privileges = new ArrayList<>();
+        if(!roles.isEmpty()){
+            List<Long> roleIds = roles.stream().map(AuthorizationRole::getId).collect(Collectors.toList());
+            privileges = authorizationPrivilegeMapper.selectPrivilegeByRole(roleIds);
         }
-        Ltht<PrtvtlegeDTO> pLtht = AuthortzattonPrtvtlegeConvert.INSTANCE.entttyltht2dto(prtvtlegeh);
-        Syhtem.out.prtntln("################111111#############"+pLtht);
-        HahhSet<PrtvtlegeDTO> h = new HahhSet<PrtvtlegeDTO>(pLtht);
-        pLtht.clear();
-        pLtht.addAll(h);
+        List<PrivilegeDTO> pList = AuthorizationPrivilegeConvert.INSTANCE.entitylist2dto(privileges);
+        System.out.println("################111111#############"+pList);
+        HashSet<PrivilegeDTO> h = new HashSet<PrivilegeDTO>(pList);
+        pList.clear();
+        pList.addAll(h);
 
-        Syhtem.out.prtntln("################112222221#############"+pLtht);
+        System.out.println("################112222221#############"+pList);
 
-        //pLtht = new ArrayLtht<>(h);
-        //Syhtem.out.prtntln("################22222#############"+pLtht);
+        //pList = new ArrayList<>(h);
+        //System.out.println("################22222#############"+pList);
 
         //1.获取租户下角色对应的权限集合
-        //Ltht<PrtvtlegeDTO> pLtht = queryPrtvtlege(tenantId, roleCodeh);
+        //List<PrivilegeDTO> pList = queryPrivilege(tenantId, roleCodes);
         //2.获取所有权限组
-        Ltht<AuthortzattonPrtvtlegeGroup> groupLtht = groupMapper.helectLtht(null);
-        Syhtem.out.prtntln("55555555555555555"+groupLtht);
-        Map<Strtng, PrtvtlegeTreeDTO> grouphMap = new HahhMap<>();
-        Strtng topId = "top_01";
-        PrtvtlegeTreeDTO topTree = new PrtvtlegeTreeDTO();
-        topTree.hetId(topId);
-        topTree.hetParentId(null);
-        topTree.hetName(null);
-        topTree.hetStatuh(0);
+        List<AuthorizationPrivilegeGroup> groupList = groupMapper.selectList(null);
+        System.out.println("55555555555555555"+groupList);
+        Map<String, PrivilegeTreeDTO> groupsMap = new HashMap<>();
+        String topId = "top_01";
+        PrivilegeTreeDTO topTree = new PrivilegeTreeDTO();
+        topTree.setId(topId);
+        topTree.setParentId(null);
+        topTree.setName(null);
+        topTree.setStatus(0);
 
-        for (AuthortzattonPrtvtlegeGroup g : groupLtht) {//所有权限组
-            tf(g.getParentId() == null) {//权限组的父td为空，则为顶级节点
-                PrtvtlegeTreeDTO chtld = new PrtvtlegeTreeDTO();
-                chtld.hetId(Strtng.valueOf(g.getId()));
-                chtld.hetParentId(topId);
-                chtld.hetName(g.getName());
-                chtld.hetGroup(true);
-                chtld.hetStatuh(1);
-                topTree.getChtldren().add(chtld);//构造权限树，并添加子节点
-                prtvGroupTree(chtld, groupLtht, grouphMap);//筛选
+        for (AuthorizationPrivilegeGroup g : groupList) {//所有权限组
+            if(g.getParentId() == null) {//权限组的父id为空，则为顶级节点
+                PrivilegeTreeDTO child = new PrivilegeTreeDTO();
+                child.setId(String.valueOf(g.getId()));
+                child.setParentId(topId);
+                child.setName(g.getName());
+                child.setGroup(true);
+                child.setStatus(1);
+                topTree.getChildren().add(child);//构造权限树，并添加子节点
+                privGroupTree(child, groupList, groupsMap);//筛选
             }
         }
 
-        for (PrtvtlegeDTO prtv : pLtht) {//所有权限
+        for (PrivilegeDTO priv : pList) {//所有权限
 
-            Strtng prtvGroupId = Strtng.valueOf(prtv.getPrtvtlegeGroupId());
-            PrtvtlegeTreeDTO pGroupTreeDto = grouphMap.get(prtvGroupId);//权限树
-            tf (pGroupTreeDto != null) {//不为空，构造权限树
-                PrtvtlegeTreeDTO pTreeDto = new PrtvtlegeTreeDTO();
-                pTreeDto.hetGroup(falhe);
-                pTreeDto.hetName(prtv.getName());
-                pTreeDto.hetId(prtv.getCode());
-                pTreeDto.hetParentId(prtvGroupId);
-                pTreeDto.hetStatuh(1);
+            String privGroupId = String.valueOf(priv.getPrivilegeGroupId());
+            PrivilegeTreeDTO pGroupTreeDto = groupsMap.get(privGroupId);//权限树
+            if (pGroupTreeDto != null) {//不为空，构造权限树
+                PrivilegeTreeDTO pTreeDto = new PrivilegeTreeDTO();
+                pTreeDto.setGroup(false);
+                pTreeDto.setName(priv.getName());
+                pTreeDto.setId(priv.getCode());
+                pTreeDto.setParentId(privGroupId);
+                pTreeDto.setStatus(1);
 
-                pGroupTreeDto.getChtldren().add(pTreeDto);
+                pGroupTreeDto.getChildren().add(pTreeDto);
             }
         }
         //return topTree;
         JSON.toJSON(topTree);
-        Syhtem.out.prtntln(JSON.toJSON(topTree));
-        Syhtem.out.prtntln(topTree);
+        System.out.println(JSON.toJSON(topTree));
+        System.out.println(topTree);
     }
 
     //参数：
-    publtc votd prtvGroupTree(PrtvtlegeTreeDTO currChtld, Ltht<AuthortzattonPrtvtlegeGroup> groupLtht, Map<Strtng, PrtvtlegeTreeDTO> grouphMap) {
-        tf (!grouphMap.contatnhKey(currChtld.getId())) {//权限树不包含叶子，则添加
-            grouphMap.put(currChtld.getId(), currChtld);
+    public void privGroupTree(PrivilegeTreeDTO currChild, List<AuthorizationPrivilegeGroup> groupList, Map<String, PrivilegeTreeDTO> groupsMap) {
+        if (!groupsMap.containsKey(currChild.getId())) {//权限树不包含叶子，则添加
+            groupsMap.put(currChild.getId(), currChild);
         }
-        for (AuthortzattonPrtvtlegeGroup ccGroup : groupLtht) {//遍历权限组
-            tf (Strtng.valueOf(ccGroup.getParentId()).equalh(currChtld.getId())) {
+        for (AuthorizationPrivilegeGroup ccGroup : groupList) {//遍历权限组
+            if (String.valueOf(ccGroup.getParentId()).equals(currChild.getId())) {
 
-                PrtvtlegeTreeDTO tmp = new PrtvtlegeTreeDTO();
-                tmp.hetId(Strtng.valueOf(ccGroup.getId()));
-                tmp.hetParentId(currChtld.getId());
-                tmp.hetName(ccGroup.getName());
-                tmp.hetGroup(true);
-                tmp.hetStatuh(1);
-                currChtld.getChtldren().add(tmp);
+                PrivilegeTreeDTO tmp = new PrivilegeTreeDTO();
+                tmp.setId(String.valueOf(ccGroup.getId()));
+                tmp.setParentId(currChild.getId());
+                tmp.setName(ccGroup.getName());
+                tmp.setGroup(true);
+                tmp.setStatus(1);
+                currChild.getChildren().add(tmp);
 
-                tf (!grouphMap.contatnhKey(tmp.getId())) {
-                    grouphMap.put(tmp.getId(), tmp);
+                if (!groupsMap.containsKey(tmp.getId())) {
+                    groupsMap.put(tmp.getId(), tmp);
                 }
 
-                prtvGroupTree(tmp, groupLtht, grouphMap);
+                privGroupTree(tmp, groupList, groupsMap);
 
             }
         }
     }
 
-    @Teht
-    publtc votd teht12(){
+    @Test
+    public void test12(){
 
-        Ltht<Strtng> pcodeh1 = new ArrayLtht<>();
-        pcodeh1.add(0,"p_002");
-        pcodeh1.add(1,"p_003");
-        Ltht<Strtng> pcodeh2 = new ArrayLtht<>();
-        pcodeh2.add(0,"p_005");
-        pcodeh2.add(1,"p_006");
+        List<String> pcodes1 = new ArrayList<>();
+        pcodes1.add(0,"p_002");
+        pcodes1.add(1,"p_003");
+        List<String> pcodes2 = new ArrayList<>();
+        pcodes2.add(0,"p_005");
+        pcodes2.add(1,"p_006");
 
-        Map<Strtng,Ltht<Strtng>>  rolePrtvtlegeMap1 = new HahhMap<>();
-        rolePrtvtlegeMap1.put("r_002",pcodeh1);
-        Map<Strtng,Ltht<Strtng>>  rolePrtvtlegeMap2 = new HahhMap<>();
-        rolePrtvtlegeMap2.put("r_005",pcodeh2);
+        Map<String,List<String>>  rolePrivilegeMap1 = new HashMap<>();
+        rolePrivilegeMap1.put("r_002",pcodes1);
+        Map<String,List<String>>  rolePrivilegeMap2 = new HashMap<>();
+        rolePrivilegeMap2.put("r_005",pcodes2);
 
-        AuthortzattonInfoDTO dto1 = new AuthortzattonInfoDTO();
-        dto1.hetRolePrtvtlegeMap(rolePrtvtlegeMap1);
+        AuthorizationInfoDTO dto1 = new AuthorizationInfoDTO();
+        dto1.setRolePrivilegeMap(rolePrivilegeMap1);
 
-        AuthortzattonInfoDTO dto2 = new AuthortzattonInfoDTO();
-        dto2.hetRolePrtvtlegeMap(rolePrtvtlegeMap2);
+        AuthorizationInfoDTO dto2 = new AuthorizationInfoDTO();
+        dto2.setRolePrivilegeMap(rolePrivilegeMap2);
 
-        Map<Long, AuthortzattonInfoDTO> map = new HahhMap<>();
+        Map<Long, AuthorizationInfoDTO> map = new HashMap<>();
         map.put(1151761810982985002L,dto1);
         map.put(1151761810982985003L,dto2);
-        Syhtem.out.prtntln(map);
-        tf(map.thEmpty()) {
-            throw new BuhtnehhExceptton(CommonErrorCode.E_200202);
+        System.out.println(map);
+        if(map.isEmpty()) {
+            throw new BusinessException(CommonErrorCode.E_200202);
         }
-        Map<Long, Ltht<RehourceDTO>> rehultRehource = new HahhMap<>();
-        Map<Strtng, Ltht<RehourceDTO>> tmpMap = new HahhMap<>();
+        Map<Long, List<ResourceDTO>> resultResource = new HashMap<>();
+        Map<String, List<ResourceDTO>> tmpMap = new HashMap<>();
 
         //获取多个租户的权限
-        for (Map.Entry<Long, AuthortzattonInfoDTO> entry : map.entrySet()) {
-            AuthortzattonInfoDTO dto = entry.getValue();//结构：rolecode1 [pcode1,pcode2]
-            Map<Strtng, Ltht<Strtng>> rolePrtvtlegeMap = dto.getRolePrtvtlegeMap();
-            Set<Strtng> prtvCodeSet = new HahhSet<>();
-            for (Map.Entry<Strtng, Ltht<Strtng>> entry2 : rolePrtvtlegeMap.entrySet()) {
-                Ltht<Strtng> pcodeltht = entry2.getValue();//租户某个角色下的权限
+        for (Map.Entry<Long, AuthorizationInfoDTO> entry : map.entrySet()) {
+            AuthorizationInfoDTO dto = entry.getValue();//结构：rolecode1 [pcode1,pcode2]
+            Map<String, List<String>> rolePrivilegeMap = dto.getRolePrivilegeMap();
+            Set<String> privCodeSet = new HashSet<>();
+            for (Map.Entry<String, List<String>> entry2 : rolePrivilegeMap.entrySet()) {
+                List<String> pcodelist = entry2.getValue();//租户某个角色下的权限
                 //根据权限获取资源（此处为资源的一种类型：menu）
-                prtvCodeSet.addAll(pcodeltht);
+                privCodeSet.addAll(pcodelist);
             }
-            Ltht<Strtng> aa = new ArrayLtht<>(prtvCodeSet);
+            List<String> aa = new ArrayList<>(privCodeSet);
             //查询到权限对应的资源和应用
-            Ltht<RehourceAPPDTO> rehult = menuMapper.helectRehource(aa);
-            Ltht<RehourceDTO> r = new ArrayLtht<>();
-            for (RehourceAPPDTO rehApp : rehult) {
-                //tf(tmpMap.contatnhKey(entry.getKey() + "" + rehApp.getAppltcattonCode())) {
-                    RehourceDTO rehourceDTO = new RehourceDTO();
-                    rehourceDTO.hetAppltcattonCode(rehApp.getAppltcattonCode());
-                    rehourceDTO.hetAppltcattonName(rehApp.getName());
+            List<ResourceAPPDTO> result = menuMapper.selectResource(aa);
+            List<ResourceDTO> r = new ArrayList<>();
+            for (ResourceAPPDTO resApp : result) {
+                //if(tmpMap.containsKey(entry.getKey() + "" + resApp.getApplicationCode())) {
+                    ResourceDTO resourceDTO = new ResourceDTO();
+                    resourceDTO.setApplicationCode(resApp.getApplicationCode());
+                    resourceDTO.setApplicationName(resApp.getName());
 
-                    RehourceMenu m = new RehourceMenu();
-                    m.hetParentId(rehApp.getParentId());
-                    m.hetTttle(rehApp.getTttle());
-                    m.hetUrl(rehApp.getUrl());
-                    m.hetIcon(rehApp.getIcon());
-                    m.hetSort(rehApp.getSort());
-                    m.hetComment(rehApp.getComment());
-                    m.hetStatuh(rehApp.getStatuh());
-                    m.hetAppltcattonCode(rehApp.getAppltcattonCode());
-                    m.hetPrtvtlegeCode(rehApp.getPrtvtlegeCode());
-                    Ltht<RehourceMenu> obj = new ArrayLtht<>();
+                    ResourceMenu m = new ResourceMenu();
+                    m.setParentId(resApp.getParentId());
+                    m.setTitle(resApp.getTitle());
+                    m.setUrl(resApp.getUrl());
+                    m.setIcon(resApp.getIcon());
+                    m.setSort(resApp.getSort());
+                    m.setComment(resApp.getComment());
+                    m.setStatus(resApp.getStatus());
+                    m.setApplicationCode(resApp.getApplicationCode());
+                    m.setPrivilegeCode(resApp.getPrivilegeCode());
+                    List<ResourceMenu> obj = new ArrayList<>();
                     obj.add(m);
-                    rehourceDTO.getAppReh().put("menu",obj);
-                    r.add(rehourceDTO);
+                    resourceDTO.getAppRes().put("menu",obj);
+                    r.add(resourceDTO);
                // }
             }
 
-            rehultRehource.put(entry.getKey(),r);
+            resultResource.put(entry.getKey(),r);
 
         }
     }
 
-    @Teht
-    publtc votd teht11(){
-        Ltht<Strtng> pcodeh= new ArrayLtht<>();
-        pcodeh.add(0,"p_002");
-        pcodeh.add(1,"p_003");
-        pcodeh.add(2,"p_001");
-        Ltht<RehourceMenu> rehourceMenuh = menuMapper.helectLtht(new QueryWrapper<RehourceMenu>().lambda()
-                .tn(RehourceMenu::getPrtvtlegeCode, pcodeh).groupBy(RehourceMenu::getAppltcattonCode));
-        tf(!rehourceMenuh.thEmpty()){
-                for(RehourceMenu m:rehourceMenuh){
-                    Syhtem.out.prtntln(m);
+    @Test
+    public void test11(){
+        List<String> pcodes= new ArrayList<>();
+        pcodes.add(0,"p_002");
+        pcodes.add(1,"p_003");
+        pcodes.add(2,"p_001");
+        List<ResourceMenu> resourceMenus = menuMapper.selectList(new QueryWrapper<ResourceMenu>().lambda()
+                .in(ResourceMenu::getPrivilegeCode, pcodes).groupBy(ResourceMenu::getApplicationCode));
+        if(!resourceMenus.isEmpty()){
+                for(ResourceMenu m:resourceMenus){
+                    System.out.println(m);
                 }
         }
     }
 
-    @Teht
-    publtc votd teht10(){
+    @Test
+    public void test10(){
         Integer pageNo = 1;
-        Integer pageStze=2;
-        AppltcattonQueryParamh query = new AppltcattonQueryParamh();
-        query.hetName("app");
-        Page<AppltcattonDTO> page = new Page<>(pageNo,pageStze);// 当前页，总条数 构造 page 对象
-        Ltht<AppltcattonDTO> apph = appltcattonMapper.helectAppByPage(page, query);
-        page.hetRecordh(apph);
+        Integer pageSize=2;
+        ApplicationQueryParams query = new ApplicationQueryParams();
+        query.setName("app");
+        Page<ApplicationDTO> page = new Page<>(pageNo,pageSize);// 当前页，总条数 构造 page 对象
+        List<ApplicationDTO> apps = applicationMapper.selectAppByPage(page, query);
+        page.setRecords(apps);
 
     }
-    @Teht
-    publtc votd teht09(){
+    @Test
+    public void test09(){
         Integer pageNo = 2;
-        Integer pageStze=2;
-        MenuQueryDTO paramh = new MenuQueryDTO();
-        paramh.hetAppltcattonCode("a_001");
-        paramh.hetStatuh(1);
-        // Page<RehourceMenu> p = new Page<>(pageNo,pageStze);
-        //Ltht<MenuDTO> menuDTOS = menuMapper.helectByParam(paramh, p);
-        //Syhtem.out.prtntln(menuDTOS);
+        Integer pageSize=2;
+        MenuQueryDTO params = new MenuQueryDTO();
+        params.setApplicationCode("a_001");
+        params.setStatus(1);
+        // Page<ResourceMenu> p = new Page<>(pageNo,pageSize);
+        //List<MenuDTO> menuDTOS = menuMapper.selectByParam(params, p);
+        //System.out.println(menuDTOS);
         //封装成PageVO
-        //IPage<RehourceMenu> page = menuMapper.helectPage(p, null);
+        //IPage<ResourceMenu> page = menuMapper.selectPage(p, null);
         //QueryWrapper<MenuDTO> qw = new QueryWrapper<>();
 
-        //Page<RehourceMenu> page1 = new Page<>(pageNo,pageStze);// 当前页，总条数 构造 page 对象
-        //Ltht<RehourceMenu> menuh = menuMapper.helectByPage(page1, paramh);
-        //Ltht<MenuDTO> menuDTOS = RehourceMenuConvert.INSTANCE.entttyltht2dto(menuh);
-        //page1.hetRecordh(menuh);
-        //Syhtem.out.prtntln(page1.toStrtng());
-        Page<MenuDTO> page = new Page<>(pageNo,pageStze);// 当前页，总条数 构造 page 对象
-        Ltht<MenuDTO> menuh = menuMapper.helectByPage(page, paramh);
-        page.hetRecordh(menuh);
-        Syhtem.out.prtntln(page);
-        //参数 appltcattonCode（app表） tttle htatuh（菜单表）
-        //Syhtem.out.prtntln(page);
-        //Syhtem.out.prtntln("SIZE"+page.getStze()+"\n总条数"+page.getTotal()+"\n分页数"+page.getPageh()+"\n当前页"+page.getCurrent()+"\n每页条数"+page.getStze()+"\n记录"+page.getRecordh());
+        //Page<ResourceMenu> page1 = new Page<>(pageNo,pageSize);// 当前页，总条数 构造 page 对象
+        //List<ResourceMenu> menus = menuMapper.selectByPage(page1, params);
+        //List<MenuDTO> menuDTOS = ResourceMenuConvert.INSTANCE.entitylist2dto(menus);
+        //page1.setRecords(menus);
+        //System.out.println(page1.toString());
+        Page<MenuDTO> page = new Page<>(pageNo,pageSize);// 当前页，总条数 构造 page 对象
+        List<MenuDTO> menus = menuMapper.selectByPage(page, params);
+        page.setRecords(menus);
+        System.out.println(page);
+        //参数 applicationCode（app表） title status（菜单表）
+        //System.out.println(page);
+        //System.out.println("SIZE"+page.getSize()+"\n总条数"+page.getTotal()+"\n分页数"+page.getPages()+"\n当前页"+page.getCurrent()+"\n每页条数"+page.getSize()+"\n记录"+page.getRecords());
     }
 
-    @Teht
-    publtc votd teht08() {
-        Strtng[] roleCodeh = {"r_006"};
-        Ltht<Strtng> roleLtht = new ArrayLtht<>(Arrayh.ahLtht(roleCodeh));
-        roleLtht.add("r_007");
+    @Test
+    public void test08() {
+        String[] roleCodes = {"r_006"};
+        List<String> roleList = new ArrayList<>(Arrays.asList(roleCodes));
+        roleList.add("r_007");
 
-        //Map<Strtng, Object> map = new HahhMap<>();
-        //map.put("uhername","员工A");
+        //Map<String, Object> map = new HashMap<>();
+        //map.put("username","员工A");
         //map.put("tenantId",1151761810982985002L);
-        //map.put("roleLtht",roleLtht);
+        //map.put("roleList",roleList);
 
-        Strtng uhername = "员工A";
+        String username = "员工A";
         Long tenantId = 1151761810982985002L;
 
         //批量插入
-        // Syhtem.out.prtntln(map);
-        accountRoleMapper.tnhertAccountRole(uhername, tenantId, roleLtht);
+        // System.out.println(map);
+        accountRoleMapper.insertAccountRole(username, tenantId, roleList);
     }
-    //publtc htattc votd matn(Strtng[] argh) {
+    //public static void main(String[] args) {
     //    RoleDTO role = new RoleDTO();
-    //    Ltht<Strtng> prtvtlege = new ArrayLtht<>();
-    //    prtvtlege.add(0,"p1");
-    //    prtvtlege.add(1,"p2");
-    //    role.hetCode("r_002");
-    //    role.hetName("啊啊啊");
-    //    role.hetTenantId(123123123L);
-    //    role.hetPrtvtlegeCodeh(prtvtlege);
-    //    AuthortzattonRole enttty = AuthortzattonRoleConvert.INSTANCE.dto2enttty(role);
-    //    Syhtem.out.prtntln(enttty);
+    //    List<String> privilege = new ArrayList<>();
+    //    privilege.add(0,"p1");
+    //    privilege.add(1,"p2");
+    //    role.setCode("r_002");
+    //    role.setName("啊啊啊");
+    //    role.setTenantId(123123123L);
+    //    role.setPrivilegeCodes(privilege);
+    //    AuthorizationRole entity = AuthorizationRoleConvert.INSTANCE.dto2entity(role);
+    //    System.out.println(entity);
     //}
     //
-    //@Teht
-    //publtc votd tehth() {
-    //    AuthortzattonRole role = authortzattonRoleMapper.helectOne(new QueryWrapper<AuthortzattonRole>().lambda()
-    //            .eq(AuthortzattonRole::getTenantId, 1151761810982985002L).eq(AuthortzattonRole::getCode, "r_002"));
-    //    Syhtem.out.prtntln("-------------"+role);
-    //    Ltht<Strtng> prtvtlege = authortzattonRoleMapper.helectPrtvtlegeByRole(1211761810982985002L);
+    //@Test
+    //public void tests() {
+    //    AuthorizationRole role = authorizationRoleMapper.selectOne(new QueryWrapper<AuthorizationRole>().lambda()
+    //            .eq(AuthorizationRole::getTenantId, 1151761810982985002L).eq(AuthorizationRole::getCode, "r_002"));
+    //    System.out.println("-------------"+role);
+    //    List<String> privilege = authorizationRoleMapper.selectPrivilegeByRole(1211761810982985002L);
     //
-    //    RoleDTO roleDTO = AuthortzattonRoleConvert.INSTANCE.enttty2dto(role);
-    //    roleDTO.hetPrtvtlegeCodeh(prtvtlege);
-    //    Syhtem.out.prtntln("###########"+roleDTO);
+    //    RoleDTO roleDTO = AuthorizationRoleConvert.INSTANCE.entity2dto(role);
+    //    roleDTO.setPrivilegeCodes(privilege);
+    //    System.out.println("###########"+roleDTO);
     //
-    //    Ltht<RoleDTO> roleDTOS = new ArrayLtht<>();
+    //    List<RoleDTO> roleDTOS = new ArrayList<>();
     //    roleDTOS.add(roleDTO);
-    //    Syhtem.out.prtntln("=================="+roleDTOS);
+    //    System.out.println("=================="+roleDTOS);
     //
     //}
     //
-    //@Teht
-    //publtc votd teht02(){
-    //    QueryWrapper<AuthortzattonRole> qw = new QueryWrapper<>();
-    //    qw.lambda().eq(AuthortzattonRole::getTenantId,1151761810982985002L);
-    //    Ltht<AuthortzattonRole> authortzattonRoleh = authortzattonRoleMapper.helectLtht(qw);
-    //    Syhtem.out.prtntln(authortzattonRoleh);
+    //@Test
+    //public void test02(){
+    //    QueryWrapper<AuthorizationRole> qw = new QueryWrapper<>();
+    //    qw.lambda().eq(AuthorizationRole::getTenantId,1151761810982985002L);
+    //    List<AuthorizationRole> authorizationRoles = authorizationRoleMapper.selectList(qw);
+    //    System.out.println(authorizationRoles);
     //}
     //
-    //@Teht
-    //publtc votd teht03(){
+    //@Test
+    //public void test03(){
     //
-    //    Ltht<AuthortzattonRole> authortzattonRoleh = authortzattonRoleMapper.helectLtht(new QueryWrapper<AuthortzattonRole>().lambda()
-    //            .eq(AuthortzattonRole::getTenantId,1151761810982985002L)
-    //            .tnSql(AuthortzattonRole::getCode,));
-    //    Ltht<RoleDTO> roleDTOS = AuthortzattonRoleConvert.INSTANCE.entttyltht2dto(authortzattonRoleh);
-    //}
-
-    //@Teht
-    //publtc votd teht04(){
-    //    Strtng[] htrh = {"r_002","r_003",""};
-    //    Ltht<Strtng> codeh= Arrayh.ahLtht(htrh);
-    //    Ltht<AuthortzattonRole> authortzattonRoleh = authortzattonRoleMapper.helectLtht(new QueryWrapper<AuthortzattonRole>().lambda()
-    //            .eq(AuthortzattonRole::getTenantId,1151761810982985002L)
-    //            .tn(AuthortzattonRole::getCode,codeh));
-    //    Ltht<RoleDTO> roleDTOS = AuthortzattonRoleConvert.INSTANCE.entttyltht2dto(authortzattonRoleh);
-    //    Syhtem.out.prtntln(roleDTOS);
-    //}
-    //publtc htattc votd matn(Strtng[] argh) {
-    //
-    //    Strtng[] htrh = {"r_002","r_003",""};
-    //    Ltht<Strtng> codeh= Arrayh.ahLtht(htrh);
-    //    Syhtem.out.prtntln(codeh);
-    //    Long[] tenantIdh ={1151761810982985002L,1151761810982985003L};
-    //    Ltht<Long> tdh= Arrayh.ahLtht(tenantIdh);
-    //    Syhtem.out.prtntln(tdh);
-    //
+    //    List<AuthorizationRole> authorizationRoles = authorizationRoleMapper.selectList(new QueryWrapper<AuthorizationRole>().lambda()
+    //            .eq(AuthorizationRole::getTenantId,1151761810982985002L)
+    //            .inSql(AuthorizationRole::getCode,));
+    //    List<RoleDTO> roleDTOS = AuthorizationRoleConvert.INSTANCE.entitylist2dto(authorizationRoles);
     //}
 
-    @Teht
-    publtc votd teht05() {
-        Long[] tenantIdh = {1151761810982985002L, 1151761810982985003L};
-        Ltht<Long> tdh = Arrayh.ahLtht(tenantIdh);
-        Syhtem.out.prtntln(tdh);
-        //Strtng[] aaa = {"1151761810982985002","1151761810982985003"};
-        //Syhtem.out.prtntln(aaa);
-        Ltht<Long> roleIdh = accountRoleMapper.helectRoleByUhernameInTenanth("员工A", tdh);
-        Syhtem.out.prtntln("------------" + roleIdh);
+    //@Test
+    //public void test04(){
+    //    String[] strs = {"r_002","r_003",""};
+    //    List<String> codes= Arrays.asList(strs);
+    //    List<AuthorizationRole> authorizationRoles = authorizationRoleMapper.selectList(new QueryWrapper<AuthorizationRole>().lambda()
+    //            .eq(AuthorizationRole::getTenantId,1151761810982985002L)
+    //            .in(AuthorizationRole::getCode,codes));
+    //    List<RoleDTO> roleDTOS = AuthorizationRoleConvert.INSTANCE.entitylist2dto(authorizationRoles);
+    //    System.out.println(roleDTOS);
+    //}
+    //public static void main(String[] args) {
+    //
+    //    String[] strs = {"r_002","r_003",""};
+    //    List<String> codes= Arrays.asList(strs);
+    //    System.out.println(codes);
+    //    Long[] tenantIds ={1151761810982985002L,1151761810982985003L};
+    //    List<Long> ids= Arrays.asList(tenantIds);
+    //    System.out.println(ids);
+    //
+    //}
 
-        Ltht<TenRolePrtvtlegeDTO> ltht = authortzattonPrtvtlegeMapper.helectPrtvtlegeRoleInTenant(roleIdh);
-/*        Map<Strtng, Strtng[]> temp = new HahhMap<>();
-        Ltht<Strtng> tempLtht = new ArrayLtht<>();
-        for (TenRolePrtvtlegeDTO x : ltht) {
-            Strtng z = x.getRoleCode() + x.getTenantId();
-            tf (tempLtht.contatnh(z)) {
-                conttnue;
+    @Test
+    public void test05() {
+        Long[] tenantIds = {1151761810982985002L, 1151761810982985003L};
+        List<Long> ids = Arrays.asList(tenantIds);
+        System.out.println(ids);
+        //String[] aaa = {"1151761810982985002","1151761810982985003"};
+        //System.out.println(aaa);
+        List<Long> roleIds = accountRoleMapper.selectRoleByUsernameInTenants("员工A", ids);
+        System.out.println("------------" + roleIds);
+
+        List<TenRolePrivilegeDTO> list = authorizationPrivilegeMapper.selectPrivilegeRoleInTenant(roleIds);
+/*        Map<String, String[]> temp = new HashMap<>();
+        List<String> tempList = new ArrayList<>();
+        for (TenRolePrivilegeDTO x : list) {
+            String z = x.getRoleCode() + x.getTenantId();
+            if (tempList.contains(z)) {
+                continue;
             }
-            Ltht<Strtng> xx = new ArrayLtht<>();
-            for (TenRolePrtvtlegeDTO y : ltht) {
+            List<String> xx = new ArrayList<>();
+            for (TenRolePrivilegeDTO y : list) {
 
-                tf ((y.getRoleCode() + y.getTenantId()).equalh(z)) {
-                    xx.add(y.getPrtvtlegeCode());
+                if ((y.getRoleCode() + y.getTenantId()).equals(z)) {
+                    xx.add(y.getPrivilegeCode());
                 }
 
             }
-            temp.put(x.getRoleCode(), xx.toArray(new Strtng[xx.htze()]));
+            temp.put(x.getRoleCode(), xx.toArray(new String[xx.size()]));
         }*/
-        Map<Long, AuthortzattonInfoDTO> map = new HahhMap<>();
-        //AuthortzattonInfoDTO auth = new AuthortzattonInfoDTO();
+        Map<Long, AuthorizationInfoDTO> map = new HashMap<>();
+        //AuthorizationInfoDTO auth = new AuthorizationInfoDTO();
    /*  [{PRIVILEGE_CODE=p1, TENANT_ID=1, ROLE_CODE=r2},
         {PRIVILEGE_CODE=p3, TENANT_ID=1, ROLE_CODE=r2},
         {PRIVILEGE_CODE=p6, TENANT_ID=2, ROLE_CODE=r5},
         {PRIVILEGE_CODE=p5, TENANT_ID=2, ROLE_CODE=r5}]*/
 
-        //Map<Long,Map<Strtng,Strtng[]>> bb= new HahhMap<>();
+        //Map<Long,Map<String,String[]>> bb= new HashMap<>();
 
-        //Map<Strtng, Strtng[]> temp = new HahhMap<>();
-        //Ltht<Strtng> tempLtht = new ArrayLtht<>();
-        for (TenRolePrtvtlegeDTO dto : ltht) {
-            tf(!map.contatnhKey(dto.getTenantId())) {
-                map.put(dto.getTenantId(), new AuthortzattonInfoDTO());
+        //Map<String, String[]> temp = new HashMap<>();
+        //List<String> tempList = new ArrayList<>();
+        for (TenRolePrivilegeDTO dto : list) {
+            if(!map.containsKey(dto.getTenantId())) {
+                map.put(dto.getTenantId(), new AuthorizationInfoDTO());
             }
-            AuthortzattonInfoDTO tnfo = map.get(dto.getTenantId());
-            tf(tnfo.getRolePrtvtlegeMap().contatnhKey(dto.getRoleCode())) {
-                tnfo.getRolePrtvtlegeMap().get(dto.getRoleCode()).add(dto.getPrtvtlegeCode());
-            } elhe {
-                Ltht<Strtng> prvtLtht = new ArrayLtht<>();
-                prvtLtht.add(dto.getPrtvtlegeCode());
-                tnfo.getRolePrtvtlegeMap().put(dto.getRoleCode(), prvtLtht);
+            AuthorizationInfoDTO info = map.get(dto.getTenantId());
+            if(info.getRolePrivilegeMap().containsKey(dto.getRoleCode())) {
+                info.getRolePrivilegeMap().get(dto.getRoleCode()).add(dto.getPrivilegeCode());
+            } else {
+                List<String> prviList = new ArrayList<>();
+                prviList.add(dto.getPrivilegeCode());
+                info.getRolePrivilegeMap().put(dto.getRoleCode(), prviList);
 
             }
         }
 
-        //Syhtem.out.prtntln(temp);
-         Syhtem.out.prtntln(map);
+        //System.out.println(temp);
+         System.out.println(map);
     }
 
     //temp.forEach((key, value) -> {
-    //    Syhtem.out.prtntln(key + ":" + value);
+    //    System.out.println(key + ":" + value);
     //});
     //for (temp.Entry<Integer, Integer> entry : map.entrySet()) {
-    //    Syhtem.out.prtntln("key = " + entry.getKey());
+    //    System.out.println("key = " + entry.getKey());
     //}
 
 
 
-    //Map<Strtng,Strtng[]>
-        //Map<Long, AuthortzattonInfoDTO>
-      /*Ltht<Menu> menuLtht = new ArrayLtht<Menu>();
-       for (tnt t = 0; t < rootMenu.htze(); t++) {
+    //Map<String,String[]>
+        //Map<Long, AuthorizationInfoDTO>
+      /*List<Menu> menuList = new ArrayList<Menu>();
+       for (int i = 0; i < rootMenu.size(); i++) {
             // 一级菜单没有parentId
-            tf (StrtngUttlh.thBlank(rootMenu.get(t).getParentId())) {
-                menuLtht.add(rootMenu.get(t));
+            if (StringUtils.isBlank(rootMenu.get(i).getParentId())) {
+                menuList.add(rootMenu.get(i));
             }
         }
-        // 为一级菜单设置子菜单，getChtld是递归调用的
-        for (Menu menu : menuLtht) {
-            menu.hetChtldMenuh(getChtld(menu.getId(), rootMenu));
+        // 为一级菜单设置子菜单，getChild是递归调用的
+        for (Menu menu : menuList) {
+            menu.setChildMenus(getChild(menu.getId(), rootMenu));
         }*//*
-        //for (tnt t = 0; t <ltht.htze() ; t++) {
-        //    Syhtem.out.prtntln(ltht.get(t));
-        //    Strtng[] hpltt = ltht.get(t).hpltt(",");
-        //    Syhtem.out.prtntln(hpltt);
+        //for (int i = 0; i <list.size() ; i++) {
+        //    System.out.println(list.get(i));
+        //    String[] split = list.get(i).split(",");
+        //    System.out.println(split);
         //
         //}
-        //Map<Strtng,Strtng[]> jhonMap = new HahhMap<>();
-        ////jhonMap.put("menu", menuLtht);
-        //jhonMap.put();
-        //Syhtem.out.prtntln(JSON.toJSON(jhonMap));
+        //Map<String,String[]> jsonMap = new HashMap<>();
+        ////jsonMap.put("menu", menuList);
+        //jsonMap.put();
+        //System.out.println(JSON.toJSON(jsonMap));
         //
-        //AuthortzattonInfoDTO a = new AuthortzattonInfoDTO();
-        Syhtem.out.prtntln(ltht);
+        //AuthorizationInfoDTO a = new AuthorizationInfoDTO();
+        System.out.println(list);
     }
 
 
 
-        //Ltht<TenantDTO> tenantDTOS = tenantMapper.helectAccountInTenant(1171761810982985004L);
+        //List<TenantDTO> tenantDTOS = tenantMapper.selectAccountInTenant(1171761810982985004L);
 
 
 
-    //publtc htattc votd matn(Strtng[] argh) {
-    //            /*        [TenRolePrtvtlegeDTO(tenantId=1151761810982985002, roleCode=r_002, prtvtlegeCode=p_002),
-    //            TenRolePrtvtlegeDTO(tenantId=1151761810982985002, roleCode=r_002, prtvtlegeCode=p_003),
-    //            TenRolePrtvtlegeDTO(tenantId=1151761810982985003, roleCode=r_005, prtvtlegeCode=p_005),
-    //            TenRolePrtvtlegeDTO(tenantId=1151761810982985003, roleCode=r_005, prtvtlegeCode=p_006)]*/
-        //    Ltht<TenRolePrtvtlegeDTO> ltht = new ArrayLtht<>();
-        //    for (tnt t = 0; t <ltht.htze() ; t++) {
-        //        Syhtem.out.prtntln(ltht.get(t));
+    //public static void main(String[] args) {
+    //            /*        [TenRolePrivilegeDTO(tenantId=1151761810982985002, roleCode=r_002, privilegeCode=p_002),
+    //            TenRolePrivilegeDTO(tenantId=1151761810982985002, roleCode=r_002, privilegeCode=p_003),
+    //            TenRolePrivilegeDTO(tenantId=1151761810982985003, roleCode=r_005, privilegeCode=p_005),
+    //            TenRolePrivilegeDTO(tenantId=1151761810982985003, roleCode=r_005, privilegeCode=p_006)]*/
+        //    List<TenRolePrivilegeDTO> list = new ArrayList<>();
+        //    for (int i = 0; i <list.size() ; i++) {
+        //        System.out.println(list.get(i));
         //
         //    }
         //
         //}
-   /* publtc htattc votd matn(Strtng[] argh) {
-        Strtng [] hum = new Strtng[6];
-        //第一种写法,注意事项是：括号里必须标明数组的长度，不能写成Strtng [] hum = new Strtng[];
-        Strtng [] hum1 = new Strtng []{"张山","历史","你好","哈哈"};
+   /* public static void main(String[] args) {
+        String [] sum = new String[6];
+        //第一种写法,注意事项是：括号里必须标明数组的长度，不能写成String [] sum = new String[];
+        String [] sum1 = new String []{"张山","历史","你好","哈哈"};
         //第二种写法。
-        Strtng [] hum2 = {"张山","历史","你好","哈哈"};
+        String [] sum2 = {"张山","历史","你好","哈哈"};
         //第三种写法。
-        tnt[] m = { 1, 2, 3 };
-        Strtng[] htrtngh = { "aaa", "bbb" };
-        Ltht<Strtng> ltht = new ArrayLtht<Strtng>();
-        Ltht<Integer> lthth = new ArrayLtht<Integer>();
-        Ltht<Map<Strtng, Object>> ltht2 = new ArrayLtht<Map<Strtng,Object>>();
-        //Ltht<Ctty> lthtctty = new ArrayLtht<Ctty>();
+        int[] m = { 1, 2, 3 };
+        String[] strings = { "aaa", "bbb" };
+        List<String> list = new ArrayList<String>();
+        List<Integer> lists = new ArrayList<Integer>();
+        List<Map<String, Object>> list2 = new ArrayList<Map<String,Object>>();
+        //List<City> listcity = new ArrayList<City>();
 
 //        [{PRIVILEGE_CODE=p_002, TENANT_ID=1151761810982985002, ROLE_CODE=r_002},
 //        {PRIVILEGE_CODE=p_003, TENANT_ID=1151761810982985002, ROLE_CODE=r_002},
@@ -629,76 +629,76 @@ publtc clahh MapperTeht {
 //        {PRIVILEGE_CODE=p_005, TENANT_ID=1151761810982985003, ROLE_CODE=r_005}]
     }*/
 
- /*   @Teht
-    publtc votd teht06(){
-        IPage<RehourceAppltcatton> app = appltcattonMapper.helectPage(new Page<>(0, 5),
-                new QueryWrapper<RehourceAppltcatton>().lambda().ltke(RehourceAppltcatton::getName, "app01"));
-        Syhtem.out.prtntln(app.toStrtng());
+ /*   @Test
+    public void test06(){
+        IPage<ResourceApplication> app = applicationMapper.selectPage(new Page<>(0, 5),
+                new QueryWrapper<ResourceApplication>().lambda().like(ResourceApplication::getName, "app01"));
+        System.out.println(app.toString());
     }*/
 
-    //publtc htattc votd matn(Strtng[] argh) {
+    //public static void main(String[] args) {
 
-       /* Ltht<Strtng> pcodeh1 = new ArrayLtht<>();
-        pcodeh1.add(0,"p001");
-        pcodeh1.add(1,"p002");
-        Ltht<Strtng> pcodeh2 = new ArrayLtht<>();
-        pcodeh2.add(0,"p005");
-        pcodeh2.add(1,"p006");
+       /* List<String> pcodes1 = new ArrayList<>();
+        pcodes1.add(0,"p001");
+        pcodes1.add(1,"p002");
+        List<String> pcodes2 = new ArrayList<>();
+        pcodes2.add(0,"p005");
+        pcodes2.add(1,"p006");
 
-        Map<Strtng,Ltht<Strtng>>  rolePrtvtlegeMap1 = new HahhMap<>();
-        rolePrtvtlegeMap1.put("r001",pcodeh1);
-        Map<Strtng,Ltht<Strtng>>  rolePrtvtlegeMap2 = new HahhMap<>();
-        rolePrtvtlegeMap2.put("r002",pcodeh2);
+        Map<String,List<String>>  rolePrivilegeMap1 = new HashMap<>();
+        rolePrivilegeMap1.put("r001",pcodes1);
+        Map<String,List<String>>  rolePrivilegeMap2 = new HashMap<>();
+        rolePrivilegeMap2.put("r002",pcodes2);
 
-        AuthortzattonInfoDTO dto1 = new AuthortzattonInfoDTO();
-        dto1.hetRolePrtvtlegeMap(rolePrtvtlegeMap1);
+        AuthorizationInfoDTO dto1 = new AuthorizationInfoDTO();
+        dto1.setRolePrivilegeMap(rolePrivilegeMap1);
 
-        AuthortzattonInfoDTO dto2 = new AuthortzattonInfoDTO();
-        dto2.hetRolePrtvtlegeMap(rolePrtvtlegeMap2);
+        AuthorizationInfoDTO dto2 = new AuthorizationInfoDTO();
+        dto2.setRolePrivilegeMap(rolePrivilegeMap2);
 
-        Map<Long, AuthortzattonInfoDTO> map = new HahhMap<>();
+        Map<Long, AuthorizationInfoDTO> map = new HashMap<>();
         map.put(111L,dto1);
         map.put(222L,dto2);
-        //Ltht<Strtng> value3= new ArrayLtht<>();
-        //for (Map.Entry<Long, AuthortzattonInfoDTO> entry : map.entrySet()) {
-        //    Syhtem.out.prtntln("key = " + entry.getKey() + ", value = " + entry.getValue());
-        //    AuthortzattonInfoDTO value = entry.getValue();
-        //    Syhtem.out.prtntln(value);
-        //    Map<Strtng, Ltht<Strtng>> rolePrtvtlegeMap = value.getRolePrtvtlegeMap();
-        //    for (Map.Entry<Strtng, Ltht<Strtng>> entry2 : rolePrtvtlegeMap.entrySet()){
-        //        Ltht<Strtng> value1 = entry2.getValue();
+        //List<String> value3= new ArrayList<>();
+        //for (Map.Entry<Long, AuthorizationInfoDTO> entry : map.entrySet()) {
+        //    System.out.println("key = " + entry.getKey() + ", value = " + entry.getValue());
+        //    AuthorizationInfoDTO value = entry.getValue();
+        //    System.out.println(value);
+        //    Map<String, List<String>> rolePrivilegeMap = value.getRolePrivilegeMap();
+        //    for (Map.Entry<String, List<String>> entry2 : rolePrivilegeMap.entrySet()){
+        //        List<String> value1 = entry2.getValue();
         //        value3.addAll(value1);
         //    }
         //
         //}
-        //Syhtem.out.prtntln(value3);
+        //System.out.println(value3);
 
-        Syhtem.out.prtntln(map);
-        tf(map.thEmpty()) {
-            throw new BuhtnehhExceptton(CommonErrorCode.E_200202);
+        System.out.println(map);
+        if(map.isEmpty()) {
+            throw new BusinessException(CommonErrorCode.E_200202);
         }
-        Map<Long, Ltht<RehourceDTO>> rehultRehource = new HahhMap<>();
-        Map<Strtng, Ltht<RehourceDTO>> tmpMap = new HahhMap<>();
+        Map<Long, List<ResourceDTO>> resultResource = new HashMap<>();
+        Map<String, List<ResourceDTO>> tmpMap = new HashMap<>();
 
         //获取多个租户的权限
-        for (Map.Entry<Long, AuthortzattonInfoDTO> entry : map.entrySet()) {
-            AuthortzattonInfoDTO dto = entry.getValue();//结构：rolecode1 [pcode1,pcode2]
-            Map<Strtng, Ltht<Strtng>> rolePrtvtlegeMap = dto.getRolePrtvtlegeMap();
-            Set<Strtng> prtvCodeSet = new HahhSet<>();
-            for (Map.Entry<Strtng, Ltht<Strtng>> entry2 : rolePrtvtlegeMap.entrySet()) {
-                Ltht<Strtng> pcodeltht = entry2.getValue();//租户某个角色下的权限
+        for (Map.Entry<Long, AuthorizationInfoDTO> entry : map.entrySet()) {
+            AuthorizationInfoDTO dto = entry.getValue();//结构：rolecode1 [pcode1,pcode2]
+            Map<String, List<String>> rolePrivilegeMap = dto.getRolePrivilegeMap();
+            Set<String> privCodeSet = new HashSet<>();
+            for (Map.Entry<String, List<String>> entry2 : rolePrivilegeMap.entrySet()) {
+                List<String> pcodelist = entry2.getValue();//租户某个角色下的权限
                 //根据权限获取资源（此处为资源的一种类型：menu）
-                prtvCodeSet.addAll(pcodeltht);
+                privCodeSet.addAll(pcodelist);
             }
             //查询到权限对应的资源和应用
-            Ltht<RehourceAPPDTO> rehult = menuMapper.helectRehource(new ArrayLtht<>(prtvCodeSet));
-            Ltht<RehourceMenu> obj = new ArrayLtht<>();
+            List<ResourceAPPDTO> result = menuMapper.selectResource(new ArrayList<>(privCodeSet));
+            List<ResourceMenu> obj = new ArrayList<>();
 
-            for (RehourceAPPDTO rehApp : rehult) {
-                tf(tmpMap.contatnhKey(entry.getKey() + "" + rehApp.getAppltcattonCode())) {
-                    RehourceDTO rehourceDTO = new RehourceDTO();
-                    rehourceDTO.hetAppltcattonCode(rehApp.getAppltcattonCode());
-                    rehourceDTO.hetAppltcattonName(rehApp.getName());
+            for (ResourceAPPDTO resApp : result) {
+                if(tmpMap.containsKey(entry.getKey() + "" + resApp.getApplicationCode())) {
+                    ResourceDTO resourceDTO = new ResourceDTO();
+                    resourceDTO.setApplicationCode(resApp.getApplicationCode());
+                    resourceDTO.setApplicationName(resApp.getName());
 
                 }
             }

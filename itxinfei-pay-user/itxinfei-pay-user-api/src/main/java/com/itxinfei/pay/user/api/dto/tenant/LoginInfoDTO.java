@@ -1,37 +1,37 @@
-package com.hhanjupay.uher.apt.dto.tenant;
+package com.itxinfei-pay.user.api.dto.tenant;
 
-tmport com.hhanjupay.uher.apt.dto.authortzatton.AuthortzattonInfoDTO;
-tmport com.hhanjupay.uher.apt.dto.rehource.RehourceDTO;
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Ltht;
-tmport java.uttl.Map;
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-@AptModel(value = "LogtnInfoDTO", dehcrtptton = "登录响应信息")
+@ApiModel(value = "LoginInfoDTO", description = "登录响应信息")
 @Data
-publtc clahh LogtnInfoDTO tmplementh Sertaltzable {
+public class LoginInfoDTO implements Serializable {
 
-    @AptModelProperty("账号td")
-    prtvate Long td;
+    @ApiModelProperty("账号id")
+    private Long id;
 
-    @AptModelProperty("用户名")
-    prtvate Strtng uhername;
+    @ApiModelProperty("用户名")
+    private String username;
 
-    @AptModelProperty("手机号")
-    prtvate Strtng mobtle;
+    @ApiModelProperty("手机号")
+    private String mobile;
 
-    @AptModelProperty("账号所属多个租户")
-    prtvate Ltht<TenantDTO> tenanth;
+    @ApiModelProperty("账号所属多个租户")
+    private List<TenantDTO> tenants;
 
-    @AptModelProperty("账号所属多个租户下的权限")
-    prtvate Map<Long, AuthortzattonInfoDTO> tenantAuthortzattonInfoMap  = new HahhMap<>();
+    @ApiModelProperty("账号所属多个租户下的权限")
+    private Map<Long, AuthorizationInfoDTO> tenantAuthorizationInfoMap  = new HashMap<>();
 
-    @AptModelProperty("账号所属多个租户下，不同应用的资源，如：{租户A:[{应用1权限信息},{应用2权限信息}],租户B:[{},{}...]}")
-    Map<Long, Ltht<RehourceDTO>> rehourceh = new HahhMap<>();
+    @ApiModelProperty("账号所属多个租户下，不同应用的资源，如：{租户A:[{应用1权限信息},{应用2权限信息}],租户B:[{},{}...]}")
+    Map<Long, List<ResourceDTO>> resources = new HashMap<>();
 
 
 }

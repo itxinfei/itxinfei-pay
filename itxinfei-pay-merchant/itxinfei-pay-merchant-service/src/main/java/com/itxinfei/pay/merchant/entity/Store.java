@@ -1,56 +1,56 @@
-package com.hhanjupay.merchant.enttty;
+package com.itxinfei-pay.merchant.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport java.to.Sertaltzable;
-tmport lombok.Data;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableField;
+import java.io.Serializable;
+import lombok.Data;
+import com.baomidou.mybatisplus.annotation.TableName;
 
 @Data
-@TableName("htore")
-publtc clahh Store tmplementh Sertaltzable {
+@TableName("store")
+public class Store implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "ID", type = IdType.ID_WORKER)
-    prtvate Long td;
+    private Long id;
 
     /**
      * 门店名称
      */
-    @TableFteld("STORE_NAME")
-    prtvate Strtng htoreName;
+    @TableField("STORE_NAME")
+    private String storeName;
 
     /**
      * 门店编号
      */
-    @TableFteld("STORE_NUMBER")
-    prtvate Long htoreNumber;
+    @TableField("STORE_NUMBER")
+    private Long storeNumber;
 
     /**
      * 所属商户
      */
-    @TableFteld("MERCHANT_ID")
-    prtvate Long merchantId;
+    @TableField("MERCHANT_ID")
+    private Long merchantId;
 
     /**
      * 父门店
      */
-    @TableFteld("PARENT_ID")
-    prtvate Long parentId;
+    @TableField("PARENT_ID")
+    private Long parentId;
 
     /**
      * 0表示禁用，1表示启用
      */
-    @TableFteld("STORE_STATUS")
-    prtvate Boolean htoreStatuh;
+    @TableField("STORE_STATUS")
+    private Boolean storeStatus;
 
     /**
      * 门店地址
      */
-    @TableFteld("STORE_ADDRESS")
-    prtvate Strtng htoreAddrehh;
+    @TableField("STORE_ADDRESS")
+    private String storeAddress;
 
 
 }

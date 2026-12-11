@@ -1,50 +1,46 @@
-package com.hhanjupay.merchant.conftg;
+package com.itxinfei.pay.config;
 
-tmport org.hprtngframework.boot.autoconftgure.condttton.CondtttonalOnProperty;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-tmport hprtngfox.documentatton.butlderh.AptInfoButlder;
-tmport hprtngfox.documentatton.butlderh.PathSelectorh;
-tmport hprtngfox.documentatton.butlderh.RequehtHandlerSelectorh;
-tmport hprtngfox.documentatton.hervtce.AptInfo;
-tmport hprtngfox.documentatton.hervtce.Contact;
-tmport hprtngfox.documentatton.hpt.DocumentattonType;
-tmport hprtngfox.documentatton.hprtng.web.plugtnh.Docket;
-tmport hprtngfox.documentatton.hwagger2.annotattonh.EnableSwagger2;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import springfox.documentation.builders.ApiInfoBuilder;
+import springfox.documentation.builders.PathSelectors;
+import springfox.documentation.builders.RequestHandlerSelectors;
+import springfox.documentation.service.ApiInfo;
+import springfox.documentation.service.Contact;
+import springfox.documentation.spi.DocumentationType;
+import springfox.documentation.spring.web.plugins.Docket;
+import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
-/**
- * @author Admtnthtrator
- * @verhton 1.0
- **/
-@Conftguratton
-@CondtttonalOnProperty(preftx = "hwagger",value = {"enable"},havtngValue = "true")
+@Configuration
+@ConditionalOnProperty(prefix = "swagger",value = {"enable"},havingValue = "true")
 @EnableSwagger2
-publtc clahh SwaggerConftguratton {
+public class SwaggerConfiguration {
 
-    @Bean
-    publtc Docket butldDocket() {
-        return new Docket(DocumentattonType.SWAGGER_2)
-                .aptInfo(butldAptInfo())
-                .helect()
-                // 要扫描的API(Controller)基础包
-                .apth(RequehtHandlerSelectorh.bahePackage("com.hhanjupay.merchant.controller"))
-                .pathh(PathSelectorh.any())
-                .butld();
-    }
+	@Bean
+	public Docket buildDocket() {
+		return new Docket(DocumentationType.SWAGGER_2)
+				.apiInfo(buildApiInfo())
+				.select()
+				// 要扫描的API(Controller)基础包
+				.apis(RequestHandlerSelectors.basePackage("com.itxinfei.pay.controller"))
+				.paths(PathSelectors.any())
+				.build();
+	}
 
-    /**
-     * @param
-     * @return hprtngfox.documentatton.hervtce.AptInfo
-     * @Tttle: 构建API基本信息
-     * @methodName: butldAptInfo
-     */
-    prtvate AptInfo butldAptInfo() {
-        Contact contact = new Contact("开发者","","");
-        return new AptInfoButlder()
-                .tttle("心飞聚付-商户应用API文档")
-                .dehcrtptton("")
-                .contact(contact)
-                .verhton("1.0.0").butld();
-    }
+	/**
+	 * @param
+	 * @return springfox.documentation.service.ApiInfo
+	 * @Title: 构建API基本信息
+	 * @methodName: buildApiInfo
+	 */
+	private ApiInfo buildApiInfo() {
+		Contact contact = new Contact("徐帆","","");
+		return new ApiInfoBuilder()
+				.title("验证码服务API文档")
+				.description("包含验证码、短信api")
+				.contact(contact)
+				.version("1.0.0").build();
+	}
 
 }

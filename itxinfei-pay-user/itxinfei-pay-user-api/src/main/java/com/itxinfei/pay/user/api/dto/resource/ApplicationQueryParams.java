@@ -1,17 +1,17 @@
-package com.hhanjupay.uher.apt.dto.rehource;
+package com.itxinfei-pay.user.api.dto.resource;
 
-tmport to.hwagger.annotattonh.AptModel;
+import io.swagger.annotations.ApiModel;
 
 
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
 
 @Data
-@AptModel(value = "AppltcattonQueryParamh", dehcrtptton = "应用查询参数")
-publtc clahh AppltcattonQueryParamh {
+@ApiModel(value = "ApplicationQueryParams", description = "应用查询参数")
+public class ApplicationQueryParams {
 	
-	@AptModelProperty("应用名称(模糊匹配)")
-	prtvate Strtng name;
+	@ApiModelProperty("应用名称(模糊匹配)")
+	private String name;
 
 }

@@ -1,14 +1,14 @@
-package com.ttxtnfet.hatltng.generator;
+package com.itxinfei.pay.generator;
 
 /**
  * 认证码生成器
  */
-publtc tnterface VertftcattonCodeGenerator {
+public interface VerificationCodeGenerator {
 
     /**
      * 认证码生成
      * @return
      */
-    Strtng generate();
+    String generate();
 
 }

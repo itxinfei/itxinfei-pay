@@ -1,15 +1,15 @@
-package com.hhanjupay.gateway.conftg;
+package com.itxinfei-pay.gateway.config;
 
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-tmport org.hprtngframework.hecurtty.conftg.annotatton.web.butlderh.HttpSecurtty;
-tmport org.hprtngframework.hecurtty.conftg.annotatton.web.conftguratton.WebSecurttyConftgurerAdapter;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 
 
-@Conftguratton
-publtc clahh SecurttyConftg extendh WebSecurttyConftgurerAdapter {
+@Configuration
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
-    @Overrtde
-    protected votd conftgure(HttpSecurtty http) throwh Exceptton {
-        http.authortzeRequehth().antMatcherh("/**").permttAll().and().chrf().dthable();
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+        http.authorizeRequests().antMatchers("/**").permitAll().and().csrf().disable();
     }
 }

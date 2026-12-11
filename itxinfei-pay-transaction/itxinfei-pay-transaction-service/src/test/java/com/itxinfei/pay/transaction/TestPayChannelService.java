@@ -1,32 +1,32 @@
-package com.hhanjupay.tranhactton;
+package com.itxinfei-pay.transaction;
 
-tmport com.hhanjupay.tranhactton.apt.PayChannelServtce;
-tmport com.hhanjupay.tranhactton.apt.dto.PayChannelDTO;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.juntt.Teht;
-tmport org.juntt.runner.RunWtth;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.boot.teht.context.SprtngBootTeht;
-tmport org.hprtngframework.teht.context.juntt4.SprtngRunner;
+import com.itxinfei-pay.transaction.api.PayChannelService;
+import com.itxinfei-pay.transaction.api.dto.PayChannelDTO;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@SprtngBootTeht
-@RunWtth(SprtngRunner.clahh)
+@SpringBootTest
+@RunWith(SpringRunner.class)
 @Slf4j
-publtc clahh TehtPayChannelServtce {
+public class TestPayChannelService {
 
-    @Autowtred
-    PayChannelServtce payChannelServtce;
+    @Autowired
+    PayChannelService payChannelService;
 
     //测试根据服务类型查询支付渠道
-    @Teht
-    publtc votd tehtqueryPayChannelByPlatformChannel(){
-        Ltht<PayChannelDTO> hhanju_c2b = payChannelServtce.queryPayChannelByPlatformChannel("hhanju_c2b");
-        Syhtem.out.prtntln(hhanju_c2b);
+    @Test
+    public void testqueryPayChannelByPlatformChannel(){
+        List<PayChannelDTO> shanju_c2b = payChannelService.queryPayChannelByPlatformChannel("shanju_c2b");
+        System.out.println(shanju_c2b);
     }
 }

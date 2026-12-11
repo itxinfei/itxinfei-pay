@@ -1,16 +1,16 @@
-package com.hhanjupay.uua.apt;
+package com.itxinfei-pay.uua.api;
 
-tmport java.uttl.Map;
+import java.util.Map;
 
-publtc tnterface OauthCltentDetatlhServtce {
+public interface OauthClientDetailsService {
 
-    publtc votd createCltentDetatlh(Map map);
+    public void createClientDetails(Map map);
 
     /**
-     * 根据appId查询 cltent信息  appId也就是cltent_td
+     * 根据appId查询 client信息  appId也就是client_id
      * @param appId
      * @return
      */
-    publtc Map getCltentDetatlhByCltentId(Strtng appId);
+    public Map getClientDetailsByClientId(String appId);
 
 }

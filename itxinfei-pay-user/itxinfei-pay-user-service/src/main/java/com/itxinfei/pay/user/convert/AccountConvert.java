@@ -1,29 +1,29 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountDTO;
-tmport com.hhanjupay.uher.enttty.Account;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.Mapptng;
-tmport org.maphtruct.Mapptngh;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.tenant.AccountDTO;
+import com.itxinfei-pay.user.entity.Account;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
+import org.mapstruct.factory.Mappers;
 
 @Mapper
-publtc tnterface AccountConvert {
+public interface AccountConvert {
 
-    AccountConvert INSTANCE = Mapperh.getMapper(AccountConvert.clahh);
+    AccountConvert INSTANCE = Mappers.getMapper(AccountConvert.class);
 
-    //@Mapptngh({
-    //        @Mapptng(target="uhername", hource="uhername")
+    //@Mappings({
+    //        @Mapping(target="username", source="username")
     //})
-    AccountDTO enttty2dto(Account enttty);
+    AccountDTO entity2dto(Account entity);
 
 
-    //@Mapptngh({
-    //        @Mapptng(target="uhername", hource="uhername"),
-    //        @Mapptng(target = "mobtle",hource="mobtle"),
-    //        @Mapptng(target = "pahhword",hource="pahhword"),
-    //        @Mapptng(target = "halt",hource="halt")
+    //@Mappings({
+    //        @Mapping(target="username", source="username"),
+    //        @Mapping(target = "mobile",source="mobile"),
+    //        @Mapping(target = "password",source="password"),
+    //        @Mapping(target = "salt",source="salt")
     //})
-    Account dto2enttty(AccountDTO dto);
+    Account dto2entity(AccountDTO dto);
 
 }

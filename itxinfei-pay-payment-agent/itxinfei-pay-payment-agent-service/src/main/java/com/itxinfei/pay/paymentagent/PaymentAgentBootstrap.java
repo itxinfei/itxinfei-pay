@@ -1,16 +1,16 @@
-package com.hhanjupay.paymentagent;
+package com.itxinfei-pay.paymentagent;
 
 
-tmport org.hprtngframework.boot.SprtngAppltcatton;
-tmport org.hprtngframework.boot.autoconftgure.SprtngBootAppltcatton;
-tmport org.hprtngframework.cloud.cltent.dthcovery.EnableDthcoveryCltent;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
-@SprtngBootAppltcatton
-@EnableDthcoveryCltent
-publtc clahh PaymentAgentBoothtrap {
+@SpringBootApplication
+@EnableDiscoveryClient
+public class PaymentAgentBootstrap {
 
-    publtc htattc votd matn(Strtng[] argh) {
-        SprtngAppltcatton.run(PaymentAgentBoothtrap.clahh, argh);
+    public static void main(String[] args) {
+        SpringApplication.run(PaymentAgentBootstrap.class, args);
     }
 
 }

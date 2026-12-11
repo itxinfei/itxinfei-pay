@@ -1,51 +1,51 @@
-package com.hhanjupay.tranhactton.enttty;
+package com.itxinfei-pay.transaction.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
 @TableName("pay_channel_param")
-publtc clahh PayChannelParam tmplementh Sertaltzable {
+public class PayChannelParam implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "ID", type = IdType.ID_WORKER)
-    prtvate Long td;
+    private Long id;
 
     /**
      * 配置名称
      */
-    @TableFteld("CHANNEL_NAME")
-    prtvate Strtng channelName;
+    @TableField("CHANNEL_NAME")
+    private String channelName;
 
     /**
      * 商户ID
      */
-    @TableFteld("MERCHANT_ID")
-    prtvate Long merchantId;
+    @TableField("MERCHANT_ID")
+    private Long merchantId;
 
     /**
      * 原始支付渠道编码
      */
-    @TableFteld("PAY_CHANNEL")
-    prtvate Strtng payChannel;
+    @TableField("PAY_CHANNEL")
+    private String payChannel;
 
     /**
      * 支付参数
      */
-    @TableFteld("PARAM")
-    prtvate Strtng param;
+    @TableField("PARAM")
+    private String param;
 
     /**
      * 应用与支付渠道绑定ID
      */
-    @TableFteld("APP_PLATFORM_CHANNEL_ID")
-    prtvate Long appPlatformChannelId;
+    @TableField("APP_PLATFORM_CHANNEL_ID")
+    private Long appPlatformChannelId;
 
 
 }

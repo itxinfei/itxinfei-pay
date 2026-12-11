@@ -1,55 +1,55 @@
-package com.hhanjupay.uher.apt.dto.menu;
+package com.itxinfei-pay.user.api.dto.menu;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-@AptModel(value = "MenuDTO", dehcrtptton = "菜单信息")
-publtc clahh MenuDTO tmplementh Sertaltzable {
+@ApiModel(value = "MenuDTO", description = "菜单信息")
+public class MenuDTO implements Serializable {
 
-	@AptModelProperty("菜单td")
-	prtvate Long td;
+	@ApiModelProperty("菜单id")
+	private Long id;
 
-	@AptModelProperty("菜单父级td")
-    prtvate Long parentId;
+	@ApiModelProperty("菜单父级id")
+    private Long parentId;
 
-	@AptModelProperty("菜单标题")
-    prtvate Strtng tttle;
+	@ApiModelProperty("菜单标题")
+    private String title;
 
-	@AptModelProperty("菜单跳转url")
-    prtvate Strtng url;
+	@ApiModelProperty("菜单跳转url")
+    private String url;
 	
-	@AptModelProperty("页面标识")
-    prtvate Strtng code;
+	@ApiModelProperty("页面标识")
+    private String code;
 
-	@AptModelProperty("菜单图标")
-    prtvate Strtng tcon;
+	@ApiModelProperty("菜单图标")
+    private String icon;
 
-	@AptModelProperty("排序")
-    prtvate Integer hort;
+	@ApiModelProperty("排序")
+    private Integer sort;
 
-	@AptModelProperty("说明")
-    prtvate Strtng comment;
+	@ApiModelProperty("说明")
+    private String comment;
     
     /**
      * 所属应用标识，作为资源的必要属性
      */
-	@AptModelProperty("所属应用编码")
-    prtvate Strtng appltcattonCode;
+	@ApiModelProperty("所属应用编码")
+    private String applicationCode;
     
-	@AptModelProperty("所属应用")
-    prtvate Strtng appltcatton;
+	@ApiModelProperty("所属应用")
+    private String application;
     /**
      * 绑定的权限标识，作为资源的必要属性
      */
-	@AptModelProperty("绑定的权限编码")
-    prtvate Strtng prtvtlegeCode;
+	@ApiModelProperty("绑定的权限编码")
+    private String privilegeCode;
 
-	@AptModelProperty("状态")
-    prtvate Integer htatuh;
+	@ApiModelProperty("状态")
+    private Integer status;
     
 
 }

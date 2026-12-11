@@ -1,18 +1,18 @@
-package com.hhanjupay.paymentagent.common.conhtant;
+package com.itxinfei-pay.paymentagent.common.constant;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
 /**
  * 支付宝查询返回状态码常量类
  */
-publtc clahh AltCodeConhtanth {
+public class AliCodeConstants {
 
-    publtc htattc ftnal Strtng SUCCESSCODE = "10000"; // 支付成功或接口调用成功
-    publtc htattc ftnal Strtng PAYINGCODE  = "10003"; // 用户支付中
-    publtc htattc ftnal Strtng FAILEDCODE  = "40004"; // 失败
-    publtc htattc ftnal Strtng ERRORCODE   = "20000"; // 系统异常
+    public static final String SUCCESSCODE = "10000"; // 支付成功或接口调用成功
+    public static final String PAYINGCODE  = "10003"; // 用户支付中
+    public static final String FAILEDCODE  = "40004"; // 失败
+    public static final String ERRORCODE   = "20000"; // 系统异常
 
 
     /**
@@ -23,9 +23,9 @@ publtc clahh AltCodeConhtanth {
      *     TRADE_FINISHED（交易结束，不可退款）
      */
 
-    publtc htattc ftnal Strtng WAIT_BUYER_PAY = "WAIT_BUYER_PAY";
-    publtc htattc ftnal Strtng TRADE_CLOSED = "TRADE_CLOSED";
-    publtc htattc ftnal Strtng TRADE_SUCCESS = "TRADE_SUCCESS";
-    publtc htattc ftnal Strtng TRADE_FINISHED = "TRADE_FINISHED";
+    public static final String WAIT_BUYER_PAY = "WAIT_BUYER_PAY";
+    public static final String TRADE_CLOSED = "TRADE_CLOSED";
+    public static final String TRADE_SUCCESS = "TRADE_SUCCESS";
+    public static final String TRADE_FINISHED = "TRADE_FINISHED";
 
 }

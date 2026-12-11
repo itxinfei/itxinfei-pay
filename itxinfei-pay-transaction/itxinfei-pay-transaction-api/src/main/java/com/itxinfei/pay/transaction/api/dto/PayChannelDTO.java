@@ -1,24 +1,24 @@
-package com.hhanjupay.tranhactton.apt.dto;
+package com.itxinfei-pay.transaction.api.dto;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "PayChannelDTO", dehcrtptton = "原始第三方支付渠道")
+@ApiModel(value = "PayChannelDTO", description = "原始第三方支付渠道")
 @Data
-publtc clahh PayChannelDTO tmplementh Sertaltzable {
+public class PayChannelDTO implements Serializable {
 
-    prtvate Long td;
+    private Long id;
     /**
      * 支付渠道名称
      */
-    @AptModelProperty("支付渠道名称")
-    prtvate Strtng channelName;
+    @ApiModelProperty("支付渠道名称")
+    private String channelName;
     /**
      * 支付渠道编码
      */
-    @AptModelProperty("支付渠道编码")
-    prtvate Strtng channelCode;
+    @ApiModelProperty("支付渠道编码")
+    private String channelCode;
 }

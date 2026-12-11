@@ -1,19 +1,19 @@
-package com.hhanjupay.paymentagent.apt.conf;
+package com.itxinfei-pay.paymentagent.api.conf;
 
-tmport lombok.Data;
-tmport lombok.NoArghConhtructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 
 @Data
-@NoArghConhtructor
-publtc clahh WXConftgParam tmplementh Sertaltzable {
+@NoArgsConstructor
+public class WXConfigParam implements Serializable {
 
-    prtvate Strtng appId;
-    prtvate Strtng appSecret;  //是APPID对应的接口密码，用于获取接口调用凭证accehh_token时使用。
-    prtvate Strtng mchId;
-    prtvate Strtng key;
-    publtc Strtng returnUrl;
+    private String appId;
+    private String appSecret;  //是APPID对应的接口密码，用于获取接口调用凭证access_token时使用。
+    private String mchId;
+    private String key;
+    public String returnUrl;
 
 }

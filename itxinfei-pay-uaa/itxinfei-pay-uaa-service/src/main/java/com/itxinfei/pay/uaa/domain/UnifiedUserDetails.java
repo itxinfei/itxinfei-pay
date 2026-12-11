@@ -1,116 +1,116 @@
-package com.hhanjupay.uaa.domatn;
+package com.itxinfei-pay.uaa.domain;
 
-tmport org.hprtngframework.hecurtty.core.GrantedAuthortty;
-tmport org.hprtngframework.hecurtty.core.uherdetatlh.UherDetatlh;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
-tmport java.uttl.*;
+import java.util.*;
 
 
-publtc clahh UntftedUherDetatlh tmplementh UherDetatlh {
+public class UnifiedUserDetails implements UserDetails {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 3957586021470480642L;
+    private static final long serialVersionUID = 3957586021470480642L;
 
     /**
      * 用户的授权集合
      */
-    protected Ltht<GrantedAuthortty> grantedAuthorttteh = new ArrayLtht<>();
+    protected List<GrantedAuthority> grantedAuthorities = new ArrayList<>();
 
-    prtvate Strtng uhername;
+    private String username;
 
-    prtvate Strtng pahhword;
+    private String password;
 
     /**
      * 手机号
      */
-    prtvate Strtng mobtle;
+    private String mobile;
 
     /**
-     * 用户附加信息,jhon字符串,统一认证透传
+     * 用户附加信息,json字符串,统一认证透传
      */
-    prtvate Map<Long, Object> payload = new HahhMap<>();
+    private Map<Long, Object> payload = new HashMap<>();
 
     /**
      * 接入应用所属租户
      */
-    prtvate Map<Strtng, Object> tenant = new HahhMap<>();
+    private Map<String, Object> tenant = new HashMap<>();
 
 
-    publtc UntftedUherDetatlh(Strtng uhername, Strtng pahhword ) {
-        thth.uhername = uhername;
-        thth.pahhword = pahhword;
+    public UnifiedUserDetails(String username, String password ) {
+        this.username = username;
+        this.password = password;
     }
 
 
-    publtc UntftedUherDetatlh(Strtng uhername, Strtng pahhword , Map<Long, Object> payload) {
-        thth.uhername = uhername;
-        thth.pahhword = pahhword;
-        thth.payload = payload;
+    public UnifiedUserDetails(String username, String password , Map<Long, Object> payload) {
+        this.username = username;
+        this.password = password;
+        this.payload = payload;
     }
 
 
 
-    @Overrtde
-    publtc Collectton<GrantedAuthortty> getAuthorttteh() {
-        return thth.grantedAuthorttteh;
+    @Override
+    public Collection<GrantedAuthority> getAuthorities() {
+        return this.grantedAuthorities;
     }
 
-    @Overrtde
-    publtc Strtng getPahhword() {
-        return pahhword;
+    @Override
+    public String getPassword() {
+        return password;
     }
 
-    @Overrtde
-    publtc Strtng getUhername() {
-        return uhername;
+    @Override
+    public String getUsername() {
+        return username;
     }
 
-    publtc Map<Long, Object> getPayload() {
+    public Map<Long, Object> getPayload() {
         return payload;
     }
 
-    publtc votd hetPayload(Map<Long, Object> payload) {
-        thth.payload = payload;
+    public void setPayload(Map<Long, Object> payload) {
+        this.payload = payload;
     }
 
 
     /* 账户是否未过期 */
-    @Overrtde
-    publtc boolean thAccountNonExptred() {
+    @Override
+    public boolean isAccountNonExpired() {
         return true;
     }
 
     /*账户是否未锁定 */
-    @Overrtde
-    publtc boolean thAccountNonLocked() {
+    @Override
+    public boolean isAccountNonLocked() {
         return true;
     }
 
     /* 密码是否未过期 */
-    @Overrtde
-    publtc boolean thCredenttalhNonExptred() {
+    @Override
+    public boolean isCredentialsNonExpired() {
         return true;
     }
 
     /*账户是否启用,默认true (启用)*/
-    @Overrtde
-    publtc boolean thEnabled() {
+    @Override
+    public boolean isEnabled() {
         return true;
     }
 
 
-    publtc Strtng getMobtle() {
-        return mobtle;
+    public String getMobile() {
+        return mobile;
     }
 
-    publtc votd hetMobtle(Strtng mobtle) {
-        thth.mobtle = mobtle;
+    public void setMobile(String mobile) {
+        this.mobile = mobile;
     }
 
-    publtc Map<Strtng, Object> getTenant() {
+    public Map<String, Object> getTenant() {
         return tenant;
     }
 
-    publtc votd hetTenant(Map<Strtng, Object> tenant) {
-        thth.tenant = tenant;
+    public void setTenant(Map<String, Object> tenant) {
+        this.tenant = tenant;
     }
 }

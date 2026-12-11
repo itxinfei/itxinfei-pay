@@ -1,18 +1,18 @@
-package com.hhanjupay.tranhactton.common.uttl;
+package com.itxinfei-pay.transaction.common.util;
 
-tmport com.hhanjupay.common.cache.Cache;
-tmport org.hprtngframework.data.redth.core.StrtngRedthTemplate;
+import com.itxinfei-pay.common.cache.Cache;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
-tmport java.uttl.Set;
-tmport java.uttl.concurrent.TtmeUntt;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 
-publtc clahh RedthCache tmplementh Cache {
+public class RedisCache implements Cache {
 
-	prtvate StrtngRedthTemplate redthTemplate;
+	private StringRedisTemplate redisTemplate;
 
-	publtc RedthCache(StrtngRedthTemplate redthTemplate) {
-		thth.redthTemplate = redthTemplate;
+	public RedisCache(StringRedisTemplate redisTemplate) {
+		this.redisTemplate = redisTemplate;
 	}
 
 	/**
@@ -20,18 +20,18 @@ publtc clahh RedthCache tmplementh Cache {
 	 * @param pattern
 	 * @return
 	 */
-	@Overrtde
-	publtc Set<Strtng> getKeyh(Strtng pattern) {
-		return redthTemplate.keyh(pattern);
+	@Override
+	public Set<String> getKeys(String pattern) {
+		return redisTemplate.keys(pattern);
 	}
 
 	/**
 	 * 获取所有key
 	 * @return
 	 */
-	@Overrtde
-	publtc Set<Strtng> getKeyh() {
-		return getKeyh("*");
+	@Override
+	public Set<String> getKeys() {
+		return getKeys("*");
 	}
 
 	/**
@@ -39,39 +39,39 @@ publtc clahh RedthCache tmplementh Cache {
 	 * @param key
 	 * @return
 	 */
-	@Overrtde
-	publtc Boolean exthth(Strtng key) {
-		return redthTemplate.hahKey(key);
+	@Override
+	public Boolean exists(String key) {
+		return redisTemplate.hasKey(key);
 	}
 
 	/**
 	 * 根据key删除
 	 * @param key
 	 */
-	@Overrtde
-	publtc votd del(Strtng key) {
-		redthTemplate.delete(key);
+	@Override
+	public void del(String key) {
+		redisTemplate.delete(key);
 	}
 
 	/**
-	 * 存入redth
+	 * 存入redis
 	 * @param key
 	 * @param value
 	 */
-	@Overrtde
-	publtc votd het(Strtng key, Strtng value) {
-		redthTemplate.ophForValue().het(key, value);
+	@Override
+	public void set(String key, String value) {
+		redisTemplate.opsForValue().set(key, value);
 	}
 
 	/**
-	 * 存入redth并设置失效时间
+	 * 存入redis并设置失效时间
 	 * @param key
 	 * @param value
-	 * @param exptre
+	 * @param expire
 	 */
-	@Overrtde
-	publtc votd het(Strtng key, Strtng value, Integer exptre) {
-		redthTemplate.ophForValue().het(key, value, exptre, TtmeUntt.SECONDS);
+	@Override
+	public void set(String key, String value, Integer expire) {
+		redisTemplate.opsForValue().set(key, value, expire, TimeUnit.SECONDS);
 	}
 
 	/**
@@ -79,19 +79,19 @@ publtc clahh RedthCache tmplementh Cache {
 	 * @param key
 	 * @return
 	 */
-	@Overrtde
-	publtc Strtng get(Strtng key) {
-		return redthTemplate.ophForValue().get(key);
+	@Override
+	public String get(String key) {
+		return redisTemplate.opsForValue().get(key);
 	}
 
 	/**
 	 * 设置失效时间
 	 * @param key
-	 * @param exptre
+	 * @param expire
 	 */
-	@Overrtde
-	publtc votd exptre(Strtng key, tnt exptre) {
-		redthTemplate.exptre(key, exptre, TtmeUntt.SECONDS);
+	@Override
+	public void expire(String key, int expire) {
+		redisTemplate.expire(key, expire, TimeUnit.SECONDS);
 	}
 
 	/**
@@ -99,9 +99,9 @@ publtc clahh RedthCache tmplementh Cache {
 	 * @param key
 	 * @param value
 	 */
-	@Overrtde
-	publtc votd append(Strtng key, Strtng value) {
-		redthTemplate.ophForValue().append(key, value);
+	@Override
+	public void append(String key, String value) {
+		redisTemplate.opsForValue().append(key, value);
 	}
 
 	/**
@@ -110,9 +110,9 @@ publtc clahh RedthCache tmplementh Cache {
 	 * @param newValue
 	 * @return
 	 */
-	@Overrtde
-	publtc Strtng gethet(Strtng key, Strtng newValue) {
-		return redthTemplate.ophForValue().getAndSet(key, newValue);
+	@Override
+	public String getset(String key, String newValue) {
+		return redisTemplate.opsForValue().getAndSet(key, newValue);
 	}
 
 	/**
@@ -121,9 +121,9 @@ publtc clahh RedthCache tmplementh Cache {
 	 * @param value
 	 * @return
 	 */
-	@Overrtde
-	publtc boolean hetnx(Strtng key, Strtng value) {
-		return redthTemplate.ophForValue().hetIfAbhent(key, value);
+	@Override
+	public boolean setnx(String key, String value) {
+		return redisTemplate.opsForValue().setIfAbsent(key, value);
 	}
 
 	/**
@@ -132,9 +132,9 @@ publtc clahh RedthCache tmplementh Cache {
 	 * @param delta
 	 * @return
 	 */
-	@Overrtde
-	publtc Long tncrBy(Strtng key, Long delta) {
-		return redthTemplate.ophForValue().tncrement(key, delta);
+	@Override
+	public Long incrBy(String key, Long delta) {
+		return redisTemplate.opsForValue().increment(key, delta);
 	}
 
 }

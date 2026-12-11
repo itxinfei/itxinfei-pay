@@ -1,33 +1,33 @@
-package com.hhanjupay.tranhactton.enttty;
+package com.itxinfei-pay.transaction.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
 @TableName("app_platform_channel")
-publtc clahh AppPlatformChannel tmplementh Sertaltzable {
+public class AppPlatformChannel implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "ID", type = IdType.ID_WORKER)
-    prtvate Long td;
+    private Long id;
 
     /**
-     * 应用td
+     * 应用id
      */
-    @TableFteld("APP_ID")
-    prtvate Strtng appId;
+    @TableField("APP_ID")
+    private String appId;
 
     /**
      * 平台支付渠道
      */
-    @TableFteld("PLATFORM_CHANNEL")
-    prtvate Strtng platformChannel;
+    @TableField("PLATFORM_CHANNEL")
+    private String platformChannel;
 
 
 }

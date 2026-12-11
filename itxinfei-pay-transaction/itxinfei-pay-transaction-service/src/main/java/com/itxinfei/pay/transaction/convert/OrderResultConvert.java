@@ -1,16 +1,16 @@
-package com.hhanjupay.tranhactton.convert;
+package com.itxinfei-pay.transaction.convert;
 
-tmport com.hhanjupay.tranhactton.apt.dto.OrderRehultDTO;
-tmport com.hhanjupay.tranhactton.enttty.PayOrder;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.transaction.api.dto.OrderResultDTO;
+import com.itxinfei-pay.transaction.entity.PayOrder;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
 @Mapper
-publtc tnterface OrderRehultConvert {
+public interface OrderResultConvert {
 
-    OrderRehultConvert INSTANCE = Mapperh.getMapper(OrderRehultConvert.clahh);
+    OrderResultConvert INSTANCE = Mappers.getMapper(OrderResultConvert.class);
 
-    OrderRehultDTO enttty2dto(PayOrder enttty);
+    OrderResultDTO entity2dto(PayOrder entity);
 
-    PayOrder dto2enttty(OrderRehultDTO dto);
+    PayOrder dto2entity(OrderResultDTO dto);
 }

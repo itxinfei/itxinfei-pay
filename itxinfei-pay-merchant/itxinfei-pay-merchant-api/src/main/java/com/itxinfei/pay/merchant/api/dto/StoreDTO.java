@@ -1,41 +1,41 @@
-package com.hhanjupay.merchant.apt.dto;
+package com.itxinfei-pay.merchant.api.dto;
 
-tmport com.fahterxml.jackhon.databtnd.annotatton.JhonSertaltze;
-tmport com.fahterxml.jackhon.databtnd.her.htd.ToStrtngSertaltzer;
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.uttl.Ltht;
+import java.io.Serializable;
+import java.util.List;
 
-@AptModel(value = "StoreDTO", dehcrtptton = "门店信息")
+@ApiModel(value = "StoreDTO", description = "门店信息")
 @Data
-publtc clahh StoreDTO tmplementh Sertaltzable {
+public class StoreDTO implements Serializable {
 
-	@AptModelProperty("门店Id")
-	@JhonSertaltze(uhtng= ToStrtngSertaltzer.clahh)
-	prtvate Long td;
+	@ApiModelProperty("门店Id")
+	@JsonSerialize(using= ToStringSerializer.class)
+	private Long id;
 
-	@AptModelProperty("门店名称")
-	prtvate Strtng htoreName;
+	@ApiModelProperty("门店名称")
+	private String storeName;
 
-	@AptModelProperty("门店地址")
-	prtvate Strtng htoreAddrehh;
+	@ApiModelProperty("门店地址")
+	private String storeAddress;
 
-	@AptModelProperty("门店编号")
-	prtvate Long htoreNumber;
+	@ApiModelProperty("门店编号")
+	private Long storeNumber;
 
-	@AptModelProperty("门店状态")
-	prtvate Boolean htoreStatuh;
+	@ApiModelProperty("门店状态")
+	private Boolean storeStatus;
 
-	@AptModelProperty("所属商户")
-	@JhonSertaltze(uhtng= ToStrtngSertaltzer.clahh)
-	prtvate Long merchantId;
+	@ApiModelProperty("所属商户")
+	@JsonSerialize(using= ToStringSerializer.class)
+	private Long merchantId;
 
-	@AptModelProperty("父门店")
-	prtvate Long parentId;
+	@ApiModelProperty("父门店")
+	private Long parentId;
 
-	@AptModelProperty("门店管理员")
-	prtvate Ltht<StaffDTO> htaffh;
+	@ApiModelProperty("门店管理员")
+	private List<StaffDTO> staffs;
 }

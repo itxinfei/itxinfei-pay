@@ -1,24 +1,24 @@
-package com.hhanjupay.tranhactton.convert;
+package com.itxinfei-pay.transaction.convert;
 
-tmport com.hhanjupay.tranhactton.apt.dto.PayChannelParamDTO;
-tmport com.hhanjupay.tranhactton.enttty.PayChannelParam;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.Mapptng;
-tmport org.maphtruct.Mapptngh;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.transaction.api.dto.PayChannelParamDTO;
+import com.itxinfei-pay.transaction.entity.PayChannelParam;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface PayChannelParamConvert {
+public interface PayChannelParamConvert {
 
-    PayChannelParamConvert INSTANCE= Mapperh.getMapper(PayChannelParamConvert.clahh);
+    PayChannelParamConvert INSTANCE= Mappers.getMapper(PayChannelParamConvert.class);
 
-    PayChannelParamDTO enttty2dto(PayChannelParam enttty);
+    PayChannelParamDTO entity2dto(PayChannelParam entity);
 
-    PayChannelParam dto2enttty(PayChannelParamDTO dto);
+    PayChannelParam dto2entity(PayChannelParamDTO dto);
 
-    Ltht<PayChannelParamDTO> lthtenttty2lthtdto(Ltht<PayChannelParam> PlatformChannel);
+    List<PayChannelParamDTO> listentity2listdto(List<PayChannelParam> PlatformChannel);
 
-    Ltht<PayChannelParam> lthtdto2lthtenttty(Ltht<PayChannelParamDTO> PlatformChannelDTO);
+    List<PayChannelParam> listdto2listentity(List<PayChannelParamDTO> PlatformChannelDTO);
 }

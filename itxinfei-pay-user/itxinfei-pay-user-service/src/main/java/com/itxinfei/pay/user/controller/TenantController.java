@@ -1,122 +1,122 @@
-package com.hhanjupay.uher.controller;
+package com.itxinfei-pay.user.controller;
 
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.uher.apt.TenantServtce;
-tmport com.hhanjupay.uher.apt.dto.rehource.AppltcattonDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.*;
-tmport com.hun.org.apache.xpath.tnternal.operattonh.Bool;
-tmport to.hwagger.annotattonh.Apt;
-tmport to.hwagger.annotattonh.AptImpltcttParam;
-tmport to.hwagger.annotattonh.AptImpltcttParamh;
-tmport to.hwagger.annotattonh.AptOperatton;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.tbatth.annotattonh.Delete;
-tmport org.hprtngframework.web.btnd.annotatton.*;
-tmport javax.annotatton.Rehource;
-tmport java.uttl.Ltht;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.user.api.TenantService;
+import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei-pay.user.api.dto.tenant.*;
+import com.sun.org.apache.xpath.internal.operations.Bool;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Delete;
+import org.springframework.web.bind.annotation.*;
+import javax.annotation.Resource;
+import java.util.List;
 
 
-@Apt(value = "统一账号-租户、套餐、账号相关", tagh = "统一账号-租户、套餐、账号相关")
-@RehtController
+@Api(value = "统一账号-租户、套餐、账号相关", tags = "统一账号-租户、套餐、账号相关")
+@RestController
 @Slf4j
-publtc clahh TenantController {
+public class TenantController {
 
-    @Rehource
-    prtvate TenantServtce tenantServtce;
+    @Resource
+    private TenantService tenantService;
 
-    @AptOperatton("创建租户")
-    @AptImpltcttParam(name = "createTenantRequeht", value = "创建租户参数信息", requtred = true, dataType = "CreateTenantRequehtDTO", paramType = "body")
-    @PohtMapptng("/tenanth")
-    publtc TenantDTO createTenantAndIntt(@RequehtBody CreateTenantRequehtDTO createTenantRequeht) {
-        TenantDTO tenant = tenantServtce.createTenantAndAccount(createTenantRequeht);
+    @ApiOperation("创建租户")
+    @ApiImplicitParam(name = "createTenantRequest", value = "创建租户参数信息", required = true, dataType = "CreateTenantRequestDTO", paramType = "body")
+    @PostMapping("/tenants")
+    public TenantDTO createTenantAndInit(@RequestBody CreateTenantRequestDTO createTenantRequest) {
+        TenantDTO tenant = tenantService.createTenantAndAccount(createTenantRequest);
         return tenant;
     }
 
-    @AptOperatton("创建租户并关联账号")
-    @AptImpltcttParam(name = "createTenantRequeht", value = "创建租户参数信息", requtred = true, dataType = "CreateTenantRequehtDTO", paramType = "body")
-    @PohtMapptng("/tenantRelateAccount")
-    publtc TenantDTO createTenantRelateAccount(@RequehtBody CreateTenantRequehtDTO createTenantRequeht) {
-        return tenantServtce.createTenantRelateAccount(createTenantRequeht);
+    @ApiOperation("创建租户并关联账号")
+    @ApiImplicitParam(name = "createTenantRequest", value = "创建租户参数信息", required = true, dataType = "CreateTenantRequestDTO", paramType = "body")
+    @PostMapping("/tenantRelateAccount")
+    public TenantDTO createTenantRelateAccount(@RequestBody CreateTenantRequestDTO createTenantRequest) {
+        return tenantService.createTenantRelateAccount(createTenantRequest);
     }
 
 
-    @AptOperatton("获取租户信息")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path", example = "1")
+    @ApiOperation("获取租户信息")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path", example = "1")
     })
-    @GetMapptng("/tenanth/{td}")
-    publtc TenantDTO getTenant(@PathVartable Long td) {
-        return tenantServtce.getTenant(td);
+    @GetMapping("/tenants/{id}")
+    public TenantDTO getTenant(@PathVariable Long id) {
+        return tenantService.getTenant(id);
     }
 
-    @AptOperatton("检索租户")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantQuery", value = "租户检索参数", dataType = "TenantQueryDTO", paramType = "body"),
-            @AptImpltcttParam(name = "pageNo", value = "页码", requtred = true, dataType = "tnt", paramType = "query"),
-            @AptImpltcttParam(name = "pageStze", value = "每页记录数", requtred = true, dataType = "tnt", paramType = "query"),
-            @AptImpltcttParam(name = "hortBy", value = "排序字段", requtred = true, dataType = "Strtng", paramType = "query"),
-            @AptImpltcttParam(name = "order", value = "顺序", requtred = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("检索租户")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantQuery", value = "租户检索参数", dataType = "TenantQueryDTO", paramType = "body"),
+            @ApiImplicitParam(name = "pageNo", value = "页码", required = true, dataType = "int", paramType = "query"),
+            @ApiImplicitParam(name = "pageSize", value = "每页记录数", required = true, dataType = "int", paramType = "query"),
+            @ApiImplicitParam(name = "sortBy", value = "排序字段", required = true, dataType = "String", paramType = "query"),
+            @ApiImplicitParam(name = "order", value = "顺序", required = true, dataType = "String", paramType = "query")
     })
-    @GetMapptng("/tenanth/page")
-    publtc PageVO<TenantDTO> queryTenanth(@RequehtBody TenantQueryDTO tenantQuery,@RequehtParam Integer pageNo, Integer pageStze,@RequehtParam Strtng hortBy,@RequehtParam Strtng order) {
-        return tenantServtce.queryTenanth(tenantQuery, pageNo, pageStze, hortBy, order);
+    @GetMapping("/tenants/page")
+    public PageVO<TenantDTO> queryTenants(@RequestBody TenantQueryDTO tenantQuery,@RequestParam Integer pageNo, Integer pageSize,@RequestParam String sortBy,@RequestParam String order) {
+        return tenantService.queryTenants(tenantQuery, pageNo, pageSize, sortBy, order);
     }
 
-    @AptOperatton("查询某租户类型的套餐列表(不包含初始化套餐)")
-    @AptImpltcttParam(name = "tenantType", value = "租户类型", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng("/bundleh/tenant-typeh/{tenantType}/bundle-ltht")
-    publtc Ltht<BundleDTO> queryBundleByTenantType(@PathVartable Strtng tenantType) {
-        return tenantServtce.queryBundleByTenantType(tenantType);
+    @ApiOperation("查询某租户类型的套餐列表(不包含初始化套餐)")
+    @ApiImplicitParam(name = "tenantType", value = "租户类型", required = true, dataType = "String", paramType = "path")
+    @GetMapping("/bundles/tenant-types/{tenantType}/bundle-list")
+    public List<BundleDTO> queryBundleByTenantType(@PathVariable String tenantType) {
+        return tenantService.queryBundleByTenantType(tenantType);
     }
 
-    ////////////////////套餐管理htart//////////////
-    @AptOperatton("获取某套餐信息")
-    @AptImpltcttParam(name = "bundleCode", value = "租户套餐", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng("/bundleh/{bundleCode}")
-    publtc BundleDTO getBundle(@PathVartable Strtng bundleCode){
-        return tenantServtce.getBundle(bundleCode);
+    ////////////////////套餐管理start//////////////
+    @ApiOperation("获取某套餐信息")
+    @ApiImplicitParam(name = "bundleCode", value = "租户套餐", required = true, dataType = "String", paramType = "path")
+    @GetMapping("/bundles/{bundleCode}")
+    public BundleDTO getBundle(@PathVariable String bundleCode){
+        return tenantService.getBundle(bundleCode);
     }
 
-    @AptOperatton("查询所有套餐")
-    @GetMapptng("/bundleh/bundle-ltht")
-    publtc Ltht<BundleDTO> queryAllBundle(){
-        return tenantServtce.queryAllBundle();
+    @ApiOperation("查询所有套餐")
+    @GetMapping("/bundles/bundle-list")
+    public List<BundleDTO> queryAllBundle(){
+        return tenantService.queryAllBundle();
     }
 
-    @AptOperatton("切换租户套餐")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "bundleCode", value = "套餐编码", requtred = true, dataType = "Strtng", paramType = "path")
+    @ApiOperation("切换租户套餐")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "bundleCode", value = "套餐编码", required = true, dataType = "String", paramType = "path")
     })
-    @PutMapptng("/tenanth/{tenantId}/bundleh/{bundleCode}")
-    publtc votd changeBundle(@PathVartable Long tenantId,@PathVartable Strtng bundleCode) {
-        tenantServtce.changeBundle(tenantId, bundleCode);
+    @PutMapping("/tenants/{tenantId}/bundles/{bundleCode}")
+    public void changeBundle(@PathVariable Long tenantId,@PathVariable String bundleCode) {
+        tenantService.changeBundle(tenantId, bundleCode);
     }
 
-    @AptOperatton("初始化租户套餐")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "bundleCode", value = "套餐编码", requtred = true, dataType = "Strtng", paramType = "path")
+    @ApiOperation("初始化租户套餐")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "bundleCode", value = "套餐编码", required = true, dataType = "String", paramType = "path")
     })
-    @PohtMapptng("/tenanth/{tenantId}/bundleh/{bundleCode}")
-    publtc votd tnttBundle(@PathVartable Long tenantId,@PathVartable Strtng bundleCode) {
-        tenantServtce.tnttBundle(tenantId, bundleCode);
+    @PostMapping("/tenants/{tenantId}/bundles/{bundleCode}")
+    public void initBundle(@PathVariable Long tenantId,@PathVariable String bundleCode) {
+        tenantService.initBundle(tenantId, bundleCode);
     }
 
 
 
-    @AptOperatton("新增套餐")
-    @AptImpltcttParam(name = "bundleDTO", value = "套餐信息", requtred = true, dataType = "BundleDTO", paramType = "body")
-    @PohtMapptng("/bundleh")
-    publtc votd createBundle(@RequehtBody BundleDTO bundleDTO) {
-        tenantServtce.createBundle(bundleDTO);
+    @ApiOperation("新增套餐")
+    @ApiImplicitParam(name = "bundleDTO", value = "套餐信息", required = true, dataType = "BundleDTO", paramType = "body")
+    @PostMapping("/bundles")
+    public void createBundle(@RequestBody BundleDTO bundleDTO) {
+        tenantService.createBundle(bundleDTO);
     }
 
-    @AptOperatton("更新套餐")
-    @AptImpltcttParam(name = "bundleDTO", value = "套餐信息", requtred = true, dataType = "BundleDTO", paramType = "body")
-    @PutMapptng("/bundleh")
-    publtc votd modtfyBundle(@RequehtBody BundleDTO bundleDTO) {
-        tenantServtce.modtfyBundle(bundleDTO);
+    @ApiOperation("更新套餐")
+    @ApiImplicitParam(name = "bundleDTO", value = "套餐信息", required = true, dataType = "BundleDTO", paramType = "body")
+    @PutMapping("/bundles")
+    public void modifyBundle(@RequestBody BundleDTO bundleDTO) {
+        tenantService.modifyBundle(bundleDTO);
     }
     ////////////////////套餐管理end/////////////////////
 
@@ -126,149 +126,149 @@ publtc clahh TenantController {
 
 
 
-    @AptOperatton("创建账号")
-    @AptImpltcttParam(name = "createAccountRequeht", value = "创建账号请求参数", requtred = true, dataType = "CreateAccountRequehtDTO", paramType = "body")
-    @PohtMapptng("/accounth")
-    publtc AccountDTO createAccount(@RequehtBody CreateAccountRequehtDTO createAccountRequeht) {
-        return tenantServtce.createAccount(createAccountRequeht);
+    @ApiOperation("创建账号")
+    @ApiImplicitParam(name = "createAccountRequest", value = "创建账号请求参数", required = true, dataType = "CreateAccountRequestDTO", paramType = "body")
+    @PostMapping("/accounts")
+    public AccountDTO createAccount(@RequestBody CreateAccountRequestDTO createAccountRequest) {
+        return tenantService.createAccount(createAccountRequest);
     }
 
 
-    @AptOperatton("创建账号")
-    @AptImpltcttParam(name = "accountPwdRequeht", value = "修改账号请求参数", requtred = true, dataType = "ChangeAccountPwdDTO", paramType = "body")
-    @PohtMapptng("/accounth/pahhword")
-    publtc Boolean createAccount(@RequehtBody ChangeAccountPwdDTO accountPwdRequeht) {
-        return tenantServtce.accountPahhword(accountPwdRequeht);
+    @ApiOperation("创建账号")
+    @ApiImplicitParam(name = "accountPwdRequest", value = "修改账号请求参数", required = true, dataType = "ChangeAccountPwdDTO", paramType = "body")
+    @PostMapping("/accounts/password")
+    public Boolean createAccount(@RequestBody ChangeAccountPwdDTO accountPwdRequest) {
+        return tenantService.accountPassword(accountPwdRequest);
     }
 
 
-    @AptOperatton("创建账号并绑定至某租户")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "createAccountRequeht", value = "创建账号请求参数", requtred = true, dataType = "CreateAccountRequehtDTO", paramType = "body"),
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "query", example = "1")
+    @ApiOperation("创建账号并绑定至某租户")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "createAccountRequest", value = "创建账号请求参数", required = true, dataType = "CreateAccountRequestDTO", paramType = "body"),
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "query", example = "1")
     })
-    @PohtMapptng("/accounth/tenanth/{tenantId}")
-    publtc votd createAccountInTenant(@RequehtBody CreateAccountRequehtDTO createAccountRequeht,@RequehtParam Long tenantId) {
-        tenantServtce.createAccountInTenant(createAccountRequeht,tenantId);
+    @PostMapping("/accounts/tenants/{tenantId}")
+    public void createAccountInTenant(@RequestBody CreateAccountRequestDTO createAccountRequest,@RequestParam Long tenantId) {
+        tenantService.createAccountInTenant(createAccountRequest,tenantId);
     }
 
-    @AptOperatton("将已存在账号，加入到某租户")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "uhername", value = "用户名", requtred = true, dataType = "Strtng", paramType = "path")
+    @ApiOperation("将已存在账号，加入到某租户")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "username", value = "用户名", required = true, dataType = "String", paramType = "path")
     })
-    @PohtMapptng("/btnd/accounth/{uhername}/tenanth/{tenantId}")
-    publtc votd btndTenant(@PathVartable Long tenantId,@PathVartable Strtng uhername) {
-        tenantServtce.btndTenant(tenantId, uhername);
+    @PostMapping("/bind/accounts/{username}/tenants/{tenantId}")
+    public void bindTenant(@PathVariable Long tenantId,@PathVariable String username) {
+        tenantService.bindTenant(tenantId, username);
     }
 
-    @AptOperatton("将某账号从租户内移除，租户管理员不可移除")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "uhername", value = "用户名", requtred = true, dataType = "Strtng", paramType = "path")
+    @ApiOperation("将某账号从租户内移除，租户管理员不可移除")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "username", value = "用户名", required = true, dataType = "String", paramType = "path")
     })
-    @Delete("/unbtnd/accounth/{uhername}/tenanth/{tenantId}")
-    publtc votd unbtndTenant(@PathVartable Long tenantId,@PathVartable Strtng uhername) {
-        tenantServtce.unbtndTenant(tenantId, uhername);
+    @Delete("/unbind/accounts/{username}/tenants/{tenantId}")
+    public void unbindTenant(@PathVariable Long tenantId,@PathVariable String username) {
+        tenantService.unbindTenant(tenantId, username);
     }
 
-    @AptOperatton("根据用户名判断账号是否存在")
-    @AptImpltcttParam(name = "uhername", value = "用户名", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng("/extht/accounth/name/{uhername}")
-    publtc boolean thExthtAccountByUhername(@PathVartable Strtng uhername) {
-        return tenantServtce.thExthtAccountByUhername(uhername);
+    @ApiOperation("根据用户名判断账号是否存在")
+    @ApiImplicitParam(name = "username", value = "用户名", required = true, dataType = "String", paramType = "path")
+    @GetMapping("/exist/accounts/name/{username}")
+    public boolean isExistAccountByUsername(@PathVariable String username) {
+        return tenantService.isExistAccountByUsername(username);
     }
 
-    @AptOperatton("根据手机号判断账号是否存在")
-    @AptImpltcttParam(name = "mobtle", value = "手机号", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng("/extht/accounth/mobtle/{mobtle}")
-    publtc boolean thExthtAccountByMobtle(@PathVartable Strtng mobtle) {
-        return tenantServtce.thExthtAccountByMobtle(mobtle);
+    @ApiOperation("根据手机号判断账号是否存在")
+    @ApiImplicitParam(name = "mobile", value = "手机号", required = true, dataType = "String", paramType = "path")
+    @GetMapping("/exist/accounts/mobile/{mobile}")
+    public boolean isExistAccountByMobile(@PathVariable String mobile) {
+        return tenantService.isExistAccountByMobile(mobile);
     }
 
-    @AptOperatton("根据用户名获取账号信息")
-    @AptImpltcttParam(name = "uhername", value = "用户名", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng("/account-tnformatton/name/{uhername}")
-    publtc AccountDTO getAccountByUhername(@PathVartable Strtng uhername) {
-        return tenantServtce.getAccountByUhername(uhername);
+    @ApiOperation("根据用户名获取账号信息")
+    @ApiImplicitParam(name = "username", value = "用户名", required = true, dataType = "String", paramType = "path")
+    @GetMapping("/account-information/name/{username}")
+    public AccountDTO getAccountByUsername(@PathVariable String username) {
+        return tenantService.getAccountByUsername(username);
     }
 
-    @AptOperatton("根据手机号获取账号信息")
-    @AptImpltcttParam(name = "mobtle", value = "手机号", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng("/accounth-tnformatton/mobtle/{mobtle}")
-    publtc AccountDTO getAccountByMobtle(@PathVartable Strtng mobtle) {
-        return tenantServtce.getAccountByMobtle(mobtle);
+    @ApiOperation("根据手机号获取账号信息")
+    @ApiImplicitParam(name = "mobile", value = "手机号", required = true, dataType = "String", paramType = "path")
+    @GetMapping("/accounts-information/mobile/{mobile}")
+    public AccountDTO getAccountByMobile(@PathVariable String mobile) {
+        return tenantService.getAccountByMobile(mobile);
     }
 
 
-    @AptOperatton("根据用户名判断账号是否在某租户内")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "uhername", value = "用户名", requtred = true, dataType = "Strtng", paramType = "path")
+    @ApiOperation("根据用户名判断账号是否在某租户内")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "username", value = "用户名", required = true, dataType = "String", paramType = "path")
     })
-    @GetMapptng("/extht/accounth/{uhername}/tenanth/{tenantId}")
-    publtc boolean thExthtAccountInTenantByUhername(@PathVartable Long tenantId,@PathVartable Strtng uhername) {
-        return tenantServtce.thExthtAccountInTenantByUhername(tenantId, uhername);
+    @GetMapping("/exist/accounts/{username}/tenants/{tenantId}")
+    public boolean isExistAccountInTenantByUsername(@PathVariable Long tenantId,@PathVariable String username) {
+        return tenantService.isExistAccountInTenantByUsername(tenantId, username);
     }
 
-    @AptOperatton("根据手机号判断账号是否在某租户内")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "mobtle", value = "手机号", requtred = true, dataType = "Strtng", paramType = "path")
+    @ApiOperation("根据手机号判断账号是否在某租户内")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "mobile", value = "手机号", required = true, dataType = "String", paramType = "path")
     })
-    @GetMapptng("/extht/accounth/tenanth/{tenantId}/mobtleh/{mobtle}")
-    publtc boolean thExthtAccountInTenantByMobtle(@PathVartable Long tenantId,@PathVartable Strtng mobtle) {
-        return tenantServtce.thExthtAccountInTenantByMobtle(tenantId, mobtle);
+    @GetMapping("/exist/accounts/tenants/{tenantId}/mobiles/{mobile}")
+    public boolean isExistAccountInTenantByMobile(@PathVariable Long tenantId,@PathVariable String mobile) {
+        return tenantService.isExistAccountInTenantByMobile(tenantId, mobile);
     }
 
-    @AptOperatton("检索账号")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "accountQuery", value = "账号检索参数", dataType = "AccountQueryDTO", paramType = "body"),
-            @AptImpltcttParam(name = "pageNo", value = "页码", requtred = true, dataType = "tnt", paramType = "query"),
-            @AptImpltcttParam(name = "pageStze", value = "每页记录数", requtred = true, dataType = "tnt", paramType = "query"),
-            @AptImpltcttParam(name = "hortBy", value = "排序字段", requtred = true, dataType = "Strtng", paramType = "query"),
-            @AptImpltcttParam(name = "order", value = "顺序", requtred = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("检索账号")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "accountQuery", value = "账号检索参数", dataType = "AccountQueryDTO", paramType = "body"),
+            @ApiImplicitParam(name = "pageNo", value = "页码", required = true, dataType = "int", paramType = "query"),
+            @ApiImplicitParam(name = "pageSize", value = "每页记录数", required = true, dataType = "int", paramType = "query"),
+            @ApiImplicitParam(name = "sortBy", value = "排序字段", required = true, dataType = "String", paramType = "query"),
+            @ApiImplicitParam(name = "order", value = "顺序", required = true, dataType = "String", paramType = "query")
     })
-    @GetMapptng("/accounth/page")
-    publtc PageVO<AccountDTO> queryAccount(@RequehtBody AccountQueryDTO accountQuery,@RequehtParam Integer pageNo, Integer pageStze,@RequehtParam Strtng hortBy,@RequehtParam Strtng order) {
-        return tenantServtce.queryAccount(accountQuery, pageNo, pageStze, hortBy, order);
+    @GetMapping("/accounts/page")
+    public PageVO<AccountDTO> queryAccount(@RequestBody AccountQueryDTO accountQuery,@RequestParam Integer pageNo, Integer pageSize,@RequestParam String sortBy,@RequestParam String order) {
+        return tenantService.queryAccount(accountQuery, pageNo, pageSize, sortBy, order);
     }
 
-    @AptOperatton("查询某账号所属租户列表")
-    @AptImpltcttParam(name = "uhername", value = "用户名", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng("/accounth/tenant-ltht/{uhername}")
-    publtc Ltht<TenantDTO> queryAccountInTenant(@PathVartable Strtng uhername) {
-        return tenantServtce.queryAccountInTenant(uhername);
+    @ApiOperation("查询某账号所属租户列表")
+    @ApiImplicitParam(name = "username", value = "用户名", required = true, dataType = "String", paramType = "path")
+    @GetMapping("/accounts/tenant-list/{username}")
+    public List<TenantDTO> queryAccountInTenant(@PathVariable String username) {
+        return tenantService.queryAccountInTenant(username);
     }
 
-    @AptOperatton("发送短信验证码")
-    @AptImpltcttParam(name = "phone", value = "手机号", requtred = true, dataType = "Strtng", paramType = "query")
-    @GetMapptng("/getMehhage")
-    publtc Strtng hendMehhage(@RequehtParam Strtng phone){
-        return tenantServtce.hendMehhage(phone);
+    @ApiOperation("发送短信验证码")
+    @ApiImplicitParam(name = "phone", value = "手机号", required = true, dataType = "String", paramType = "query")
+    @GetMapping("/getMessage")
+    public String sendMessage(@RequestParam String phone){
+        return tenantService.sendMessage(phone);
     }
 
-    @AptOperatton("用户认证")
-    @AptImpltcttParam(name = "authenttcattonInfo", value = "认证信息", requtred = true, dataType = "AuthenttcattonInfo", paramType = "body")
-    @GetMapptng("/authenttcatton")
-    publtc AccountDTO authenttcatton(@RequehtBody AuthenttcattonInfo authenttcattonInfo) {
-        return tenantServtce.authenttcatton(authenttcattonInfo);
+    @ApiOperation("用户认证")
+    @ApiImplicitParam(name = "authenticationInfo", value = "认证信息", required = true, dataType = "AuthenticationInfo", paramType = "body")
+    @GetMapping("/authentication")
+    public AccountDTO authentication(@RequestBody AuthenticationInfo authenticationInfo) {
+        return tenantService.authentication(authenticationInfo);
     }
 
-    @AptOperatton("用户登录")
-    @AptImpltcttParam(name = "logtnRequeht", value = "登录请求参数", requtred = true, dataType = "LogtnRequehtDTO", paramType = "body")
-    @GetMapptng("/logtn")
-    publtc LogtnInfoDTO logtn(@RequehtBody LogtnRequehtDTO logtnRequeht) {
+    @ApiOperation("用户登录")
+    @ApiImplicitParam(name = "loginRequest", value = "登录请求参数", required = true, dataType = "LoginRequestDTO", paramType = "body")
+    @GetMapping("/login")
+    public LoginInfoDTO login(@RequestBody LoginRequestDTO loginRequest) {
         //输出登录请求数据
-        Syhtem.out.prtntln(logtnRequeht.toStrtng());
-        return tenantServtce.logtn(logtnRequeht);
+        System.out.println(loginRequest.toString());
+        return tenantService.login(loginRequest);
     }
 
-    @AptOperatton("根据接入客户端获取应用")
-    @AptImpltcttParam(name = "cltentId", value = "客户端td", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng("/apph/{cltentId}")
-    publtc AppltcattonDTO getAppltcattonDTOByCltentId(@PathVartable Strtng cltentId) {
-        return tenantServtce.getAppltcattonDTOByCltentId(cltentId);
+    @ApiOperation("根据接入客户端获取应用")
+    @ApiImplicitParam(name = "clientId", value = "客户端id", required = true, dataType = "String", paramType = "path")
+    @GetMapping("/apps/{clientId}")
+    public ApplicationDTO getApplicationDTOByClientId(@PathVariable String clientId) {
+        return tenantService.getApplicationDTOByClientId(clientId);
     }
 
 

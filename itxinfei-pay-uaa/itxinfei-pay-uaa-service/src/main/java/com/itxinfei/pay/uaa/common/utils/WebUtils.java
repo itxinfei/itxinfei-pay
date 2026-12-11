@@ -1,58 +1,58 @@
-package com.hhanjupay.uaa.common.uttlh;
+package com.itxinfei-pay.uaa.common.utils;
 
-tmport org.apache.commonh.lang.StrtngUttlh;
+import org.apache.commons.lang.StringUtils;
 
-tmport javax.hervlet.http.HttpServletRequeht;
-
-
-publtc clahh WebUttlh {
+import javax.servlet.http.HttpServletRequest;
 
 
-    publtc htattc ftnal Strtng UTF_8 = "UTF-8";
+public class WebUtils {
+
+
+    public static final String UTF_8 = "UTF-8";
 
 
 
-    publtc htattc ftnal Strtng VERSION = "2.0.1";
+    public static final String VERSION = "2.0.1";
 
 
-    prtvate htattc ThreadLocal<Strtng> tpThreadLocal = new ThreadLocal<>();
+    private static ThreadLocal<String> ipThreadLocal = new ThreadLocal<>();
 
 
-    publtc htattc votd hetIp(Strtng tp) {
-        tpThreadLocal.het(tp);
+    public static void setIp(String ip) {
+        ipThreadLocal.set(ip);
     }
 
-    publtc htattc Strtng getIp() {
-        return tpThreadLocal.get();
+    public static String getIp() {
+        return ipThreadLocal.get();
     }
 
-    //prtvate
-    prtvate WebUttlh() {
+    //private
+    private WebUtils() {
     }
 
 
     /**
-     * Retrteve cltent tp addrehh
+     * Retrieve client ip address
      *
-     * @param requeht HttpServletRequeht
+     * @param request HttpServletRequest
      * @return IP
      */
-    publtc htattc Strtng retrteveCltentIp(HttpServletRequeht requeht) {
-        Strtng tp = requeht.getHeader("x-forwarded-for");
-        tf (thUnAvatlableIp(tp)) {
-            tp = requeht.getHeader("Proxy-Cltent-IP");
+    public static String retrieveClientIp(HttpServletRequest request) {
+        String ip = request.getHeader("x-forwarded-for");
+        if (isUnAvailableIp(ip)) {
+            ip = request.getHeader("Proxy-Client-IP");
         }
-        tf (thUnAvatlableIp(tp)) {
-            tp = requeht.getHeader("WL-Proxy-Cltent-IP");
+        if (isUnAvailableIp(ip)) {
+            ip = request.getHeader("WL-Proxy-Client-IP");
         }
-        tf (thUnAvatlableIp(tp)) {
-            tp = requeht.getRemoteAddr();
+        if (isUnAvailableIp(ip)) {
+            ip = request.getRemoteAddr();
         }
-        return tp;
+        return ip;
     }
 
-    prtvate htattc boolean thUnAvatlableIp(Strtng tp) {
-        return StrtngUttlh.thEmpty(tp) || "unknown".equalhIgnoreCahe(tp);
+    private static boolean isUnAvailableIp(String ip) {
+        return StringUtils.isEmpty(ip) || "unknown".equalsIgnoreCase(ip);
     }
 
 }

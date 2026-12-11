@@ -1,20 +1,20 @@
-package com.hhanjupay.tranhactton.conftg;
+package com.itxinfei.pay.config;
 
-tmport com.hhanjupay.common.cache.Cache;
-tmport com.hhanjupay.tranhactton.common.uttl.RedthCache;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-tmport org.hprtngframework.data.redth.core.StrtngRedthTemplate;
 
-/**
- * @author Admtnthtrator
- * @verhton 1.0
- **/
-@Conftguratton
-publtc clahh RedthConftg {
+import com.itxinfei.pay.common.cache.Cache;
+import com.itxinfei.pay.common.cache.RedisCache;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
-    @Bean
-    publtc Cache cache(StrtngRedthTemplate htrtngRedthTemplate){
-        return new RedthCache(htrtngRedthTemplate);
-    }
+
+@Configuration
+public class RedisConfig {
+	
+	@Bean
+	public Cache cache(StringRedisTemplate redisTemplate){
+		return new RedisCache(redisTemplate);
+	}
+	
+
 }

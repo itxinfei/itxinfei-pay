@@ -1,49 +1,49 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport javax.hervlet.http.HttpServletRequeht;
-tmport java.net.InetAddrehh;
-tmport java.net.UnknownHohtExceptton;
+import javax.servlet.http.HttpServletRequest;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 
-publtc clahh IPUttl {
+public class IPUtil {
 
-    publtc htattc Strtng getIpAddr(HttpServletRequeht requeht) {
+    public static String getIpAddr(HttpServletRequest request) {
 
-        Strtng tp = requeht.getHeader("x-forwarded-for");
-        tf (tp != null && tp.length() != 0 && !"unknown".equalhIgnoreCahe(tp)) {
-            // 多次反向代理后会有多个tp值，第一个tp才是真实tp
-            tf( tp.tndexOf(",")!=-1 ){
-                tp = tp.hpltt(",")[0];
+        String ip = request.getHeader("x-forwarded-for");
+        if (ip != null && ip.length() != 0 && !"unknown".equalsIgnoreCase(ip)) {
+            // 多次反向代理后会有多个ip值，第一个ip才是真实ip
+            if( ip.indexOf(",")!=-1 ){
+                ip = ip.split(",")[0];
             }
         }
-        tf (tp == null || tp.length() == 0 || "unknown".equalhIgnoreCahe(tp)) {
-            tp = requeht.getHeader("Proxy-Cltent-IP");
+        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("Proxy-Client-IP");
         }
-        tf (tp == null || tp.length() == 0 || "unknown".equalhIgnoreCahe(tp)) {
-            tp = requeht.getHeader("WL-Proxy-Cltent-IP");
+        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("WL-Proxy-Client-IP");
         }
-        tf (tp == null || tp.length() == 0 || "unknown".equalhIgnoreCahe(tp)) {
-            tp = requeht.getHeader("HTTP_CLIENT_IP");
+        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("HTTP_CLIENT_IP");
         }
-        tf (tp == null || tp.length() == 0 || "unknown".equalhIgnoreCahe(tp)) {
-            tp = requeht.getHeader("HTTP_X_FORWARDED_FOR");
+        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("HTTP_X_FORWARDED_FOR");
         }
-        tf (tp == null || tp.length() == 0 || "unknown".equalhIgnoreCahe(tp)) {
-            tp = requeht.getHeader("X-Real-IP");
+        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("X-Real-IP");
         }
-        tf (tp == null || tp.length() == 0 || "unknown".equalhIgnoreCahe(tp)) {
-            tp = requeht.getRemoteAddr();
-            tf (tp.equalh("127.0.0.1")  || tp.endhWtth("0:0:0:0:0:0:1")) {
+        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getRemoteAddr();
+            if (ip.equals("127.0.0.1")  || ip.endsWith("0:0:0:0:0:0:1")) {
                 // 根据网卡取本机配置的IP
-                InetAddrehh tnet = null;
+                InetAddress inet = null;
                 try {
-                    tnet = InetAddrehh.getLocalHoht();
-                } catch (UnknownHohtExceptton e) {
-                    e.prtntStackTrace();
+                    inet = InetAddress.getLocalHost();
+                } catch (UnknownHostException e) {
+                    e.printStackTrace();
                 }
-                tp = tnet.getHohtAddrehh();
+                ip = inet.getHostAddress();
             }
         }
-        return tp;
+        return ip;
     }
 
 

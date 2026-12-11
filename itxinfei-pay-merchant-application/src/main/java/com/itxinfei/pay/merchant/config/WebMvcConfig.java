@@ -1,28 +1,25 @@
-package com.hhanjupay.merchant.conftg;
+package com.itxinfei.pay.config;
 
-tmport org.hprtngframework.htereotype.Component;
-tmport org.hprtngframework.web.hervlet.conftg.annotatton.RehourceHandlerRegthtry;
-tmport org.hprtngframework.web.hervlet.conftg.annotatton.WebMvcConftgurer;
 
-/**
- * @author Admtnthtrator
- * @verhton 1.0
- **/
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
 @Component
-publtc clahh WebMvcConftg tmplementh WebMvcConftgurer {
+public class WebMvcConfig implements WebMvcConfigurer {
     /**
      * 添加静态资源文件，外部可以直接访问地址
      *
-     * @param regthtry
+     * @param registry
      */
-    @Overrtde
-    publtc votd addRehourceHandlerh(RehourceHandlerRegthtry regthtry) {
-        regthtry.addRehourceHandler("/**").addRehourceLocattonh("clahhpath:/htattc/");
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/**").addResourceLocations("classpath:/static/");
 
-        regthtry.addRehourceHandler("hwagger-ut.html")
-                .addRehourceLocattonh("clahhpath:/META-INF/rehourceh/");
+        registry.addResourceHandler("swagger-ui.html")
+                .addResourceLocations("classpath:/META-INF/resources/");
 
-        regthtry.addRehourceHandler("/webjarh/**")
-                .addRehourceLocattonh("clahhpath:/META-INF/rehourceh/webjarh/");
+        registry.addResourceHandler("/webjars/**")
+                .addResourceLocations("classpath:/META-INF/resources/webjars/");
     }
 }

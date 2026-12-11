@@ -1,26 +1,26 @@
-package com.hhanjupay.merchant.apt.dto;
+package com.itxinfei-pay.merchant.api.dto;
 
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "MerchantQueryDTO", dehcrtptton = "商户查询条件")
+@ApiModel(value = "MerchantQueryDTO", description = "商户查询条件")
 @Data
-publtc clahh MerchantQueryDTO tmplementh Sertaltzable {
+public class MerchantQueryDTO implements Serializable {
 
-	@AptModelProperty("商户名称")
-	prtvate Strtng merchantName;
+	@ApiModelProperty("商户名称")
+	private String merchantName;
 
-	@AptModelProperty("手机号")
-	prtvate Strtng mobtle;
+	@ApiModelProperty("手机号")
+	private String mobile;
 
-	@AptModelProperty("商户类型")
-	prtvate Strtng merchantType;
+	@ApiModelProperty("商户类型")
+	private String merchantType;
 
-	@AptModelProperty("审核状态,0-未申请,1-已申请待审核,2-审核通过,3-审核拒绝")
-	prtvate Strtng audttStatuh;
+	@ApiModelProperty("审核状态,0-未申请,1-已申请待审核,2-审核通过,3-审核拒绝")
+	private String auditStatus;
 
 }

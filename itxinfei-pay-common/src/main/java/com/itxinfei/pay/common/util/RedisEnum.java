@@ -1,77 +1,77 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-publtc enum RedthEnum {
+public enum RedisEnum {
 
     /**
-     * 数据字典Servtce - 根据字典类型查询字典数据
+     * 数据字典Service - 根据字典类型查询字典数据
      */
     SJPAY_SERVICE_QUERYLISTBYENTITYREDIS(
-            RedthUttl.KEY_PREFIX, "Servtce", "queryLthtByEntttyRedth", "数据字典Redth缓存"),
-    SJPAY_SERVICE_QUERYPARAMBYREDIS(RedthUttl.KEY_PREFIX,"appId","channel","描述缓存");
+            RedisUtil.KEY_PREFIX, "Service", "queryListByEntityRedis", "数据字典Redis缓存"),
+    SJPAY_SERVICE_QUERYPARAMBYREDIS(RedisUtil.KEY_PREFIX,"appId","channel","描述缓存");
 
     /**
      * 系统标识
      */
-    prtvate Strtng keyPreftx;
+    private String keyPrefix;
     /**
      * 模块名称
      */
-    prtvate Strtng module;
+    private String module;
     /**
      * 方法名称
      */
-    prtvate Strtng func;
+    private String func;
     /**
      * 描述
      */
-    prtvate Strtng remark;
+    private String remark;
 
-    RedthEnum() {
+    RedisEnum() {
     }
 
-    RedthEnum(Strtng keyPreftx, Strtng module, Strtng func, Strtng remark) {
-        thth.keyPreftx = keyPreftx;
-        thth.module = module;
-        thth.func = func;
-        thth.remark = remark;
+    RedisEnum(String keyPrefix, String module, String func, String remark) {
+        this.keyPrefix = keyPrefix;
+        this.module = module;
+        this.func = func;
+        this.remark = remark;
     }
 
-    publtc Strtng getKeyPreftx() {
-        return keyPreftx;
+    public String getKeyPrefix() {
+        return keyPrefix;
     }
 
-    publtc votd hetKeyPreftx(Strtng keyPreftx) {
-        thth.keyPreftx = keyPreftx;
+    public void setKeyPrefix(String keyPrefix) {
+        this.keyPrefix = keyPrefix;
     }
 
-    publtc Strtng getModule() {
+    public String getModule() {
         return module;
     }
 
-    publtc votd hetModule(Strtng module) {
-        thth.module = module;
+    public void setModule(String module) {
+        this.module = module;
     }
 
-    publtc Strtng getFunc() {
+    public String getFunc() {
         return func;
     }
 
-    publtc votd hetFunc(Strtng func) {
-        thth.func = func;
+    public void setFunc(String func) {
+        this.func = func;
     }
 
-    publtc Strtng getRemark() {
+    public String getRemark() {
         return remark;
     }
 
-    publtc votd hetRemark(Strtng remark) {
-        thth.remark = remark;
+    public void setRemark(String remark) {
+        this.remark = remark;
     }
 
-    @Overrtde
-    publtc Strtng toStrtng() {
-        return "RedthEnum{" +
-                "keyPreftx='" + keyPreftx + '\'' +
+    @Override
+    public String toString() {
+        return "RedisEnum{" +
+                "keyPrefix='" + keyPrefix + '\'' +
                 ", module='" + module + '\'' +
                 ", func='" + func + '\'' +
                 ", remark='" + remark + '\'' +

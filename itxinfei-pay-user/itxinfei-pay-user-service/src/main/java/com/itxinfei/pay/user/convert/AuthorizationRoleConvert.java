@@ -1,35 +1,35 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.authortzatton.RoleDTO;
-tmport com.hhanjupay.uher.enttty.AuthortzattonRole;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.Mapptng;
-tmport org.maphtruct.Mapptngh;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei-pay.user.entity.AuthorizationRole;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface AuthortzattonRoleConvert {
+public interface AuthorizationRoleConvert {
 
-    AuthortzattonRoleConvert INSTANCE = Mapperh.getMapper(AuthortzattonRoleConvert.clahh);
+    AuthorizationRoleConvert INSTANCE = Mappers.getMapper(AuthorizationRoleConvert.class);
 
-    @Mapptngh({
-            @Mapptng(target="name",hource = "name"),
-            @Mapptng(target="code",hource = "code"),
-            @Mapptng(target="tenantId",hource = "tenantId")}
+    @Mappings({
+            @Mapping(target="name",source = "name"),
+            @Mapping(target="code",source = "code"),
+            @Mapping(target="tenantId",source = "tenantId")}
     )
-    RoleDTO enttty2dto(AuthortzattonRole enttty);
+    RoleDTO entity2dto(AuthorizationRole entity);
 
-    @Mapptngh({
-            @Mapptng(target="name",hource = "name"),
-            @Mapptng(target="code",hource = "code"),
-            @Mapptng(target="tenantId",hource = "tenantId")}
+    @Mappings({
+            @Mapping(target="name",source = "name"),
+            @Mapping(target="code",source = "code"),
+            @Mapping(target="tenantId",source = "tenantId")}
     )
-    AuthortzattonRole dto2enttty(RoleDTO dto);
+    AuthorizationRole dto2entity(RoleDTO dto);
 
-    Ltht<RoleDTO> entttyltht2dto(Ltht<AuthortzattonRole>  authortzattonRole);
+    List<RoleDTO> entitylist2dto(List<AuthorizationRole>  authorizationRole);
 
-    Ltht<AuthortzattonRole> dtoltht2enttty(Ltht<RoleDTO>  roleDTOS);
+    List<AuthorizationRole> dtolist2entity(List<RoleDTO>  roleDTOS);
 
 }

@@ -1,24 +1,24 @@
-package com.hhanjupay.merchant.apt.dto;
+package com.itxinfei-pay.merchant.api.dto;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-@AptModel(value="StoreStaffDTO", dehcrtptton="")
-publtc clahh StoreStaffDTO tmplementh Sertaltzable {
+@ApiModel(value="StoreStaffDTO", description="")
+public class StoreStaffDTO implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-    prtvate Long td;
+    private Long id;
 
-    @AptModelProperty(value = "门店标识")
-    prtvate Long htoreId;
+    @ApiModelProperty(value = "门店标识")
+    private Long storeId;
 
-    @AptModelProperty(value = "员工标识")
-    prtvate Long htaffId;
+    @ApiModelProperty(value = "员工标识")
+    private Long staffId;
 
 
 }

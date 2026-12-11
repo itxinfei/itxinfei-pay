@@ -1,13 +1,13 @@
-package com.hhanjupay.uher;
+package com.itxinfei-pay.user;
 
-tmport lombok.Data;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-publtc clahh TenRolePrtvtlegeDTO tmplementh Sertaltzable {
+public class TenRolePrivilegeDTO implements Serializable {
 
-    prtvate Long tenantId;
-    prtvate Strtng roleCode;
-    prtvate Strtng prtvtlegeCode;
+    private Long tenantId;
+    private String roleCode;
+    private String privilegeCode;
 }

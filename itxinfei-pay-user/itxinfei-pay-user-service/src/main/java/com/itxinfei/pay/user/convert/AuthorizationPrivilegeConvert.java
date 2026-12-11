@@ -1,19 +1,19 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeDTO;
-tmport com.hhanjupay.uher.enttty.AuthortzattonPrtvtlege;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeDTO;
+import com.itxinfei-pay.user.entity.AuthorizationPrivilege;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface AuthortzattonPrtvtlegeConvert {
-    AuthortzattonPrtvtlegeConvert INSTANCE = Mapperh.getMapper(AuthortzattonPrtvtlegeConvert.clahh);
+public interface AuthorizationPrivilegeConvert {
+    AuthorizationPrivilegeConvert INSTANCE = Mappers.getMapper(AuthorizationPrivilegeConvert.class);
 
-    PrtvtlegeDTO enttty2dto(AuthortzattonPrtvtlege enttty);
+    PrivilegeDTO entity2dto(AuthorizationPrivilege entity);
 
-    AuthortzattonPrtvtlege dto2enttty(PrtvtlegeDTO dto);
+    AuthorizationPrivilege dto2entity(PrivilegeDTO dto);
 
-    Ltht<PrtvtlegeDTO> entttyltht2dto(Ltht<AuthortzattonPrtvtlege>  authortzattonRole);
+    List<PrivilegeDTO> entitylist2dto(List<AuthorizationPrivilege>  authorizationRole);
 }

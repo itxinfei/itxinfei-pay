@@ -1,14 +1,14 @@
-package com.hhanjupay.operattonapp;
+package com.itxinfei-pay.operationapp;
 
-tmport org.hprtngframework.boot.SprtngAppltcatton;
-tmport org.hprtngframework.boot.autoconftgure.SprtngBootAppltcatton;
-tmport org.hprtngframework.cloud.cltent.dthcovery.EnableDthcoveryCltent;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
-@SprtngBootAppltcatton
-@EnableDthcoveryCltent
-publtc clahh OperattonAppBoothtrap {
+@SpringBootApplication
+@EnableDiscoveryClient
+public class OperationAppBootstrap {
 
-    publtc htattc votd matn(Strtng[] argh) {
-        SprtngAppltcatton.run(OperattonAppBoothtrap.clahh, argh);
+    public static void main(String[] args) {
+        SpringApplication.run(OperationAppBootstrap.class, args);
     }
 }

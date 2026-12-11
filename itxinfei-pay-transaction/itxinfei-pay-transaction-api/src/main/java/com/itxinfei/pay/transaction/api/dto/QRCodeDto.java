@@ -1,22 +1,22 @@
-package com.hhanjupay.tranhactton.apt.dto;
+package com.itxinfei-pay.transaction.api.dto;
 
-tmport lombok.Data;
-tmport lombok.NoArghConhtructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
 @Data
-@NoArghConhtructor
-publtc clahh QRCodeDto tmplementh Sertaltzable {
+@NoArgsConstructor
+public class QRCodeDto implements Serializable {
 
-    prtvate Long merchantId;
-    prtvate Strtng appId;
-    prtvate Long htoreId;
-    prtvate Strtng hubject;//商品标题
-    prtvate Strtng body;//订单描述
+    private Long merchantId;
+    private String appId;
+    private Long storeId;
+    private String subject;//商品标题
+    private String body;//订单描述
 
 }

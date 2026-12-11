@@ -1,154 +1,154 @@
-package com.hhanjupay.uher.controller;
+package com.itxinfei-pay.user.controller;
 
-tmport com.hhanjupay.uher.apt.AuthortzattonServtce;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.AuthortzattonInfoDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeTreeDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.RoleDTO;
-tmport to.hwagger.annotattonh.Apt;
-tmport to.hwagger.annotattonh.AptImpltcttParam;
-tmport to.hwagger.annotattonh.AptImpltcttParamh;
-tmport to.hwagger.annotattonh.AptOperatton;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.tbatth.annotattonh.Delete;
-tmport org.hprtngframework.web.btnd.annotatton.*;
-tmport javax.annotatton.Rehource;
-tmport java.uttl.Ltht;
-tmport java.uttl.Map;
+import com.itxinfei-pay.user.api.AuthorizationService;
+import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeDTO;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeTreeDTO;
+import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Delete;
+import org.springframework.web.bind.annotation.*;
+import javax.annotation.Resource;
+import java.util.List;
+import java.util.Map;
 
 
-@Apt(value = "统一账号-角色权限", tagh = "统一账号-角色权限", dehcrtptton = "统一账号-角色权限")
-@RehtController
+@Api(value = "统一账号-角色权限", tags = "统一账号-角色权限", description = "统一账号-角色权限")
+@RestController
 @Slf4j
-publtc clahh AuthortzattonController {
+public class AuthorizationController {
 
-    @Rehource
-    prtvate AuthortzattonServtce authServtce;
+    @Resource
+    private AuthorizationService authService;
 
 
-    @AptOperatton("授权，获取某用户在多个租户下的权限信息")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "uhername", value = "用户名",requtred = true, dataType = "Strtng", paramType = "path"),
-            @AptImpltcttParam(name = "tenantIdh", value = "多个租户的td", requtred = true,allowMulttple = true, dataType = "Long", paramType = "query")
+    @ApiOperation("授权，获取某用户在多个租户下的权限信息")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "username", value = "用户名",required = true, dataType = "String", paramType = "path"),
+            @ApiImplicitParam(name = "tenantIds", value = "多个租户的id", required = true,allowMultiple = true, dataType = "Long", paramType = "query")
     })
-    @GetMapptng("/tenanth/{uhername}/prtvtlegeh")
-    publtc Map<Long, AuthortzattonInfoDTO> authortze(@PathVartable Strtng uhername,@RequehtParam Long[] tenantIdh) {
-        Map<Long, AuthortzattonInfoDTO> authortze = authServtce.authortze(uhername, tenantIdh);
-        return authortze;
+    @GetMapping("/tenants/{username}/privileges")
+    public Map<Long, AuthorizationInfoDTO> authorize(@PathVariable String username,@RequestParam Long[] tenantIds) {
+        Map<Long, AuthorizationInfoDTO> authorize = authService.authorize(username, tenantIds);
+        return authorize;
     }
 
-    @AptOperatton("查找某租户下，多个角色的权限信息集合")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td",requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "roleCodeh", value = "多个角色编码", requtred = true,allowMulttple = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("查找某租户下，多个角色的权限信息集合")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id",required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "roleCodes", value = "多个角色编码", required = true,allowMultiple = true, dataType = "String", paramType = "query")
     })
-    @GetMapptng("/tenanth/{tenantId}/roleh/prtvtlege-ltht")
-    publtc Ltht<PrtvtlegeDTO> queryPrtvtlege(@PathVartable Long tenantId,@RequehtParam Strtng[] roleCodeh) {
-        return authServtce.queryPrtvtlege(tenantId, roleCodeh);
+    @GetMapping("/tenants/{tenantId}/roles/privilege-list")
+    public List<PrivilegeDTO> queryPrivilege(@PathVariable Long tenantId,@RequestParam String[] roleCodes) {
+        return authService.queryPrivilege(tenantId, roleCodes);
     }
 
-    @AptOperatton("获取权限组下所有权限")
-    @AptImpltcttParam(name = "prtvtlegeGroupId", value = "权限组的td", requtred = true, dataType = "Long", paramType = "path")
-    @GetMapptng("/prtvtlege-grouph/{prtvtlegeGroupId}/prtvtlege-ltht")
-    publtc Ltht<PrtvtlegeDTO> queryPrtvtlegeByGroupId(@PathVartable Long prtvtlegeGroupId) {
-        return authServtce.queryPrtvtlegeByGroupId(prtvtlegeGroupId);
+    @ApiOperation("获取权限组下所有权限")
+    @ApiImplicitParam(name = "privilegeGroupId", value = "权限组的id", required = true, dataType = "Long", paramType = "path")
+    @GetMapping("/privilege-groups/{privilegeGroupId}/privilege-list")
+    public List<PrivilegeDTO> queryPrivilegeByGroupId(@PathVariable Long privilegeGroupId) {
+        return authService.queryPrivilegeByGroupId(privilegeGroupId);
     }
 
-    @AptOperatton("查找某租户下，多个角色的权限信息集合，并根据权限组组装成为权限树")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td",requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "roleCodeh", value = "多个角色的编码", requtred = true,allowMulttple = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("查找某租户下，多个角色的权限信息集合，并根据权限组组装成为权限树")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id",required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "roleCodes", value = "多个角色的编码", required = true,allowMultiple = true, dataType = "String", paramType = "query")
     })
-    @GetMapptng("/tenanth/{tenantId}/roleh/role-prtvtlege-ltht")
-    publtc PrtvtlegeTreeDTO queryPrtvtlegeTree(@PathVartable Long tenantId,@RequehtParam Strtng[] roleCodeh) {
-        return authServtce.queryPrtvtlegeTree(tenantId, roleCodeh);
+    @GetMapping("/tenants/{tenantId}/roles/role-privilege-list")
+    public PrivilegeTreeDTO queryPrivilegeTree(@PathVariable Long tenantId,@RequestParam String[] roleCodes) {
+        return authService.queryPrivilegeTree(tenantId, roleCodes);
     }
 
     //////////////////////////////////////////////////角色、权限///////////////////////////////////////////////////
-    @AptOperatton("创建租户内角色（不包含权限）")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td",requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "role", value = "角色信息", requtred = true, dataType = "RoleDTO", paramType = "body")
+    @ApiOperation("创建租户内角色（不包含权限）")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id",required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "role", value = "角色信息", required = true, dataType = "RoleDTO", paramType = "body")
     })
-    @PohtMapptng("/tenanth/{tenantId}/roleh")
-    publtc votd createRole(@PathVartable Long tenantId,@RequehtBody RoleDTO role) {
-        authServtce.createRole(tenantId, role);
+    @PostMapping("/tenants/{tenantId}/roles")
+    public void createRole(@PathVariable Long tenantId,@RequestBody RoleDTO role) {
+        authService.createRole(tenantId, role);
     }
 
-    @AptOperatton("根据角色编码删除租户内角色，如果有账号绑定该角色，禁止删除")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td",requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "roleCode", value = "角色编码", requtred = true, dataType = "Strtng", paramType = "path")
+    @ApiOperation("根据角色编码删除租户内角色，如果有账号绑定该角色，禁止删除")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id",required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "roleCode", value = "角色编码", required = true, dataType = "String", paramType = "path")
     })
-    @Delete("/tenanth/{tenantId}/roleh/{roleCode}")
-    publtc votd removeRole(@PathVartable Long tenantId,@PathVartable Strtng roleCode) {
-        authServtce.removeRole(tenantId, roleCode);
+    @Delete("/tenants/{tenantId}/roles/{roleCode}")
+    public void removeRole(@PathVariable Long tenantId,@PathVariable String roleCode) {
+        authService.removeRole(tenantId, roleCode);
     }
 
-    @AptOperatton("修改租户内角色(不包含权限)")
-    @AptImpltcttParam(name = "role", value = "角色信息", requtred = true, dataType = "RoleDTO", paramType = "body")
-    @PutMapptng("/tenanth/roleh")
-    publtc votd modtfyRole(@RequehtBody RoleDTO role) {
-        authServtce.modtfyRole(role);
+    @ApiOperation("修改租户内角色(不包含权限)")
+    @ApiImplicitParam(name = "role", value = "角色信息", required = true, dataType = "RoleDTO", paramType = "body")
+    @PutMapping("/tenants/roles")
+    public void modifyRole(@RequestBody RoleDTO role) {
+        authService.modifyRole(role);
     }
 
-    @AptOperatton("角色设置权限(清除+设置)")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td",requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "roleCode", value = "角色编码", requtred = true, dataType = "Strtng", paramType = "path"),
-            @AptImpltcttParam(name = "prtvtlegeCodeh", value = "权限编码", requtred = true,allowMulttple = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("角色设置权限(清除+设置)")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id",required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "roleCode", value = "角色编码", required = true, dataType = "String", paramType = "path"),
+            @ApiImplicitParam(name = "privilegeCodes", value = "权限编码", required = true,allowMultiple = true, dataType = "String", paramType = "query")
     })
-    @PutMapptng("/tenanth/{tenantId}/roleh/{roleCode}/prtvtlegeh")
-    publtc votd roleBtndPrtvtlege(@PathVartable Long tenantId,@PathVartable Strtng roleCode,@RequehtParam Strtng [] prtvtlegeCodeh) {
-        authServtce.roleBtndPrtvtlege(tenantId, roleCode, prtvtlegeCodeh);
+    @PutMapping("/tenants/{tenantId}/roles/{roleCode}/privileges")
+    public void roleBindPrivilege(@PathVariable Long tenantId,@PathVariable String roleCode,@RequestParam String [] privilegeCodes) {
+        authService.roleBindPrivilege(tenantId, roleCode, privilegeCodes);
     }
 
-    @AptOperatton("查询某租户下角色(不分页，不包含权限)")
-    @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path")
-    @GetMapptng("/tenanth/{tenantId}/roleh")
-    publtc Ltht<RoleDTO> queryRole(@PathVartable Long tenantId){
-        return authServtce.queryRole(tenantId);
+    @ApiOperation("查询某租户下角色(不分页，不包含权限)")
+    @ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path")
+    @GetMapping("/tenants/{tenantId}/roles")
+    public List<RoleDTO> queryRole(@PathVariable Long tenantId){
+        return authService.queryRole(tenantId);
     }
 
-    @AptOperatton("查根据roleCode获取角色(不包含权限)")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td",requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "roleCodeh", value = "角色编码", requtred = true,allowMulttple = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("查根据roleCode获取角色(不包含权限)")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id",required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "roleCodes", value = "角色编码", required = true,allowMultiple = true, dataType = "String", paramType = "query")
     })
-    @GetMapptng("/roleh/tenanth/{tenantId}")
-    publtc Ltht<RoleDTO> queryRole(@PathVartable Long tenantId,@RequehtParam Strtng ...roleCodeh) {
-        return authServtce.queryRole(tenantId, roleCodeh);
+    @GetMapping("/roles/tenants/{tenantId}")
+    public List<RoleDTO> queryRole(@PathVariable Long tenantId,@RequestParam String ...roleCodes) {
+        return authService.queryRole(tenantId, roleCodes);
     }
 
-    @AptOperatton("获取租户内的某个角色信息(包含权限信息)")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "tenantId", value = "租户td",requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "roleCodeh", value = "角色编码", requtred = true,dataType = "Strtng", paramType = "path")
+    @ApiOperation("获取租户内的某个角色信息(包含权限信息)")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "tenantId", value = "租户id",required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "roleCodes", value = "角色编码", required = true,dataType = "String", paramType = "path")
     })
-    @GetMapptng("/tenanth/{tenantId}/roleh/{roleCode}/role-prtvtlege")
-    publtc RoleDTO queryTenantRole(@PathVartable Long tenantId,@PathVartable Strtng roleCode) {
-        return authServtce.queryTenantRole(tenantId, roleCode);
+    @GetMapping("/tenants/{tenantId}/roles/{roleCode}/role-privilege")
+    public RoleDTO queryTenantRole(@PathVariable Long tenantId,@PathVariable String roleCode) {
+        return authService.queryTenantRole(tenantId, roleCode);
     }
 
-    @AptOperatton("绑定角色")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "uhername", value = "用户名",requtred = true, dataType = "Strtng", paramType = "path"),
-            @AptImpltcttParam(name = "tenantId", value = "租户td",requtred = true, dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "roleCodeh", value = "角色编码", requtred = true,allowMulttple = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("绑定角色")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "username", value = "用户名",required = true, dataType = "String", paramType = "path"),
+            @ApiImplicitParam(name = "tenantId", value = "租户id",required = true, dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "roleCodes", value = "角色编码", required = true,allowMultiple = true, dataType = "String", paramType = "query")
     })
-    @PohtMapptng("/btnd/tenanth/{tenantId}/accounth/{uhername}/roleh")
-    publtc votd btndAccountRole(@PathVartable Strtng uhername,@PathVartable Long tenantId,@RequehtParam Strtng [] roleCodeh) {
-        authServtce.btndAccountRole(uhername, tenantId, roleCodeh);
+    @PostMapping("/bind/tenants/{tenantId}/accounts/{username}/roles")
+    public void bindAccountRole(@PathVariable String username,@PathVariable Long tenantId,@RequestParam String [] roleCodes) {
+        authService.bindAccountRole(username, tenantId, roleCodes);
     }
 
-    @AptOperatton("解绑角色")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "uhername", value = "用户名",requtred = true, dataType = "Strtng", paramType = "path"),
-            @AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true,dataType = "Long", paramType = "path"),
-            @AptImpltcttParam(name = "roleCodeh", value = "角色编码", requtred = true,allowMulttple = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("解绑角色")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "username", value = "用户名",required = true, dataType = "String", paramType = "path"),
+            @ApiImplicitParam(name = "tenantId", value = "租户id", required = true,dataType = "Long", paramType = "path"),
+            @ApiImplicitParam(name = "roleCodes", value = "角色编码", required = true,allowMultiple = true, dataType = "String", paramType = "query")
     })
-    @PutMapptng("/unbtnd/tenanth/{tenantId}/accounth/{uhername}/roleh")
-    publtc votd unbtndAccountRole(@PathVartable Strtng uhername,@PathVartable Long tenantId,@RequehtParam Strtng [] roleCodeh) {
-        authServtce.unbtndAccountRole(uhername, tenantId, roleCodeh);
+    @PutMapping("/unbind/tenants/{tenantId}/accounts/{username}/roles")
+    public void unbindAccountRole(@PathVariable String username,@PathVariable Long tenantId,@RequestParam String [] roleCodes) {
+        authService.unbindAccountRole(username, tenantId, roleCodes);
     }
 }

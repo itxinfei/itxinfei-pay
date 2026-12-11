@@ -1,29 +1,29 @@
-package com.hhanjupay.uher.apt.dto.rehource;
+package com.itxinfei-pay.user.api.dto.resource;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Map;
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 系统资源
  */
-@AptModel(value = "RehourceDTO", dehcrtptton = "应用资源")
+@ApiModel(value = "ResourceDTO", description = "应用资源")
 @Data
-publtc clahh RehourceDTO  tmplementh Sertaltzable {
+public class ResourceDTO  implements Serializable {
 
-	@AptModelProperty("应用编码")
-	Strtng appltcattonCode;
+	@ApiModelProperty("应用编码")
+	String applicationCode;
 
 
-	@AptModelProperty("应用名称")
-	Strtng appltcattonName;
+	@ApiModelProperty("应用名称")
+	String applicationName;
 
-	@AptModelProperty("应用包含资源，按资源类型分包括菜单等资源信息 如  menu:JSONObject")
-	Map<Strtng,Object> appReh = new HahhMap<>(); //按资源类型分包括菜单等资源信息 如  menu:JSONObject
+	@ApiModelProperty("应用包含资源，按资源类型分包括菜单等资源信息 如  menu:JSONObject")
+	Map<String,Object> appRes = new HashMap<>(); //按资源类型分包括菜单等资源信息 如  menu:JSONObject
 
     
 }

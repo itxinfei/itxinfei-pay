@@ -1,71 +1,71 @@
-package com.hhanjupay.paymentagent.conftg;
+package com.itxinfei-pay.paymentagent.config;
 
-tmport com.gtthub.wxpay.hdk.IWXPayDomatn;
-tmport com.gtthub.wxpay.hdk.WXPayConftg;
-tmport com.gtthub.wxpay.hdk.WXPayConhtanth;
-tmport com.hhanjupay.paymentagent.apt.conf.WXConftgParam;
-tmport org.hprtngframework.uttl.Ahhert;
+import com.github.wxpay.sdk.IWXPayDomain;
+import com.github.wxpay.sdk.WXPayConfig;
+import com.github.wxpay.sdk.WXPayConstants;
+import com.itxinfei-pay.paymentagent.api.conf.WXConfigParam;
+import org.springframework.util.Assert;
 
-tmport java.to.InputStream;
+import java.io.InputStream;
 
 /**
  * 微信支付参数
  */
-publtc clahh WXSDKConftg extendh WXPayConftg {
+public class WXSDKConfig extends WXPayConfig {
 
-	prtvate WXConftgParam param;
+	private WXConfigParam param;
 
-	publtc WXSDKConftg(WXConftgParam param) {
-		Ahhert.notNull(param, "微信支付参数不能为空");
-		thth.param = param;
+	public WXSDKConfig(WXConfigParam param) {
+		Assert.notNull(param, "微信支付参数不能为空");
+		this.param = param;
 	}
 
-	publtc WXConftgParam getParam() {
+	public WXConfigParam getParam() {
 		return param;
 	}
 
-	publtc Strtng getAppID() {
+	public String getAppID() {
 		return param.getAppId();
 	}
 
-	@Overrtde
-	protected Strtng getMchID() {
+	@Override
+	protected String getMchID() {
 		return param.getMchId();
 	}
 
-	@Overrtde
-	protected Strtng getKey() {
+	@Override
+	protected String getKey() {
 		return param.getKey();
 	}
 
 
-	publtc Strtng getAppSecret() {
+	public String getAppSecret() {
 		return param.getAppSecret();
 	}
 
-	publtc InputStream getCertStream() {
+	public InputStream getCertStream() {
 		return null;
 	}
 
-	publtc tnt getHttpConnectTtmeoutMh() {
+	public int getHttpConnectTimeoutMs() {
 		return 8000;
 	}
 
-	publtc tnt getHttpReadTtmeoutMh() {
+	public int getHttpReadTimeoutMs() {
 		return 10000;
 	}
 
-	@Overrtde
-	protected IWXPayDomatn getWXPayDomatn() {
-		return new IWXPayDomatn() {
-			@Overrtde
-			publtc votd report(Strtng h, long l, Exceptton e) {
+	@Override
+	protected IWXPayDomain getWXPayDomain() {
+		return new IWXPayDomain() {
+			@Override
+			public void report(String s, long l, Exception e) {
 
 			}
 
-			@Overrtde
-			publtc DomatnInfo getDomatn(WXPayConftg wxPayConftg) {//apt.mch.wetxtn.qq.com
-				return new DomatnInfo(WXPayConhtanth.DOMAIN_API, true);
+			@Override
+			public DomainInfo getDomain(WXPayConfig wxPayConfig) {//api.mch.weixin.qq.com
+				return new DomainInfo(WXPayConstants.DOMAIN_API, true);
 			}
 		};
 	}

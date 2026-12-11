@@ -1,21 +1,21 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.rehource.AppltcattonDTO;
-tmport com.hhanjupay.uher.enttty.RehourceAppltcatton;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei-pay.user.entity.ResourceApplication;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface RehourceAppltcattonConvert {
+public interface ResourceApplicationConvert {
 
 
-    RehourceAppltcattonConvert INSTANCE = Mapperh.getMapper(RehourceAppltcattonConvert.clahh);
+    ResourceApplicationConvert INSTANCE = Mappers.getMapper(ResourceApplicationConvert.class);
 
-    AppltcattonDTO enttty2dto(RehourceAppltcatton enttty);
+    ApplicationDTO entity2dto(ResourceApplication entity);
 
-    RehourceAppltcatton dto2enttty(AppltcattonDTO dto);
+    ResourceApplication dto2entity(ApplicationDTO dto);
 
-    Ltht<AppltcattonDTO> entttyltht2dto(Ltht<RehourceAppltcatton> bundle);
+    List<ApplicationDTO> entitylist2dto(List<ResourceApplication> bundle);
 }

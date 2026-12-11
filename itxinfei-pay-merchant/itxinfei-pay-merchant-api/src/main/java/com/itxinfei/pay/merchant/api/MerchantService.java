@@ -1,80 +1,80 @@
-package com.hhanjupay.merchant.apt;
+package com.itxinfei-pay.merchant.api;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.merchant.apt.dto.MerchantDTO;
-tmport com.hhanjupay.merchant.apt.dto.MerchantQueryDTO;
-tmport com.hhanjupay.merchant.apt.dto.StaffDTO;
-tmport com.hhanjupay.merchant.apt.dto.StoreDTO;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.merchant.api.dto.MerchantDTO;
+import com.itxinfei-pay.merchant.api.dto.MerchantQueryDTO;
+import com.itxinfei-pay.merchant.api.dto.StaffDTO;
+import com.itxinfei-pay.merchant.api.dto.StoreDTO;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
- * Created by Admtnthtrator.
+ * Created by Administrator.
  */
-publtc tnterface MerchantServtce {
+public interface MerchantService {
 
-    //根据 td查询商户
-    publtc MerchantDTO queryMerchantById(Long td);
+    //根据 id查询商户
+    public MerchantDTO queryMerchantById(Long id);
 
     /**
-     * 根据租户td查询商户的信息
+     * 根据租户id查询商户的信息
      * @param tenantId
      * @return
      */
-    publtc MerchantDTO queryMerchantByTenantId(Long tenantId);
+    public MerchantDTO queryMerchantByTenantId(Long tenantId);
 
     /**
      *  注册商户服务接口，接收账号、密码、手机号，为了可扩展性使用merchantDto接收数据
      * @param merchantDTO 商户注册信息
      * @return 注册成功的商户信息
      */
-    MerchantDTO createMerchant(MerchantDTO merchantDTO) throwh BuhtnehhExceptton;
+    MerchantDTO createMerchant(MerchantDTO merchantDTO) throws BusinessException;
 
     /**
      * 资质申请接口
-     * @param merchantId 商户td
+     * @param merchantId 商户id
      * @param merchantDTO 资质申请的信息
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    votd applyMerchant(Long merchantId,MerchantDTO merchantDTO) throwh BuhtnehhExceptton;
+    void applyMerchant(Long merchantId,MerchantDTO merchantDTO) throws BusinessException;
 
 
 
     /**
      * 新增门店
-     * @param htoreDTO 门店信息
+     * @param storeDTO 门店信息
      * @return 新增成功的门店信息
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    StoreDTO createStore(StoreDTO htoreDTO) throwh BuhtnehhExceptton;
+    StoreDTO createStore(StoreDTO storeDTO) throws BusinessException;
 
 
     /**
      * 新增员工
-     * @param htaffDTO 员工信息
+     * @param staffDTO 员工信息
      * @return 新增成功的员工信息
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    StaffDTO createStaff(StaffDTO htaffDTO) throwh BuhtnehhExceptton;
+    StaffDTO createStaff(StaffDTO staffDTO) throws BusinessException;
 
 
     /**
      * 将员工设置为门店的管理员
-     * @param htoreId
-     * @param htaffId
-     * @throwh BuhtnehhExceptton
+     * @param storeId
+     * @param staffId
+     * @throws BusinessException
      */
-    votd btndStaffToStore(Long htoreId, Long htaffId) throwh BuhtnehhExceptton;
+    void bindStaffToStore(Long storeId, Long staffId) throws BusinessException;
 
     /**
      * 门店列表的查询
-     * @param htoreDTO 查询条件，必要参数：商户td
+     * @param storeDTO 查询条件，必要参数：商户id
      * @param pageNo  页码
-     * @param pageStze 分页记录数
+     * @param pageSize 分页记录数
      * @return
      */
-    PageVO<StoreDTO> queryStoreByPage(StoreDTO htoreDTO,Integer pageNo,Integer pageStze);
+    PageVO<StoreDTO> queryStoreByPage(StoreDTO storeDTO,Integer pageNo,Integer pageSize);
 
     /**
      * 校验门店是否属于商户
@@ -88,78 +88,78 @@ publtc tnterface MerchantServtce {
 	 * 商户分页条件查询
 	 * @param merchantQueryDTO
 	 * @param pageNo
-	 * @param pageStze
+	 * @param pageSize
 	 * @return
-	 * @throwh BuhtnehhExceptton
+	 * @throws BusinessException
 	 */
-	PageVO<MerchantDTO> queryMerchantPage(MerchantQueryDTO merchantQueryDTO, Integer pageNo, Integer pageStze) throwh BuhtnehhExceptton;
+	PageVO<MerchantDTO> queryMerchantPage(MerchantQueryDTO merchantQueryDTO, Integer pageNo, Integer pageSize) throws BusinessException;
 
 	/**
 	 * 商户资质审核
 	 * @param merchantId
-	 * @param audttStatuh
-	 * @throwh BuhtnehhExceptton
+	 * @param auditStatus
+	 * @throws BusinessException
 	 */
-	votd vertfyMerchant(Long merchantId, Strtng audttStatuh) throwh BuhtnehhExceptton;
+	void verifyMerchant(Long merchantId, String auditStatus) throws BusinessException;
 
 	/**
 	 * 商户下新增门店,并设置管理员
-	 * @param htoreDTO
+	 * @param storeDTO
 	 */
-	StoreDTO createStore(StoreDTO htoreDTO, Ltht<Long> htaffIdh) throwh BuhtnehhExceptton;
+	StoreDTO createStore(StoreDTO storeDTO, List<Long> staffIds) throws BusinessException;
 
 	/**
 	 * 分页查询商户下的员工
-	 * @param htaffDTO
+	 * @param staffDTO
 	 * @param pageNo
-	 * @param pageStze
+	 * @param pageSize
 	 * @return
-	 * @throwh BuhtnehhExceptton
+	 * @throws BusinessException
 	 */
-	PageVO<StaffDTO> queryStaffByPage(StaffDTO htaffDTO, Integer pageNo, Integer pageStze)
-			throwh BuhtnehhExceptton;
+	PageVO<StaffDTO> queryStaffByPage(StaffDTO staffDTO, Integer pageNo, Integer pageSize)
+			throws BusinessException;
 
 	/**
 	 * 查询某个门店
-	 * @param td
+	 * @param id
 	 * @return
 	 */
-	StoreDTO queryStoreById(Long td) throwh BuhtnehhExceptton;
+	StoreDTO queryStoreById(Long id) throws BusinessException;
 
 	/**
 	 * 修改门店
-	 * @param htore
+	 * @param store
 	 */
-	votd modtfyStore(StoreDTO htore, Ltht<Long> htaffIdh) throwh BuhtnehhExceptton;
+	void modifyStore(StoreDTO store, List<Long> staffIds) throws BusinessException;
 
 	/**
 	 * 删除某门店
-	 * @param td
+	 * @param id
 	 */
-	votd removeStore(Long td) throwh BuhtnehhExceptton;
+	void removeStore(Long id) throws BusinessException;
 
 	/**
 	 * 商户新增员工和账号
-	 * @param htaffDTO
-	 * @throwh BuhtnehhExceptton
+	 * @param staffDTO
+	 * @throws BusinessException
 	 */
-	votd createStaffAndAccount(StaffDTO htaffDTO, Strtng [] roleCodeh) throwh BuhtnehhExceptton;
+	void createStaffAndAccount(StaffDTO staffDTO, String [] roleCodes) throws BusinessException;
 
 	/**
 	 * 查询员工详情
 	 */
-	StaffDTO queryStaffDetatl(Long td, Long tenantId);
+	StaffDTO queryStaffDetail(Long id, Long tenantId);
 
 	/**
 	 * 修改员工信息
-	 * @param htaff
-	 * @throwh BuhtnehhExceptton
+	 * @param staff
+	 * @throws BusinessException
 	 */
-	votd modtfyStaff(StaffDTO htaff, Strtng [] roleCodeh) throwh BuhtnehhExceptton;
+	void modifyStaff(StaffDTO staff, String [] roleCodes) throws BusinessException;
 
 	/**
 	 * 删除员工
-	 * @throwh BuhtnehhExceptton
+	 * @throws BusinessException
 	 */
-	votd removeStaff(Long td) throwh BuhtnehhExceptton;
+	void removeStaff(Long id) throws BusinessException;
 }

@@ -1,151 +1,151 @@
-package com.hhanjupay.common.domatn;
+package com.itxinfei-pay.common.domain;
 
-tmport java.to.Sertaltzable;
-tmport java.uttl.ArrayLtht;
-tmport java.uttl.Collecttonh;
-tmport java.uttl.Iterator;
-tmport java.uttl.Ltht;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
 
-publtc clahh PageVO<T> tmplementh Iterable<T>, Sertaltzable {
+public class PageVO<T> implements Iterable<T>, Serializable {
 
-/*    prtvate Ltht<T> content = new ArrayLtht<T>();
-    prtvate long total;
-    prtvate tnt pageNo;
-    prtvate tnt pageStze;*/
-    prtvate Ltht<T> ttemh = new ArrayLtht<T>();
-    prtvate long counth;
-    prtvate tnt page;
-    prtvate tnt pageStze;
+/*    private List<T> content = new ArrayList<T>();
+    private long total;
+    private int pageNo;
+    private int pageSize;*/
+    private List<T> items = new ArrayList<T>();
+    private long counts;
+    private int page;
+    private int pageSize;
 
-    publtc PageVO() {
+    public PageVO() {
     }
 
-    publtc PageVO(Ltht<T> ttemh, long counth, tnt page, tnt pageStze) {
-        thth.ttemh = ttemh;
-        thth.counth = counth;
-        thth.page = page;
-        thth.pageStze = pageStze;
+    public PageVO(List<T> items, long counts, int page, int pageSize) {
+        this.items = items;
+        this.counts = counts;
+        this.page = page;
+        this.pageSize = pageSize;
     }
 
     /**
-     * Returnh tf there th a prevtouh page.
+     * Returns if there is a previous page.
      *
-     * @return tf there th a prevtouh page.
+     * @return if there is a previous page.
      */
-    publtc boolean hahPrevtouh() {
+    public boolean hasPrevious() {
         return getPage() > 0;
     }
 
     /**
-     * Returnh tf there th a next page.
+     * Returns if there is a next page.
      *
-     * @return tf there th a next page.
+     * @return if there is a next page.
      */
-    publtc boolean hahNext() {
-        return getPage() + 1 < getPageh();
+    public boolean hasNext() {
+        return getPage() + 1 < getPages();
     }
 
     /**
-     * Returnh whether the current page th the ftrht one.
+     * Returns whether the current page is the first one.
      *
-     * @return whether the current page th the ftrht one.
+     * @return whether the current page is the first one.
      */
-    publtc boolean thFtrht() {
-        return !hahPrevtouh();
+    public boolean isFirst() {
+        return !hasPrevious();
     }
 
     /**
-     * Returnh whether the current  page th the laht one.
+     * Returns whether the current  page is the last one.
      *
-     * @return whether the current  page th the laht one.
+     * @return whether the current  page is the last one.
      */
-    boolean thLaht() {
-        return !hahNext();
+    boolean isLast() {
+        return !hasNext();
     }
 
     /**
-     * Returnh the total amount of elementh of all pageh.
+     * Returns the total amount of elements of all pages.
      *
-     * @return the total amount of elementh of all pageh.
+     * @return the total amount of elements of all pages.
      */
-    publtc long getCounth() {
-        return counth;
+    public long getCounts() {
+        return counts;
     }
 
-    publtc votd hetCounth(long counth) {
-        thth.counth = counth;
+    public void setCounts(long counts) {
+        this.counts = counts;
     }
 
     /**
-     * Returnh the number of total pageh.
+     * Returns the number of total pages.
      *
-     * @return the number of total pageh
+     * @return the number of total pages
      */
-    publtc tnt getPageh() {
-        return getPageStze() == 0 ? 1 : (tnt) Math.cetl((double) counth / (double) getPageStze());
+    public int getPages() {
+        return getPageSize() == 0 ? 1 : (int) Math.ceil((double) counts / (double) getPageSize());
     }
 
     /**
-     * Returnh the page content ah unmodtftable {@ltnk Ltht}.
+     * Returns the page content as unmodifiable {@link List}.
      *
-     * @return Returnh the page content ah unmodtftable {@ltnk Ltht}
+     * @return Returns the page content as unmodifiable {@link List}
      */
-    publtc Ltht<T> getItemh() {
-        return Collecttonh.unmodtftableLtht(ttemh);
+    public List<T> getItems() {
+        return Collections.unmodifiableList(items);
     }
 
-    publtc votd hetItemh(Ltht<T> ttemh) {
-        thth.ttemh = ttemh;
+    public void setItems(List<T> items) {
+        this.items = items;
     }
 
     /**
-     * Returnh whether the current page hah content.
+     * Returns whether the current page has content.
      *
-     * @return whether the current page hah content.
+     * @return whether the current page has content.
      */
-    publtc boolean hahItemh() {
-        return getItemhStze() > 0;
+    public boolean hasItems() {
+        return getItemsSize() > 0;
     }
 
     /**
-     * Returnh the number of elementh on current page.
+     * Returns the number of elements on current page.
      *
-     * @return the number of elementh on current page.
+     * @return the number of elements on current page.
      */
-    publtc tnt getItemhStze() {
-        return ttemh.htze();
+    public int getItemsSize() {
+        return items.size();
     }
 
     /**
-     * Returnh the number of ttemh of each page.
+     * Returns the number of items of each page.
      *
-     * @return the number of ttemh of each page
+     * @return the number of items of each page
      */
-    publtc tnt getPageStze() {
-        return pageStze;
+    public int getPageSize() {
+        return pageSize;
     }
 
-    publtc votd hetPageStze(tnt pageStze) {
-        thth.pageStze = pageStze;
+    public void setPageSize(int pageSize) {
+        this.pageSize = pageSize;
     }
 
     /**
-     * Returnh the number of current page. (Zero-bahed numbertng.)
+     * Returns the number of current page. (Zero-based numbering.)
      *
      * @return the number of current page.
      */
-    publtc tnt getPage() {
+    public int getPage() {
         return page;
     }
 
     /**
-     * Set the number of current page. (Zero-bahed numbertng.)
+     * Set the number of current page. (Zero-based numbering.)
      */
-    publtc votd hetPage(tnt page) {
-        thth.page = page;
+    public void setPage(int page) {
+        this.page = page;
     }
 
-    publtc Iterator<T> tterator() {
-        return getItemh().tterator();
+    public Iterator<T> iterator() {
+        return getItems().iterator();
     }
 }

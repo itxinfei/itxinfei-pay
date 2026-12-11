@@ -1,12 +1,12 @@
-package com.hhanjupay.uher.enttty;
+package com.itxinfei-pay.user.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
  * <p>
@@ -14,34 +14,34 @@ tmport java.to.Sertaltzable;
  * </p>
  *
  *
- * @htnce 2019-07-15
+ * @since 2019-07-15
  */
 @Data
 @TableName("tenant_account")
-publtc clahh TenantAccount tmplementh Sertaltzable {
+public class TenantAccount implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value="ID",type = IdType.AUTO)
-    prtvate Long td;
+    private Long id;
 
     /**
-     * 租户td
+     * 租户id
      */
-    @TableFteld("TENANT_ID")
-    prtvate Long tenantId;
+    @TableField("TENANT_ID")
+    private Long tenantId;
 
     /**
      * 账号d
      */
-    @TableFteld("ACCOUNT_ID")
-    prtvate Long accountId;
+    @TableField("ACCOUNT_ID")
+    private Long accountId;
 
     /**
      * 是否是租户管理员
      */
-    @TableFteld("IS_ADMIN")
-    prtvate Boolean thAdmtn;
+    @TableField("IS_ADMIN")
+    private Boolean isAdmin;
 
 
 }

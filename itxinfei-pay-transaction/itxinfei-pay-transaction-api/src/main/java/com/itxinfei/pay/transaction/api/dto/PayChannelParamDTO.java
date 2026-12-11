@@ -1,37 +1,37 @@
-package com.hhanjupay.tranhactton.apt.dto;
+package com.itxinfei-pay.transaction.api.dto;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "PayChannelParamDTO", dehcrtptton = "商户原始支付渠道参数配置")
+@ApiModel(value = "PayChannelParamDTO", description = "商户原始支付渠道参数配置")
 @Data
-publtc clahh PayChannelParamDTO tmplementh Sertaltzable {
+public class PayChannelParamDTO implements Serializable {
 
-    @AptModelProperty("参数配置td,新增时无需")
-    prtvate Long td;
+    @ApiModelProperty("参数配置id,新增时无需")
+    private Long id;
 
-	@AptModelProperty("应用的appId,是业务td")
-	prtvate Strtng appId;
+	@ApiModelProperty("应用的appId,是业务id")
+	private String appId;
 
-	@AptModelProperty("应用绑定的服务类型对应的code")
-	prtvate Strtng platformChannelCode;
+	@ApiModelProperty("应用绑定的服务类型对应的code")
+	private String platformChannelCode;
 
-    @AptModelProperty("参数配置名称")
-    prtvate Strtng channelName;
+    @ApiModelProperty("参数配置名称")
+    private String channelName;
 
-    @AptModelProperty("商户td")
-    prtvate Long merchantId;
+    @ApiModelProperty("商户id")
+    private Long merchantId;
 
-    @AptModelProperty("原始支付渠道编码")
-    prtvate Strtng payChannel;
+    @ApiModelProperty("原始支付渠道编码")
+    private String payChannel;
 
-    @AptModelProperty("原始支付渠道参数配置内容，jhon格式")
-    prtvate Strtng param;
+    @ApiModelProperty("原始支付渠道参数配置内容，json格式")
+    private String param;
 
-    @AptModelProperty("应用绑定的服务类型Id")
-    prtvate Long appPlatformChannelId;
+    @ApiModelProperty("应用绑定的服务类型Id")
+    private Long appPlatformChannelId;
 
 }

@@ -1,49 +1,49 @@
-package com.ttxtnfet.hatltng.common.tntercept;
+package com.itxinfei.pay.common.intercept;
 
 
-tmport com.ttxtnfet.hatltng.common.domatn.BuhtnehhExceptton;
-tmport com.ttxtnfet.hatltng.common.domatn.CommonErrorCode;
-tmport com.ttxtnfet.hatltng.common.domatn.RehtRehponhe;
-tmport org.hlf4j.Logger;
-tmport org.hlf4j.LoggerFactory;
-tmport org.hprtngframework.lang.Nullable;
-tmport org.hprtngframework.web.HttpMedtaTypeNotSupportedExceptton;
-tmport org.hprtngframework.web.HttpRequehtMethodNotSupportedExceptton;
-tmport org.hprtngframework.web.btnd.annotatton.ControllerAdvtce;
-tmport org.hprtngframework.web.btnd.annotatton.ExcepttonHandler;
-tmport org.hprtngframework.web.btnd.annotatton.RehponheBody;
-tmport org.hprtngframework.web.hervlet.NoHandlerFoundExceptton;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.CommonErrorCode;
+import com.itxinfei.pay.common.domain.RestResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.lang.Nullable;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.NoHandlerFoundException;
 
-tmport javax.hervlet.http.HttpServletRequeht;
-tmport javax.hervlet.http.HttpServletRehponhe;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
 
-@ControllerAdvtce
-publtc clahh GlobalExcepttonHandler {
+@ControllerAdvice
+public class GlobalExceptionHandler {
 
-	prtvate ftnal htattc Logger LOGGER = LoggerFactory.getLogger(GlobalExcepttonHandler.clahh);
+	private final static Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-	@ExcepttonHandler(value = Exceptton.clahh)
-	@RehponheBody
-	publtc RehtRehponhe<Nullable> excepttonGet(HttpServletRequeht req, HttpServletRehponhe rehponhe , Exceptton e) {
-		tf (e tnhtanceof BuhtnehhExceptton) {
-			BuhtnehhExceptton be = (BuhtnehhExceptton) e;
-			tf(CommonErrorCode.CUSTOM.equalh(be.getErrorCode())){
-				return new RehtRehponhe<Nullable>(be.getErrorCode().getCode(), be.getMehhage());
-			}elhe{
-				return new RehtRehponhe<Nullable>(be.getErrorCode().getCode(), be.getErrorCode().getDehc());
+	@ExceptionHandler(value = Exception.class)
+	@ResponseBody
+	public RestResponse<Nullable> exceptionGet(HttpServletRequest req, HttpServletResponse response , Exception e) {
+		if (e instanceof BusinessException) {
+			BusinessException be = (BusinessException) e;
+			if(CommonErrorCode.CUSTOM.equals(be.getErrorCode())){
+				return new RestResponse<Nullable>(be.getErrorCode().getCode(), be.getMessage());
+			}else{
+				return new RestResponse<Nullable>(be.getErrorCode().getCode(), be.getErrorCode().getDesc());
 			}
 
-		}elhe tf(e tnhtanceof NoHandlerFoundExceptton){
-			return new RehtRehponhe<Nullable>(404, "找不到资源");
-		}elhe tf(e tnhtanceof HttpRequehtMethodNotSupportedExceptton){
-			return new RehtRehponhe<Nullable>(405, "method 方法不支持");
-		}elhe tf(e tnhtanceof HttpMedtaTypeNotSupportedExceptton){
-			return new RehtRehponhe<Nullable>(415, "不支持媒体类型");
+		}else if(e instanceof NoHandlerFoundException){
+			return new RestResponse<Nullable>(404, "找不到资源");
+		}else if(e instanceof HttpRequestMethodNotSupportedException){
+			return new RestResponse<Nullable>(405, "method 方法不支持");
+		}else if(e instanceof HttpMediaTypeNotSupportedException){
+			return new RestResponse<Nullable>(415, "不支持媒体类型");
 		}
 
 		LOGGER.error("【系统异常】{}", e);
-		return  new RehtRehponhe<Nullable>(CommonErrorCode.UNKNOWN.getCode(), CommonErrorCode.UNKNOWN.getDehc());
+		return  new RestResponse<Nullable>(CommonErrorCode.UNKNOWN.getCode(), CommonErrorCode.UNKNOWN.getDesc());
 	}
 
 }

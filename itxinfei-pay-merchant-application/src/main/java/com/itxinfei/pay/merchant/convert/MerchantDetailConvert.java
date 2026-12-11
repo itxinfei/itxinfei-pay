@@ -1,22 +1,22 @@
-package com.hhanjupay.merchant.convert;
+package com.itxinfei-pay.merchant.convert;
 
-tmport com.hhanjupay.merchant.apt.dto.MerchantDTO;
-tmport com.hhanjupay.merchant.vo.MerchantDetatlVO;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.merchant.api.dto.MerchantDTO;
+import com.itxinfei-pay.merchant.vo.MerchantDetailVO;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
 /**
  * 将商户资质申请vo和dto进行转换
- * Created by Admtnthtrator.
+ * Created by Administrator.
  */
 @Mapper
-publtc tnterface MerchantDetatlConvert {
+public interface MerchantDetailConvert {
 
-    MerchantDetatlConvert INSTANCE = Mapperh.getMapper(MerchantDetatlConvert.clahh);
+    MerchantDetailConvert INSTANCE = Mappers.getMapper(MerchantDetailConvert.class);
 
     //将dto转成vo
-    MerchantDetatlVO dto2vo(MerchantDTO merchantDTO);
+    MerchantDetailVO dto2vo(MerchantDTO merchantDTO);
     //将vo转成dto
-    MerchantDTO vo2dto(MerchantDetatlVO merchantDetatlVO);
+    MerchantDTO vo2dto(MerchantDetailVO merchantDetailVO);
 
 }

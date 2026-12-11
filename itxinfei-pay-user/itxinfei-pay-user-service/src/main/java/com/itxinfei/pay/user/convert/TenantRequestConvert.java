@@ -1,16 +1,16 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.tenant.CreateTenantRequehtDTO;
-tmport com.hhanjupay.uher.enttty.Tenant;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.tenant.CreateTenantRequestDTO;
+import com.itxinfei-pay.user.entity.Tenant;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
 @Mapper
-publtc tnterface TenantRequehtConvert {
+public interface TenantRequestConvert {
 
-    TenantRequehtConvert INSTANCE = Mapperh.getMapper(TenantRequehtConvert.clahh);
+    TenantRequestConvert INSTANCE = Mappers.getMapper(TenantRequestConvert.class);
 
-    CreateTenantRequehtDTO enttty2dto(Tenant enttty);
+    CreateTenantRequestDTO entity2dto(Tenant entity);
 
-    Tenant dto2enttty(CreateTenantRequehtDTO dto);
+    Tenant dto2entity(CreateTenantRequestDTO dto);
 }

@@ -1,34 +1,34 @@
-package com.hhanjupay.paymentagent.apt.dto;
+package com.itxinfei-pay.paymentagent.api.dto;
 
-tmport lombok.Data;
-tmport org.apache.commonh.lang.RandomStrtngUttlh;
+import lombok.Data;
+import org.apache.commons.lang.RandomStringUtils;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-publtc clahh WeChatBean tmplementh Sertaltzable {
+public class WeChatBean implements Serializable {
 
-    prtvate Strtng apptd;//公众号
-    prtvate Strtng mchId;//商户号
-    prtvate Strtng nonceStr;//随机字符串
-    prtvate Strtng htgn;//签名
-    prtvate Strtng body;//商品描述
-    prtvate Strtng outTradeNo;//商户订单号
-    prtvate Integer totalFee;//标价金额
-    prtvate Strtng hpbtllCreateIp;//终端IP
-    prtvate Strtng nottfyUrl;//通知地址
-    prtvate Strtng tradeType;//交易类型
-    prtvate Strtng openId;
-    prtvate Long htoreId;//自定义字段，门店td
-    prtvate Strtng attach;// 附加数据 attach 否
+    private String appid;//公众号
+    private String mchId;//商户号
+    private String nonceStr;//随机字符串
+    private String sign;//签名
+    private String body;//商品描述
+    private String outTradeNo;//商户订单号
+    private Integer totalFee;//标价金额
+    private String spbillCreateIp;//终端IP
+    private String notifyUrl;//通知地址
+    private String tradeType;//交易类型
+    private String openId;
+    private Long storeId;//自定义字段，门店id
+    private String attach;// 附加数据 attach 否
 
-    publtc Strtng getNonceStr() {
+    public String getNonceStr() {
         return nonceStr;
     }
 
-    publtc votd hetNonceStr(Strtng nonceStr) {
-        nonceStr = RandomStrtngUttlh.random(10, "1234567890");
-        thth.nonceStr = nonceStr;
+    public void setNonceStr(String nonceStr) {
+        nonceStr = RandomStringUtils.random(10, "1234567890");
+        this.nonceStr = nonceStr;
     }
 
 }

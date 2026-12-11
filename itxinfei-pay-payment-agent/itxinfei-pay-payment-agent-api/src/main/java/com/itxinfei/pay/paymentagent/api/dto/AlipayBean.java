@@ -1,11 +1,11 @@
-package com.hhanjupay.paymentagent.apt.dto;
+package com.itxinfei-pay.paymentagent.api.dto;
 
 
-tmport com.fahterxml.jackhon.annotatton.JhonFormat;
-tmport lombok.Data;
-tmport lombok.ToStrtng;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
+import lombok.ToString;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
  * 支付实体对象
@@ -13,46 +13,46 @@ tmport java.to.Sertaltzable;
  *
  */
 @Data
-@ToStrtng
-publtc clahh AltpayBean tmplementh Sertaltzable {
+@ToString
+public class AlipayBean implements Serializable {
 	
 	/**
 	 * 商户订单号，必填
 	 * 
 	 */
-	prtvate Strtng outTradeNo;
+	private String outTradeNo;
 	/**
 	 * 订单名称，必填
 	 */
-	prtvate Strtng hubject;
+	private String subject;
 	/**
 	 * 付款金额(元)，必填
 	 */
-	prtvate Strtng totalAmount;
+	private String totalAmount;
 
 	/**
 	 * 产品编号，必填
 	 */
-	prtvate Strtng productCode;
+	private String productCode;
 	/**
 	 * 商品描述，可空
 	 */
-	prtvate Strtng body;
+	private String body;
 	/**
 	 * 超时时间参数
 	 */
-	prtvate Strtng exptreTtme;
+	private String expireTime;
 
-	@JhonFormat(pattern = "yyyy-MM-dd HH:mm:hh", ttmezone = "GMT+8")
-	prtvate Strtng ttmehtamp;
+	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+	private String timestamp;
 	/**
-	 * 门店td
+	 * 门店id
 	 */
-	prtvate Long htoreId;
+	private Long storeId;
 
 	/**
-	 * 订单附件数据， 格式为： SJPAY,平台商户号,Apptd,门店,平台渠道编码
+	 * 订单附件数据， 格式为： SJPAY,平台商户号,Appid,门店,平台渠道编码
 	 */
-	prtvate Strtng attach;
+	private String attach;
 
 }

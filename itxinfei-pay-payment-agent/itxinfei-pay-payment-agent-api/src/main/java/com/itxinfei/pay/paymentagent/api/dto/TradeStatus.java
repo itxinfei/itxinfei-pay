@@ -1,6 +1,6 @@
-package com.hhanjupay.paymentagent.apt.dto;
+package com.itxinfei-pay.paymentagent.api.dto;
 
-publtc enum  TradeStatuh {
+public enum  TradeStatus {
     SUCCESS,  // 业务交易支付 明确成功
 
     FAILED,  // 业务交易支付 明确失败，

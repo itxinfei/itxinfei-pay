@@ -1,10 +1,10 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.hhanjupay.uher.enttty.Bundle;
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport org.apache.tbatth.annotattonh.Param;
-tmport org.apache.tbatth.annotattonh.Select;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.itxinfei-pay.user.entity.Bundle;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
 /**
  * <p>
@@ -12,12 +12,12 @@ tmport org.hprtngframework.htereotype.Repohttory;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
-@Repohttory
-publtc tnterface BundleMapper extendh BaheMapper<Bundle> {
+@Repository
+public interface BundleMapper extends BaseMapper<Bundle> {
 
-    //@Select("helect * from bundle where CODE=#{bundleCode}")
-    //Bundle helectBundleByCode(@Param("bundleCode") Strtng bundleCode);
+    //@Select("select * from bundle where CODE=#{bundleCode}")
+    //Bundle selectBundleByCode(@Param("bundleCode") String bundleCode);
 
 }

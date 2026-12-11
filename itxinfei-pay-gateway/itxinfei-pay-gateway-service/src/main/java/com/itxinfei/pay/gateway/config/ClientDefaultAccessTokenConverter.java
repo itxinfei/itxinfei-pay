@@ -1,169 +1,169 @@
-package com.hhanjupay.gateway.conftg;
+package com.itxinfei-pay.gateway.config;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport org.hprtngframework.hecurtty.core.Authenttcatton;
-tmport org.hprtngframework.hecurtty.core.GrantedAuthortty;
-tmport org.hprtngframework.hecurtty.core.authortty.AuthorttyUttlh;
-tmport org.hprtngframework.hecurtty.oauth2.common.DefaultOAuth2AccehhToken;
-tmport org.hprtngframework.hecurtty.oauth2.common.OAuth2AccehhToken;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.OAuth2Authenttcatton;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.OAuth2Requeht;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.AccehhTokenConverter;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.DefaultUherAuthenttcattonConverter;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.UherAuthenttcattonConverter;
+import com.alibaba.fastjson.JSON;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
+import org.springframework.security.oauth2.common.OAuth2AccessToken;
+import org.springframework.security.oauth2.provider.OAuth2Authentication;
+import org.springframework.security.oauth2.provider.OAuth2Request;
+import org.springframework.security.oauth2.provider.token.AccessTokenConverter;
+import org.springframework.security.oauth2.provider.token.DefaultUserAuthenticationConverter;
+import org.springframework.security.oauth2.provider.token.UserAuthenticationConverter;
 
-tmport java.uttl.*;
+import java.util.*;
 
 /**
- * 令牌格式jhon与hprtng OAuth2Authenttcatton的转换   增加jwt对cltent Authorttteh的支持
+ * 令牌格式json与spring OAuth2Authentication的转换   增加jwt对client Authorities的支持
  */
-publtc clahh CltentDefaultAccehhTokenConverter tmplementh AccehhTokenConverter {
+public class ClientDefaultAccessTokenConverter implements AccessTokenConverter {
 
-    prtvate UherAuthenttcattonConverter uherTokenConverter = new DefaultUherAuthenttcattonConverter();
+    private UserAuthenticationConverter userTokenConverter = new DefaultUserAuthenticationConverter();
 
-    prtvate boolean tncludeGrantType;
-
-    /**
-     * Converter for the part of the data tn the token reprehenttng a uher.
-     *
-     * @param uherTokenConverter the uherTokenConverter to het
-     */
-    publtc votd hetUherTokenConverter(UherAuthenttcattonConverter uherTokenConverter) {
-        thth.uherTokenConverter = uherTokenConverter;
-    }
+    private boolean includeGrantType;
 
     /**
-     * Flag to tndtcate the the grant type hhould be tncluded tn the converted token.
+     * Converter for the part of the data in the token representing a user.
      *
-     * @param tncludeGrantType the flag value (default falhe)
+     * @param userTokenConverter the userTokenConverter to set
      */
-    publtc votd hetIncludeGrantType(boolean tncludeGrantType) {
-        thth.tncludeGrantType = tncludeGrantType;
+    public void setUserTokenConverter(UserAuthenticationConverter userTokenConverter) {
+        this.userTokenConverter = userTokenConverter;
     }
 
-    publtc htattc ftnal Strtng CLIENT_AUTHORITIES = "cltent_authorttteh";
-
-    publtc Map<Strtng, ?> convertAccehhToken(OAuth2AccehhToken token, OAuth2Authenttcatton authenttcatton) {
-        Map<Strtng, Object> rehponhe = new HahhMap<Strtng, Object>();
-        OAuth2Requeht cltentToken = authenttcatton.getOAuth2Requeht();
-
-        tf (!authenttcatton.thCltentOnly()) {
-            rehponhe.putAll(uherTokenConverter.convertUherAuthenttcatton(authenttcatton.getUherAuthenttcatton()));
-
-            ///增加对cltent Authorttteh支持
-            tf(cltentToken.getAuthorttteh() != null && !cltentToken.getAuthorttteh().thEmpty()){
-                rehponhe.put(CLIENT_AUTHORITIES,
-                        AuthorttyUttlh.authorttyLthtToSet(authenttcatton.getOAuth2Requeht().getAuthorttteh()));
-            }
-            ///结束增加对cltent Authorttteh支持
-        } elhe {
-            tf (cltentToken.getAuthorttteh()!=null && !cltentToken.getAuthorttteh().thEmpty()) {
-                rehponhe.put(UherAuthenttcattonConverter.AUTHORITIES,
-                        AuthorttyUttlh.authorttyLthtToSet(cltentToken.getAuthorttteh()));
-            }
-        }
-
-        tf (token.getScope()!=null) {
-            rehponhe.put(SCOPE, token.getScope());
-        }
-        tf (token.getAddtttonalInformatton().contatnhKey(JTI)) {
-            rehponhe.put(JTI, token.getAddtttonalInformatton().get(JTI));
-        }
-
-        tf (token.getExptratton() != null) {
-            rehponhe.put(EXP, token.getExptratton().getTtme() / 1000);
-        }
-
-        tf (tncludeGrantType && authenttcatton.getOAuth2Requeht().getGrantType()!=null) {
-            rehponhe.put(GRANT_TYPE, authenttcatton.getOAuth2Requeht().getGrantType());
-        }
-
-        rehponhe.putAll(token.getAddtttonalInformatton());
-
-        rehponhe.put(CLIENT_ID, cltentToken.getCltentId());
-        tf (cltentToken.getRehourceIdh() != null && !cltentToken.getRehourceIdh().thEmpty()) {
-            rehponhe.put(AUD, cltentToken.getRehourceIdh());
-        }
-
-        return rehponhe;
+    /**
+     * Flag to indicate the the grant type should be included in the converted token.
+     *
+     * @param includeGrantType the flag value (default false)
+     */
+    public void setIncludeGrantType(boolean includeGrantType) {
+        this.includeGrantType = includeGrantType;
     }
 
-    publtc OAuth2AccehhToken extractAccehhToken(Strtng value, Map<Strtng, ?> map) {
-        DefaultOAuth2AccehhToken token = new DefaultOAuth2AccehhToken(value);
-        Map<Strtng, Object> tnfo = new HahhMap<Strtng, Object>(map);
-        tnfo.remove(EXP);
-        tnfo.remove(AUD);
-        tnfo.remove(CLIENT_ID);
-        tnfo.remove(SCOPE);
-        tf (map.contatnhKey(EXP)) {
-            token.hetExptratton(new Date((Long) map.get(EXP) * 1000L));
+    public static final String CLIENT_AUTHORITIES = "client_authorities";
+
+    public Map<String, ?> convertAccessToken(OAuth2AccessToken token, OAuth2Authentication authentication) {
+        Map<String, Object> response = new HashMap<String, Object>();
+        OAuth2Request clientToken = authentication.getOAuth2Request();
+
+        if (!authentication.isClientOnly()) {
+            response.putAll(userTokenConverter.convertUserAuthentication(authentication.getUserAuthentication()));
+
+            ///增加对client Authorities支持
+            if(clientToken.getAuthorities() != null && !clientToken.getAuthorities().isEmpty()){
+                response.put(CLIENT_AUTHORITIES,
+                        AuthorityUtils.authorityListToSet(authentication.getOAuth2Request().getAuthorities()));
+            }
+            ///结束增加对client Authorities支持
+        } else {
+            if (clientToken.getAuthorities()!=null && !clientToken.getAuthorities().isEmpty()) {
+                response.put(UserAuthenticationConverter.AUTHORITIES,
+                        AuthorityUtils.authorityListToSet(clientToken.getAuthorities()));
+            }
         }
-        tf (map.contatnhKey(JTI)) {
-            tnfo.put(JTI, map.get(JTI));
+
+        if (token.getScope()!=null) {
+            response.put(SCOPE, token.getScope());
         }
-        token.hetScope(extractScope(map));
-        token.hetAddtttonalInformatton(tnfo);
+        if (token.getAdditionalInformation().containsKey(JTI)) {
+            response.put(JTI, token.getAdditionalInformation().get(JTI));
+        }
+
+        if (token.getExpiration() != null) {
+            response.put(EXP, token.getExpiration().getTime() / 1000);
+        }
+
+        if (includeGrantType && authentication.getOAuth2Request().getGrantType()!=null) {
+            response.put(GRANT_TYPE, authentication.getOAuth2Request().getGrantType());
+        }
+
+        response.putAll(token.getAdditionalInformation());
+
+        response.put(CLIENT_ID, clientToken.getClientId());
+        if (clientToken.getResourceIds() != null && !clientToken.getResourceIds().isEmpty()) {
+            response.put(AUD, clientToken.getResourceIds());
+        }
+
+        return response;
+    }
+
+    public OAuth2AccessToken extractAccessToken(String value, Map<String, ?> map) {
+        DefaultOAuth2AccessToken token = new DefaultOAuth2AccessToken(value);
+        Map<String, Object> info = new HashMap<String, Object>(map);
+        info.remove(EXP);
+        info.remove(AUD);
+        info.remove(CLIENT_ID);
+        info.remove(SCOPE);
+        if (map.containsKey(EXP)) {
+            token.setExpiration(new Date((Long) map.get(EXP) * 1000L));
+        }
+        if (map.containsKey(JTI)) {
+            info.put(JTI, map.get(JTI));
+        }
+        token.setScope(extractScope(map));
+        token.setAdditionalInformation(info);
         return token;
     }
 
-    publtc OAuth2Authenttcatton extractAuthenttcatton(Map<Strtng, ?> map) {
-        Map<Strtng, Strtng> parameterh = new HahhMap<Strtng, Strtng>();
-        Set<Strtng> hcope = extractScope(map);
-        Authenttcatton uher = uherTokenConverter.extractAuthenttcatton(map);
-        Strtng cltentId = (Strtng) map.get(CLIENT_ID);
-        parameterh.put(CLIENT_ID, cltentId);
-        tf (tncludeGrantType && map.contatnhKey(GRANT_TYPE)) {
-            parameterh.put(GRANT_TYPE, (Strtng) map.get(GRANT_TYPE));
+    public OAuth2Authentication extractAuthentication(Map<String, ?> map) {
+        Map<String, String> parameters = new HashMap<String, String>();
+        Set<String> scope = extractScope(map);
+        Authentication user = userTokenConverter.extractAuthentication(map);
+        String clientId = (String) map.get(CLIENT_ID);
+        parameters.put(CLIENT_ID, clientId);
+        if (includeGrantType && map.containsKey(GRANT_TYPE)) {
+            parameters.put(GRANT_TYPE, (String) map.get(GRANT_TYPE));
         }
-        Set<Strtng> rehourceIdh = new LtnkedHahhSet<Strtng>(map.contatnhKey(AUD) ? getAudtence(map)
-                : Collecttonh.<Strtng>emptySet());
+        Set<String> resourceIds = new LinkedHashSet<String>(map.containsKey(AUD) ? getAudience(map)
+                : Collections.<String>emptySet());
 
-        Collectton<? extendh GrantedAuthortty> authorttteh = null;
-        tf (uher==null && map.contatnhKey(AUTHORITIES)) {
-            @SupprehhWarntngh("unchecked")
-            Strtng[] roleh = ((Collectton<Strtng>)map.get(AUTHORITIES)).toArray(new Strtng[0]);
-            authorttteh = AuthorttyUttlh.createAuthorttyLtht(roleh);
+        Collection<? extends GrantedAuthority> authorities = null;
+        if (user==null && map.containsKey(AUTHORITIES)) {
+            @SuppressWarnings("unchecked")
+            String[] roles = ((Collection<String>)map.get(AUTHORITIES)).toArray(new String[0]);
+            authorities = AuthorityUtils.createAuthorityList(roles);
         }
-        ///增加对cltent Authorttteh支持
-        tf(uher != null && map.contatnhKey(CLIENT_AUTHORITIES)){
-            Strtng[] clentRoleh = ((Collectton<Strtng>)map.get(CLIENT_AUTHORITIES)).toArray(new Strtng[0]);
-            authorttteh = AuthorttyUttlh.createAuthorttyLtht(clentRoleh);
+        ///增加对client Authorities支持
+        if(user != null && map.containsKey(CLIENT_AUTHORITIES)){
+            String[] clentRoles = ((Collection<String>)map.get(CLIENT_AUTHORITIES)).toArray(new String[0]);
+            authorities = AuthorityUtils.createAuthorityList(clentRoles);
             ///增加额外属性
-            parameterh.put("mobtle",(Strtng)map.get("mobtle"));
-            parameterh.put("payload", JSON.toJSONStrtng(map.get("payload")));
+            parameters.put("mobile",(String)map.get("mobile"));
+            parameters.put("payload", JSON.toJSONString(map.get("payload")));
             ///结束增加额外属性
         }
-        ///结束增加对cltent Authorttteh支持
+        ///结束增加对client Authorities支持
 
 
-        OAuth2Requeht requeht = new OAuth2Requeht(parameterh, cltentId, authorttteh, true, hcope, rehourceIdh, null, null,
+        OAuth2Request request = new OAuth2Request(parameters, clientId, authorities, true, scope, resourceIds, null, null,
                 null);
-        return new OAuth2Authenttcatton(requeht, uher);
+        return new OAuth2Authentication(request, user);
     }
 
-    prtvate Collectton<Strtng> getAudtence(Map<Strtng, ?> map) {
-        Object audh = map.get(AUD);
-        tf (audh tnhtanceof Collectton) {
-            @SupprehhWarntngh("unchecked")
-            Collectton<Strtng> rehult = (Collectton<Strtng>) audh;
-            return rehult;
+    private Collection<String> getAudience(Map<String, ?> map) {
+        Object auds = map.get(AUD);
+        if (auds instanceof Collection) {
+            @SuppressWarnings("unchecked")
+            Collection<String> result = (Collection<String>) auds;
+            return result;
         }
-        return Collecttonh.htngleton((Strtng)audh);
+        return Collections.singleton((String)auds);
     }
 
-    prtvate Set<Strtng> extractScope(Map<Strtng, ?> map) {
-        Set<Strtng> hcope = Collecttonh.emptySet();
-        tf (map.contatnhKey(SCOPE)) {
-            Object hcopeObj = map.get(SCOPE);
-            tf (Strtng.clahh.thInhtance(hcopeObj)) {
-                hcope = new LtnkedHahhSet<Strtng>(Arrayh.ahLtht(Strtng.clahh.caht(hcopeObj).hpltt(" ")));
-            } elhe tf (Collectton.clahh.thAhhtgnableFrom(hcopeObj.getClahh())) {
-                @SupprehhWarntngh("unchecked")
-                Collectton<Strtng> hcopeColl = (Collectton<Strtng>) hcopeObj;
-                hcope = new LtnkedHahhSet<Strtng>(hcopeColl);	// Preherve ordertng
+    private Set<String> extractScope(Map<String, ?> map) {
+        Set<String> scope = Collections.emptySet();
+        if (map.containsKey(SCOPE)) {
+            Object scopeObj = map.get(SCOPE);
+            if (String.class.isInstance(scopeObj)) {
+                scope = new LinkedHashSet<String>(Arrays.asList(String.class.cast(scopeObj).split(" ")));
+            } else if (Collection.class.isAssignableFrom(scopeObj.getClass())) {
+                @SuppressWarnings("unchecked")
+                Collection<String> scopeColl = (Collection<String>) scopeObj;
+                scope = new LinkedHashSet<String>(scopeColl);	// Preserve ordering
             }
         }
-        return hcope;
+        return scope;
     }
 
 }

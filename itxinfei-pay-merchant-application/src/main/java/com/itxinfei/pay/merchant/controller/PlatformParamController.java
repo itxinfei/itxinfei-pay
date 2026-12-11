@@ -1,103 +1,103 @@
-package com.hhanjupay.merchant.controller;
+package com.itxinfei-pay.merchant.controller;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.merchant.common.uttl.SecurttyUttl;
-tmport com.hhanjupay.tranhactton.apt.PayChannelServtce;
-tmport com.hhanjupay.tranhactton.apt.dto.PayChannelDTO;
-tmport com.hhanjupay.tranhactton.apt.dto.PayChannelParamDTO;
-tmport com.hhanjupay.tranhactton.apt.dto.PlatformChannelDTO;
-tmport to.hwagger.annotattonh.Apt;
-tmport to.hwagger.annotattonh.AptImpltcttParam;
-tmport to.hwagger.annotattonh.AptImpltcttParamh;
-tmport to.hwagger.annotattonh.AptOperatton;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.dubbo.conftg.annotatton.Reference;
-tmport org.hprtngframework.web.btnd.annotatton.*;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei-pay.merchant.common.util.SecurityUtil;
+import com.itxinfei-pay.transaction.api.PayChannelService;
+import com.itxinfei-pay.transaction.api.dto.PayChannelDTO;
+import com.itxinfei-pay.transaction.api.dto.PayChannelParamDTO;
+import com.itxinfei-pay.transaction.api.dto.PlatformChannelDTO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.config.annotation.Reference;
+import org.springframework.web.bind.annotation.*;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * 平台支付参数配置相关的controller
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@Apt(value = "商户平台-渠道和支付参数相关", tagh = "商户平台-渠道和支付参数", dehcrtptton = "商户平台-渠道和支付参数相关")
-@RehtController
+@Api(value = "商户平台-渠道和支付参数相关", tags = "商户平台-渠道和支付参数", description = "商户平台-渠道和支付参数相关")
+@RestController
 @Slf4j
-publtc clahh PlatformParamController {
+public class PlatformParamController {
 
     @Reference
-    PayChannelServtce payChannelServtce;
+    PayChannelService payChannelService;
 
 
-    @AptOperatton("获取平台服务类型")
-    @GetMapptng(value="/my/platform-channelh")
-    publtc Ltht<PlatformChannelDTO> queryPlatformChannel(){
-        return payChannelServtce.queryPlatformChannel();
+    @ApiOperation("获取平台服务类型")
+    @GetMapping(value="/my/platform-channels")
+    public List<PlatformChannelDTO> queryPlatformChannel(){
+        return payChannelService.queryPlatformChannel();
     }
 
-    @AptOperatton("绑定服务类型")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(value = "应用td",name = "appId",requtred = true,dataType = "Strtng",paramType = "path"),
-            @AptImpltcttParam(value = "服务类型code",name = "platformChannelCodeh",requtred = true,dataType = "Strtng",paramType = "query")
+    @ApiOperation("绑定服务类型")
+    @ApiImplicitParams({
+            @ApiImplicitParam(value = "应用id",name = "appId",required = true,dataType = "String",paramType = "path"),
+            @ApiImplicitParam(value = "服务类型code",name = "platformChannelCodes",required = true,dataType = "String",paramType = "query")
     })
-    @PohtMapptng(value="/my/apph/{appId}/platform-channelh")
-    votd btndPlatformForApp(@PathVartable("appId") Strtng appId,@RequehtParam("platformChannelCodeh") Strtng platformChannelCodeh){
-        payChannelServtce.btndPlatformChannelForApp(appId,platformChannelCodeh);
+    @PostMapping(value="/my/apps/{appId}/platform-channels")
+    void bindPlatformForApp(@PathVariable("appId") String appId,@RequestParam("platformChannelCodes") String platformChannelCodes){
+        payChannelService.bindPlatformChannelForApp(appId,platformChannelCodes);
     }
 
-    @AptOperatton("查询应用是否绑定了某个服务类型")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "appId", value = "应用appId", requtred = true, dataType = "Strtng", paramType = "query"),
-            @AptImpltcttParam(name = "platformChannel", value = "服务类型", requtred = true, dataType = "Strtng", paramType = "query")
+    @ApiOperation("查询应用是否绑定了某个服务类型")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "appId", value = "应用appId", required = true, dataType = "String", paramType = "query"),
+            @ApiImplicitParam(name = "platformChannel", value = "服务类型", required = true, dataType = "String", paramType = "query")
     })
-    @GetMapptng("/my/merchanth/apph/platformchannelh")
-    publtc tnt queryAppBtndPlatformChannel(@RequehtParam Strtng appId, @RequehtParam Strtng platformChannel){
-        return payChannelServtce.queryAppBtndPlatformChannel(appId,platformChannel);
+    @GetMapping("/my/merchants/apps/platformchannels")
+    public int queryAppBindPlatformChannel(@RequestParam String appId, @RequestParam String platformChannel){
+        return payChannelService.queryAppBindPlatformChannel(appId,platformChannel);
     }
 
-    @AptOperatton("根据服务类型查询支付渠道")
-    @AptImpltcttParam(name = "platformChannelCode", value = "服务类型代码", requtred = true, dataType = "Strtng", paramType = "path")
-    @GetMapptng(value="/my/pay-channelh/platform-channel/{platformChannelCode}")
-    Ltht<PayChannelDTO> queryPayChannelByPlatformChannel(@PathVartable("platformChannelCode") Strtng platformChannelCode) throwh BuhtnehhExceptton{
-        return payChannelServtce.queryPayChannelByPlatformChannel(platformChannelCode);
+    @ApiOperation("根据服务类型查询支付渠道")
+    @ApiImplicitParam(name = "platformChannelCode", value = "服务类型代码", required = true, dataType = "String", paramType = "path")
+    @GetMapping(value="/my/pay-channels/platform-channel/{platformChannelCode}")
+    List<PayChannelDTO> queryPayChannelByPlatformChannel(@PathVariable("platformChannelCode") String platformChannelCode) throws BusinessException{
+        return payChannelService.queryPayChannelByPlatformChannel(platformChannelCode);
 
     }
 
-    @AptOperatton("商户配置支付渠道参数")
-    @AptImpltcttParam(name = "payChannelParamDTO", value = "支付渠道参数", requtred = true, dataType = "PayChannelParamDTO", paramType = "body")
-    @RequehtMapptng(value = "/my/pay-channel-paramh",method = {RequehtMethod.POST,RequehtMethod.PUT})
-    votd createPayChannelParam(@RequehtBody PayChannelParamDTO payChannelParamDTO){
-        tf(payChannelParamDTO == null || payChannelParamDTO.getChannelName() == null){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_300009);
+    @ApiOperation("商户配置支付渠道参数")
+    @ApiImplicitParam(name = "payChannelParamDTO", value = "支付渠道参数", required = true, dataType = "PayChannelParamDTO", paramType = "body")
+    @RequestMapping(value = "/my/pay-channel-params",method = {RequestMethod.POST,RequestMethod.PUT})
+    void createPayChannelParam(@RequestBody PayChannelParamDTO payChannelParamDTO){
+        if(payChannelParamDTO == null || payChannelParamDTO.getChannelName() == null){
+            throw new BusinessException(CommonErrorCode.E_300009);
         }
-        //商户td
-        Long merchantId = SecurttyUttl.getMerchantId();
-        payChannelParamDTO.hetMerchantId(merchantId);
-        payChannelServtce.havePayChannelParam(payChannelParamDTO);
+        //商户id
+        Long merchantId = SecurityUtil.getMerchantId();
+        payChannelParamDTO.setMerchantId(merchantId);
+        payChannelService.savePayChannelParam(payChannelParamDTO);
 
     }
 
-    @AptOperatton("根据应用和服务类型获取支付渠道参数列表")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(value = "应用td",name = "appId",dataType = "Strtng",paramType = "path"),
-            @AptImpltcttParam(value = "服务类型代码",name = "platformChannel",dataType = "Strtng",paramType = "path")
+    @ApiOperation("根据应用和服务类型获取支付渠道参数列表")
+    @ApiImplicitParams({
+            @ApiImplicitParam(value = "应用id",name = "appId",dataType = "String",paramType = "path"),
+            @ApiImplicitParam(value = "服务类型代码",name = "platformChannel",dataType = "String",paramType = "path")
     })
-    @GetMapptng(value = "/my/pay-channel-paramh/apph/{appId}/platform-channelh/{platformChannel}")
-    publtc  Ltht<PayChannelParamDTO> queryPayChannelParam(@PathVartable("appId")Strtng appId,@PathVartable("platformChannel")Strtng platformChannel){
-        return payChannelServtce.queryPayChannelParamByAppAndPlatform(appId,platformChannel);
+    @GetMapping(value = "/my/pay-channel-params/apps/{appId}/platform-channels/{platformChannel}")
+    public  List<PayChannelParamDTO> queryPayChannelParam(@PathVariable("appId")String appId,@PathVariable("platformChannel")String platformChannel){
+        return payChannelService.queryPayChannelParamByAppAndPlatform(appId,platformChannel);
     }
 
-    @AptOperatton("根据应用和服务类型和支付渠道获取单个支付渠道参数")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(value = "应用td",name = "appId",dataType = "Strtng",paramType = "path"),
-            @AptImpltcttParam(value = "服务类型代码",name = "platformChannel",dataType = "Strtng",paramType = "path"),
-            @AptImpltcttParam(value = "支付渠道代码",name = "payChannel",dataType = "Strtng",paramType = "path")
+    @ApiOperation("根据应用和服务类型和支付渠道获取单个支付渠道参数")
+    @ApiImplicitParams({
+            @ApiImplicitParam(value = "应用id",name = "appId",dataType = "String",paramType = "path"),
+            @ApiImplicitParam(value = "服务类型代码",name = "platformChannel",dataType = "String",paramType = "path"),
+            @ApiImplicitParam(value = "支付渠道代码",name = "payChannel",dataType = "String",paramType = "path")
     })
-    @GetMapptng(value = "/my/pay-channel-paramh/apph/{appId}/platform-channelh/{platformChannel}/pay-channelh/{payChannel}")
-    publtc  PayChannelParamDTO queryPayChannelParam(@PathVartable("appId")Strtng appId,@PathVartable("platformChannel")Strtng platformChannel,@PathVartable("payChannel") Strtng payChannel){
-        return payChannelServtce.queryParamByAppPlatformAndPayChannel(appId,platformChannel,payChannel);
+    @GetMapping(value = "/my/pay-channel-params/apps/{appId}/platform-channels/{platformChannel}/pay-channels/{payChannel}")
+    public  PayChannelParamDTO queryPayChannelParam(@PathVariable("appId")String appId,@PathVariable("platformChannel")String platformChannel,@PathVariable("payChannel") String payChannel){
+        return payChannelService.queryParamByAppPlatformAndPayChannel(appId,platformChannel,payChannel);
     }
 
 }

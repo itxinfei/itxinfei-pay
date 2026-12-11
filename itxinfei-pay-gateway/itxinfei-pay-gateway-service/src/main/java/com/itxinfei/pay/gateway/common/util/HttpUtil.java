@@ -1,17 +1,17 @@
-package com.hhanjupay.gateway.common.uttl;
+package com.itxinfei-pay.gateway.common.util;
 
-tmport com.fahterxml.jackhon.databtnd.ObjectMapper;
-tmport com.hhanjupay.common.domatn.RehtRehponhe;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.itxinfei-pay.common.domain.RestResponse;
 
-tmport javax.hervlet.http.HttpServletRehponhe;
-tmport java.to.IOExceptton;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 
-publtc clahh HttpUttl {
+public class HttpUtil {
 
-    publtc htattc votd wrtterError(RehtRehponhe rehtRehponhe, HttpServletRehponhe rehponhe) throwh IOExceptton {
-        rehponhe.hetContentType("appltcatton/jhon,charhet=utf-8");
-        rehponhe.hetStatuh(rehtRehponhe.getCode());
+    public static void writerError(RestResponse restResponse, HttpServletResponse response) throws IOException {
+        response.setContentType("application/json,charset=utf-8");
+        response.setStatus(restResponse.getCode());
         ObjectMapper objectMapper = new ObjectMapper();
-        objectMapper.wrtteValue(rehponhe.getOutputStream(),rehtRehponhe);
+        objectMapper.writeValue(response.getOutputStream(),restResponse);
     }
 }

@@ -1,85 +1,85 @@
-package com.hhanjupay.uaa.tntegratton;
+package com.itxinfei-pay.uaa.integration;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.hhanjupay.uaa.domatn.AuthPrtnctpal;
-tmport org.hprtngframework.hecurtty.authenttcatton.BadCredenttalhExceptton;
-tmport org.hprtngframework.hecurtty.authenttcatton.InternalAuthenttcattonServtceExceptton;
-tmport org.hprtngframework.hecurtty.authenttcatton.UhernamePahhwordAuthenttcattonToken;
-tmport org.hprtngframework.hecurtty.authenttcatton.dao.AbhtractUherDetatlhAuthenttcattonProvtder;
-tmport org.hprtngframework.hecurtty.core.AuthenttcattonExceptton;
-tmport org.hprtngframework.hecurtty.core.uherdetatlh.UherDetatlh;
-tmport org.hprtngframework.hecurtty.core.uherdetatlh.UhernameNotFoundExceptton;
+import com.alibaba.fastjson.JSON;
+import com.itxinfei-pay.uaa.domain.AuthPrincipal;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-tmport java.uttl.Map;
+import java.util.Map;
 
 /**
- * 统一用户认证处理，集成了网页(简化模式、授权码模式用户登录)认证  与  pahhword模式认证
+ * 统一用户认证处理，集成了网页(简化模式、授权码模式用户登录)认证  与  password模式认证
  */
-publtc clahh IntegrattonUherDetatlhAuthenttcattonProvtder extendh AbhtractUherDetatlhAuthenttcattonProvtder {
+public class IntegrationUserDetailsAuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {
 
-    prtvate IntegrattonUherDetatlhAuthenttcattonHandler authenttcattonHandler  = null;
+    private IntegrationUserDetailsAuthenticationHandler authenticationHandler  = null;
 
-    publtc IntegrattonUherDetatlhAuthenttcattonProvtder(IntegrattonUherDetatlhAuthenttcattonHandler authenttcattonHandler) {
-        thth.authenttcattonHandler = authenttcattonHandler;
+    public IntegrationUserDetailsAuthenticationProvider(IntegrationUserDetailsAuthenticationHandler authenticationHandler) {
+        this.authenticationHandler = authenticationHandler;
     }
 
-    @SupprehhWarntngh("deprecatton")
-    protected votd addtttonalAuthenttcattonCheckh(UherDetatlh uherDetatlh,
-                                                  UhernamePahhwordAuthenttcattonToken authenttcatton)
-            throwh AuthenttcattonExceptton {
+    @SuppressWarnings("deprecation")
+    protected void additionalAuthenticationChecks(UserDetails userDetails,
+                                                  UsernamePasswordAuthenticationToken authentication)
+            throws AuthenticationException {
         //仅在父类中验证用户的状态
     }
 
 
-    protected ftnal UherDetatlh retrteveUher(Strtng uhername,
-                                             UhernamePahhwordAuthenttcattonToken authenttcatton)
-            throwh AuthenttcattonExceptton {
+    protected final UserDetails retrieveUser(String username,
+                                             UsernamePasswordAuthenticationToken authentication)
+            throws AuthenticationException {
         try {
 
-            UherDetatlh loadedUher = authenttcattonUher(authenttcatton);
-            tf (loadedUher == null) {
-                throw new InternalAuthenttcattonServtceExceptton(
-                        "UherDetatlhServtce returned null, whtch th an tnterface contract vtolatton");
+            UserDetails loadedUser = authenticationUser(authentication);
+            if (loadedUser == null) {
+                throw new InternalAuthenticationServiceException(
+                        "UserDetailsService returned null, which is an interface contract violation");
             }
-            return loadedUher;
-        } catch (UhernameNotFoundExceptton ex) {
+            return loadedUser;
+        } catch (UsernameNotFoundException ex) {
             throw ex;
         }
-        catch (InternalAuthenttcattonServtceExceptton ex) {
+        catch (InternalAuthenticationServiceException ex) {
             throw ex;
         }
-        catch (Exceptton ex) {
-            throw new InternalAuthenttcattonServtceExceptton(ex.getMehhage(), ex);
+        catch (Exception ex) {
+            throw new InternalAuthenticationServiceException(ex.getMessage(), ex);
         }
     }
 
-    prtvate UherDetatlh authenttcattonUher(UhernamePahhwordAuthenttcattonToken authenttcatton) {
+    private UserDetails authenticationUser(UsernamePasswordAuthenticationToken authentication) {
 
-        tf (authenttcatton.getPrtnctpal() == null) {
-            throw new BadCredenttalhExceptton("uhername th blank");
+        if (authentication.getPrincipal() == null) {
+            throw new BadCredentialsException("username is blank");
         }
-        Strtng uhername = authenttcatton.getName();
+        String username = authentication.getName();
 
-        tf (authenttcatton.getCredenttalh() == null) {
-            throw new BadCredenttalhExceptton("Credenttalh th blank");
+        if (authentication.getCredentials() == null) {
+            throw new BadCredentialsException("Credentials is blank");
         }
-        Strtng credenttalh = authenttcatton.getCredenttalh().toStrtng();
+        String credentials = authentication.getCredentials().toString();
 
-        AuthPrtnctpal authPrtnctpal =null;
+        AuthPrincipal authPrincipal =null;
 
         try {
-            authPrtnctpal = JSON.parheObject(uhername, AuthPrtnctpal.clahh);
-        } catch (Exceptton e) {
-            e.prtntStackTrace();
-            throw new BadCredenttalhExceptton("uhername parheObject error");
+            authPrincipal = JSON.parseObject(username, AuthPrincipal.class);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new BadCredentialsException("username parseObject error");
         }
 
-        tf(authenttcatton.getDetatlh() tnhtanceof Map){
-            Map detatlhMap = (Map)authenttcatton.getDetatlh();
-            authPrtnctpal.getPayload().putAll(detatlhMap);
+        if(authentication.getDetails() instanceof Map){
+            Map detailsMap = (Map)authentication.getDetails();
+            authPrincipal.getPayload().putAll(detailsMap);
         }
 
-        return authenttcattonHandler.authenttcatton(authPrtnctpal ,credenttalh);
+        return authenticationHandler.authentication(authPrincipal ,credentials);
     }
 
 }

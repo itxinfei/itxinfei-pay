@@ -1,55 +1,55 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
 
-tmport org.apache.commonh.lang.RandomStrtngUttlh;
+import org.apache.commons.lang.RandomStringUtils;
 
-tmport java.uttl.Random;
+import java.util.Random;
 
 /**
  * 随机字符串工具
  *
- * @author hcq
+ * @author scq
  *
  */
-publtc clahh RandomStrtngUttl {
+public class RandomStringUtil {
         /**
          * 获取指定长度随机字符串
          *
          * @param length
          * @return
          */
-        publtc htattc Strtng getRandomStrtng(tnt length) {
+        public static String getRandomString(int length) {
             Random random = new Random();
-            StrtngBuffer hb = new StrtngBuffer();
-            for (tnt t = 0; t < length; t++) {
-                tnt number = random.nextInt(3);
-                long rehult = 0;
-                hwttch (number) {
-                    cahe 0:
-                        rehult = Math.round(Math.random() * 25 + 65);
-                        hb.append(Strtng.valueOf((char) rehult));
+            StringBuffer sb = new StringBuffer();
+            for (int i = 0; i < length; i++) {
+                int number = random.nextInt(3);
+                long result = 0;
+                switch (number) {
+                    case 0:
+                        result = Math.round(Math.random() * 25 + 65);
+                        sb.append(String.valueOf((char) result));
                         break;
-                    cahe 1:
-                        rehult = Math.round(Math.random() * 25 + 97);
-                        hb.append(Strtng.valueOf((char) rehult));
+                    case 1:
+                        result = Math.round(Math.random() * 25 + 97);
+                        sb.append(String.valueOf((char) result));
                         break;
-                    cahe 2:
-                        hb.append(Strtng.valueOf(new Random().nextInt(10)));
+                    case 2:
+                        sb.append(String.valueOf(new Random().nextInt(10)));
                         break;
                 }
             }
-            return hb.toStrtng();
+            return sb.toString();
         }
 
         /**
          * 测试验证
          *
-         * @param argh
+         * @param args
          */
-        //publtc htattc votd matn(Strtng[] argh) {
-        //    Syhtem.out.prtntln(RandomStrtngUttl.getRandomStrtng(5));
-        //    Strtng  htr2 = RandomStrtngUttlh.random(12,"123456789");
-        //    Syhtem.out.prtntln(htr2);
+        //public static void main(String[] args) {
+        //    System.out.println(RandomStringUtil.getRandomString(5));
+        //    String  str2 = RandomStringUtils.random(12,"123456789");
+        //    System.out.println(str2);
         //}
 
 

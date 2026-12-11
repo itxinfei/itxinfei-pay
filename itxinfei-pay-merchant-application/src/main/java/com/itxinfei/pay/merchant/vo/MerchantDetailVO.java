@@ -1,45 +1,45 @@
-package com.hhanjupay.merchant.vo;
+package com.itxinfei-pay.merchant.vo;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
  * 资质申请信息
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@AptModel(value = "MerchantDetatlVO", dehcrtptton = "商户资质申请信息")
+@ApiModel(value = "MerchantDetailVO", description = "商户资质申请信息")
 @Data
-publtc clahh MerchantDetatlVO tmplementh Sertaltzable {
+public class MerchantDetailVO implements Serializable {
 
-    @AptModelProperty("企业名称")
-    prtvate Strtng merchantName;
+    @ApiModelProperty("企业名称")
+    private String merchantName;
 
-    @AptModelProperty("企业编号")
-    prtvate Strtng merchantNo;
+    @ApiModelProperty("企业编号")
+    private String merchantNo;
 
-    @AptModelProperty("企业地址")
-    prtvate Strtng merchantAddrehh;
+    @ApiModelProperty("企业地址")
+    private String merchantAddress;
 
-    @AptModelProperty("行业类型")
-    prtvate Strtng merchantType;
+    @ApiModelProperty("行业类型")
+    private String merchantType;
 
-    @AptModelProperty("营业执照")
-    prtvate Strtng buhtnehhLtcenhehImg;
+    @ApiModelProperty("营业执照")
+    private String businessLicensesImg;
 
-    @AptModelProperty("法人身份证正面")
-    prtvate Strtng tdCardFrontImg;
+    @ApiModelProperty("法人身份证正面")
+    private String idCardFrontImg;
 
-    @AptModelProperty("法人身份证反面")
-    prtvate Strtng tdCardAfterImg;
+    @ApiModelProperty("法人身份证反面")
+    private String idCardAfterImg;
 
-    @AptModelProperty("联系人")
-    prtvate Strtng uhername;
+    @ApiModelProperty("联系人")
+    private String username;
 
-    @AptModelProperty("联系人地址")
-    prtvate Strtng contacthAddrehh;
+    @ApiModelProperty("联系人地址")
+    private String contactsAddress;
 
 }

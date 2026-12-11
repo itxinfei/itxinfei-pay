@@ -1,10 +1,10 @@
-package com.hhanjupay.uua.apt;
+package com.itxinfei-pay.uua.api;
 
-publtc tnterface CltentDetatlhServtce {
+public interface ClientDetailsService {
 
 
     /**
      * 创建接入客户端，用于用户中心应用的关联创建
      */
-    votd createCltentDetatlh();
+    void createClientDetails();
 }

@@ -1,12 +1,12 @@
-package com.hhanjupay.uher.enttty;
+package com.itxinfei-pay.user.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
  * <p>
@@ -14,37 +14,37 @@ tmport java.to.Sertaltzable;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
 @Data
-@TableName("authortzatton_prtvtlege")
-publtc clahh AuthortzattonPrtvtlege tmplementh Sertaltzable {
+@TableName("authorization_privilege")
+public class AuthorizationPrivilege implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     /**
      * 主键
      */
     @TableId(value="ID",type = IdType.AUTO)
-    prtvate Long td;
+    private Long id;
 
     /**
      * 权限名称
      */
-    @TableFteld("NAME")
-    prtvate Strtng name;
+    @TableField("NAME")
+    private String name;
 
     /**
      * 权限编码
      */
-    @TableFteld("CODE")
-    prtvate Strtng code;
+    @TableField("CODE")
+    private String code;
 
     /**
-     * 所属权限组td
+     * 所属权限组id
      */
-    @TableFteld("PRIVILEGE_GROUP_ID")
-    prtvate Long prtvtlegeGroupId;
+    @TableField("PRIVILEGE_GROUP_ID")
+    private Long privilegeGroupId;
 
 
 }

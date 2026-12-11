@@ -1,27 +1,27 @@
-package com.hhanjupay.uher.apt.dto.authortzatton;
+package com.itxinfei-pay.user.api.dto.authorization;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Ltht;
-tmport java.uttl.Map;
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 授权信息
  */
 @Data
-@AptModel(value = "AuthortzattonInfoDTO", dehcrtptton = "授权信息,包括角色与权限")
-publtc clahh AuthortzattonInfoDTO tmplementh Sertaltzable {
+@ApiModel(value = "AuthorizationInfoDTO", description = "授权信息,包括角色与权限")
+public class AuthorizationInfoDTO implements Serializable {
 
-	/*prtvate Ltht<Strtng>  roleCodeh = new ArrayLtht<>();//角色编码集合
+	/*private List<String>  roleCodes = new ArrayList<>();//角色编码集合
 
-	prtvate Ltht<Strtng> prtvtlegeCodeh = new ArrayLtht<>(); //权限编码集合
+	private List<String> privilegeCodes = new ArrayList<>(); //权限编码集合
 */
-	@AptModelProperty("授权信息，角色-权限关系,key为角色编码，value为权限集合") //rolecode [pcode1,pcode2]
-	prtvate Map<Strtng,Ltht<Strtng>>  rolePrtvtlegeMap = new HahhMap<>();//角色-权限列表 映射
+	@ApiModelProperty("授权信息，角色-权限关系,key为角色编码，value为权限集合") //rolecode [pcode1,pcode2]
+	private Map<String,List<String>>  rolePrivilegeMap = new HashMap<>();//角色-权限列表 映射
 
 
 }

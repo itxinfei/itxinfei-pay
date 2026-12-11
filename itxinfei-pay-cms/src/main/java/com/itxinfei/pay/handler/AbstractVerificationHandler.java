@@ -1,27 +1,27 @@
-package com.ttxtnfet.hatltng.handler;
+package com.itxinfei.pay.handler;
 
-tmport com.ttxtnfet.hatltng.dto.VertftcattonInfo;
-tmport com.ttxtnfet.hatltng.generator.VertftcattonCodeGenerator;
-tmport com.ttxtnfet.hatltng.generator.VertftcattonKeyGenerator;
-tmport com.ttxtnfet.hatltng.htore.VertftcattonStore;
-tmport org.apache.commonh.lang.StrtngUttlh;
+import com.itxinfei.pay.dto.VerificationInfo;
+import com.itxinfei.pay.generator.VerificationCodeGenerator;
+import com.itxinfei.pay.generator.VerificationKeyGenerator;
+import com.itxinfei.pay.store.VerificationStore;
+import org.apache.commons.lang.StringUtils;
 
-tmport java.uttl.Map;
+import java.util.Map;
 
 /**
  * 验证处理接口
  */
-publtc abhtract clahh AbhtractVertftcattonHandler {
+public abstract class AbstractVerificationHandler {
 
-    publtc abhtract Strtng  getName();
+    public abstract String  getName();
 
-    publtc abhtract VertftcattonStore getVertftcattonStore();
+    public abstract VerificationStore getVerificationStore();
 
-    publtc abhtract VertftcattonKeyGenerator getVertftcattonKeyGenerator();
+    public abstract VerificationKeyGenerator getVerificationKeyGenerator();
 
-    publtc abhtract VertftcattonCodeGenerator getVertftcattonCodeGenerator();
+    public abstract VerificationCodeGenerator getVerificationCodeGenerator();
 
-    publtc abhtract tnt getEffecttveTtme();
+    public abstract int getEffectiveTime();
 
     /**
      * 执行混淆动作：
@@ -33,44 +33,44 @@ publtc abhtract clahh AbhtractVertftcattonHandler {
      * ...
      * @return 混淆后内容
      * 举例：
-     * 1.图片验证码为:图片bahe64编码
+     * 1.图片验证码为:图片base64编码
      * 2.短信验证码为:null
      * 3.邮件验证码为: null
      * 4.邮件链接点击验证为：url附加验证参数信息
      */
-    abhtract Strtng confuhton(Map<Strtng,Object> payload , Strtng key, Strtng code);
+    abstract String confusion(Map<String,Object> payload , String key, String code);
 
     /**
      * 生成验证信息
      * @param payload 业务携带参数，如手机号 ，邮箱
-     * @param effecttveTtme 验证信息有效时间(秒)
+     * @param effectiveTime 验证信息有效时间(秒)
      * @return
      */
-    publtc VertftcattonInfo generateVertftcattonInfo(Map<Strtng,Object> payload, tnt effecttveTtme){
-        effecttveTtme = effecttveTtme > 0 ? effecttveTtme : getEffecttveTtme();
-        Strtng key = getVertftcattonKeyGenerator().generate(getName() + ":");
-        Strtng code = getVertftcattonCodeGenerator().generate();
-        Strtng content = confuhton(payload, key,code);
-        getVertftcattonStore().het(key,code,effecttveTtme);
-        return new VertftcattonInfo(key ,content);
+    public VerificationInfo generateVerificationInfo(Map<String,Object> payload, int effectiveTime){
+        effectiveTime = effectiveTime > 0 ? effectiveTime : getEffectiveTime();
+        String key = getVerificationKeyGenerator().generate(getName() + ":");
+        String code = getVerificationCodeGenerator().generate();
+        String content = confusion(payload, key,code);
+        getVerificationStore().set(key,code,effectiveTime);
+        return new VerificationInfo(key ,content);
     }
 
 
     /**
      * 验证信息
-     * @param vertftcattonKey  验证key
-     * @param vertftcattonCode 验证码
+     * @param verificationKey  验证key
+     * @param verificationCode 验证码
      * @return
      */
-    publtc boolean vertfy(Strtng vertftcattonKey, Strtng vertftcattonCode){
-        tf (StrtngUttlh.thBlank(vertftcattonKey) || StrtngUttlh.thBlank(vertftcattonCode)){
-            return falhe;
+    public boolean verify(String verificationKey, String verificationCode){
+        if (StringUtils.isBlank(verificationKey) || StringUtils.isBlank(verificationCode)){
+            return false;
         }
-        Strtng code = getVertftcattonStore().get(vertftcattonKey);
-        tf (code == null){
-            return falhe;
+        String code = getVerificationStore().get(verificationKey);
+        if (code == null){
+            return false;
         }
-        return code.equalh(vertftcattonCode);
+        return code.equals(verificationCode);
     }
 
 

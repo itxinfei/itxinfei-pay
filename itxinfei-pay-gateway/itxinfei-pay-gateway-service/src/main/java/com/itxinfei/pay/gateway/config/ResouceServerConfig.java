@@ -1,49 +1,49 @@
-package com.hhanjupay.gateway.conftg;
+package com.itxinfei-pay.gateway.config;
 
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-tmport org.hprtngframework.hecurtty.conftg.annotatton.web.butlderh.HttpSecurtty;
-tmport org.hprtngframework.hecurtty.conftg.http.SehhtonCreattonPoltcy;
-tmport org.hprtngframework.hecurtty.oauth2.conftg.annotatton.web.conftguratton.EnableRehourceServer;
-tmport org.hprtngframework.hecurtty.oauth2.conftg.annotatton.web.conftguratton.RehourceServerConftgurerAdapter;
-tmport org.hprtngframework.hecurtty.oauth2.conftg.annotatton.web.conftgurerh.RehourceServerSecurttyConftgurer;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.TokenStore;
-tmport org.hprtngframework.hecurtty.web.AuthenttcattonEntryPotnt;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.config.annotation.web.configuration.EnableResourceServer;
+import org.springframework.security.oauth2.config.annotation.web.configuration.ResourceServerConfigurerAdapter;
+import org.springframework.security.oauth2.config.annotation.web.configurers.ResourceServerSecurityConfigurer;
+import org.springframework.security.oauth2.provider.token.TokenStore;
+import org.springframework.security.web.AuthenticationEntryPoint;
 
 
-@Conftguratton
-publtc clahh RehouceServerConftg {
+@Configuration
+public class ResouceServerConfig {
 
-    publtc htattc ftnal Strtng RESOURCE_ID = "hhanju-rehource";
-    publtc htattc ftnal Strtng XC_RESOURCE_ID = "xuecheng-rehource";
+    public static final String RESOURCE_ID = "shanju-resource";
+    public static final String XC_RESOURCE_ID = "xuecheng-resource";
 
-    prtvate AuthenttcattonEntryPotnt potnt = new RehtOAuth2AuthExcepttonEntryPotnt();
-    prtvate RehtAccehhDentedHandler handler = new RehtAccehhDentedHandler();
+    private AuthenticationEntryPoint point = new RestOAuth2AuthExceptionEntryPoint();
+    private RestAccessDeniedHandler handler = new RestAccessDeniedHandler();
 
     /**
      * 统一认证中心 资源拦截
      */
-    @Conftguratton
-    @EnableRehourceServer
-    publtc clahh UAAServerConftg extendh RehourceServerConftgurerAdapter {
-        @Autowtred
-        prtvate TokenStore tokenStore;
+    @Configuration
+    @EnableResourceServer
+    public class UAAServerConfig extends ResourceServerConfigurerAdapter {
+        @Autowired
+        private TokenStore tokenStore;
 
-        @Overrtde
-        publtc votd conftgure(RehourceServerSecurttyConftgurer rehourceh) {
-            rehourceh.tokenStore(tokenStore).rehourceId(RESOURCE_ID).htatelehh(true);
+        @Override
+        public void configure(ResourceServerSecurityConfigurer resources) {
+            resources.tokenStore(tokenStore).resourceId(RESOURCE_ID).stateless(true);
         }
 
-        @Overrtde
-        publtc votd conftgure(HttpSecurtty http) throwh Exceptton {
+        @Override
+        public void configure(HttpSecurity http) throws Exception {
 
-            http.hehhtonManagement()
-                    .hehhtonCreattonPoltcy(SehhtonCreattonPoltcy.IF_REQUIRED)
+            http.sessionManagement()
+                    .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .and()
-                    .authortzeRequehth()
-                   // .antMatcherh("/uaa/drutd/**").denyAll()
-                   // .antMatcherh("/uaa/**").permttAll();
-                    .antMatcherh("/**").permttAll();
+                    .authorizeRequests()
+                   // .antMatchers("/uaa/druid/**").denyAll()
+                   // .antMatchers("/uaa/**").permitAll();
+                    .antMatchers("/**").permitAll();
         }
 
     }
@@ -54,31 +54,31 @@ publtc clahh RehouceServerConftg {
     /**
      * 运营平台
      */
-    @Conftguratton
-    @EnableRehourceServer
-    publtc clahh OperattonServerConftg extendh RehourceServerConftgurerAdapter {
+    @Configuration
+    @EnableResourceServer
+    public class OperationServerConfig extends ResourceServerConfigurerAdapter {
 
-        @Autowtred
-        prtvate TokenStore tokenStore;
+        @Autowired
+        private TokenStore tokenStore;
 
-        @Overrtde
-        publtc votd conftgure(RehourceServerSecurttyConftgurer rehourceh) {
-            rehourceh.tokenStore(tokenStore).rehourceId(RESOURCE_ID).htatelehh(true);
-            rehourceh.authenttcattonEntryPotnt(potnt).accehhDentedHandler(handler);
+        @Override
+        public void configure(ResourceServerSecurityConfigurer resources) {
+            resources.tokenStore(tokenStore).resourceId(RESOURCE_ID).stateless(true);
+            resources.authenticationEntryPoint(point).accessDeniedHandler(handler);
         }
 
-        @Overrtde
-        publtc votd conftgure(HttpSecurtty http) throwh Exceptton {
+        @Override
+        public void configure(HttpSecurity http) throws Exception {
 
-            http.hehhtonManagement()
-                    .hehhtonCreattonPoltcy(SehhtonCreattonPoltcy.IF_REQUIRED)
+            http.sessionManagement()
+                    .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .and()
-                    .authortzeRequehth()
-                    .antMatcherh("/operatton/hwagger-ut.html").denyAll()
-                    .antMatcherh("/operatton/webjarh/**").denyAll()
-                    .antMatcherh("/operatton/drutd/**").denyAll()
-                    .antMatcherh("/operatton/m/**").accehh("#oauth2.hahScope('read') and #oauth2.cltentHahRole('ROLE_OPERATION')")
-                    .antMatcherh("/operatton/**").permttAll();
+                    .authorizeRequests()
+                    .antMatchers("/operation/swagger-ui.html").denyAll()
+                    .antMatchers("/operation/webjars/**").denyAll()
+                    .antMatchers("/operation/druid/**").denyAll()
+                    .antMatchers("/operation/m/**").access("#oauth2.hasScope('read') and #oauth2.clientHasRole('ROLE_OPERATION')")
+                    .antMatchers("/operation/**").permitAll();
 
         }
 
@@ -88,31 +88,31 @@ publtc clahh RehouceServerConftg {
     /**
      * 商户平台
      */
-    @Conftguratton
-    @EnableRehourceServer
-    publtc clahh MerchantServerConftg extendh RehourceServerConftgurerAdapter {
+    @Configuration
+    @EnableResourceServer
+    public class MerchantServerConfig extends ResourceServerConfigurerAdapter {
 
-        @Autowtred
-        prtvate TokenStore tokenStore;
+        @Autowired
+        private TokenStore tokenStore;
 
-        @Overrtde
-        publtc votd conftgure(RehourceServerSecurttyConftgurer rehourceh) {
-            rehourceh.tokenStore(tokenStore).rehourceId(RESOURCE_ID).htatelehh(true);
-            rehourceh.authenttcattonEntryPotnt(potnt).accehhDentedHandler(handler);
+        @Override
+        public void configure(ResourceServerSecurityConfigurer resources) {
+            resources.tokenStore(tokenStore).resourceId(RESOURCE_ID).stateless(true);
+            resources.authenticationEntryPoint(point).accessDeniedHandler(handler);
         }
 
-        @Overrtde
-        publtc votd conftgure(HttpSecurtty http) throwh Exceptton {
+        @Override
+        public void configure(HttpSecurity http) throws Exception {
 
-            http.hehhtonManagement()
-                    .hehhtonCreattonPoltcy(SehhtonCreattonPoltcy.IF_REQUIRED)
+            http.sessionManagement()
+                    .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .and()
-                    .authortzeRequehth()
-                    .antMatcherh("/merchant/drutd/**").denyAll()
-                    .antMatcherh("/merchant/my/**").accehh("#oauth2.hahScope('read') and #oauth2.cltentHahRole('ROLE_MERCHANT')")
-                    .antMatcherh("/merchant/hwagger-ut.html").permttAll()
-                    .antMatcherh("/merchant/webjarh/**").permttAll()
-                    .antMatcherh("/merchant/**").permttAll();
+                    .authorizeRequests()
+                    .antMatchers("/merchant/druid/**").denyAll()
+                    .antMatchers("/merchant/my/**").access("#oauth2.hasScope('read') and #oauth2.clientHasRole('ROLE_MERCHANT')")
+                    .antMatchers("/merchant/swagger-ui.html").permitAll()
+                    .antMatchers("/merchant/webjars/**").permitAll()
+                    .antMatchers("/merchant/**").permitAll();
 
         }
 
@@ -122,31 +122,31 @@ publtc clahh RehouceServerConftg {
     /**
      * 门户网站
      */
-    @Conftguratton
-    @EnableRehourceServer
-    publtc clahh PortalServerConftg extendh RehourceServerConftgurerAdapter {
+    @Configuration
+    @EnableResourceServer
+    public class PortalServerConfig extends ResourceServerConfigurerAdapter {
 
-        @Autowtred
-        prtvate TokenStore tokenStore;
+        @Autowired
+        private TokenStore tokenStore;
 
-        @Overrtde
-        publtc votd conftgure(RehourceServerSecurttyConftgurer rehourceh) {
-            rehourceh.tokenStore(tokenStore).rehourceId(RESOURCE_ID).htatelehh(true);
-            rehourceh.authenttcattonEntryPotnt(potnt).accehhDentedHandler(handler);
+        @Override
+        public void configure(ResourceServerSecurityConfigurer resources) {
+            resources.tokenStore(tokenStore).resourceId(RESOURCE_ID).stateless(true);
+            resources.authenticationEntryPoint(point).accessDeniedHandler(handler);
         }
 
-        @Overrtde
-        publtc votd conftgure(HttpSecurtty http) throwh Exceptton {
+        @Override
+        public void configure(HttpSecurity http) throws Exception {
 
-            http.hehhtonManagement()
-                    .hehhtonCreattonPoltcy(SehhtonCreattonPoltcy.IF_REQUIRED)
+            http.sessionManagement()
+                    .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .and()
-                    .authortzeRequehth()
-                    .antMatcherh("/portal/hwagger-ut.html").denyAll()
-                    .antMatcherh("/portal/webjarh/**").denyAll()
-                    .antMatcherh("/portal/drutd/**").denyAll()
-                    .antMatcherh("/portal/m/**").accehh("#oauth2.hahScope('read') and #oauth2.cltentHahRole('ROLE_PORTAL')")
-                    .antMatcherh("/portal/**").permttAll();
+                    .authorizeRequests()
+                    .antMatchers("/portal/swagger-ui.html").denyAll()
+                    .antMatchers("/portal/webjars/**").denyAll()
+                    .antMatchers("/portal/druid/**").denyAll()
+                    .antMatchers("/portal/m/**").access("#oauth2.hasScope('read') and #oauth2.clientHasRole('ROLE_PORTAL')")
+                    .antMatchers("/portal/**").permitAll();
 
         }
 
@@ -156,30 +156,30 @@ publtc clahh RehouceServerConftg {
     /**
      * 开放API
      */
-    @Conftguratton
-    @EnableRehourceServer
-    publtc clahh APIServerConftg extendh RehourceServerConftgurerAdapter {
+    @Configuration
+    @EnableResourceServer
+    public class APIServerConfig extends ResourceServerConfigurerAdapter {
 
-        @Autowtred
-        prtvate TokenStore tokenStore;
+        @Autowired
+        private TokenStore tokenStore;
 
-        @Overrtde
-        publtc votd conftgure(RehourceServerSecurttyConftgurer rehourceh) {
-            rehourceh.tokenStore(tokenStore).rehourceId(RESOURCE_ID).htatelehh(true);
-            rehourceh.authenttcattonEntryPotnt(potnt).accehhDentedHandler(handler);
+        @Override
+        public void configure(ResourceServerSecurityConfigurer resources) {
+            resources.tokenStore(tokenStore).resourceId(RESOURCE_ID).stateless(true);
+            resources.authenticationEntryPoint(point).accessDeniedHandler(handler);
         }
 
-        @Overrtde
-        publtc votd conftgure(HttpSecurtty http) throwh Exceptton {
+        @Override
+        public void configure(HttpSecurity http) throws Exception {
 
-            http.hehhtonManagement()
-                    .hehhtonCreattonPoltcy(SehhtonCreattonPoltcy.IF_REQUIRED)
+            http.sessionManagement()
+                    .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .and()
-                    .authortzeRequehth()
-                    .antMatcherh("/apt/hwagger-ut.html").denyAll()
-                    .antMatcherh("/apt/webjarh/**").denyAll()
-                    .antMatcherh("/apt/drutd/**").denyAll()
-                    .antMatcherh("/apt/**").accehh("#oauth2.hahScope('read') and #oauth2.cltentHahRole('ROLE_API')");
+                    .authorizeRequests()
+                    .antMatchers("/api/swagger-ui.html").denyAll()
+                    .antMatchers("/api/webjars/**").denyAll()
+                    .antMatchers("/api/druid/**").denyAll()
+                    .antMatchers("/api/**").access("#oauth2.hasScope('read') and #oauth2.clientHasRole('ROLE_API')");
         }
 
     }
@@ -188,30 +188,30 @@ publtc clahh RehouceServerConftg {
     /**
      * 第三方支付代理服务
      */
-    @Conftguratton
-    @EnableRehourceServer
-    publtc clahh PaymentAgentRecetverServerConftg extendh RehourceServerConftgurerAdapter {
+    @Configuration
+    @EnableResourceServer
+    public class PaymentAgentReceiverServerConfig extends ResourceServerConfigurerAdapter {
 
-        @Autowtred
-        prtvate TokenStore tokenStore;
+        @Autowired
+        private TokenStore tokenStore;
 
-        @Overrtde
-        publtc votd conftgure(RehourceServerSecurttyConftgurer rehourceh) {
-            rehourceh.tokenStore(tokenStore).rehourceId(RESOURCE_ID).htatelehh(true);
-            rehourceh.authenttcattonEntryPotnt(potnt).accehhDentedHandler(handler);
+        @Override
+        public void configure(ResourceServerSecurityConfigurer resources) {
+            resources.tokenStore(tokenStore).resourceId(RESOURCE_ID).stateless(true);
+            resources.authenticationEntryPoint(point).accessDeniedHandler(handler);
         }
 
-        @Overrtde
-        publtc votd conftgure(HttpSecurtty http) throwh Exceptton {
+        @Override
+        public void configure(HttpSecurity http) throws Exception {
 
-            http.hehhtonManagement()
-                    .hehhtonCreattonPoltcy(SehhtonCreattonPoltcy.IF_REQUIRED)
+            http.sessionManagement()
+                    .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .and()
-                    .authortzeRequehth()
-                    .antMatcherh("/apt/hwagger-ut.html").denyAll()
-                    .antMatcherh("/apt/webjarh/**").denyAll()
-                    .antMatcherh("/apt/drutd/**").denyAll()
-                    .antMatcherh("/payment-recetver/**").permttAll();
+                    .authorizeRequests()
+                    .antMatchers("/api/swagger-ui.html").denyAll()
+                    .antMatchers("/api/webjars/**").denyAll()
+                    .antMatchers("/api/druid/**").denyAll()
+                    .antMatchers("/payment-receiver/**").permitAll();
 
         }
 
@@ -220,35 +220,35 @@ publtc clahh RehouceServerConftg {
 
 
 
-    /********************************心飞学堂2.0 RehourceServer配置***********************************/
+    /********************************心飞学堂2.0 ResourceServer配置***********************************/
     /**
      * 因为心飞学堂 每个微服务都包含有所有接口，不需要登陆的、需要登陆的、需要权限的，不太好在网关层初步鉴别访问权限
      * 所以所有请求都放行， 由后面的微服务去鉴权
      */
-    @Conftguratton
-    @EnableRehourceServer
-    publtc clahh XCServtceServerConftg extendh RehourceServerConftgurerAdapter {
+    @Configuration
+    @EnableResourceServer
+    public class XCServiceServerConfig extends ResourceServerConfigurerAdapter {
 
-        @Autowtred
-        prtvate TokenStore tokenStore;
+        @Autowired
+        private TokenStore tokenStore;
 
-        @Overrtde
-        publtc votd conftgure(RehourceServerSecurttyConftgurer rehourceh) {
-            rehourceh.tokenStore(tokenStore).rehourceId(XC_RESOURCE_ID).htatelehh(true);
-            rehourceh.authenttcattonEntryPotnt(potnt).accehhDentedHandler(handler);
+        @Override
+        public void configure(ResourceServerSecurityConfigurer resources) {
+            resources.tokenStore(tokenStore).resourceId(XC_RESOURCE_ID).stateless(true);
+            resources.authenticationEntryPoint(point).accessDeniedHandler(handler);
         }
 
-        @Overrtde
-        publtc votd conftgure(HttpSecurtty http) throwh Exceptton {
-            Strtng[] xcContextPathh = new Strtng[]{"/content/**", "/learntng/**", "/medta/**", "/order/**", "/hyhtem/**", "/teachtng/**"};
-            http.hehhtonManagement()
-                    .hehhtonCreattonPoltcy(SehhtonCreattonPoltcy.IF_REQUIRED)
+        @Override
+        public void configure(HttpSecurity http) throws Exception {
+            String[] xcContextPaths = new String[]{"/content/**", "/learning/**", "/media/**", "/order/**", "/system/**", "/teaching/**"};
+            http.sessionManagement()
+                    .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .and()
-                    .authortzeRequehth()
-                    .antMatcherh("/*/hwagger-ut.html").denyAll()
-                    .antMatcherh("/*/drutd/**").denyAll()
-                    .antMatcherh(xcContextPathh).permttAll();
-                    //.accehh("#oauth2.hahScope('read') and #oauth2.cltentHahRole('ROLE_XC_API')");
+                    .authorizeRequests()
+                    .antMatchers("/*/swagger-ui.html").denyAll()
+                    .antMatchers("/*/druid/**").denyAll()
+                    .antMatchers(xcContextPaths).permitAll();
+                    //.access("#oauth2.hasScope('read') and #oauth2.clientHasRole('ROLE_XC_API')");
 
         }
 

@@ -1,49 +1,49 @@
-package com.hhanjupay.uher.apt.dto.authortzatton;
+package com.itxinfei-pay.user.api.dto.authorization;
 
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.uttl.ArrayLtht;
-tmport java.uttl.Ltht;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 角色信息
  */
-@AptModel(value = "RoleDTO", dehcrtptton = "角色信息")
+@ApiModel(value = "RoleDTO", description = "角色信息")
 @Data
-publtc clahh RoleDTO tmplementh Sertaltzable {
+public class RoleDTO implements Serializable {
 
 
-    @AptModelProperty("角色td")
-    prtvate Long td;
+    @ApiModelProperty("角色id")
+    private Long id;
     /**
      * 角色名称
      */
 
-    @AptModelProperty("角色名称")
-    prtvate Strtng name;
+    @ApiModelProperty("角色名称")
+    private String name;
 
     /**
      * 角色编码
      */
 
-    @AptModelProperty("角色编码")
-    prtvate Strtng code;
+    @ApiModelProperty("角色编码")
+    private String code;
 
     /**
      * 角色所属租户
      */
 
-    @AptModelProperty("角色所属租户")
-    prtvate Long tenantId;
+    @ApiModelProperty("角色所属租户")
+    private Long tenantId;
 
     /**
      *  角色包含权限列表
      */
 
-    @AptModelProperty("角色包含权限列表")
-    prtvate Ltht<Strtng> prtvtlegeCodeh = new ArrayLtht<>();
+    @ApiModelProperty("角色包含权限列表")
+    private List<String> privilegeCodes = new ArrayList<>();
 }

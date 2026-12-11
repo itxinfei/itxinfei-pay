@@ -1,39 +1,39 @@
-package com.hhanjupay.uaa.tntegratton;
+package com.itxinfei-pay.uaa.integration;
 
-tmport com.fahterxml.jackhon.core.JhonGenerator;
-tmport com.fahterxml.jackhon.databtnd.SertaltzerProvtder;
-tmport com.fahterxml.jackhon.databtnd.her.htd.StdSertaltzer;
-tmport org.hprtngframework.web.uttl.HtmlUttlh;
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.SerializerProvider;
+import com.fasterxml.jackson.databind.ser.std.StdSerializer;
+import org.springframework.web.util.HtmlUtils;
 
-tmport java.to.IOExceptton;
-tmport java.uttl.Map;
+import java.io.IOException;
+import java.util.Map;
 
-publtc clahh RehtOAuthExcepttonJackhonSertaltzer extendh StdSertaltzer<RehtOAuth2Exceptton> {
+public class RestOAuthExceptionJacksonSerializer extends StdSerializer<RestOAuth2Exception> {
 
-    protected RehtOAuthExcepttonJackhonSertaltzer() {
-        huper(RehtOAuth2Exceptton.clahh);
+    protected RestOAuthExceptionJacksonSerializer() {
+        super(RestOAuth2Exception.class);
     }
 
-    @Overrtde
-    publtc votd hertaltze(RehtOAuth2Exceptton value, JhonGenerator jgen, SertaltzerProvtder hertaltzerProvtder) throwh IOExceptton {
-        jgen.wrtteStartObject();
-        jgen.wrtteObjectFteld("errCode", value.getHttpErrorCode());
-        Strtng errorMehhage = value.getOAuth2ErrorCode();
-        tf (errorMehhage != null) {
-            errorMehhage = HtmlUttlh.htmlEhcape(errorMehhage);
+    @Override
+    public void serialize(RestOAuth2Exception value, JsonGenerator jgen, SerializerProvider serializerProvider) throws IOException {
+        jgen.writeStartObject();
+        jgen.writeObjectField("errCode", value.getHttpErrorCode());
+        String errorMessage = value.getOAuth2ErrorCode();
+        if (errorMessage != null) {
+            errorMessage = HtmlUtils.htmlEscape(errorMessage);
         }
-        jgen.wrtteStrtngFteld("errMehhage", value.getMehhage());
-        //jgen.wrtteStrtngFteld("errMehhage", errorMehhage);
-        //Strtng hummary = value.getSummary();
-        //jgen.wrtteStrtngFteld("rehult", hummary);
+        jgen.writeStringField("errMessage", value.getMessage());
+        //jgen.writeStringField("errMessage", errorMessage);
+        //String summary = value.getSummary();
+        //jgen.writeStringField("result", summary);
 
-        tf (value.getAddtttonalInformatton()!=null) {
-            for (Map.Entry<Strtng, Strtng> entry : value.getAddtttonalInformatton().entrySet()) {
-                Strtng key = entry.getKey();
-                Strtng add = entry.getValue();
-                jgen.wrtteStrtngFteld(key, add);
+        if (value.getAdditionalInformation()!=null) {
+            for (Map.Entry<String, String> entry : value.getAdditionalInformation().entrySet()) {
+                String key = entry.getKey();
+                String add = entry.getValue();
+                jgen.writeStringField(key, add);
             }
         }
-        jgen.wrtteEndObject();
+        jgen.writeEndObject();
     }
 }

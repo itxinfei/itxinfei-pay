@@ -1,8 +1,8 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport com.hhanjupay.uher.enttty.TenantType;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itxinfei-pay.user.entity.TenantType;
+import org.springframework.stereotype.Repository;
 
 /**
  * <p>
@@ -10,9 +10,9 @@ tmport org.hprtngframework.htereotype.Repohttory;
  * </p>
  *
  *
- * @htnce 2019-07-15
+ * @since 2019-07-15
  */
-@Repohttory
-publtc tnterface TenantTypeMapper extendh BaheMapper<TenantType> {
+@Repository
+public interface TenantTypeMapper extends BaseMapper<TenantType> {
 
 }

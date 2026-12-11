@@ -1,30 +1,30 @@
-package com.hhanjupay.paymentagent.apt.dto;
+package com.itxinfei-pay.paymentagent.api.dto;
 
-tmport lombok.Data;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.math.BtgDectmal;
+import java.io.Serializable;
+import java.math.BigDecimal;
 
 @Data
-publtc clahh PaymentBtllDTO tmplementh Sertaltzable {
-    /*prtvate Long merchantId;
-    prtvate Strtng merchantName;
-    prtvate Long merchantAppId;*/
-    prtvate Strtng merchantOrderNo;
-    prtvate Strtng channelOrderNo;
-    prtvate Strtng productName;
-    prtvate Strtng createTtme;
-    prtvate Strtng pohTtme;
-    prtvate Strtng equtpmentNo;
-    prtvate Strtng uherAccount;
-    prtvate BtgDectmal totalAmount;
-    prtvate BtgDectmal tradeAmount;
-    prtvate BtgDectmal dthcountAmount;
-    prtvate BtgDectmal hervtceFee;
-    prtvate Strtng refundOrderNo;
-    prtvate BtgDectmal refundMoney;
-    prtvate Strtng platformChannel;
-    //prtvate Strtng htoreId;  //自己平台的商户编号，再根据该编号来确认是否是本平台的订单
-    prtvate Strtng remark;
+public class PaymentBillDTO implements Serializable {
+    /*private Long merchantId;
+    private String merchantName;
+    private Long merchantAppId;*/
+    private String merchantOrderNo;
+    private String channelOrderNo;
+    private String productName;
+    private String createTime;
+    private String posTime;
+    private String equipmentNo;
+    private String userAccount;
+    private BigDecimal totalAmount;
+    private BigDecimal tradeAmount;
+    private BigDecimal discountAmount;
+    private BigDecimal serviceFee;
+    private String refundOrderNo;
+    private BigDecimal refundMoney;
+    private String platformChannel;
+    //private String storeId;  //自己平台的商户编号，再根据该编号来确认是否是本平台的订单
+    private String remark;
 
 }

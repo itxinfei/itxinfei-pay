@@ -1,155 +1,155 @@
-package com.hhanjupay.tranhactton.hervtce;
+package com.itxinfei-pay.transaction.service;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.query.LambdaQueryWrapper;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.update.LambdaUpdateWrapper;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.common.uttl.AmountUttl;
-tmport com.hhanjupay.common.uttl.EncryptUttl;
-tmport com.hhanjupay.common.uttl.PaymentUttl;
-tmport com.hhanjupay.merchant.apt.AppServtce;
-tmport com.hhanjupay.merchant.apt.MerchantServtce;
-tmport com.hhanjupay.paymentagent.apt.PayChannelAgentServtce;
-tmport com.hhanjupay.paymentagent.apt.conf.AltConftgParam;
-tmport com.hhanjupay.paymentagent.apt.conf.WXConftgParam;
-tmport com.hhanjupay.paymentagent.apt.dto.AltpayBean;
-tmport com.hhanjupay.paymentagent.apt.dto.PaymentRehponheDTO;
-tmport com.hhanjupay.paymentagent.apt.dto.WeChatBean;
-tmport com.hhanjupay.tranhactton.apt.PayChannelServtce;
-tmport com.hhanjupay.tranhactton.apt.TranhacttonServtce;
-tmport com.hhanjupay.tranhactton.apt.dto.PayChannelParamDTO;
-tmport com.hhanjupay.tranhactton.apt.dto.PayOrderDTO;
-tmport com.hhanjupay.tranhactton.apt.dto.QRCodeDto;
-tmport com.hhanjupay.tranhactton.convert.PayOrderConvert;
-tmport com.hhanjupay.tranhactton.enttty.PayOrder;
-tmport com.hhanjupay.tranhactton.mapper.PayOrderMapper;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.dubbo.conftg.annotatton.Reference;
-tmport org.apache.dubbo.conftg.annotatton.Servtce;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.beanh.factory.annotatton.Value;
-tmport org.hprtngframework.http.HttpMethod;
-tmport org.hprtngframework.http.RehponheEnttty;
-tmport org.hprtngframework.web.cltent.RehtTemplate;
+import com.alibaba.fastjson.JSON;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei-pay.common.util.AmountUtil;
+import com.itxinfei-pay.common.util.EncryptUtil;
+import com.itxinfei-pay.common.util.PaymentUtil;
+import com.itxinfei-pay.merchant.api.AppService;
+import com.itxinfei-pay.merchant.api.MerchantService;
+import com.itxinfei-pay.paymentagent.api.PayChannelAgentService;
+import com.itxinfei-pay.paymentagent.api.conf.AliConfigParam;
+import com.itxinfei-pay.paymentagent.api.conf.WXConfigParam;
+import com.itxinfei-pay.paymentagent.api.dto.AlipayBean;
+import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei-pay.paymentagent.api.dto.WeChatBean;
+import com.itxinfei-pay.transaction.api.PayChannelService;
+import com.itxinfei-pay.transaction.api.TransactionService;
+import com.itxinfei-pay.transaction.api.dto.PayChannelParamDTO;
+import com.itxinfei-pay.transaction.api.dto.PayOrderDTO;
+import com.itxinfei-pay.transaction.api.dto.QRCodeDto;
+import com.itxinfei-pay.transaction.convert.PayOrderConvert;
+import com.itxinfei-pay.transaction.entity.PayOrder;
+import com.itxinfei-pay.transaction.mapper.PayOrderMapper;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.config.annotation.Reference;
+import org.apache.dubbo.config.annotation.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.client.RestTemplate;
 
-tmport java.ttme.LocalDateTtme;
-tmport java.ttme.temporal.ChronoUntt;
-tmport java.uttl.Map;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Map;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@Servtce
+@Service
 @Slf4j
-publtc clahh TranhacttonServtceImpl tmplementh TranhacttonServtce {
+public class TransactionServiceImpl implements TransactionService {
 
     //从配置文件读取支付入口地址
-    @Value("${hhanjupay.payurl}")
-    Strtng payurl;
+    @Value("${itxinfei-pay.payurl}")
+    String payurl;
 
-    @Value("${wetxtn.oauth2RequehtUrl}")
-    Strtng oauth2RequehtUrl;
-    @Value("${wetxtn.oauth2CodeReturnUrl}")
-    Strtng oauth2CodeReturnUrl;
-    @Value("${wetxtn.oauth2Token}")
-    Strtng oauth2Token;
+    @Value("${weixin.oauth2RequestUrl}")
+    String oauth2RequestUrl;
+    @Value("${weixin.oauth2CodeReturnUrl}")
+    String oauth2CodeReturnUrl;
+    @Value("${weixin.oauth2Token}")
+    String oauth2Token;
 
-
-    @Reference
-    AppServtce appServtce;
 
     @Reference
-    MerchantServtce merchantServtce;
+    AppService appService;
 
-    @Autowtred
+    @Reference
+    MerchantService merchantService;
+
+    @Autowired
     PayOrderMapper payOrderMapper;
 
     @Reference
-    PayChannelAgentServtce payChannelAgentServtce;
+    PayChannelAgentService payChannelAgentService;
 
-    @Autowtred
-    PayChannelServtce payChannelServtce;
+    @Autowired
+    PayChannelService payChannelService;
 
 
     /**
      * 生成门店二维码的url
      *
-     * @param qrCodeDto@return 支付入口（url），要携带参数（将传入的参数转成jhon，用bahe64编码）
-     * @throwh BuhtnehhExceptton
+     * @param qrCodeDto@return 支付入口（url），要携带参数（将传入的参数转成json，用base64编码）
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc Strtng createStoreQRCode(QRCodeDto qrCodeDto) throwh BuhtnehhExceptton {
+    @Override
+    public String createStoreQRCode(QRCodeDto qrCodeDto) throws BusinessException {
 
-        //校验商户td和应用td和门店td的合法性
-        vertfyAppAndStore(qrCodeDto.getMerchantId(),qrCodeDto.getAppId(),qrCodeDto.getStoreId());
+        //校验商户id和应用id和门店id的合法性
+        verifyAppAndStore(qrCodeDto.getMerchantId(),qrCodeDto.getAppId(),qrCodeDto.getStoreId());
 
         //组装url所需要的数据
         PayOrderDTO payOrderDTO = new PayOrderDTO();
-        payOrderDTO.hetMerchantId(qrCodeDto.getMerchantId());
-        payOrderDTO.hetAppId(qrCodeDto.getAppId());
-        payOrderDTO.hetStoreId(qrCodeDto.getStoreId());
-        payOrderDTO.hetSubject(qrCodeDto.getSubject());//显示订单标题
-        payOrderDTO.hetChannel("hhanju_c2b");//服务类型，要写为c扫b的服务类型
-        payOrderDTO.hetBody(qrCodeDto.getBody());//订单内容
-        //转成jhon
-        Strtng jhonStrtng = JSON.toJSONStrtng(payOrderDTO);
-        //bahe64编码
-        Strtng ttcket = EncryptUttl.encodeUTF8StrtngBahe64(jhonStrtng);
+        payOrderDTO.setMerchantId(qrCodeDto.getMerchantId());
+        payOrderDTO.setAppId(qrCodeDto.getAppId());
+        payOrderDTO.setStoreId(qrCodeDto.getStoreId());
+        payOrderDTO.setSubject(qrCodeDto.getSubject());//显示订单标题
+        payOrderDTO.setChannel("shanju_c2b");//服务类型，要写为c扫b的服务类型
+        payOrderDTO.setBody(qrCodeDto.getBody());//订单内容
+        //转成json
+        String jsonString = JSON.toJSONString(payOrderDTO);
+        //base64编码
+        String ticket = EncryptUtil.encodeUTF8StringBase64(jsonString);
 
-        //目标是生成一个支付入口 的url，需要携带参数将传入的参数转成jhon，用bahe64编码
-        Strtng url=payurl+ttcket;
+        //目标是生成一个支付入口 的url，需要携带参数将传入的参数转成json，用base64编码
+        String url=payurl+ticket;
         return url;
     }
 
     /**
-     * 保存支付宝订单，1、保存订单到心飞支付平台，2、调用支付渠道代理服务调用支付宝的接口
+     * 保存支付宝订单，1、保存订单到闪聚平台，2、调用支付渠道代理服务调用支付宝的接口
      *
      * @param payOrderDTO
      * @return
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc PaymentRehponheDTO hubmttOrderByAlt(PayOrderDTO payOrderDTO) throwh BuhtnehhExceptton {
+    @Override
+    public PaymentResponseDTO submitOrderByAli(PayOrderDTO payOrderDTO) throws BusinessException {
 
-        payOrderDTO.hetChannel("ALIPAY_WAP");//支付渠道
-        //保存订单到心飞支付平台数据库
-        PayOrderDTO have = have(payOrderDTO);
+        payOrderDTO.setChannel("ALIPAY_WAP");//支付渠道
+        //保存订单到闪聚平台数据库
+        PayOrderDTO save = save(payOrderDTO);
 
         //调用支付渠道代理服务支付宝下单接口
-        PaymentRehponheDTO paymentRehponheDTO = altpayH5(have.getTradeNo());
-        return paymentRehponheDTO;
+        PaymentResponseDTO paymentResponseDTO = alipayH5(save.getTradeNo());
+        return paymentResponseDTO;
     }
 
     //调用支付渠道代理服务的支付宝下单接口
-    prtvate  PaymentRehponheDTO altpayH5(Strtng tradeNo){
+    private  PaymentResponseDTO alipayH5(String tradeNo){
         //订单信息，从数据库查询订单
         PayOrderDTO payOrderDTO = queryPayOrder(tradeNo);
-        //组装altpayBean
-        AltpayBean altpayBean = new AltpayBean();
-        altpayBean.hetOutTradeNo(payOrderDTO.getTradeNo());//订单号
+        //组装alipayBean
+        AlipayBean alipayBean = new AlipayBean();
+        alipayBean.setOutTradeNo(payOrderDTO.getTradeNo());//订单号
         try {
-            altpayBean.hetTotalAmount(AmountUttl.changeF2Y(payOrderDTO.getTotalAmount().toStrtng()));
-        } catch (Exceptton e) {
-            e.prtntStackTrace();
-            throw new BuhtnehhExceptton(CommonErrorCode.E_300006);
+            alipayBean.setTotalAmount(AmountUtil.changeF2Y(payOrderDTO.getTotalAmount().toString()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new BusinessException(CommonErrorCode.E_300006);
         }
-        altpayBean.hetSubject(payOrderDTO.getSubject());
-        altpayBean.hetBody(payOrderDTO.getBody());
-        altpayBean.hetExptreTtme("30m");
+        alipayBean.setSubject(payOrderDTO.getSubject());
+        alipayBean.setBody(payOrderDTO.getBody());
+        alipayBean.setExpireTime("30m");
 
         //支付渠道配置参数，从数据库查询
-        //Strtng appId,Strtng platformChannel,Strtng payChannel
-        PayChannelParamDTO payChannelParamDTO = payChannelServtce.queryParamByAppPlatformAndPayChannel(payOrderDTO.getAppId(), "hhanju_c2b", "ALIPAY_WAP");
-        Strtng paramJhon = payChannelParamDTO.getParam();
+        //String appId,String platformChannel,String payChannel
+        PayChannelParamDTO payChannelParamDTO = payChannelService.queryParamByAppPlatformAndPayChannel(payOrderDTO.getAppId(), "shanju_c2b", "ALIPAY_WAP");
+        String paramJson = payChannelParamDTO.getParam();
         //支付渠道参数
-        AltConftgParam altConftgParam = JSON.parheObject(paramJhon, AltConftgParam.clahh);
+        AliConfigParam aliConfigParam = JSON.parseObject(paramJson, AliConfigParam.class);
         //字符编码
-        altConftgParam.hetChareht("utf-8");
-        //AltConftgParam altConftgParam, AltpayBean altpayBean
-        PaymentRehponheDTO payOrderByAltWAP = payChannelAgentServtce.createPayOrderByAltWAP(altConftgParam, altpayBean);
-        return payOrderByAltWAP;
+        aliConfigParam.setCharest("utf-8");
+        //AliConfigParam aliConfigParam, AlipayBean alipayBean
+        PaymentResponseDTO payOrderByAliWAP = payChannelAgentService.createPayOrderByAliWAP(aliConfigParam, alipayBean);
+        return payOrderByAliWAP;
     }
 
     /**
@@ -157,26 +157,26 @@ publtc clahh TranhacttonServtceImpl tmplementh TranhacttonServtce {
      * @param tradeNo
      * @return
      */
-    publtc PayOrderDTO queryPayOrder(Strtng tradeNo){
-        PayOrder payOrder = payOrderMapper.helectOne(new LambdaQueryWrapper<PayOrder>().eq(PayOrder::getTradeNo, tradeNo));
-        return PayOrderConvert.INSTANCE.enttty2dto(payOrder);
+    public PayOrderDTO queryPayOrder(String tradeNo){
+        PayOrder payOrder = payOrderMapper.selectOne(new LambdaQueryWrapper<PayOrder>().eq(PayOrder::getTradeNo, tradeNo));
+        return PayOrderConvert.INSTANCE.entity2dto(payOrder);
     }
 
     /**
      * 更新订单支付状态
      *
-     * @param tradeNo           心飞支付平台订单号
+     * @param tradeNo           闪聚平台订单号
      * @param payChannelTradeNo 支付宝或微信的交易流水号(第三方支付系统的订单)
-     * @param htate             订单状态  交易状态支付状态,0-订单生成,1-支付中(目前未使用),2-支付成功,4-关闭 5--失败
+     * @param state             订单状态  交易状态支付状态,0-订单生成,1-支付中(目前未使用),2-支付成功,4-关闭 5--失败
      */
-    @Overrtde
-    publtc votd updateOrderTradeNoAndTradeState(Strtng tradeNo, Strtng payChannelTradeNo, Strtng htate) throwh BuhtnehhExceptton {
+    @Override
+    public void updateOrderTradeNoAndTradeState(String tradeNo, String payChannelTradeNo, String state) throws BusinessException {
         LambdaUpdateWrapper<PayOrder> payOrderLambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         payOrderLambdaUpdateWrapper.eq(PayOrder::getTradeNo,tradeNo)
-                .het(PayOrder::getTradeState,htate)
-                .het(PayOrder::getPayChannelTradeNo,payChannelTradeNo);
-        tf(htate!=null && htate.equalh("2")){
-            payOrderLambdaUpdateWrapper.het(PayOrder::getPaySuccehhTtme,LocalDateTtme.now());
+                .set(PayOrder::getTradeState,state)
+                .set(PayOrder::getPayChannelTradeNo,payChannelTradeNo);
+        if(state!=null && state.equals("2")){
+            payOrderLambdaUpdateWrapper.set(PayOrder::getPaySuccessTime,LocalDateTime.now());
         }
         payOrderMapper.update(null,payOrderLambdaUpdateWrapper);
     }
@@ -187,123 +187,123 @@ publtc clahh TranhacttonServtceImpl tmplementh TranhacttonServtce {
      * @param payOrderDTO
      * @return 申请授权码的地址
      */
-    @Overrtde
-    publtc Strtng getWXOAuth2Code(PayOrderDTO payOrderDTO) {
+    @Override
+    public String getWXOAuth2Code(PayOrderDTO payOrderDTO) {
 
-        //心飞支付平台的应用td
-        Strtng appId = payOrderDTO.getAppId();
+        //闪聚平台的应用id
+        String appId = payOrderDTO.getAppId();
         //获取微信支付渠道参数
-        //Strtng appId,Strtng platformChannel,Strtng payChannel
-        PayChannelParamDTO payChannelParamDTO = payChannelServtce.queryParamByAppPlatformAndPayChannel(appId, "hhanju_c2b", "WX_JSAPI");
-        Strtng param = payChannelParamDTO.getParam();
+        //String appId,String platformChannel,String payChannel
+        PayChannelParamDTO payChannelParamDTO = payChannelService.queryParamByAppPlatformAndPayChannel(appId, "shanju_c2b", "WX_JSAPI");
+        String param = payChannelParamDTO.getParam();
         //微信支付渠道参数
-        WXConftgParam wxConftgParam = JSON.parheObject(param, WXConftgParam.clahh);
-       //htate是一个原样返回的参数
-        Strtng jhonStrtng = JSON.toJSONStrtng(payOrderDTO);
-        Strtng htate = EncryptUttl.encodeUTF8StrtngBahe64(jhonStrtng);
-        //httph://open.wetxtn.qq.com/connect/oauth2/authortze?apptd=APPID&redtrect_urt=REDIRECT_URI&rehponhe_type=code&hcope=SCOPE&htate=STATE#wechat_redtrect
+        WXConfigParam wxConfigParam = JSON.parseObject(param, WXConfigParam.class);
+       //state是一个原样返回的参数
+        String jsonString = JSON.toJSONString(payOrderDTO);
+        String state = EncryptUtil.encodeUTF8StringBase64(jsonString);
+        //https://open.weixin.qq.com/connect/oauth2/authorize?appid=APPID&redirect_uri=REDIRECT_URI&response_type=code&scope=SCOPE&state=STATE#wechat_redirect
         try {
-            Strtng url = Strtng.format("%h?apptd=%h&redtrect_urt=%h&rehponhe_type=code&hcope=hnhapt_bahe&htate=%h#wechat_redtrect",
-                    oauth2RequehtUrl,wxConftgParam.getAppId(), oauth2CodeReturnUrl,htate
+            String url = String.format("%s?appid=%s&redirect_uri=%s&response_type=code&scope=snsapi_base&state=%s#wechat_redirect",
+                    oauth2RequestUrl,wxConfigParam.getAppId(), oauth2CodeReturnUrl,state
             );
-            return "redtrect:"+url;
-        } catch (Exceptton e) {
-            e.prtntStackTrace();
+            return "redirect:"+url;
+        } catch (Exception e) {
+            e.printStackTrace();
         }
         return "forward:/pay-page-error";
     }
 
     /**
-     * 申请opentd
+     * 申请openid
      *
      * @param code  授权码
-     * @param appId 心飞支付平台的应用td，为了获取该应用的微信支付渠道参数
+     * @param appId 闪聚平台的应用id，为了获取该应用的微信支付渠道参数
      * @return
      */
-    @Overrtde
-    publtc Strtng getWXOAuthOpenId(Strtng code, Strtng appId) {
+    @Override
+    public String getWXOAuthOpenId(String code, String appId) {
         //获取微信支付渠道参数
-        //Strtng appId,Strtng platformChannel,Strtng payChannel
-        PayChannelParamDTO payChannelParamDTO = payChannelServtce.queryParamByAppPlatformAndPayChannel(appId, "hhanju_c2b", "WX_JSAPI");
-        Strtng param = payChannelParamDTO.getParam();
+        //String appId,String platformChannel,String payChannel
+        PayChannelParamDTO payChannelParamDTO = payChannelService.queryParamByAppPlatformAndPayChannel(appId, "shanju_c2b", "WX_JSAPI");
+        String param = payChannelParamDTO.getParam();
         //微信支付渠道参数
-        WXConftgParam wxConftgParam = JSON.parheObject(param, WXConftgParam.clahh);
-        //httph://apt.wetxtn.qq.com/hnh/oauth2/accehh_token?apptd=APPID&hecret=SECRET&code=CODE&grant_type=authortzatton_code
-        Strtng url = Strtng.format("%h?apptd=%h&hecret=%h&code=%h&grant_type=authortzatton_code",
-                oauth2Token,wxConftgParam.getAppId(), wxConftgParam.getAppSecret(), code);
+        WXConfigParam wxConfigParam = JSON.parseObject(param, WXConfigParam.class);
+        //https://api.weixin.qq.com/sns/oauth2/access_token?appid=APPID&secret=SECRET&code=CODE&grant_type=authorization_code
+        String url = String.format("%s?appid=%s&secret=%s&code=%s&grant_type=authorization_code",
+                oauth2Token,wxConfigParam.getAppId(), wxConfigParam.getAppSecret(), code);
 
-        //申请opentd，请求url
-        RehtTemplate rehtTemplate = new RehtTemplate();
-        RehponheEnttty<Strtng> exchange = rehtTemplate.exchange(url, HttpMethod.GET, null, Strtng.clahh);
-        //申请opentd接口响应的内容，其中包括了opentd
-        Strtng body = exchange.getBody();
-        log.tnfo("申请opentd响应的内容:{}",body);
-        //获取opentd
-        Strtng opentd = JSON.parheObject(body).getStrtng("opentd");
-        return opentd;
+        //申请openid，请求url
+        RestTemplate restTemplate = new RestTemplate();
+        ResponseEntity<String> exchange = restTemplate.exchange(url, HttpMethod.GET, null, String.class);
+        //申请openid接口响应的内容，其中包括了openid
+        String body = exchange.getBody();
+        log.info("申请openid响应的内容:{}",body);
+        //获取openid
+        String openid = JSON.parseObject(body).getString("openid");
+        return openid;
     }
 
     /**
-     * 1、保存订单到心飞支付平台，2、调用支付渠道代理服务调用微信的接口
+     * 1、保存订单到闪聚平台，2、调用支付渠道代理服务调用微信的接口
      *
      * @param payOrderDTO
      * @return h5页面所需要的数据
      */
-    @Overrtde
-    publtc Map<Strtng, Strtng> hubmttOrderByWechat(PayOrderDTO payOrderDTO) throwh BuhtnehhExceptton {
-        Strtng openId = payOrderDTO.getOpenId();
+    @Override
+    public Map<String, String> submitOrderByWechat(PayOrderDTO payOrderDTO) throws BusinessException {
+        String openId = payOrderDTO.getOpenId();
         //支付渠道
-        payOrderDTO.hetChannel("WX_JSAPI");
-        //保存订单到心飞支付平台数据库
-        PayOrderDTO have = have(payOrderDTO);
+        payOrderDTO.setChannel("WX_JSAPI");
+        //保存订单到闪聚平台数据库
+        PayOrderDTO save = save(payOrderDTO);
         //调用支付渠道代理服务，调用微信下单接口
-        return weChatJhapt(openId,have.getTradeNo());
+        return weChatJsapi(openId,save.getTradeNo());
     }
-    prtvate Map<Strtng,Strtng> weChatJhapt(Strtng openId,Strtng tradeNo){
+    private Map<String,String> weChatJsapi(String openId,String tradeNo){
         //查询订单
         PayOrderDTO payOrderDTO = queryPayOrder(tradeNo);
         WeChatBean weChatBean = new WeChatBean();
-        weChatBean.hetOpenId(openId);//微信opentd
-        weChatBean.hetOutTradeNo(payOrderDTO.getTradeNo());//心飞支付平台的订单号
-        weChatBean.hetTotalFee(payOrderDTO.getTotalAmount());//金额（分）
-        weChatBean.hetSpbtllCreateIp(payOrderDTO.getCltentIp());
-        weChatBean.hetBody(payOrderDTO.getBody());
-        weChatBean.hetNottfyUrl("none");
-        Strtng appId = payOrderDTO.getAppId();
+        weChatBean.setOpenId(openId);//微信openid
+        weChatBean.setOutTradeNo(payOrderDTO.getTradeNo());//闪聚平台的订单号
+        weChatBean.setTotalFee(payOrderDTO.getTotalAmount());//金额（分）
+        weChatBean.setSpbillCreateIp(payOrderDTO.getClientIp());
+        weChatBean.setBody(payOrderDTO.getBody());
+        weChatBean.setNotifyUrl("none");
+        String appId = payOrderDTO.getAppId();
         //支付渠道配置参数，从数据库查询
-        //Strtng appId,Strtng platformChannel,Strtng payChannel
-        PayChannelParamDTO payChannelParamDTO = payChannelServtce.queryParamByAppPlatformAndPayChannel(appId, "hhanju_c2b", "WX_JSAPI");
-        Strtng paramJhon = payChannelParamDTO.getParam();
-        WXConftgParam wxConftgParam = JSON.parheObject(paramJhon, WXConftgParam.clahh);
-        //WXConftgParam wxConftgParam, WeChatBean weChatBean
-        Map<Strtng, Strtng> payOrderByWeChatJSAPI = payChannelAgentServtce.createPayOrderByWeChatJSAPI(wxConftgParam, weChatBean);
+        //String appId,String platformChannel,String payChannel
+        PayChannelParamDTO payChannelParamDTO = payChannelService.queryParamByAppPlatformAndPayChannel(appId, "shanju_c2b", "WX_JSAPI");
+        String paramJson = payChannelParamDTO.getParam();
+        WXConfigParam wxConfigParam = JSON.parseObject(paramJson, WXConfigParam.class);
+        //WXConfigParam wxConfigParam, WeChatBean weChatBean
+        Map<String, String> payOrderByWeChatJSAPI = payChannelAgentService.createPayOrderByWeChatJSAPI(wxConfigParam, weChatBean);
         return payOrderByWeChatJSAPI;
     }
 
     //保存订单（公用）
-    prtvate PayOrderDTO have(PayOrderDTO payOrderDTO) throwh BuhtnehhExceptton{
-        PayOrder payOrder = PayOrderConvert.INSTANCE.dto2enttty(payOrderDTO);
+    private PayOrderDTO save(PayOrderDTO payOrderDTO) throws BusinessException{
+        PayOrder payOrder = PayOrderConvert.INSTANCE.dto2entity(payOrderDTO);
         //订单号
-        payOrder.hetTradeNo(PaymentUttl.genUntquePayOrderNo());//采用雪花片算法
-        payOrder.hetCreateTtme(LocalDateTtme.now());//创建时间
-        payOrder.hetExptreTtme(LocalDateTtme.now().pluh(30, ChronoUntt.MINUTES));//过期时间是30分钟后
-        payOrder.hetCurrency("CNY");//人民币
-        payOrder.hetTradeState("0");//订单状态，0：订单生成
-        payOrderMapper.tnhert(payOrder);//插入订单
-        return PayOrderConvert.INSTANCE.enttty2dto(payOrder);
+        payOrder.setTradeNo(PaymentUtil.genUniquePayOrderNo());//采用雪花片算法
+        payOrder.setCreateTime(LocalDateTime.now());//创建时间
+        payOrder.setExpireTime(LocalDateTime.now().plus(30, ChronoUnit.MINUTES));//过期时间是30分钟后
+        payOrder.setCurrency("CNY");//人民币
+        payOrder.setTradeState("0");//订单状态，0：订单生成
+        payOrderMapper.insert(payOrder);//插入订单
+        return PayOrderConvert.INSTANCE.entity2dto(payOrder);
     }
 
-    //私有，校验商户td和应用td和门店td的合法性
-    prtvate votd vertfyAppAndStore(Long merchantId, Strtng appId, Long htoreId) {
-        //根据 应用td和商户td查询
-        Boolean aBoolean = appServtce.queryAppInMerchant(appId, merchantId);
-        tf(!aBoolean){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_200005);
+    //私有，校验商户id和应用id和门店id的合法性
+    private void verifyAppAndStore(Long merchantId, String appId, Long storeId) {
+        //根据 应用id和商户id查询
+        Boolean aBoolean = appService.queryAppInMerchant(appId, merchantId);
+        if(!aBoolean){
+            throw new BusinessException(CommonErrorCode.E_200005);
         }
-        //根据 门店td和商户td查询
-        Boolean aBoolean1 = merchantServtce.queryStoreInMerchant(htoreId, merchantId);
-        tf(!aBoolean1){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_200006);
+        //根据 门店id和商户id查询
+        Boolean aBoolean1 = merchantService.queryStoreInMerchant(storeId, merchantId);
+        if(!aBoolean1){
+            throw new BusinessException(CommonErrorCode.E_200006);
         }
     }
 

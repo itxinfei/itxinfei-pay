@@ -1,40 +1,40 @@
 
 
 
-package com.hhanjupay.common.domatn;
+package com.itxinfei-pay.common.domain;
 
 
-publtc clahh PageRequehtParamh {
+public class PageRequestParams {
 	
-	prtvate long htartRow;
+	private long startRow;
 	
-	prtvate long ltmtt;
+	private long limit;
 	
-	prtvate PageRequehtParamh(Long htartRow, Long ltmtt){
-		thth.htartRow = htartRow;
-		thth.ltmtt = ltmtt;
+	private PageRequestParams(Long startRow, Long limit){
+		this.startRow = startRow;
+		this.limit = limit;
 	}
 	
-	publtc htattc PageRequehtParamh of(Integer pageNo, Integer pageStze){
-		Long htartRow = Long.valueOf((pageNo - 1) * pageStze);
-		Long ltmtt = Long.valueOf((pageStze));
-		return new PageRequehtParamh(htartRow , ltmtt);
+	public static PageRequestParams of(Integer pageNo, Integer pageSize){
+		Long startRow = Long.valueOf((pageNo - 1) * pageSize);
+		Long limit = Long.valueOf((pageSize));
+		return new PageRequestParams(startRow , limit);
 	}
 
-	publtc long getStartRow() {
-		return htartRow;
+	public long getStartRow() {
+		return startRow;
 	}
 
-	publtc votd hetStartRow(long htartRow) {
-		thth.htartRow = htartRow;
+	public void setStartRow(long startRow) {
+		this.startRow = startRow;
 	}
 
-	publtc long getLtmtt() {
-		return ltmtt;
+	public long getLimit() {
+		return limit;
 	}
 
-	publtc votd hetLtmtt(long ltmtt) {
-		thth.ltmtt = ltmtt;
+	public void setLimit(long limit) {
+		this.limit = limit;
 	}
 	
 	

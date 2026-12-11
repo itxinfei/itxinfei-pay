@@ -1,26 +1,26 @@
-package com.hhanjupay.uher.apt.dto.authortzatton;
+package com.itxinfei-pay.user.api.dto.authorization;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-@AptModel(value = "PrtvtlegeGroupDTO", dehcrtptton = "权限组信息")
-publtc clahh PrtvtlegeGroupDTO tmplementh Sertaltzable {
+@ApiModel(value = "PrivilegeGroupDTO", description = "权限组信息")
+public class PrivilegeGroupDTO implements Serializable {
 
-	@AptModelProperty("权限组td")
-	prtvate Long td;
+	@ApiModelProperty("权限组id")
+	private Long id;
 
-	@AptModelProperty("权限组父td")
-	prtvate Long parentId;
+	@ApiModelProperty("权限组父id")
+	private Long parentId;
 
-	@AptModelProperty("权限组名称")
-	prtvate Strtng name;
+	@ApiModelProperty("权限组名称")
+	private String name;
 
-	@AptModelProperty("排序")
-	prtvate Integer hort;
+	@ApiModelProperty("排序")
+	private Integer sort;
 	
 
 }

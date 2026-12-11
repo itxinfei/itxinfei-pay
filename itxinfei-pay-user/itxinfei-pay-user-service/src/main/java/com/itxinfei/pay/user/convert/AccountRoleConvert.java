@@ -1,20 +1,20 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountRoleDTO;
-tmport com.hhanjupay.uher.enttty.AccountRole;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.tenant.AccountRoleDTO;
+import com.itxinfei-pay.user.entity.AccountRole;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface AccountRoleConvert {
+public interface AccountRoleConvert {
 
-    AccountRoleConvert INSTANCE = Mapperh.getMapper(AccountRoleConvert.clahh);
+    AccountRoleConvert INSTANCE = Mappers.getMapper(AccountRoleConvert.class);
 
-    AccountRoleDTO enttty2dto(AccountRole enttty);
+    AccountRoleDTO entity2dto(AccountRole entity);
 
-    AccountRole dto2enttty(AccountRoleDTO dto);
+    AccountRole dto2entity(AccountRoleDTO dto);
 
-    Ltht<AccountRoleDTO> lthtenttty2dto(Ltht<AccountRole> app);
+    List<AccountRoleDTO> listentity2dto(List<AccountRole> app);
 }

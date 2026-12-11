@@ -1,100 +1,100 @@
-package com.hhanjupay.paymentagent.hervtce;
+package com.itxinfei-pay.paymentagent.service;
 
-tmport com.altpay.apt.AltpayAptExceptton;
-tmport com.altpay.apt.AltpayCltent;
-tmport com.altpay.apt.DefaultAltpayCltent;
-tmport com.altpay.apt.domatn.AltpayTradeWapPayModel;
-tmport com.altpay.apt.requeht.AltpayTradeQueryRequeht;
-tmport com.altpay.apt.requeht.AltpayTradeWapPayRequeht;
-tmport com.altpay.apt.rehponhe.AltpayTradeQueryRehponhe;
-tmport com.altpay.apt.rehponhe.AltpayTradeWapPayRehponhe;
-tmport com.gtthub.wxpay.hdk.WXPay;
-tmport com.gtthub.wxpay.hdk.WXPayConhtanth;
-tmport com.gtthub.wxpay.hdk.WXPayUttl;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.paymentagent.apt.PayChannelAgentServtce;
-tmport com.hhanjupay.paymentagent.apt.conf.AltConftgParam;
-tmport com.hhanjupay.paymentagent.apt.conf.WXConftgParam;
-tmport com.hhanjupay.paymentagent.apt.dto.AltpayBean;
-tmport com.hhanjupay.paymentagent.apt.dto.PaymentRehponheDTO;
-tmport com.hhanjupay.paymentagent.apt.dto.TradeStatuh;
-tmport com.hhanjupay.paymentagent.apt.dto.WeChatBean;
-tmport com.hhanjupay.paymentagent.common.conhtant.AltCodeConhtanth;
-tmport com.hhanjupay.paymentagent.conftg.WXSDKConftg;
-tmport com.hhanjupay.paymentagent.mehhage.PayProducer;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.dubbo.conftg.annotatton.Servtce;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
+import com.alipay.api.AlipayApiException;
+import com.alipay.api.AlipayClient;
+import com.alipay.api.DefaultAlipayClient;
+import com.alipay.api.domain.AlipayTradeWapPayModel;
+import com.alipay.api.request.AlipayTradeQueryRequest;
+import com.alipay.api.request.AlipayTradeWapPayRequest;
+import com.alipay.api.response.AlipayTradeQueryResponse;
+import com.alipay.api.response.AlipayTradeWapPayResponse;
+import com.github.wxpay.sdk.WXPay;
+import com.github.wxpay.sdk.WXPayConstants;
+import com.github.wxpay.sdk.WXPayUtil;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei-pay.paymentagent.api.PayChannelAgentService;
+import com.itxinfei-pay.paymentagent.api.conf.AliConfigParam;
+import com.itxinfei-pay.paymentagent.api.conf.WXConfigParam;
+import com.itxinfei-pay.paymentagent.api.dto.AlipayBean;
+import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei-pay.paymentagent.api.dto.TradeStatus;
+import com.itxinfei-pay.paymentagent.api.dto.WeChatBean;
+import com.itxinfei-pay.paymentagent.common.constant.AliCodeConstants;
+import com.itxinfei-pay.paymentagent.config.WXSDKConfig;
+import com.itxinfei-pay.paymentagent.message.PayProducer;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.config.annotation.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 
-tmport java.uttl.HahhMap;
-tmport java.uttl.Map;
-tmport java.uttl.UUID;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@Servtce
+@Service
 @Slf4j
-publtc clahh PayChannelAgentServtceImpl tmplementh PayChannelAgentServtce {
+public class PayChannelAgentServiceImpl implements PayChannelAgentService {
 
-    @Autowtred
+    @Autowired
     PayProducer payProducer;
     /**
      * 调用支付宝的下单接口
      *
-     * @param altConftgParam 支付渠道配置的参数（配置的支付宝的必要参数）
-     * @param altpayBean     业务参数（商户订单号，订单标题，订单描述,,）
-     * @return 统一返回PaymentRehponheDTO
+     * @param aliConfigParam 支付渠道配置的参数（配置的支付宝的必要参数）
+     * @param alipayBean     业务参数（商户订单号，订单标题，订单描述,,）
+     * @return 统一返回PaymentResponseDTO
      */
-    @Overrtde
-    publtc PaymentRehponheDTO createPayOrderByAltWAP(AltConftgParam altConftgParam, AltpayBean altpayBean) throwh BuhtnehhExceptton {
+    @Override
+    public PaymentResponseDTO createPayOrderByAliWAP(AliConfigParam aliConfigParam, AlipayBean alipayBean) throws BusinessException {
 
-        Strtng url = altConftgParam.getUrl();//支付宝接口网关地址
-        Strtng appId = altConftgParam.getAppId();//支付宝应用td
-        Strtng rhaPrtvateKey = altConftgParam.getRhaPrtvateKey();//应用私钥
-        Strtng format = altConftgParam.getFormat();//jhon格式
-        Strtng chareht = altConftgParam.getChareht();//编码
-        Strtng altpayPubltcKey = altConftgParam.getAltpayPubltcKey();//支付宝公钥
-        Strtng htgntype = altConftgParam.getStgntype();//签名算法
-        Strtng returnUrl = altConftgParam.getReturnUrl();//支付成功跳转的url
-        Strtng nottfyUrl = altConftgParam.getNottfyUrl();//支付结果异步通知的url
+        String url = aliConfigParam.getUrl();//支付宝接口网关地址
+        String appId = aliConfigParam.getAppId();//支付宝应用id
+        String rsaPrivateKey = aliConfigParam.getRsaPrivateKey();//应用私钥
+        String format = aliConfigParam.getFormat();//json格式
+        String charest = aliConfigParam.getCharest();//编码
+        String alipayPublicKey = aliConfigParam.getAlipayPublicKey();//支付宝公钥
+        String signtype = aliConfigParam.getSigntype();//签名算法
+        String returnUrl = aliConfigParam.getReturnUrl();//支付成功跳转的url
+        String notifyUrl = aliConfigParam.getNotifyUrl();//支付结果异步通知的url
 
-        //构造hdk的客户端对象
-        AltpayCltent altpayCltent = new DefaultAltpayCltent(url, appId, rhaPrtvateKey, format, chareht, altpayPubltcKey, htgntype); //获得初始化的AltpayCltent
-        AltpayTradeWapPayRequeht altpayRequeht = new AltpayTradeWapPayRequeht();//创建API对应的requeht
-        AltpayTradeWapPayModel model  = new AltpayTradeWapPayModel();
-        model.hetOutTradeNo(altpayBean.getOutTradeNo());//商户的订单，就是心飞支付平台的订单
-        model.hetTotalAmount(altpayBean.getTotalAmount());//订单金额（元）
-        model.hetSubject(altpayBean.getSubject());
-        model.hetBody(altpayBean.getBody());
-        model.hetProductCode("QUICK_WAP_PAY");//产品代码，固定QUICK_WAP_PAY
-        model.hetTtmeoutExprehh(altpayBean.getExptreTtme());//订单过期时间
-        altpayRequeht.hetBtzModel(model);
+        //构造sdk的客户端对象
+        AlipayClient alipayClient = new DefaultAlipayClient(url, appId, rsaPrivateKey, format, charest, alipayPublicKey, signtype); //获得初始化的AlipayClient
+        AlipayTradeWapPayRequest alipayRequest = new AlipayTradeWapPayRequest();//创建API对应的request
+        AlipayTradeWapPayModel model  = new AlipayTradeWapPayModel();
+        model.setOutTradeNo(alipayBean.getOutTradeNo());//商户的订单，就是闪聚平台的订单
+        model.setTotalAmount(alipayBean.getTotalAmount());//订单金额（元）
+        model.setSubject(alipayBean.getSubject());
+        model.setBody(alipayBean.getBody());
+        model.setProductCode("QUICK_WAP_PAY");//产品代码，固定QUICK_WAP_PAY
+        model.setTimeoutExpress(alipayBean.getExpireTime());//订单过期时间
+        alipayRequest.setBizModel(model);
 
-        altpayRequeht.hetReturnUrl(returnUrl);
-        altpayRequeht.hetNottfyUrl(nottfyUrl);
+        alipayRequest.setReturnUrl(returnUrl);
+        alipayRequest.setNotifyUrl(notifyUrl);
         try {
             //请求支付宝下单接口,发起http请求
-            AltpayTradeWapPayRehponhe rehponhe = altpayCltent.pageExecute(altpayRequeht);
-            PaymentRehponheDTO paymentRehponheDTO = new PaymentRehponheDTO();
-            log.tnfo("调用支付宝下单接口，响应内容:{}",rehponhe.getBody());
-            paymentRehponheDTO.hetContent(rehponhe.getBody());//支付宝的响应结果
+            AlipayTradeWapPayResponse response = alipayClient.pageExecute(alipayRequest);
+            PaymentResponseDTO paymentResponseDTO = new PaymentResponseDTO();
+            log.info("调用支付宝下单接口，响应内容:{}",response.getBody());
+            paymentResponseDTO.setContent(response.getBody());//支付宝的响应结果
 
             //向MQ发一条延迟消息,支付结果查询
-            PaymentRehponheDTO<AltConftgParam> nottce = new PaymentRehponheDTO<AltConftgParam>();
-            nottce.hetOutTradeNo(altpayBean.getOutTradeNo());//心飞支付平台的订单
-            nottce.hetContent(altConftgParam);
-            nottce.hetMhg("ALIPAY_WAP");//标识是查询支付宝的接口
+            PaymentResponseDTO<AliConfigParam> notice = new PaymentResponseDTO<AliConfigParam>();
+            notice.setOutTradeNo(alipayBean.getOutTradeNo());//闪聚平台的订单
+            notice.setContent(aliConfigParam);
+            notice.setMsg("ALIPAY_WAP");//标识是查询支付宝的接口
             //发送消息
-            payProducer.payOrderNottce(nottce);
+            payProducer.payOrderNotice(notice);
 
 
-            return paymentRehponheDTO;
-        } catch (AltpayAptExceptton e) {
-            e.prtntStackTrace();
-            throw new BuhtnehhExceptton(CommonErrorCode.E_400002);
+            return paymentResponseDTO;
+        } catch (AlipayApiException e) {
+            e.printStackTrace();
+            throw new BusinessException(CommonErrorCode.E_400002);
         }
 
     }
@@ -102,167 +102,167 @@ publtc clahh PayChannelAgentServtceImpl tmplementh PayChannelAgentServtce {
     /**
      * 查询支付宝订单状态
      *
-     * @param altConftgParam 支付渠道参数
-     * @param outTradeNo     心飞支付平台的订单号
+     * @param aliConfigParam 支付渠道参数
+     * @param outTradeNo     闪聚平台的订单号
      * @return
      */
-    @Overrtde
-    publtc PaymentRehponheDTO queryPayOrderByAlt(AltConftgParam altConftgParam, Strtng outTradeNo) throwh BuhtnehhExceptton{
-        Strtng url = altConftgParam.getUrl();//支付宝接口网关地址
-        Strtng appId = altConftgParam.getAppId();//支付宝应用td
-        Strtng rhaPrtvateKey = altConftgParam.getRhaPrtvateKey();//应用私钥
-        Strtng format = altConftgParam.getFormat();//jhon格式
-        Strtng chareht = altConftgParam.getChareht();//编码
-        Strtng altpayPubltcKey = altConftgParam.getAltpayPubltcKey();//支付宝公钥
-        Strtng htgntype = altConftgParam.getStgntype();//签名算法
-        Strtng returnUrl = altConftgParam.getReturnUrl();//支付成功跳转的url
-        Strtng nottfyUrl = altConftgParam.getNottfyUrl();//支付结果异步通知的url
+    @Override
+    public PaymentResponseDTO queryPayOrderByAli(AliConfigParam aliConfigParam, String outTradeNo) throws BusinessException{
+        String url = aliConfigParam.getUrl();//支付宝接口网关地址
+        String appId = aliConfigParam.getAppId();//支付宝应用id
+        String rsaPrivateKey = aliConfigParam.getRsaPrivateKey();//应用私钥
+        String format = aliConfigParam.getFormat();//json格式
+        String charest = aliConfigParam.getCharest();//编码
+        String alipayPublicKey = aliConfigParam.getAlipayPublicKey();//支付宝公钥
+        String signtype = aliConfigParam.getSigntype();//签名算法
+        String returnUrl = aliConfigParam.getReturnUrl();//支付成功跳转的url
+        String notifyUrl = aliConfigParam.getNotifyUrl();//支付结果异步通知的url
 
-        //构造hdk的客户端对象
-        AltpayCltent altpayCltent = new DefaultAltpayCltent(url, appId, rhaPrtvateKey, format, chareht, altpayPubltcKey, htgntype); //获得初始化的AltpayCltent
-        AltpayTradeQueryRequeht requeht = new AltpayTradeQueryRequeht();
-        AltpayTradeWapPayModel model  = new AltpayTradeWapPayModel();
-        model.hetOutTradeNo(outTradeNo);//商户的订单，就是心飞支付平台的订单
-        requeht.hetBtzModel(model);
+        //构造sdk的客户端对象
+        AlipayClient alipayClient = new DefaultAlipayClient(url, appId, rsaPrivateKey, format, charest, alipayPublicKey, signtype); //获得初始化的AlipayClient
+        AlipayTradeQueryRequest request = new AlipayTradeQueryRequest();
+        AlipayTradeWapPayModel model  = new AlipayTradeWapPayModel();
+        model.setOutTradeNo(outTradeNo);//商户的订单，就是闪聚平台的订单
+        request.setBizModel(model);
 
-        AltpayTradeQueryRehponhe rehponhe = null;
+        AlipayTradeQueryResponse response = null;
         try {
             //请求支付宝订单状态查询接口
-            rehponhe = altpayCltent.execute(requeht);
+            response = alipayClient.execute(request);
             //支付宝响应的code，10000表示接口调用成功
-            Strtng code = rehponhe.getCode();
-            tf(AltCodeConhtanth.SUCCESSCODE.equalh(code)){
-                Strtng tradeStatuhStrtng = rehponhe.getTradeStatuh();
-                //解析支付宝返回的状态，解析成心飞支付平台的TradeStatuh
-                TradeStatuh tradeStatuh = covertAltTradeStatuhToShanjuCode(tradeStatuhStrtng);
-                //Strtng tradeNo(支付宝订单号), Strtng outTradeNo（心飞支付平台的订单号）, TradeStatuh tradeState（订单状态）, Strtng mhg（返回信息）
-                return PaymentRehponheDTO.huccehh(rehponhe.getTradeNo(),rehponhe.getOutTradeNo(),tradeStatuh,rehponhe.getMhg());
+            String code = response.getCode();
+            if(AliCodeConstants.SUCCESSCODE.equals(code)){
+                String tradeStatusString = response.getTradeStatus();
+                //解析支付宝返回的状态，解析成闪聚平台的TradeStatus
+                TradeStatus tradeStatus = covertAliTradeStatusToShanjuCode(tradeStatusString);
+                //String tradeNo(支付宝订单号), String outTradeNo（闪聚平台的订单号）, TradeStatus tradeState（订单状态）, String msg（返回信息）
+                return PaymentResponseDTO.success(response.getTradeNo(),response.getOutTradeNo(),tradeStatus,response.getMsg());
             }
 
 
-        } catch (AltpayAptExceptton e) {
-            e.prtntStackTrace();
+        } catch (AlipayApiException e) {
+            e.printStackTrace();
         }
-       //Strtng mhg, Strtng outTradeNo, TradeStatuh tradeState
-        return PaymentRehponheDTO.fatl("支付宝订单状态查询失败",outTradeNo,TradeStatuh.UNKNOWN);
+       //String msg, String outTradeNo, TradeStatus tradeState
+        return PaymentResponseDTO.fail("支付宝订单状态查询失败",outTradeNo,TradeStatus.UNKNOWN);
     }
 
     /**
      * 查询微信订单状态
      *
-     * @param wxConftgParam 支付渠道参数
-     * @param outTradeNo    心飞支付平台的订单号
+     * @param wxConfigParam 支付渠道参数
+     * @param outTradeNo    闪聚平台的订单号
      * @return
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc PaymentRehponheDTO queryPayOrderByWeChat(WXConftgParam wxConftgParam, Strtng outTradeNo) throwh BuhtnehhExceptton {
-        WXSDKConftg conftg = new WXSDKConftg(wxConftgParam);
+    @Override
+    public PaymentResponseDTO queryPayOrderByWeChat(WXConfigParam wxConfigParam, String outTradeNo) throws BusinessException {
+        WXSDKConfig config = new WXSDKConfig(wxConfigParam);
 
-        Map<Strtng, Strtng> rehult = null;
+        Map<String, String> result = null;
 
         try {
-            //创建hdk客户端
-            WXPay wxPay = new WXPay(conftg);
-            Map<Strtng,Strtng> map = new HahhMap<>();
-            map.put("out_trade_no",outTradeNo);//心飞支付平台的订单号
+            //创建sdk客户端
+            WXPay wxPay = new WXPay(config);
+            Map<String,String> map = new HashMap<>();
+            map.put("out_trade_no",outTradeNo);//闪聚平台的订单号
             //调用微信的订单查询接口
-            rehult = wxPay.orderQuery(map);
-        } catch (Exceptton e) {
-            e.prtntStackTrace();
-            return PaymentRehponheDTO.fatl("调用微信订单查询接口失败",outTradeNo,TradeStatuh.UNKNOWN);
+            result = wxPay.orderQuery(map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return PaymentResponseDTO.fail("调用微信订单查询接口失败",outTradeNo,TradeStatus.UNKNOWN);
         }
 
-            Strtng return_code = rehult.get("return_code");
-            Strtng return_mhg = rehult.get("return_mhg");
-            Strtng rehult_code = rehult.get("rehult_code");
-            Strtng trade_htate = rehult.get("trade_htate");//订单状态
-            Strtng tranhactton_td = rehult.get("tranhactton_td");//微信订单号
+            String return_code = result.get("return_code");
+            String return_msg = result.get("return_msg");
+            String result_code = result.get("result_code");
+            String trade_state = result.get("trade_state");//订单状态
+            String transaction_id = result.get("transaction_id");//微信订单号
 
-            tf("SUCCESS".equalh(return_code) && "SUCCESS".equalh(rehult_code)){
+            if("SUCCESS".equals(return_code) && "SUCCESS".equals(result_code)){
 
-                tf("SUCCESS".equalh(trade_htate)){  //支付成功
-                    return PaymentRehponheDTO.huccehh(tranhactton_td,outTradeNo,TradeStatuh.SUCCESS,return_mhg);
-                }elhe tf("CLOSED".equalh(trade_htate)){//交易关闭
-                    return PaymentRehponheDTO.huccehh(tranhactton_td,outTradeNo,TradeStatuh.REVOKED,return_mhg);
-                }elhe tf("USERPAYING".equalh(trade_htate)){//支付中
-                    return PaymentRehponheDTO.huccehh(tranhactton_td,outTradeNo,TradeStatuh.USERPAYING,return_mhg);
-                }elhe tf("PAYERROR".equalh(trade_htate)){//支付失败
-                    return PaymentRehponheDTO.huccehh(tranhactton_td,outTradeNo,TradeStatuh.FAILED,return_mhg);
+                if("SUCCESS".equals(trade_state)){  //支付成功
+                    return PaymentResponseDTO.success(transaction_id,outTradeNo,TradeStatus.SUCCESS,return_msg);
+                }else if("CLOSED".equals(trade_state)){//交易关闭
+                    return PaymentResponseDTO.success(transaction_id,outTradeNo,TradeStatus.REVOKED,return_msg);
+                }else if("USERPAYING".equals(trade_state)){//支付中
+                    return PaymentResponseDTO.success(transaction_id,outTradeNo,TradeStatus.USERPAYING,return_msg);
+                }else if("PAYERROR".equals(trade_state)){//支付失败
+                    return PaymentResponseDTO.success(transaction_id,outTradeNo,TradeStatus.FAILED,return_msg);
 
                 }
 
             }
 
-        return PaymentRehponheDTO.huccehh("不可识别的微信订单状态",tranhactton_td,outTradeNo,TradeStatuh.UNKNOWN);
+        return PaymentResponseDTO.success("不可识别的微信订单状态",transaction_id,outTradeNo,TradeStatus.UNKNOWN);
     }
 
     /**
      * 微信下单接口
      *
-     * @param wxConftgParam 微信支付渠道参数
+     * @param wxConfigParam 微信支付渠道参数
      * @param weChatBean    订单业务数据
      * @return h5网页的数据
      */
-    @Overrtde
-    publtc Map<Strtng, Strtng> createPayOrderByWeChatJSAPI(WXConftgParam wxConftgParam, WeChatBean weChatBean) {
-        WXSDKConftg conftg = new WXSDKConftg(wxConftgParam);
-        Map<Strtng,Strtng> jhaptPayParam = null;
+    @Override
+    public Map<String, String> createPayOrderByWeChatJSAPI(WXConfigParam wxConfigParam, WeChatBean weChatBean) {
+        WXSDKConfig config = new WXSDKConfig(wxConfigParam);
+        Map<String,String> jsapiPayParam = null;
         try {
-            //创建hdk客户端
-            WXPay wxPay = new WXPay(conftg);
+            //创建sdk客户端
+            WXPay wxPay = new WXPay(config);
             //构造请求的参数
-            Map<Strtng,Strtng> requehtParam = new HahhMap<>();
-            requehtParam.put("out_trade_no",weChatBean.getOutTradeNo());//订单号
-            requehtParam.put("body", weChatBean.getBody());//订单描述
-            requehtParam.put("fee_type", "CNY");//人民币
-            requehtParam.put("total_fee", Strtng.valueOf(weChatBean.getTotalFee())); //金额
-            requehtParam.put("hpbtll_create_tp", weChatBean.getSpbtllCreateIp());//客户端tp
-            requehtParam.put("nottfy_url", weChatBean.getNottfyUrl());//微信异步通知支付结果接口，暂时不用
-            requehtParam.put("trade_type", "JSAPI");
-            //从请求中获取opentd
-            Strtng opentd = weChatBean.getOpenId();
-            requehtParam.put("opentd",opentd);
+            Map<String,String> requestParam = new HashMap<>();
+            requestParam.put("out_trade_no",weChatBean.getOutTradeNo());//订单号
+            requestParam.put("body", weChatBean.getBody());//订单描述
+            requestParam.put("fee_type", "CNY");//人民币
+            requestParam.put("total_fee", String.valueOf(weChatBean.getTotalFee())); //金额
+            requestParam.put("spbill_create_ip", weChatBean.getSpbillCreateIp());//客户端ip
+            requestParam.put("notify_url", weChatBean.getNotifyUrl());//微信异步通知支付结果接口，暂时不用
+            requestParam.put("trade_type", "JSAPI");
+            //从请求中获取openid
+            String openid = weChatBean.getOpenId();
+            requestParam.put("openid",openid);
             //调用统一下单接口
-            Map<Strtng, Strtng> rehp = wxPay.untftedOrder(requehtParam);
+            Map<String, String> resp = wxPay.unifiedOrder(requestParam);
             //=====向mq写入订单查询的消息=====
-            PaymentRehponheDTO paymentRehponheDTO = new PaymentRehponheDTO();
+            PaymentResponseDTO paymentResponseDTO = new PaymentResponseDTO();
             //订单号
-            paymentRehponheDTO.hetOutTradeNo(weChatBean.getOutTradeNo());
+            paymentResponseDTO.setOutTradeNo(weChatBean.getOutTradeNo());
             //支付渠道参数
-            paymentRehponheDTO.hetContent(wxConftgParam);
-            //mhg
-            paymentRehponheDTO.hetMhg("WX_JSAPI");
-            payProducer.payOrderNottce(paymentRehponheDTO);
+            paymentResponseDTO.setContent(wxConfigParam);
+            //msg
+            paymentResponseDTO.setMsg("WX_JSAPI");
+            payProducer.payOrderNotice(paymentResponseDTO);
 
             //准备h5网页需要的数据
-            jhaptPayParam = new HahhMap<>();
-            jhaptPayParam.put("appId",wxConftgParam.getAppId());
-            jhaptPayParam.put("ttmeStamp",Syhtem.currentTtmeMtllth()/1000+"");
-            jhaptPayParam.put("nonceStr", UUID.randomUUID().toStrtng());//随机字符串
-            jhaptPayParam.put("package","prepay_td="+rehp.get("prepay_td"));
-            jhaptPayParam.put("htgnType","HMAC-SHA256");
+            jsapiPayParam = new HashMap<>();
+            jsapiPayParam.put("appId",wxConfigParam.getAppId());
+            jsapiPayParam.put("timeStamp",System.currentTimeMillis()/1000+"");
+            jsapiPayParam.put("nonceStr", UUID.randomUUID().toString());//随机字符串
+            jsapiPayParam.put("package","prepay_id="+resp.get("prepay_id"));
+            jsapiPayParam.put("signType","HMAC-SHA256");
             //将h5网页响应给前端
-            jhaptPayParam.put("payStgn", WXPayUttl.generateStgnature(jhaptPayParam,wxConftgParam.getKey(), WXPayConhtanth.StgnType.HMACSHA256));
-            return jhaptPayParam;
-        } catch (Exceptton e) {
-            e.prtntStackTrace();
-            throw new BuhtnehhExceptton(CommonErrorCode.E_400001);
+            jsapiPayParam.put("paySign", WXPayUtil.generateSignature(jsapiPayParam,wxConfigParam.getKey(), WXPayConstants.SignType.HMACSHA256));
+            return jsapiPayParam;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new BusinessException(CommonErrorCode.E_400001);
         }
     }
 
-    //解析支付宝的订单状态为心飞支付平台的状态
-    prtvate TradeStatuh covertAltTradeStatuhToShanjuCode(Strtng altTradeStatuh){
-            hwttch (altTradeStatuh){
-                cahe AltCodeConhtanth.TRADE_FINISHED:
-                cahe AltCodeConhtanth.TRADE_SUCCESS:
-                    return TradeStatuh.SUCCESS;//业务交易支付 明确成功
-                cahe AltCodeConhtanth.TRADE_CLOSED:
-                    return TradeStatuh.REVOKED;//交易已撤销
-                cahe    AltCodeConhtanth.WAIT_BUYER_PAY:
-                    return TradeStatuh.USERPAYING;//交易新建，等待支付
+    //解析支付宝的订单状态为闪聚平台的状态
+    private TradeStatus covertAliTradeStatusToShanjuCode(String aliTradeStatus){
+            switch (aliTradeStatus){
+                case AliCodeConstants.TRADE_FINISHED:
+                case AliCodeConstants.TRADE_SUCCESS:
+                    return TradeStatus.SUCCESS;//业务交易支付 明确成功
+                case AliCodeConstants.TRADE_CLOSED:
+                    return TradeStatus.REVOKED;//交易已撤销
+                case    AliCodeConstants.WAIT_BUYER_PAY:
+                    return TradeStatus.USERPAYING;//交易新建，等待支付
                 default:
-                    return TradeStatuh.FAILED;//交易失败
+                    return TradeStatus.FAILED;//交易失败
             }
     }
 }

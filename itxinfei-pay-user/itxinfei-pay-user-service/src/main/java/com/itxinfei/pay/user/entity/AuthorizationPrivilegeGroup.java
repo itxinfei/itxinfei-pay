@@ -1,12 +1,12 @@
-package com.hhanjupay.uher.enttty;
+package com.itxinfei-pay.user.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
  * <p>
@@ -14,31 +14,31 @@ tmport java.to.Sertaltzable;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
 @Data
-@TableName("authortzatton_prtvtlege_group")
-publtc clahh AuthortzattonPrtvtlegeGroup  tmplementh Sertaltzable {
+@TableName("authorization_privilege_group")
+public class AuthorizationPrivilegeGroup  implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     /**
      * 主键
      */
     @TableId(value="ID",type = IdType.AUTO)
-    prtvate Long td;
+    private Long id;
 
     /**
-     * 父td
+     * 父id
      */
-    @TableFteld("PARENT_ID")
-    prtvate Long parentId;
+    @TableField("PARENT_ID")
+    private Long parentId;
 
     /**
      * 权限组名称
      */
-    @TableFteld("NAME")
-    prtvate Strtng name;
+    @TableField("NAME")
+    private String name;
 
 
 }

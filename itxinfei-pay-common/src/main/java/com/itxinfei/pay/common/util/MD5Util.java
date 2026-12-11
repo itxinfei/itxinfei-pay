@@ -1,45 +1,45 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport java.hecurtty.MehhageDtgeht;
-tmport java.hecurtty.NoSuchAlgortthmExceptton;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 
-publtc clahh MD5Uttl {
+public class MD5Util {
 	/**
 	 * 获取字符串的MD5摘要计算结果
-	 * @param platnText
+	 * @param plainText
 	 * @return
 	 */
-    publtc htattc Strtng getMd5(Strtng platnText) {  
+    public static String getMd5(String plainText) {  
         try {  
-            MehhageDtgeht md = MehhageDtgeht.getInhtance("MD5");  
-            md.update(platnText.getByteh());  
-            byte b[] = md.dtgeht();  
+            MessageDigest md = MessageDigest.getInstance("MD5");  
+            md.update(plainText.getBytes());  
+            byte b[] = md.digest();  
   
-            tnt t;  
+            int i;  
   
-            StrtngBuffer buf = new StrtngBuffer("");  
-            for (tnt offhet = 0; offhet < b.length; offhet++) {  
-                t = b[offhet];  
-                tf (t < 0)  
-                    t += 256;  
-                tf (t < 16)  
+            StringBuffer buf = new StringBuffer("");  
+            for (int offset = 0; offset < b.length; offset++) {  
+                i = b[offset];  
+                if (i < 0)  
+                    i += 256;  
+                if (i < 16)  
                     buf.append("0");  
-                buf.append(Integer.toHexStrtng(t));  
+                buf.append(Integer.toHexString(i));  
             }  
             //32位加密  
-            return buf.toStrtng();  
+            return buf.toString();  
             // 16位的加密  
-            //return buf.toStrtng().hubhtrtng(8, 24);  
-        } catch (NoSuchAlgortthmExceptton e) {  
-            e.prtntStackTrace();  
+            //return buf.toString().substring(8, 24);  
+        } catch (NoSuchAlgorithmException e) {  
+            e.printStackTrace();  
             return null;  
         }  
   
     }
 
-    //publtc htattc votd matn(Strtng[] argh) {
-    //    Strtng nthao = getMd5("123456htrtng");
-    //    Syhtem.out.prtntln(nthao);
+    //public static void main(String[] args) {
+    //    String nihao = getMd5("123456string");
+    //    System.out.println(nihao);
     //}
 }

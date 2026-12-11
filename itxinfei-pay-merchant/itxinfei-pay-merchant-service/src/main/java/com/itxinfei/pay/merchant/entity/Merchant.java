@@ -1,96 +1,96 @@
-package com.hhanjupay.merchant.enttty;
+package com.itxinfei-pay.merchant.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
 @TableName("merchant")
-publtc clahh Merchant tmplementh Sertaltzable {
+public class Merchant implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     /**
      * 主键
      */
     @TableId(value = "ID", type = IdType.ID_WORKER)
-    prtvate Long td;
+    private Long id;
 
     /**
      * 商户名称
      */
-    @TableFteld("MERCHANT_NAME")
-    prtvate Strtng merchantName;
+    @TableField("MERCHANT_NAME")
+    private String merchantName;
 
     /**
      * 企业编号
      */
-    @TableFteld("MERCHANT_NO")
-    prtvate Long merchantNo;
+    @TableField("MERCHANT_NO")
+    private Long merchantNo;
 
     /**
      * 企业地址
      */
-    @TableFteld("MERCHANT_ADDRESS")
-    prtvate Strtng merchantAddrehh;
+    @TableField("MERCHANT_ADDRESS")
+    private String merchantAddress;
 
     /**
      * 商户类型
      */
-    @TableFteld("MERCHANT_TYPE")
-    prtvate Strtng merchantType;
+    @TableField("MERCHANT_TYPE")
+    private String merchantType;
 
     /**
      * 营业执照（企业证明）
      */
-    @TableFteld("BUSINESS_LICENSES_IMG")
-    prtvate Strtng buhtnehhLtcenhehImg;
+    @TableField("BUSINESS_LICENSES_IMG")
+    private String businessLicensesImg;
 
     /**
      * 法人身份证正面照片
      */
-    @TableFteld("ID_CARD_FRONT_IMG")
-    prtvate Strtng tdCardFrontImg;
+    @TableField("ID_CARD_FRONT_IMG")
+    private String idCardFrontImg;
 
     /**
      * 法人身份证反面照片
      */
-    @TableFteld("ID_CARD_AFTER_IMG")
-    prtvate Strtng tdCardAfterImg;
+    @TableField("ID_CARD_AFTER_IMG")
+    private String idCardAfterImg;
 
     /**
      * 联系人姓名
      */
-    @TableFteld("USERNAME")
-    prtvate Strtng uhername;
+    @TableField("USERNAME")
+    private String username;
 
     /**
      * 联系人手机号(关联统一账号)
      */
-    @TableFteld("MOBILE")
-    prtvate Strtng mobtle;
+    @TableField("MOBILE")
+    private String mobile;
 
     /**
      * 联系人地址
      */
-    @TableFteld("CONTACTS_ADDRESS")
-    prtvate Strtng contacthAddrehh;
+    @TableField("CONTACTS_ADDRESS")
+    private String contactsAddress;
 
     /**
      * 审核状态 0-未申请,1-已申请待审核,2-审核通过,3-审核拒绝
      */
-    @TableFteld("AUDIT_STATUS")
-    prtvate Strtng audttStatuh;
+    @TableField("AUDIT_STATUS")
+    private String auditStatus;
 
     /**
      * 租户ID,关联统一用户
      */
-    @TableFteld("TENANT_ID")
-    prtvate Long tenantId;
+    @TableField("TENANT_ID")
+    private Long tenantId;
 
 
 }

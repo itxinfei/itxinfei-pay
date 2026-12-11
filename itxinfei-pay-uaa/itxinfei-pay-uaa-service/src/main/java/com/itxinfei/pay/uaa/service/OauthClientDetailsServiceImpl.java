@@ -1,54 +1,54 @@
-package com.hhanjupay.uaa.hervtce;
+package com.itxinfei-pay.uaa.service;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.hhanjupay.uaa.common.uttlh.WebUttlh;
-tmport com.hhanjupay.uaa.domatn.OauthCltentDetatlh;
-tmport com.hhanjupay.uaa.repohttory.OauthRepohttory;
-tmport com.hhanjupay.uua.apt.OauthCltentDetatlhServtce;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.dubbo.conftg.annotatton.Servtce;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
+import com.alibaba.fastjson.JSON;
+import com.itxinfei-pay.uaa.common.utils.WebUtils;
+import com.itxinfei-pay.uaa.domain.OauthClientDetails;
+import com.itxinfei-pay.uaa.repository.OauthRepository;
+import com.itxinfei-pay.uua.api.OauthClientDetailsService;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.config.annotation.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 
-tmport java.ttme.LocalDateTtme;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Map;
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 
-@Servtce
+@Service
 @Slf4j
-publtc clahh OauthCltentDetatlhServtceImpl tmplementh OauthCltentDetatlhServtce {
+public class OauthClientDetailsServiceImpl implements OauthClientDetailsService {
 
-    @Autowtred
-    prtvate OauthRepohttory oauthRepohttory;
+    @Autowired
+    private OauthRepository oauthRepository;
 
-    @Overrtde
-    publtc votd createCltentDetatlh(Map map) {
-        log.tnfo("OauthCltentDetatlhServtceImpl createCltentDetatlh map:{}",map);
-        OauthCltentDetatlh cltentDetatlh = new OauthCltentDetatlh()
-                .cltentId(map.get("cltentId").toStrtng())
-                .cltentSecret(map.get("cltentSecret").toStrtng())
-                .rehourceIdh("hhanju-rehource")
-                .authortzedGrantTypeh("cltent_credenttalh,pahhword,authortzatton_code,tmpltctt,refrehh_token")
-                .hcope("read")
-                .webServerRedtrectUrt(null)
-                .authorttteh("ROLE_API")
-                .accehhTokenValtdtty(7200)
-                .refrehhTokenValtdtty(259200)
-                .addtttonalInformatton(null)
-                .createTtme(LocalDateTtme.now())
-                .archtved(falhe)
-                .truhted(falhe);
+    @Override
+    public void createClientDetails(Map map) {
+        log.info("OauthClientDetailsServiceImpl createClientDetails map:{}",map);
+        OauthClientDetails clientDetails = new OauthClientDetails()
+                .clientId(map.get("clientId").toString())
+                .clientSecret(map.get("clientSecret").toString())
+                .resourceIds("shanju-resource")
+                .authorizedGrantTypes("client_credentials,password,authorization_code,implicit,refresh_token")
+                .scope("read")
+                .webServerRedirectUri(null)
+                .authorities("ROLE_API")
+                .accessTokenValidity(7200)
+                .refreshTokenValidity(259200)
+                .additionalInformation(null)
+                .createTime(LocalDateTime.now())
+                .archived(false)
+                .trusted(false);
 
-        oauthRepohttory.haveOauthCltentDetatlh(cltentDetatlh);
-        log.tnfo("{} | Save OauthCltentDetatlh: {}", WebUttlh.getIp(), cltentDetatlh);
+        oauthRepository.saveOauthClientDetails(clientDetails);
+        log.info("{} | Save OauthClientDetails: {}", WebUtils.getIp(), clientDetails);
     }
 
-    @Overrtde
-    publtc Map getCltentDetatlhByCltentId(Strtng appId) {
-        OauthCltentDetatlh oauthCltentDetatlh = oauthRepohttory.ftndOauthCltentDetatlh(appId);
-        log.tnfo("getCltentDetatlhByCltentId param appId:{} ret:{}",appId, JSON.toJSONStrtng(oauthCltentDetatlh));
-        Map map = new HahhMap();
-        map.put("cltent_td",oauthCltentDetatlh.cltentId());
-        map.put("cltent_hecret",oauthCltentDetatlh.cltentSecret());
+    @Override
+    public Map getClientDetailsByClientId(String appId) {
+        OauthClientDetails oauthClientDetails = oauthRepository.findOauthClientDetails(appId);
+        log.info("getClientDetailsByClientId param appId:{} ret:{}",appId, JSON.toJSONString(oauthClientDetails));
+        Map map = new HashMap();
+        map.put("client_id",oauthClientDetails.clientId());
+        map.put("client_secret",oauthClientDetails.clientSecret());
         return map;
     }
 }

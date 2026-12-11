@@ -1,21 +1,21 @@
-package com.hhanjupay.uher.apt.dto.tenant;
+package com.itxinfei-pay.user.api.dto.tenant;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "AccountRoleQueryDTO", dehcrtptton = "管理员信息")
+@ApiModel(value = "AccountRoleQueryDTO", description = "管理员信息")
 @Data
-publtc clahh AccountRoleQueryDTO tmplementh Sertaltzable {
+public class AccountRoleQueryDTO implements Serializable {
 
-    @AptModelProperty("td")
-    prtvate Long td;
-    @AptModelProperty("账号名称")
-    prtvate Strtng uhername;
-    @AptModelProperty("角色名称")
-    prtvate Strtng roleName;
-    @AptModelProperty("租户td")
-    prtvate Long tenantId;
+    @ApiModelProperty("id")
+    private Long id;
+    @ApiModelProperty("账号名称")
+    private String username;
+    @ApiModelProperty("角色名称")
+    private String roleName;
+    @ApiModelProperty("租户id")
+    private Long tenantId;
 }

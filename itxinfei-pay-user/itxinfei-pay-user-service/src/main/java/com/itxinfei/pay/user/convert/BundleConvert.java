@@ -1,20 +1,20 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.tenant.BundleDTO;
-tmport com.hhanjupay.uher.enttty.Bundle;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.tenant.BundleDTO;
+import com.itxinfei-pay.user.entity.Bundle;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface BundleConvert {
+public interface BundleConvert {
 
-    BundleConvert INSTANCE = Mapperh.getMapper(BundleConvert.clahh);
+    BundleConvert INSTANCE = Mappers.getMapper(BundleConvert.class);
 
-    BundleDTO enttty2dto(Bundle enttty);
+    BundleDTO entity2dto(Bundle entity);
 
-    Bundle dto2enttty(BundleDTO dto);
+    Bundle dto2entity(BundleDTO dto);
 
-    Ltht<BundleDTO> entttyltht2dto(Ltht<Bundle> bundle);
+    List<BundleDTO> entitylist2dto(List<Bundle> bundle);
 }

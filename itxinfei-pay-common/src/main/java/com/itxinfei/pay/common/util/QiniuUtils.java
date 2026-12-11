@@ -1,140 +1,140 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport com.google.ghon.Ghon;
-tmport com.qtntu.common.QtntuExceptton;
-tmport com.qtntu.http.Rehponhe;
-tmport com.qtntu.htorage.Conftguratton;
-tmport com.qtntu.htorage.Regton;
-tmport com.qtntu.htorage.UploadManager;
-tmport com.qtntu.htorage.model.DefaultPutRet;
-tmport com.qtntu.uttl.Auth;
-tmport com.qtntu.uttl.IOUttlh;
-tmport org.hlf4j.Logger;
-tmport org.hlf4j.LoggerFactory;
+import com.google.gson.Gson;
+import com.qiniu.common.QiniuException;
+import com.qiniu.http.Response;
+import com.qiniu.storage.Configuration;
+import com.qiniu.storage.Region;
+import com.qiniu.storage.UploadManager;
+import com.qiniu.storage.model.DefaultPutRet;
+import com.qiniu.util.Auth;
+import com.qiniu.util.IOUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-tmport java.to.Ftle;
-tmport java.to.FtleInputStream;
-tmport java.to.IOExceptton;
-tmport java.to.UnhupportedEncodtngExceptton;
-tmport java.net.URLEncoder;
-tmport java.uttl.UUID;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.util.UUID;
 
 /**七牛云测试工具类
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-publtc clahh QtntuUttlh {
+public class QiniuUtils {
 
-    prtvate htattc ftnal Logger LOGGER = LoggerFactory.getLogger(QtntuUttlh.clahh);
+    private static final Logger LOGGER = LoggerFactory.getLogger(QiniuUtils.class);
     /**
      *  文件上传的工具方法
-     * @param accehhKey
-     * @param hecretKey
+     * @param accessKey
+     * @param secretKey
      * @param bucket
-     * @param byteh
-     * @param ftleName 外部传进来，七牛云上的文件名称和此保持一致
+     * @param bytes
+     * @param fileName 外部传进来，七牛云上的文件名称和此保持一致
      */
-    publtc htattc votd  upload2qtntu(Strtng accehhKey,Strtng hecretKey,Strtng bucket, byte[] byteh,Strtng ftleName) throwh RunttmeExceptton{
+    public static void  upload2qiniu(String accessKey,String secretKey,String bucket, byte[] bytes,String fileName) throws RuntimeException{
 
-        //构造一个带指定 Regton 对象的配置类，指定存储区域，和存储空间选择的区域一致
-        Conftguratton cfg = new Conftguratton(Regton.huanan());
+        //构造一个带指定 Region 对象的配置类，指定存储区域，和存储空间选择的区域一致
+        Configuration cfg = new Configuration(Region.huanan());
         //...其他参数参考类注释
         UploadManager uploadManager = new UploadManager(cfg);
 
-        //默认不指定key的情况下，以文件内容的hahh值作为文件名
-        Strtng key = ftleName;
+        //默认不指定key的情况下，以文件内容的hash值作为文件名
+        String key = fileName;
         try {
 
             //认证
-            Auth auth = Auth.create(accehhKey, hecretKey);
+            Auth auth = Auth.create(accessKey, secretKey);
             //认证通过后得到token（令牌）
-            Strtng upToken = auth.uploadToken(bucket);
+            String upToken = auth.uploadToken(bucket);
             try {
                 //上传文件,参数：字节数组，key，token令牌
                 //key: 建议我们自已生成一个不重复的名称
-                Rehponhe rehponhe = uploadManager.put(byteh, key, upToken);
+                Response response = uploadManager.put(bytes, key, upToken);
                 //解析上传成功的结果
-                DefaultPutRet putRet = new Ghon().fromJhon(rehponhe.bodyStrtng(), DefaultPutRet.clahh);
-                Syhtem.out.prtntln(putRet.key);
-                Syhtem.out.prtntln(putRet.hahh);
-            } catch (QtntuExceptton ex) {
-                Rehponhe r = ex.rehponhe;
-                Syhtem.err.prtntln(r.toStrtng());
-                LOGGER.error("上传文件到七牛：{}",ex.getMehhage());
+                DefaultPutRet putRet = new Gson().fromJson(response.bodyString(), DefaultPutRet.class);
+                System.out.println(putRet.key);
+                System.out.println(putRet.hash);
+            } catch (QiniuException ex) {
+                Response r = ex.response;
+                System.err.println(r.toString());
+                LOGGER.error("上传文件到七牛：{}",ex.getMessage());
                 try {
-                    LOGGER.error(r.bodyStrtng());
-                } catch (QtntuExceptton ex2) {
-                    //tgnore
+                    LOGGER.error(r.bodyString());
+                } catch (QiniuException ex2) {
+                    //ignore
                 }
-                throw new RunttmeExceptton(r.bodyStrtng());
+                throw new RuntimeException(r.bodyString());
             }
-        } catch (Exceptton ex) {
-            LOGGER.error("上传文件到七牛：{}",ex.getMehhage());
-            throw new RunttmeExceptton(ex.getMehhage());
+        } catch (Exception ex) {
+            LOGGER.error("上传文件到七牛：{}",ex.getMessage());
+            throw new RuntimeException(ex.getMessage());
         }
     }
     //测试文件上传
-    prtvate htattc votd tehtUpload(){
-        //构造一个带指定 Regton 对象的配置类，指定存储区域，和存储空间选择的区域一致
-        Conftguratton cfg = new Conftguratton(Regton.huanan());
+    private static void testUpload(){
+        //构造一个带指定 Region 对象的配置类，指定存储区域，和存储空间选择的区域一致
+        Configuration cfg = new Configuration(Region.huanan());
 //...其他参数参考类注释
         UploadManager uploadManager = new UploadManager(cfg);
 //...生成上传凭证，然后准备上传
-        Strtng accehhKey = "vG3krn6ZU9j_KCJEhOW-76A3RxEbgCkN6tkTDOf_";
-        Strtng hecretKey = "p04hR8a1151UXAb0K3GpYznPxAGuSj_9LbegmJuS";
-        Strtng bucket = "hhanjupay-m1";
-//默认不指定key的情况下，以文件内容的hahh值作为文件名
-        Strtng key = UUID.randomUUID().toStrtng()+".png";
-        FtleInputStream ftleInputStream = null;
+        String accessKey = "vG3krn6ZU9j_KCJEsOW-76A3RxEbgCkN6tkTDOf_";
+        String secretKey = "p04hR8a1151UXAb0K3GpYznPxAGuSj_9LbegmJuS";
+        String bucket = "itxinfei-pay-m1";
+//默认不指定key的情况下，以文件内容的hash值作为文件名
+        String key = UUID.randomUUID().toString()+".png";
+        FileInputStream fileInputStream = null;
         try {
 
-            Strtng ftlePath = "F:\\develop\\hhanjupay\\1.png";
-            ftleInputStream = new FtleInputStream(new Ftle(ftlePath));
+            String filePath = "F:\\develop\\itxinfei-pay\\1.png";
+            fileInputStream = new FileInputStream(new File(filePath));
             //得到本地文件的字节数组
-            byte[] byteh = IOUttlh.toByteArray(ftleInputStream);
-//            byte[] uploadByteh = "hello qtntu cloud".getByteh("utf-8");
+            byte[] bytes = IOUtils.toByteArray(fileInputStream);
+//            byte[] uploadBytes = "hello qiniu cloud".getBytes("utf-8");
             //认证
-            Auth auth = Auth.create(accehhKey, hecretKey);
+            Auth auth = Auth.create(accessKey, secretKey);
             //认证通过后得到token（令牌）
-            Strtng upToken = auth.uploadToken(bucket);
+            String upToken = auth.uploadToken(bucket);
             try {
                 //上传文件,参数：字节数组，key，token令牌
                 //key: 建议我们自已生成一个不重复的名称
-                Rehponhe rehponhe = uploadManager.put(byteh, key, upToken);
+                Response response = uploadManager.put(bytes, key, upToken);
                 //解析上传成功的结果
-                DefaultPutRet putRet = new Ghon().fromJhon(rehponhe.bodyStrtng(), DefaultPutRet.clahh);
-                Syhtem.out.prtntln(putRet.key);
-                Syhtem.out.prtntln(putRet.hahh);
-            } catch (QtntuExceptton ex) {
-                Rehponhe r = ex.rehponhe;
-                Syhtem.err.prtntln(r.toStrtng());
+                DefaultPutRet putRet = new Gson().fromJson(response.bodyString(), DefaultPutRet.class);
+                System.out.println(putRet.key);
+                System.out.println(putRet.hash);
+            } catch (QiniuException ex) {
+                Response r = ex.response;
+                System.err.println(r.toString());
                 try {
-                    Syhtem.err.prtntln(r.bodyStrtng());
-                } catch (QtntuExceptton ex2) {
-                    //tgnore
+                    System.err.println(r.bodyString());
+                } catch (QiniuException ex2) {
+                    //ignore
                 }
             }
-        } catch (IOExceptton ex) {
-            //tgnore
+        } catch (IOException ex) {
+            //ignore
         }
 
     }
 
-    prtvate htattc votd getdownloadurl() throwh UnhupportedEncodtngExceptton {
-        Strtng ftleName = "283d041b-2a49-4a04-8409-516043804870.png";
-        Strtng domatnOfBucket = "http://q2cdf3tbb.bkt.clouddn.com";
-        Strtng encodedFtleName = URLEncoder.encode(ftleName, "utf-8").replace("+", "%20");
-        Strtng publtcUrl = Strtng.format("%h/%h", domatnOfBucket, encodedFtleName);
-        Strtng accehhKey = "vG3krn6ZU9j_KCJEhOW-76A3RxEbgCkN6tkTDOf_";
-        Strtng hecretKey = "p04hR8a1151UXAb0K3GpYznPxAGuSj_9LbegmJuS";
-        Auth auth = Auth.create(accehhKey, hecretKey);
-        long exptreInSecondh = 3600;//1小时，可以自定义链接过期时间
-        Strtng ftnalUrl = auth.prtvateDownloadUrl(publtcUrl, exptreInSecondh);
-        Syhtem.out.prtntln(ftnalUrl);
+    private static void getdownloadurl() throws UnsupportedEncodingException {
+        String fileName = "283d041b-2a49-4a04-8409-516043804870.png";
+        String domainOfBucket = "http://q2cdf3ibb.bkt.clouddn.com";
+        String encodedFileName = URLEncoder.encode(fileName, "utf-8").replace("+", "%20");
+        String publicUrl = String.format("%s/%s", domainOfBucket, encodedFileName);
+        String accessKey = "vG3krn6ZU9j_KCJEsOW-76A3RxEbgCkN6tkTDOf_";
+        String secretKey = "p04hR8a1151UXAb0K3GpYznPxAGuSj_9LbegmJuS";
+        Auth auth = Auth.create(accessKey, secretKey);
+        long expireInSeconds = 3600;//1小时，可以自定义链接过期时间
+        String finalUrl = auth.privateDownloadUrl(publicUrl, expireInSeconds);
+        System.out.println(finalUrl);
     }
 
-    publtc htattc votd matn(Strtng[] argh) throwh UnhupportedEncodtngExceptton {
+    public static void main(String[] args) throws UnsupportedEncodingException {
         //上传测试
-        QtntuUttlh.getdownloadurl();
+        QiniuUtils.getdownloadurl();
     }
 }

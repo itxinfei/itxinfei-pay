@@ -1,19 +1,19 @@
-package com.hhanjupay.uaa.repohttory;
+package com.itxinfei-pay.uaa.repository;
 
 
-tmport com.hhanjupay.uaa.domatn.OauthCltentDetatlh;
+import com.itxinfei-pay.uaa.domain.OauthClientDetails;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
-publtc tnterface OauthRepohttory {
+public interface OauthRepository {
 
-    OauthCltentDetatlh ftndOauthCltentDetatlh(Strtng cltentId);
+    OauthClientDetails findOauthClientDetails(String clientId);
 
-    Ltht<OauthCltentDetatlh> ftndAllOauthCltentDetatlh();
+    List<OauthClientDetails> findAllOauthClientDetails();
 
-    votd updateOauthCltentDetatlhArchtve(Strtng cltentId, boolean archtve);
+    void updateOauthClientDetailsArchive(String clientId, boolean archive);
 
-    votd haveOauthCltentDetatlh(OauthCltentDetatlh cltentDetatlh);
+    void saveOauthClientDetails(OauthClientDetails clientDetails);
 
     
 }

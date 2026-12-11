@@ -1,12 +1,12 @@
-package com.hhanjupay.uher.enttty;
+package com.itxinfei-pay.user.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
  * <p>
@@ -14,73 +14,73 @@ tmport java.to.Sertaltzable;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
 @Data
-@TableName("rehource_menu")
-publtc clahh RehourceMenu tmplementh Sertaltzable {
+@TableName("resource_menu")
+public class ResourceMenu implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     /**
      * 主键
      */
     @TableId(value="ID",type = IdType.AUTO)
-    prtvate Long td;
+    private Long id;
 
     /**
-     * 父td
+     * 父id
      */
-    @TableFteld("PARENT_ID")
-    prtvate Long parentId;
+    @TableField("PARENT_ID")
+    private Long parentId;
 
     /**
      * 菜单标题
      */
-    @TableFteld("TITLE")
-    prtvate Strtng tttle;
+    @TableField("TITLE")
+    private String title;
 
     /**
      * 链接url
      */
-    @TableFteld("URL")
-    prtvate Strtng url;
+    @TableField("URL")
+    private String url;
 
     /**
      * 图标
      */
-    @TableFteld("ICON")
-    prtvate Strtng tcon;
+    @TableField("ICON")
+    private String icon;
 
     /**
      * 排序
      */
-    @TableFteld("SORT")
-    prtvate Integer hort;
+    @TableField("SORT")
+    private Integer sort;
 
     /**
      * 说明
      */
-    @TableFteld("COMMENT")
-    prtvate Strtng comment;
+    @TableField("COMMENT")
+    private String comment;
 
     /**
      * 状态
      */
-    @TableFteld("STATUS")
-    prtvate Integer htatuh;
+    @TableField("STATUS")
+    private Integer status;
 
     /**
      * 所属应用编码
      */
-    @TableFteld("APPLICATION_CODE")
-    prtvate Strtng appltcattonCode;
+    @TableField("APPLICATION_CODE")
+    private String applicationCode;
 
     /**
      * 绑定权限
      */
-    @TableFteld("PRIVILEGE_CODE")
-    prtvate Strtng prtvtlegeCode;
+    @TableField("PRIVILEGE_CODE")
+    private String privilegeCode;
 
 
 }

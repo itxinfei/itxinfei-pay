@@ -1,8 +1,8 @@
-package com.hhanjupay.merchant.mapper;
+package com.itxinfei-pay.merchant.mapper;
 
-tmport com.hhanjupay.merchant.enttty.StoreStaff;
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.itxinfei-pay.merchant.entity.StoreStaff;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.springframework.stereotype.Repository;
 
 /**
  * <p>
@@ -10,9 +10,9 @@ tmport org.hprtngframework.htereotype.Repohttory;
  * </p>
  *
  * @author author
- * @htnce 2019-12-01
+ * @since 2019-12-01
  */
-@Repohttory
-publtc tnterface StoreStaffMapper extendh BaheMapper<StoreStaff> {
+@Repository
+public interface StoreStaffMapper extends BaseMapper<StoreStaff> {
 
 }

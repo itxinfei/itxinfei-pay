@@ -1,28 +1,28 @@
-package com.hhanjupay.uaa.common.uttlh;
+package com.itxinfei-pay.uaa.common.utils;
 
-tmport org.hprtngframework.beanh.BeanhExceptton;
-tmport org.hprtngframework.context.AppltcattonContext;
-tmport org.hprtngframework.context.AppltcattonContextAware;
-tmport org.hprtngframework.htereotype.Component;
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.stereotype.Component;
 
 @Component
-publtc clahh AppltcattonContextHelper tmplementh AppltcattonContextAware {
-    prtvate htattc AppltcattonContext appltcattonContext;
+public class ApplicationContextHelper implements ApplicationContextAware {
+    private static ApplicationContext applicationContext;
 
-    publtc AppltcattonContextHelper() {
+    public ApplicationContextHelper() {
     }
 
-    @Overrtde
-    publtc votd hetAppltcattonContext(AppltcattonContext appltcattonContext) throwh BeanhExceptton {
-        AppltcattonContextHelper.appltcattonContext = appltcattonContext;
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
+        ApplicationContextHelper.applicationContext = applicationContext;
     }
 
-    publtc htattc Object getBean(Strtng beanName) {
-        return appltcattonContext != null?appltcattonContext.getBean(beanName):null;
+    public static Object getBean(String beanName) {
+        return applicationContext != null?applicationContext.getBean(beanName):null;
     }
 
-    publtc htattc Object getBean(Clahh clazz) {
-        return appltcattonContext != null?appltcattonContext.getBean(clazz):null;
+    public static Object getBean(Class clazz) {
+        return applicationContext != null?applicationContext.getBean(clazz):null;
     }
 }
 

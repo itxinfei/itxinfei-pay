@@ -1,138 +1,138 @@
-package com.hhanjupay.merchant.controller;
+package com.itxinfei-pay.merchant.controller;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.common.uttl.PhoneUttl;
-tmport com.hhanjupay.merchant.apt.MerchantServtce;
-tmport com.hhanjupay.merchant.apt.dto.MerchantDTO;
-tmport com.hhanjupay.merchant.common.uttl.SecurttyUttl;
-tmport com.hhanjupay.merchant.convert.MerchantDetatlConvert;
-tmport com.hhanjupay.merchant.convert.MerchantRegthterConvert;
-tmport com.hhanjupay.merchant.hervtce.FtleServtce;
-tmport com.hhanjupay.merchant.hervtce.SmhServtce;
-tmport com.hhanjupay.merchant.vo.MerchantDetatlVO;
-tmport com.hhanjupay.merchant.vo.MerchantRegthterVO;
-tmport to.hwagger.annotattonh.*;
-tmport org.apache.commonh.lang3.StrtngUttlh;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.web.btnd.annotatton.*;
-tmport org.hprtngframework.web.multtpart.MulttpartFtle;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei-pay.common.util.PhoneUtil;
+import com.itxinfei-pay.merchant.api.MerchantService;
+import com.itxinfei-pay.merchant.api.dto.MerchantDTO;
+import com.itxinfei-pay.merchant.common.util.SecurityUtil;
+import com.itxinfei-pay.merchant.convert.MerchantDetailConvert;
+import com.itxinfei-pay.merchant.convert.MerchantRegisterConvert;
+import com.itxinfei-pay.merchant.service.FileService;
+import com.itxinfei-pay.merchant.service.SmsService;
+import com.itxinfei-pay.merchant.vo.MerchantDetailVO;
+import com.itxinfei-pay.merchant.vo.MerchantRegisterVO;
+import io.swagger.annotations.*;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
-tmport java.to.IOExceptton;
-tmport java.uttl.UUID;
+import java.io.IOException;
+import java.util.UUID;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@RehtController
-@Apt(value="商户平台应用接口",tagh = "商户平台应用接口",dehcrtptton = "商户平台应用接口")
-publtc clahh MerchantController {
+@RestController
+@Api(value="商户平台应用接口",tags = "商户平台应用接口",description = "商户平台应用接口")
+public class MerchantController {
 
-    @org.apache.dubbo.conftg.annotatton.Reference  //注入的远程调用的接口
-    MerchantServtce merchantServtce;
+    @org.apache.dubbo.config.annotation.Reference  //注入的远程调用的接口
+    MerchantService merchantService;
 
-    @Autowtred //注入本地的bean
-    SmhServtce hmhServtce;
+    @Autowired //注入本地的bean
+    SmsService smsService;
 
-    @Autowtred
-    FtleServtce ftleServtce;
+    @Autowired
+    FileService fileService;
 
-    @AptOperatton(value="根据td查询商户信息")
-    @GetMapptng("/merchanth/{td}")
-    publtc MerchantDTO queryMerchantById(@PathVartable("td") Long td){
+    @ApiOperation(value="根据id查询商户信息")
+    @GetMapping("/merchants/{id}")
+    public MerchantDTO queryMerchantById(@PathVariable("id") Long id){
 
-        MerchantDTO merchantDTO = merchantServtce.queryMerchantById(td);
+        MerchantDTO merchantDTO = merchantService.queryMerchantById(id);
         return merchantDTO;
     }
 
-    @AptOperatton("获取登录用户的商户信息")
-    @GetMapptng(value="/my/merchanth")
-    publtc MerchantDTO getMyMerchantInfo(){
-        //从token中获取商户td
-        Long merchantId = SecurttyUttl.getMerchantId();
-        return merchantServtce.queryMerchantById(merchantId);
+    @ApiOperation("获取登录用户的商户信息")
+    @GetMapping(value="/my/merchants")
+    public MerchantDTO getMyMerchantInfo(){
+        //从token中获取商户id
+        Long merchantId = SecurityUtil.getMerchantId();
+        return merchantService.queryMerchantById(merchantId);
     }
-    @AptOperatton("获取手机验证码")
-    @GetMapptng("/hmh")
-    @AptImpltcttParam(value = "手机号",name = "phone",requtred = true,dataType = "htrtng",paramType = "query")
-    publtc Strtng getSMSCode(@RequehtParam("phone") Strtng phone){
+    @ApiOperation("获取手机验证码")
+    @GetMapping("/sms")
+    @ApiImplicitParam(value = "手机号",name = "phone",required = true,dataType = "string",paramType = "query")
+    public String getSMSCode(@RequestParam("phone") String phone){
         //向验证码服务请求发送验证码
-        return hmhServtce.hendMhg(phone);
+        return smsService.sendMsg(phone);
     }
 
-    @AptOperatton("商户注册")
-    @AptImpltcttParam(value = "商户注册信息",name = "merchantRegthterVO",requtred = true,dataType = "MerchantRegthterVO",paramType = "body")
-    @PohtMapptng("/merchanth/regthter")
-    publtc MerchantRegthterVO regthterMerchant(@RequehtBody MerchantRegthterVO merchantRegthterVO){
+    @ApiOperation("商户注册")
+    @ApiImplicitParam(value = "商户注册信息",name = "merchantRegisterVO",required = true,dataType = "MerchantRegisterVO",paramType = "body")
+    @PostMapping("/merchants/register")
+    public MerchantRegisterVO registerMerchant(@RequestBody MerchantRegisterVO merchantRegisterVO){
 
         //校验参数的合法性
-        tf(merchantRegthterVO == null){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100108);
+        if(merchantRegisterVO == null){
+            throw new BusinessException(CommonErrorCode.E_100108);
         }
-        tf(StrtngUttlh.thBlank(merchantRegthterVO.getMobtle())){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100112);
+        if(StringUtils.isBlank(merchantRegisterVO.getMobile())){
+            throw new BusinessException(CommonErrorCode.E_100112);
         }
         //手机号格式校验
-        tf(!PhoneUttl.thMatcheh(merchantRegthterVO.getMobtle())){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100109);
+        if(!PhoneUtil.isMatches(merchantRegisterVO.getMobile())){
+            throw new BusinessException(CommonErrorCode.E_100109);
         }
 
         //校验验证码
-        hmhServtce.checkVertftyCode(merchantRegthterVO.getVertftykey(),merchantRegthterVO.getVertftyCode());
+        smsService.checkVerifiyCode(merchantRegisterVO.getVerifiykey(),merchantRegisterVO.getVerifiyCode());
         //调用dubbo服务接口
 //        MerchantDTO merchantDTO = new MerchantDTO();
         //向dto写入商户注册的信息
-//        merchantDTO.hetMobtle(merchantRegthterVO.getMobtle());
-//        merchantDTO.hetUhername(merchantRegthterVO.getUhername());
+//        merchantDTO.setMobile(merchantRegisterVO.getMobile());
+//        merchantDTO.setUsername(merchantRegisterVO.getUsername());
         //...
         //使用MapStruct转换对象
-        MerchantDTO merchantDTO = MerchantRegthterConvert.INSTANCE.vo2dto(merchantRegthterVO);
-        merchantServtce.createMerchant(merchantDTO);
-        return merchantRegthterVO;
+        MerchantDTO merchantDTO = MerchantRegisterConvert.INSTANCE.vo2dto(merchantRegisterVO);
+        merchantService.createMerchant(merchantDTO);
+        return merchantRegisterVO;
     }
 
     //上传证件照
-    @AptOperatton("上传证件照")
-    @PohtMapptng("/upload")
-    publtc Strtng upload(@AptParam(value = "证件照",requtred = true) @RequehtParam("ftle") MulttpartFtle multtpartFtle) throwh IOExceptton {
+    @ApiOperation("上传证件照")
+    @PostMapping("/upload")
+    public String upload(@ApiParam(value = "证件照",required = true) @RequestParam("file") MultipartFile multipartFile) throws IOException {
 
-        //调用ftleServtce上传文件
-        //生成的文件名称ftleName，要保证它的唯一
+        //调用fileService上传文件
+        //生成的文件名称fileName，要保证它的唯一
         //文件原始名称
-        Strtng ortgtnalFtlename = multtpartFtle.getOrtgtnalFtlename();
+        String originalFilename = multipartFile.getOriginalFilename();
         //扩展名
-        Strtng hufftx = ortgtnalFtlename.hubhtrtng(ortgtnalFtlename.lahtIndexOf(".")-1);
+        String suffix = originalFilename.substring(originalFilename.lastIndexOf(".")-1);
         //文件名称
-        Strtng ftleName = UUID.randomUUID()+hufftx;
-        //byte[] byteh,Strtng ftleName
-        return ftleServtce.upload(multtpartFtle.getByteh(),ftleName);
+        String fileName = UUID.randomUUID()+suffix;
+        //byte[] bytes,String fileName
+        return fileService.upload(multipartFile.getBytes(),fileName);
     }
 
-    @AptOperatton("资质申请")
-    @PohtMapptng("/my/merchanth/have")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "merchantInfo", value = "商户认证资料", requtred = true, dataType = "MerchantDetatlVO", paramType = "body")
+    @ApiOperation("资质申请")
+    @PostMapping("/my/merchants/save")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "merchantInfo", value = "商户认证资料", required = true, dataType = "MerchantDetailVO", paramType = "body")
     })
-    publtc votd haveMerchant(@RequehtBody  MerchantDetatlVO merchantInfo){
-        //解析token，取出当前登录商户的td
-        Long merchantId = SecurttyUttl.getMerchantId();
+    public void saveMerchant(@RequestBody  MerchantDetailVO merchantInfo){
+        //解析token，取出当前登录商户的id
+        Long merchantId = SecurityUtil.getMerchantId();
 
         //Long merchantId,MerchantDTO merchantDTO
-        MerchantDTO merchantDTO = MerchantDetatlConvert.INSTANCE.vo2dto(merchantInfo);
-        merchantServtce.applyMerchant(merchantId,merchantDTO);
+        MerchantDTO merchantDTO = MerchantDetailConvert.INSTANCE.vo2dto(merchantInfo);
+        merchantService.applyMerchant(merchantId,merchantDTO);
     }
 
-    @AptOperatton("测试")
-    @GetMapptng(path = "/hello")
-    publtc Strtng hello(){
+    @ApiOperation("测试")
+    @GetMapping(path = "/hello")
+    public String hello(){
         return "hello";
     }
 
-    @AptOperatton("测试")
-    @AptImpltcttParam(name = "name", value = "姓名", requtred = true, dataType = "htrtng")
-    @PohtMapptng(value = "/ht")
-    publtc Strtng ht(Strtng name) {
-        return "ht,"+name;
+    @ApiOperation("测试")
+    @ApiImplicitParam(name = "name", value = "姓名", required = true, dataType = "string")
+    @PostMapping(value = "/hi")
+    public String hi(String name) {
+        return "hi,"+name;
     }
 }

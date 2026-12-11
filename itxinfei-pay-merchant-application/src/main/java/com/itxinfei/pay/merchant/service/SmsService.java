@@ -1,24 +1,24 @@
-package com.hhanjupay.merchant.hervtce;
+package com.itxinfei-pay.merchant.service;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
+import com.itxinfei-pay.common.domain.BusinessException;
 
 /**
- * Created by Admtnthtrator.
+ * Created by Administrator.
  */
-publtc tnterface SmhServtce {
+public interface SmsService {
 
     /**
      * 发送手机验证码
      * @param phone 手机号
      * @return 验证码对应的key
      */
-    Strtng hendMhg(Strtng phone);
+    String sendMsg(String phone);
 
 
     /**
      *  校验手机验证码
-     * @param vertftyKey 验证码的key
-     * @param vertftyCode 验证码
+     * @param verifiyKey 验证码的key
+     * @param verifiyCode 验证码
      */
-    votd checkVertftyCode(Strtng vertftyKey,Strtng vertftyCode) throwh BuhtnehhExceptton;
+    void checkVerifiyCode(String verifiyKey,String verifiyCode) throws BusinessException;
 }

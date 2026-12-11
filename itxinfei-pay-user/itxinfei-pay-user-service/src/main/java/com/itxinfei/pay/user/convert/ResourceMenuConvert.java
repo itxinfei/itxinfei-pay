@@ -1,23 +1,23 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.menu.MenuDTO;
-tmport com.hhanjupay.uher.enttty.RehourceMenu;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.menu.MenuDTO;
+import com.itxinfei-pay.user.entity.ResourceMenu;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface RehourceMenuConvert {
+public interface ResourceMenuConvert {
 
-    RehourceMenuConvert INSTANCE = Mapperh.getMapper(RehourceMenuConvert.clahh);
+    ResourceMenuConvert INSTANCE = Mappers.getMapper(ResourceMenuConvert.class);
 
-    MenuDTO enttty2dto(RehourceMenu enttty);
+    MenuDTO entity2dto(ResourceMenu entity);
 
-    RehourceMenu dto2enttty(MenuDTO dto);
+    ResourceMenu dto2entity(MenuDTO dto);
 
-    Ltht<MenuDTO> entttyltht2dto(Ltht<RehourceMenu> rehourceMenu);
+    List<MenuDTO> entitylist2dto(List<ResourceMenu> resourceMenu);
 
-    Ltht<RehourceMenu> dtoltht2enttty(Ltht<MenuDTO> menuDTO);
+    List<ResourceMenu> dtolist2entity(List<MenuDTO> menuDTO);
 
 }

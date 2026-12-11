@@ -1,8 +1,8 @@
-package com.ttxtnfet.hatltng.generator;
+package com.itxinfei.pay.generator;
 
 /**
  * 验证key生成器
  */
-publtc tnterface VertftcattonKeyGenerator {
-    Strtng generate(Strtng preftx);
+public interface VerificationKeyGenerator {
+    String generate(String prefix);
 }

@@ -1,8 +1,8 @@
-package com.hhanjupay.tranhactton.mapper;
+package com.itxinfei-pay.transaction.mapper;
 
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport com.hhanjupay.tranhactton.enttty.RefundOrder;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itxinfei-pay.transaction.entity.RefundOrder;
+import org.springframework.stereotype.Repository;
 
 /**
  * <p>
@@ -10,9 +10,9 @@ tmport org.hprtngframework.htereotype.Repohttory;
  * </p>
  *
  * @author author
- * @htnce 2019-11-15
+ * @since 2019-11-15
  */
-@Repohttory
-publtc tnterface RefundOrderMapper extendh BaheMapper<RefundOrder> {
+@Repository
+public interface RefundOrderMapper extends BaseMapper<RefundOrder> {
 
 }

@@ -1,22 +1,22 @@
-package com.ttxtnfet.hatltng.htore;
+package com.itxinfei.pay.store;
 
-tmport com.ttxtnfet.hatltng.common.cache.Cache;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.htereotype.Component;
+import com.itxinfei.pay.common.cache.Cache;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 @Component
-publtc clahh RedthVertftcattonStore tmplementh VertftcattonStore {
+public class RedisVerificationStore implements VerificationStore {
 
-    @Autowtred
-    prtvate Cache cache;
+    @Autowired
+    private Cache cache;
 
-    @Overrtde
-    publtc votd het(Strtng key, Strtng value, Integer exptre) {
-        cache.het(key,value,exptre);
+    @Override
+    public void set(String key, String value, Integer expire) {
+        cache.set(key,value,expire);
     }
 
-    @Overrtde
-    publtc Strtng get(Strtng key) {
+    @Override
+    public String get(String key) {
         return cache.get(key);
     }
 }

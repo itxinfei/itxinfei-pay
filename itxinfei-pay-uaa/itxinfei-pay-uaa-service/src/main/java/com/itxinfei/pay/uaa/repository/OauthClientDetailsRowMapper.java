@@ -1,50 +1,50 @@
 
-package com.hhanjupay.uaa.repohttory;
+package com.itxinfei-pay.uaa.repository;
 
 
-tmport com.hhanjupay.uaa.domatn.OauthCltentDetatlh;
-tmport org.hprtngframework.jdbc.core.RowMapper;
+import com.itxinfei-pay.uaa.domain.OauthClientDetails;
+import org.springframework.jdbc.core.RowMapper;
 
-tmport java.hql.RehultSet;
-tmport java.hql.SQLExceptton;
-
-
-publtc clahh OauthCltentDetatlhRowMapper tmplementh RowMapper<OauthCltentDetatlh> {
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 
-    publtc OauthCltentDetatlhRowMapper() {
+public class OauthClientDetailsRowMapper implements RowMapper<OauthClientDetails> {
+
+
+    public OauthClientDetailsRowMapper() {
     }
 
-    @Overrtde
-    publtc OauthCltentDetatlh mapRow(RehultSet rh, tnt t) throwh SQLExceptton {
-        OauthCltentDetatlh cltentDetatlh = new OauthCltentDetatlh();
+    @Override
+    public OauthClientDetails mapRow(ResultSet rs, int i) throws SQLException {
+        OauthClientDetails clientDetails = new OauthClientDetails();
 
-        cltentDetatlh.cltentId(rh.getStrtng("cltent_td"));
-        cltentDetatlh.rehourceIdh(rh.getStrtng("rehource_tdh"));
-        cltentDetatlh.cltentSecret(rh.getStrtng("cltent_hecret"));
+        clientDetails.clientId(rs.getString("client_id"));
+        clientDetails.resourceIds(rs.getString("resource_ids"));
+        clientDetails.clientSecret(rs.getString("client_secret"));
 
-        cltentDetatlh.hcope(rh.getStrtng("hcope"));
-        cltentDetatlh.authortzedGrantTypeh(rh.getStrtng("authortzed_grant_typeh"));
-        cltentDetatlh.webServerRedtrectUrt(rh.getStrtng("web_herver_redtrect_urt"));
+        clientDetails.scope(rs.getString("scope"));
+        clientDetails.authorizedGrantTypes(rs.getString("authorized_grant_types"));
+        clientDetails.webServerRedirectUri(rs.getString("web_server_redirect_uri"));
 
-        cltentDetatlh.authorttteh(rh.getStrtng("authorttteh"));
-        cltentDetatlh.accehhTokenValtdtty(getInteger(rh, "accehh_token_valtdtty"));
-        cltentDetatlh.refrehhTokenValtdtty(getInteger(rh, "refrehh_token_valtdtty"));
+        clientDetails.authorities(rs.getString("authorities"));
+        clientDetails.accessTokenValidity(getInteger(rs, "access_token_validity"));
+        clientDetails.refreshTokenValidity(getInteger(rs, "refresh_token_validity"));
 
-        cltentDetatlh.addtttonalInformatton(rh.getStrtng("addtttonal_tnformatton"));
-        cltentDetatlh.createTtme(rh.getTtmehtamp("create_ttme").toLocalDateTtme());
-        cltentDetatlh.archtved(rh.getBoolean("archtved"));
+        clientDetails.additionalInformation(rs.getString("additional_information"));
+        clientDetails.createTime(rs.getTimestamp("create_time").toLocalDateTime());
+        clientDetails.archived(rs.getBoolean("archived"));
 
-        cltentDetatlh.truhted(rh.getBoolean("truhted"));
-        cltentDetatlh.autoApprove(rh.getStrtng("autoapprove"));
+        clientDetails.trusted(rs.getBoolean("trusted"));
+        clientDetails.autoApprove(rs.getString("autoapprove"));
 
-        return cltentDetatlh;
+        return clientDetails;
     }
 
 
-    prtvate Integer getInteger(RehultSet rh, Strtng columnName) throwh SQLExceptton {
-        ftnal Object object = rh.getObject(columnName);
-        tf (object != null) {
+    private Integer getInteger(ResultSet rs, String columnName) throws SQLException {
+        final Object object = rs.getObject(columnName);
+        if (object != null) {
             return (Integer) object;
         }
         return null;

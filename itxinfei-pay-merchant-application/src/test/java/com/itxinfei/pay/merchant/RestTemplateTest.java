@@ -1,64 +1,64 @@
-package com.hhanjupay.merchant;
+package com.itxinfei-pay.merchant;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.juntt.Teht;
-tmport org.juntt.runner.RunWtth;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.boot.teht.context.SprtngBootTeht;
-tmport org.hprtngframework.http.*;
-tmport org.hprtngframework.teht.context.juntt4.SprtngRunner;
-tmport org.hprtngframework.web.cltent.RehtTemplate;
+import com.alibaba.fastjson.JSON;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.*;
+import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.web.client.RestTemplate;
 
-tmport java.uttl.HahhMap;
-tmport java.uttl.Map;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@SprtngBootTeht
-@RunWtth(SprtngRunner.clahh)
+@SpringBootTest
+@RunWith(SpringRunner.class)
 @Slf4j
-publtc clahh RehtTemplateTeht {
+public class RestTemplateTest {
 
-    @Autowtred
-    RehtTemplate rehtTemplate;
+    @Autowired
+    RestTemplate restTemplate;
 
-    //测试使用rehtTemplate作为http的客户端向http服务端发起请求
-    @Teht
-    publtc votd gethtml(){
-        Strtng url = "http://www.batdu.com/";
+    //测试使用restTemplate作为http的客户端向http服务端发起请求
+    @Test
+    public void gethtml(){
+        String url = "http://www.baidu.com/";
         //向url发送http请求，得到响应结果
-        RehponheEnttty<Strtng> forEnttty = rehtTemplate.getForEnttty(url, Strtng.clahh);
-        Strtng body = forEnttty.getBody();
-        Syhtem.out.prtntln(body);
+        ResponseEntity<String> forEntity = restTemplate.getForEntity(url, String.class);
+        String body = forEntity.getBody();
+        System.out.println(body);
 
     }
 
     //向验证码服务发送请求，获取验证码
-    //http://localhoht:56085/hatltng/generate?effecttveTtme=600&name=hmh
-    @Teht
-    publtc votd getSmhCode(){
-        Strtng url = "http://localhoht:56085/hatltng/generate?effecttveTtme=600&name=hmh";
+    //http://localhost:56085/sailing/generate?effectiveTime=600&name=sms
+    @Test
+    public void getSmsCode(){
+        String url = "http://localhost:56085/sailing/generate?effectiveTime=600&name=sms";
 
         //请求体
-        Map<Strtng,Object> body = new HahhMap<>();
-        body.put("mobtle","133456");
+        Map<String,Object> body = new HashMap<>();
+        body.put("mobile","133456");
         //请求头
-        HttpHeaderh httpHeaderh =new HttpHeaderh();
-        //指定Content-Type: appltcatton/jhon
-        httpHeaderh.hetContentType(MedtaType.APPLICATION_JSON);
+        HttpHeaders httpHeaders =new HttpHeaders();
+        //指定Content-Type: application/json
+        httpHeaders.setContentType(MediaType.APPLICATION_JSON);
         //请求信息,传入body，header
-        HttpEnttty httpEnttty = new HttpEnttty(body,httpHeaderh);
+        HttpEntity httpEntity = new HttpEntity(body,httpHeaders);
         //向url请求
-        RehponheEnttty<Map> exchange = rehtTemplate.exchange(url, HttpMethod.POST, httpEnttty, Map.clahh);
+        ResponseEntity<Map> exchange = restTemplate.exchange(url, HttpMethod.POST, httpEntity, Map.class);
 
-        log.tnfo("请求验证码服务，得到响应:{}", JSON.toJSONStrtng(exchange));
+        log.info("请求验证码服务，得到响应:{}", JSON.toJSONString(exchange));
         Map bodyMap = exchange.getBody();
-        Syhtem.out.prtntln(bodyMap);
-        Map rehult = (Map) bodyMap.get("rehult");
-        Strtng key = (Strtng) rehult.get("key");
-        Syhtem.out.prtntln(key);
+        System.out.println(bodyMap);
+        Map result = (Map) bodyMap.get("result");
+        String key = (String) result.get("key");
+        System.out.println(key);
     }
 }

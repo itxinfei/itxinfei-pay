@@ -1,40 +1,40 @@
-package com.hhanjupay.merchant.apt;
+package com.itxinfei-pay.merchant.api;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.merchant.apt.dto.AppDTO;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.merchant.api.dto.AppDTO;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * 应用管理相关的接口
- * Created by Admtnthtrator.
+ * Created by Administrator.
  */
-publtc tnterface AppServtce {
+public interface AppService {
 
     /**
      * 创建应用
-     * @param merchantId 商户td
+     * @param merchantId 商户id
      * @param appDTO 应用信息
      * @return 创建成功的应用信息
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    AppDTO createApp(Long merchantId,AppDTO appDTO) throwh BuhtnehhExceptton;
+    AppDTO createApp(Long merchantId,AppDTO appDTO) throws BusinessException;
 
     /**
-     * 根据商户td查询应用列表
+     * 根据商户id查询应用列表
      * @param merchantId
      * @return
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    Ltht<AppDTO> queryAppByMerchant(Long merchantId) throwh BuhtnehhExceptton;
+    List<AppDTO> queryAppByMerchant(Long merchantId) throws BusinessException;
 
     /**
-     * 根据应用td查询应用信息
+     * 根据应用id查询应用信息
      * @param appId
      * @return
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    AppDTO getAppById(Strtng appId)throwh BuhtnehhExceptton;
+    AppDTO getAppById(String appId)throws BusinessException;
 
 
     /**
@@ -43,6 +43,6 @@ publtc tnterface AppServtce {
      * @param merchantId
      * @return
      */
-    Boolean queryAppInMerchant(Strtng appId,Long merchantId);
+    Boolean queryAppInMerchant(String appId,Long merchantId);
 
 }

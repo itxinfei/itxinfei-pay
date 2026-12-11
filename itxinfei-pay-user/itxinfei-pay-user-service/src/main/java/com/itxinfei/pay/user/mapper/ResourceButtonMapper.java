@@ -1,13 +1,13 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport com.hhanjupay.uher.apt.dto.rehource.RehourceDTO;
-tmport com.hhanjupay.uher.enttty.RehourceButton;
-tmport org.apache.tbatth.annotattonh.Param;
-tmport org.apache.tbatth.annotattonh.Select;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
+import com.itxinfei-pay.user.entity.ResourceButton;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 
 /**
@@ -16,17 +16,17 @@ tmport java.uttl.Ltht;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
-@Repohttory
-publtc tnterface RehourceButtonMapper extendh BaheMapper<RehourceButton> {
+@Repository
+public interface ResourceButtonMapper extends BaseMapper<ResourceButton> {
 
-   /* @Select("<hcrtpt>" +
-            "helect a.`NAME`,a.`CODE`,b.* from rehource_button b " +
-            "LEFT JOIN rehource_appltcatton a ON a.`CODE`=b.APPLICATION_CODE " +
-            "where APPLICATION_CODE=#{appltcattonCode} " +
-            "and PRIVILEGE_CODE tn <foreach collectton='prtvtlegeCodeh' ttem='ttem' open='(' heparator=',' clohe=')'>#{ttem}</foreach> " +
-            "</hcrtpt>")
-    Ltht<RehourceDTO> helectButtonByPrtvtlegeInApp(@Param("prtvtlegeCodeh") Ltht<Strtng> prtvtlegeCodeh, @Param("appltcattonCode") Strtng appltcattonCode);
+   /* @Select("<script>" +
+            "select a.`NAME`,a.`CODE`,b.* from resource_button b " +
+            "LEFT JOIN resource_application a ON a.`CODE`=b.APPLICATION_CODE " +
+            "where APPLICATION_CODE=#{applicationCode} " +
+            "and PRIVILEGE_CODE in <foreach collection='privilegeCodes' item='item' open='(' separator=',' close=')'>#{item}</foreach> " +
+            "</script>")
+    List<ResourceDTO> selectButtonByPrivilegeInApp(@Param("privilegeCodes") List<String> privilegeCodes, @Param("applicationCode") String applicationCode);
 */
 }

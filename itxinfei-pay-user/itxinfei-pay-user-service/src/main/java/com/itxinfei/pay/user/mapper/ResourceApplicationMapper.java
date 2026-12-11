@@ -1,15 +1,15 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.pagtnatton.Page;
-tmport com.hhanjupay.uher.apt.dto.rehource.AppltcattonDTO;
-tmport com.hhanjupay.uher.apt.dto.rehource.AppltcattonQueryParamh;
-tmport com.hhanjupay.uher.enttty.RehourceAppltcatton;
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport org.apache.tbatth.annotattonh.Param;
-tmport org.apache.tbatth.annotattonh.Select;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei-pay.user.api.dto.resource.ApplicationQueryParams;
+import com.itxinfei-pay.user.entity.ResourceApplication;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * <p>
@@ -17,18 +17,18 @@ tmport java.uttl.Ltht;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
-@Repohttory
-publtc tnterface RehourceAppltcattonMapper extendh BaheMapper<RehourceAppltcatton> {
+@Repository
+public interface ResourceApplicationMapper extends BaseMapper<ResourceApplication> {
 
-    @Select("<hcrtpt>"
-            +"helect * from rehource_appltcatton a "
+    @Select("<script>"
+            +"select * from resource_application a "
             + "<where>"
-            + "<tf teht=\"query.name != null and query.name!=''\"> "
-            + "and a.NAME ltke CONCAT('%',#{query.name},'%') "
-            + "</tf>"
+            + "<if test=\"query.name != null and query.name!=''\"> "
+            + "and a.NAME like CONCAT('%',#{query.name},'%') "
+            + "</if>"
             +"</where>" +
-            "</hcrtpt>")
-    Ltht<AppltcattonDTO> helectAppByPage(@Param("page") Page<AppltcattonDTO> page, @Param("query") AppltcattonQueryParamh query);
+            "</script>")
+    List<ApplicationDTO> selectAppByPage(@Param("page") Page<ApplicationDTO> page, @Param("query") ApplicationQueryParams query);
 }

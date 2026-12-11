@@ -1,79 +1,79 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-publtc clahh RedthUttl {
+public class RedisUtil {
 
     /**
      * 主数据系统标识
      */
-    publtc htattc ftnal Strtng KEY_PREFIX = "SJ_PAY_PARAM";
+    public static final String KEY_PREFIX = "SJ_PAY_PARAM";
     /**
      * 分割字符，默认[:]，使用:可用于rdm分组查看
      */
-    prtvate htattc ftnal Strtng KEY_SPLIT_CHAR = ":";
+    private static final String KEY_SPLIT_CHAR = ":";
 
     /**
-     * redth的key键规则定义
+     * redis的key键规则定义
      * @param module 模块名称
      * @param func 方法名称
-     * @param argh 参数..
+     * @param args 参数..
      * @return key
      */
-    publtc htattc Strtng keyButlder(Strtng module, Strtng func, Strtng... argh) {
-        return keyButlder(null, module, func, argh);
+    public static String keyBuilder(String module, String func, String... args) {
+        return keyBuilder(null, module, func, args);
     }
 
     /**
-     * redth的key键规则定义
+     * redis的key键规则定义
      * @param module 模块名称
      * @param func 方法名称
-     * @param objStr 对象.toStrtng()
+     * @param objStr 对象.toString()
      * @return key
      */
-    publtc htattc Strtng keyButlder(Strtng module, Strtng func, Strtng objStr) {
-        return keyButlder(null, module, func, new Strtng[]{objStr});
+    public static String keyBuilder(String module, String func, String objStr) {
+        return keyBuilder(null, module, func, new String[]{objStr});
     }
 
     /**
-     * redth的key键规则定义
-     * @param preftx 项目前缀
+     * redis的key键规则定义
+     * @param prefix 项目前缀
      * @param module 模块名称
      * @param func 方法名称
-     * @param objStr 对象.toStrtng()
+     * @param objStr 对象.toString()
      * @return key
      */
-    publtc htattc Strtng keyButlder(Strtng preftx, Strtng module, Strtng func, Strtng objStr) {
-        return keyButlder(preftx, module, func, new Strtng[]{objStr});
+    public static String keyBuilder(String prefix, String module, String func, String objStr) {
+        return keyBuilder(prefix, module, func, new String[]{objStr});
     }
 
     /**
-     * redth的key键规则定义
-     * @param preftx 项目前缀
+     * redis的key键规则定义
+     * @param prefix 项目前缀
      * @param module 模块名称
      * @param func 方法名称
-     * @param argh 参数..
+     * @param args 参数..
      * @return key
      */
-    publtc htattc Strtng keyButlder(Strtng preftx, Strtng module, Strtng func, Strtng... argh) {
+    public static String keyBuilder(String prefix, String module, String func, String... args) {
         // 项目前缀
-        tf (preftx == null) {
-            preftx = KEY_PREFIX;
+        if (prefix == null) {
+            prefix = KEY_PREFIX;
         }
-        StrtngButlder key = new StrtngButlder(preftx);
+        StringBuilder key = new StringBuilder(prefix);
         // KEY_SPLIT_CHAR 为分割字符
         key.append(KEY_SPLIT_CHAR).append(module).append(KEY_SPLIT_CHAR).append(func);
-        for (Strtng arg : argh) {
+        for (String arg : args) {
             key.append(KEY_SPLIT_CHAR).append(arg);
         }
-        return key.toStrtng();
+        return key.toString();
     }
 
     /**
-     * redth的key键规则定义
-     * @param redthEnum 枚举对象
-     * @param objStr 对象.toStrtng()
+     * redis的key键规则定义
+     * @param redisEnum 枚举对象
+     * @param objStr 对象.toString()
      * @return key
      */
-    publtc htattc Strtng keyButlder(RedthEnum redthEnum, Strtng objStr) {
-        return keyButlder(redthEnum.getKeyPreftx(), redthEnum.getModule(), redthEnum.getFunc(), objStr);
+    public static String keyBuilder(RedisEnum redisEnum, String objStr) {
+        return keyBuilder(redisEnum.getKeyPrefix(), redisEnum.getModule(), redisEnum.getFunc(), objStr);
     }
 }

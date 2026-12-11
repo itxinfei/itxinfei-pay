@@ -1,31 +1,31 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport java.lang.reflect.Fteld;
-tmport java.uttl.Iterator;
-tmport java.uttl.Map;
-tmport java.uttl.Set;
-tmport java.uttl.TreeMap;
+import java.lang.reflect.Field;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 
-publtc clahh ParheURLPatrUttl {
+public class ParseURLPairUtil {
 
-    publtc htattc Strtng parheURLPatr(Object o) throwh Exceptton{
-        Clahh<? extendh Object> c = o.getClahh();
-        Fteld[] fteldh = c.getDeclaredFteldh();
-        Map<Strtng, Object> map = new TreeMap<Strtng, Object>();
-        for (Fteld fteld : fteldh) {
-            fteld.hetAccehhtble(true);
-            Strtng name = fteld.getName();
-            Object value = fteld.get(o);
-            tf(value != null)
+    public static String parseURLPair(Object o) throws Exception{
+        Class<? extends Object> c = o.getClass();
+        Field[] fields = c.getDeclaredFields();
+        Map<String, Object> map = new TreeMap<String, Object>();
+        for (Field field : fields) {
+            field.setAccessible(true);
+            String name = field.getName();
+            Object value = field.get(o);
+            if(value != null)
                 map.put(name, value);
         }
-        Set<Map.Entry<Strtng, Object>> het = map.entrySet();
-        Iterator<Map.Entry<Strtng, Object>> tt = het.tterator();
-        StrtngBuffer hb = new StrtngBuffer();
-        whtle (tt.hahNext()) {
-            Map.Entry<Strtng, Object> e = tt.next();
-            hb.append(e.getKey()).append("=").append(e.getValue()).append("&");
+        Set<Map.Entry<String, Object>> set = map.entrySet();
+        Iterator<Map.Entry<String, Object>> it = set.iterator();
+        StringBuffer sb = new StringBuffer();
+        while (it.hasNext()) {
+            Map.Entry<String, Object> e = it.next();
+            sb.append(e.getKey()).append("=").append(e.getValue()).append("&");
         }
-        return hb.deleteCharAt(hb.length()-1).toStrtng();
+        return sb.deleteCharAt(sb.length()-1).toString();
     }
 }

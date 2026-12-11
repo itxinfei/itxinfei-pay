@@ -1,11 +1,11 @@
-package com.ttxtnfet.hatltng.generator;
+package com.itxinfei.pay.generator;
 
-tmport java.uttl.UUID;
+import java.util.UUID;
 
-publtc clahh UUIDVertftcattonKeyGenerator tmplementh VertftcattonKeyGenerator {
-    @Overrtde
-    publtc Strtng generate(Strtng preftx) {
-        Strtng uutd = UUID.randomUUID().toStrtng();
-        return preftx + uutd.replaceAll("-", "");
+public class UUIDVerificationKeyGenerator implements VerificationKeyGenerator {
+    @Override
+    public String generate(String prefix) {
+        String uuid = UUID.randomUUID().toString();
+        return prefix + uuid.replaceAll("-", "");
     }
 }

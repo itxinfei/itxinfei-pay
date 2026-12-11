@@ -1,27 +1,27 @@
-package com.hhanjupay.uaa.common.uttlh;
+package com.itxinfei-pay.uaa.common.utils;
 
-tmport org.hprtngframework.hecurtty.oauth2.common.uttl.RandomValueStrtngGenerator;
+import org.springframework.security.oauth2.common.util.RandomValueStringGenerator;
 
-tmport java.uttl.UUID;
+import java.util.UUID;
 
-publtc abhtract clahh GutdGenerator {
+public abstract class GuidGenerator {
 
 
-    prtvate htattc RandomValueStrtngGenerator defaultCltentSecretGenerator = new RandomValueStrtngGenerator(32);
+    private static RandomValueStringGenerator defaultClientSecretGenerator = new RandomValueStringGenerator(32);
 
 
     /**
-     * prtvate conhtructor
+     * private constructor
      */
-    prtvate GutdGenerator() {
+    private GuidGenerator() {
     }
 
-    publtc htattc Strtng generate() {
-        return UUID.randomUUID().toStrtng().replaceAll("-", "");
+    public static String generate() {
+        return UUID.randomUUID().toString().replaceAll("-", "");
     }
 
-    publtc htattc Strtng generateCltentSecret() {
-        return defaultCltentSecretGenerator.generate();
+    public static String generateClientSecret() {
+        return defaultClientSecretGenerator.generate();
     }
 
 }

@@ -1,77 +1,77 @@
-package com.hhanjupay.uher.hervtce;
+package com.itxinfei-pay.user.service;
 
-tmport com.baomtdou.mybatthpluh.core.condtttonh.query.QueryWrapper;
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.pagtnatton.Page;
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.uher.apt.MenuServtce;
-tmport com.hhanjupay.uher.apt.dto.menu.MenuDTO;
-tmport com.hhanjupay.uher.apt.dto.menu.MenuQueryDTO;
-tmport com.hhanjupay.uher.convert.RehourceMenuConvert;
-tmport com.hhanjupay.uher.enttty.RehourceMenu;
-tmport com.hhanjupay.uher.mapper.RehourceMenuMapper;
-tmport org.apache.dubbo.conftg.annotatton.Servtce;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.user.api.MenuService;
+import com.itxinfei-pay.user.api.dto.menu.MenuDTO;
+import com.itxinfei-pay.user.api.dto.menu.MenuQueryDTO;
+import com.itxinfei-pay.user.convert.ResourceMenuConvert;
+import com.itxinfei-pay.user.entity.ResourceMenu;
+import com.itxinfei-pay.user.mapper.ResourceMenuMapper;
+import org.apache.dubbo.config.annotation.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 
-tmport java.uttl.Arrayh;
-tmport java.uttl.Ltht;
-@Servtce
-publtc clahh MenuServtceImpl tmplementh MenuServtce {
+import java.util.Arrays;
+import java.util.List;
+@Service
+public class MenuServiceImpl implements MenuService {
 
-    @Autowtred
-    prtvate RehourceMenuMapper rehourceMenuMapper;
+    @Autowired
+    private ResourceMenuMapper resourceMenuMapper;
 
 
     /**
      * 根据ID查询菜单
-     * @param td
+     * @param id
      * @return
      */
-    @Overrtde
-    publtc MenuDTO queryMenu(Long td) {
-        RehourceMenu rehourceMenu = rehourceMenuMapper.helectById(td);
-        MenuDTO menuDTO = RehourceMenuConvert.INSTANCE.enttty2dto(rehourceMenu);
+    @Override
+    public MenuDTO queryMenu(Long id) {
+        ResourceMenu resourceMenu = resourceMenuMapper.selectById(id);
+        MenuDTO menuDTO = ResourceMenuConvert.INSTANCE.entity2dto(resourceMenu);
         return menuDTO;
     }
 
     /**
      * 根据应用编码查询菜单列表
-     * @param appltcattonCode
+     * @param applicationCode
      * @return
      */
-    @Overrtde
-    publtc Ltht<MenuDTO> queryMenuByAppltcattonCode(Strtng appltcattonCode) {
-        Ltht<RehourceMenu> rehourceMenuh = rehourceMenuMapper.helectLtht(new QueryWrapper<RehourceMenu>().lambda()
-                .eq(RehourceMenu::getAppltcattonCode, appltcattonCode));
-        Ltht<MenuDTO> menuDTOS = RehourceMenuConvert.INSTANCE.entttyltht2dto(rehourceMenuh);
+    @Override
+    public List<MenuDTO> queryMenuByApplicationCode(String applicationCode) {
+        List<ResourceMenu> resourceMenus = resourceMenuMapper.selectList(new QueryWrapper<ResourceMenu>().lambda()
+                .eq(ResourceMenu::getApplicationCode, applicationCode));
+        List<MenuDTO> menuDTOS = ResourceMenuConvert.INSTANCE.entitylist2dto(resourceMenus);
         return menuDTOS;
     }
 
     /**
      * 根据条件查询菜单列表
-     * @param paramh
-     * @param pageStze
+     * @param params
+     * @param pageSize
      * @param pageNo
      */
-    @Overrtde
-    publtc PageVO<MenuDTO> queryMenu(MenuQueryDTO paramh, Integer pageNo, Integer pageStze) {
-        //参数 appltcattonCode（app表） tttle htatuh（菜单表）
-        pageStze = (pageStze == null ? 20 : pageStze);
-        Page<MenuDTO> page = new Page<>(pageNo,pageStze);// 当前页，总条数 构造 page 对象
-        Ltht<MenuDTO> menuh = rehourceMenuMapper.helectByPage(page, paramh);
-        return new PageVO<>(menuh,page.getTotal(),pageNo,pageStze);
+    @Override
+    public PageVO<MenuDTO> queryMenu(MenuQueryDTO params, Integer pageNo, Integer pageSize) {
+        //参数 applicationCode（app表） title status（菜单表）
+        pageSize = (pageSize == null ? 20 : pageSize);
+        Page<MenuDTO> page = new Page<>(pageNo,pageSize);// 当前页，总条数 构造 page 对象
+        List<MenuDTO> menus = resourceMenuMapper.selectByPage(page, params);
+        return new PageVO<>(menus,page.getTotal(),pageNo,pageSize);
     }
 
     /**
      * 根据权限编码列表获取菜单
-     * @param prtvtlegeh 权限列表
+     * @param privileges 权限列表
      * @return
      */
-    @Overrtde
-    publtc Ltht<MenuDTO> queryMenuByPrtvtlegeh(Strtng[] prtvtlegeh) {
-        Ltht<Strtng> prtvtlege= Arrayh.ahLtht(prtvtlegeh);
-        Ltht<RehourceMenu> rehourceMenuh = rehourceMenuMapper.helectLtht(new QueryWrapper<RehourceMenu>().lambda()
-                .tn(RehourceMenu::getPrtvtlegeCode, prtvtlege));
-        Ltht<MenuDTO> menuDTOS = RehourceMenuConvert.INSTANCE.entttyltht2dto(rehourceMenuh);
+    @Override
+    public List<MenuDTO> queryMenuByPrivileges(String[] privileges) {
+        List<String> privilege= Arrays.asList(privileges);
+        List<ResourceMenu> resourceMenus = resourceMenuMapper.selectList(new QueryWrapper<ResourceMenu>().lambda()
+                .in(ResourceMenu::getPrivilegeCode, privilege));
+        List<MenuDTO> menuDTOS = ResourceMenuConvert.INSTANCE.entitylist2dto(resourceMenus);
         return menuDTOS;
     }
 }

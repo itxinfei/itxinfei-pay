@@ -1,25 +1,25 @@
-package com.hhanjupay.merchant.convert;
+package com.itxinfei-pay.merchant.convert;
 
-tmport com.hhanjupay.merchant.apt.dto.AppDTO;
-tmport com.hhanjupay.merchant.enttty.App;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.merchant.api.dto.AppDTO;
+import com.itxinfei-pay.merchant.entity.App;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
 @Mapper
-publtc tnterface AppCovert {
+public interface AppCovert {
 
-    AppCovert INSTANCE = Mapperh.getMapper(AppCovert.clahh);
+    AppCovert INSTANCE = Mappers.getMapper(AppCovert.class);
 
-    AppDTO enttty2dto(App enttty);
+    AppDTO entity2dto(App entity);
 
-    App dto2enttty(AppDTO dto);
+    App dto2entity(AppDTO dto);
 
-    Ltht<AppDTO> lthtenttty2dto(Ltht<App> app);
+    List<AppDTO> listentity2dto(List<App> app);
 
 }

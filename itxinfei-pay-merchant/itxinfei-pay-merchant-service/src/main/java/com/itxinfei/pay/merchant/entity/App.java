@@ -1,47 +1,47 @@
-package com.hhanjupay.merchant.enttty;
+package com.itxinfei-pay.merchant.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport java.to.Sertaltzable;
-tmport lombok.Data;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableField;
+import java.io.Serializable;
+import lombok.Data;
+import com.baomidou.mybatisplus.annotation.TableName;
 
 @Data
 @TableName("app")
-publtc clahh App tmplementh Sertaltzable {
+public class App implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "ID", type = IdType.ID_WORKER)
-    prtvate Long td;
+    private Long id;
 
-    @TableFteld("APP_ID")
-    prtvate Strtng appId;
+    @TableField("APP_ID")
+    private String appId;
 
     /**
      * 商店名称
      */
-    @TableFteld("APP_NAME")
-    prtvate Strtng appName;
+    @TableField("APP_NAME")
+    private String appName;
 
     /**
      * 所属商户
      */
-    @TableFteld("MERCHANT_ID")
-    prtvate Long merchantId;
+    @TableField("MERCHANT_ID")
+    private Long merchantId;
 
     /**
-     * 应用公钥(RSAWtthSHA256)
+     * 应用公钥(RSAWithSHA256)
      */
-    @TableFteld("PUBLIC_KEY")
-    prtvate Strtng publtcKey;
+    @TableField("PUBLIC_KEY")
+    private String publicKey;
 
     /**
      * 授权回调地址
      */
-    @TableFteld("NOTIFY_URL")
-    prtvate Strtng nottfyUrl;
+    @TableField("NOTIFY_URL")
+    private String notifyUrl;
 
 
 }

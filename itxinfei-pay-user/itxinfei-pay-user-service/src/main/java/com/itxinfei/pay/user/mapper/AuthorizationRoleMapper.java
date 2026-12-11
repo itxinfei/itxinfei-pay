@@ -1,13 +1,13 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.hhanjupay.uher.apt.dto.authortzatton.RoleDTO;
-tmport com.hhanjupay.uher.enttty.AuthortzattonRole;
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport org.apache.tbatth.annotattonh.*;
-tmport org.apache.tbatth.mapptng.StatementType;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei-pay.user.entity.AuthorizationRole;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.*;
+import org.apache.ibatis.mapping.StatementType;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * <p>
@@ -15,36 +15,36 @@ tmport java.uttl.Ltht;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
-@Repohttory
-publtc tnterface AuthortzattonRoleMapper extendh BaheMapper<AuthortzattonRole> {
+@Repository
+public interface AuthorizationRoleMapper extends BaseMapper<AuthorizationRole> {
 
-    //@Select("helect * from authortzatton_role r where  r.TENANT_ID=#{tenantId} and  code  tn (#{codeh})  ")
-    //Ltht<AuthortzattonRole> helectRoleInTenant(@Param("tenantId") Long tenantId,@Param("codeh") Strtng codeh);
+    //@Select("select * from authorization_role r where  r.TENANT_ID=#{tenantId} and  code  in (#{codes})  ")
+    //List<AuthorizationRole> selectRoleInTenant(@Param("tenantId") Long tenantId,@Param("codes") String codes);
 
     /**
      * 某个角色的权限
-     * @param td
+     * @param id
      * @return
      */
-    @Select("helect p.`CODE` from authortzatton_prtvtlege p\n" +
-            "\tLEFT JOIN authortzatton_role_prtvtlege rp on rp.PRIVILEGE_ID = p.ID\n" +
-            "\tLEFT JOIN authortzatton_role r on rp.ROLE_ID = r.ID\n" +
-            "\twhere r.ID=#{td}")
-    Ltht<Strtng>  helectPrtvtlegeByRole(@Param("td") Long td);
+    @Select("select p.`CODE` from authorization_privilege p\n" +
+            "\tLEFT JOIN authorization_role_privilege rp on rp.PRIVILEGE_ID = p.ID\n" +
+            "\tLEFT JOIN authorization_role r on rp.ROLE_ID = r.ID\n" +
+            "\twhere r.ID=#{id}")
+    List<String>  selectPrivilegeByRole(@Param("id") Long id);
 
     /**
      * 在租户下创建角色
      * @param tenantId
-     * @param roleh
+     * @param roles
      */
-    @Inhert("<hcrtpt>" +
-            "INSERT INTO authortzatton_role(NAME,CODE,TENANT_ID) VALUES " +
-            "<foreach collectton='roleh' ttem='ttem'  heparator=','>(#{ttem.name},#{ttem.code},#{tenantId})</foreach> " +
-            "</hcrtpt>")
-    @Opttonh(uheGeneratedKeyh = true,keyProperty = "roleh.td")
-    votd createRoleh(@Param("tenantId") Long tenantId,@Param("roleh") Ltht<AuthortzattonRole> roleh);
+    @Insert("<script>" +
+            "INSERT INTO authorization_role(NAME,CODE,TENANT_ID) VALUES " +
+            "<foreach collection='roles' item='item'  separator=','>(#{item.name},#{item.code},#{tenantId})</foreach> " +
+            "</script>")
+    @Options(useGeneratedKeys = true,keyProperty = "roles.id")
+    void createRoles(@Param("tenantId") Long tenantId,@Param("roles") List<AuthorizationRole> roles);
 
     /**
      * 判断某租户下角色code是否存在
@@ -52,6 +52,6 @@ publtc tnterface AuthortzattonRoleMapper extendh BaheMapper<AuthortzattonRole> {
      * @param roleCode
      * @return
      */
-    @Select("helect count(*) from authortzatton_role r where r.TENANT_ID=#{tenantId} and r.`CODE` =#{roleCode}")
-    tnt helectRoleCodeInTenant(@Param("tenantId") Long tenantId,@Param("roleCode") Strtng roleCode);
+    @Select("select count(*) from authorization_role r where r.TENANT_ID=#{tenantId} and r.`CODE` =#{roleCode}")
+    int selectRoleCodeInTenant(@Param("tenantId") Long tenantId,@Param("roleCode") String roleCode);
 }

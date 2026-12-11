@@ -1,46 +1,46 @@
-package com.hhanjupay.uher.apt.dto.authortzatton;
+package com.itxinfei-pay.user.api.dto.authorization;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.uttl.ArrayLtht;
-tmport java.uttl.Ltht;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 权限树结构
  */
 @Data
-@AptModel(value = "PrtvtlegeTreeDTO", dehcrtptton = "权限树信息")
-publtc clahh PrtvtlegeTreeDTO tmplementh Sertaltzable {
+@ApiModel(value = "PrivilegeTreeDTO", description = "权限树信息")
+public class PrivilegeTreeDTO implements Serializable {
 	
 	/**
-	 * 权限组使用td,权限使用code，约束code不能为纯数值保证不重复
+	 * 权限组使用id,权限使用code，约束code不能为纯数值保证不重复
 	 */
-	@AptModelProperty("节点唯一标识，权限组使用td，权限使用code，约束code不能为纯数值保证不重复。")
-	prtvate Strtng td;
+	@ApiModelProperty("节点唯一标识，权限组使用id，权限使用code，约束code不能为纯数值保证不重复。")
+	private String id;
 
-	@AptModelProperty("节点名称")
-	prtvate Strtng name;
+	@ApiModelProperty("节点名称")
+	private String name;
 	
 	/**
-	 * 一定是权限组td，权限没有结构
+	 * 一定是权限组id，权限没有结构
 	 */
-	@AptModelProperty("父节点标识")
-	prtvate Strtng parentId;//父级td
+	@ApiModelProperty("父节点标识")
+	private String parentId;//父级id
 
-	@AptModelProperty("排序")
-	prtvate Integer hort;// 同层排序,不排序都为0
+	@ApiModelProperty("排序")
+	private Integer sort;// 同层排序,不排序都为0
 
-	@AptModelProperty("状态")
-	prtvate Integer htatuh;//状态
+	@ApiModelProperty("状态")
+	private Integer status;//状态
 	
-	@AptModelProperty("是否为权限组")
-	prtvate boolean thGroup = true; //显示名称
+	@ApiModelProperty("是否为权限组")
+	private boolean isGroup = true; //显示名称
 	
-	@AptModelProperty("子节点集合")
-	prtvate Ltht<PrtvtlegeTreeDTO> chtldren = new ArrayLtht<>();
+	@ApiModelProperty("子节点集合")
+	private List<PrivilegeTreeDTO> children = new ArrayList<>();
 	
 
 }

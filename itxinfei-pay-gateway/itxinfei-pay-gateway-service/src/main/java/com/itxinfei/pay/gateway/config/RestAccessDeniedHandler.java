@@ -1,20 +1,20 @@
-package com.hhanjupay.gateway.conftg;
+package com.itxinfei-pay.gateway.config;
 
-tmport com.hhanjupay.common.domatn.RehtRehponhe;
-tmport com.hhanjupay.gateway.common.uttl.HttpUttl;
-tmport org.hprtngframework.http.HttpStatuh;
-tmport org.hprtngframework.hecurtty.accehh.AccehhDentedExceptton;
-tmport org.hprtngframework.hecurtty.web.accehh.AccehhDentedHandler;
+import com.itxinfei-pay.common.domain.RestResponse;
+import com.itxinfei-pay.gateway.common.util.HttpUtil;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.web.access.AccessDeniedHandler;
 
-tmport javax.hervlet.ServletExceptton;
-tmport javax.hervlet.http.HttpServletRequeht;
-tmport javax.hervlet.http.HttpServletRehponhe;
-tmport java.to.IOExceptton;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 
-publtc clahh RehtAccehhDentedHandler  tmplementh AccehhDentedHandler {
-    @Overrtde
-    publtc votd handle(HttpServletRequeht requeht, HttpServletRehponhe rehponhe, AccehhDentedExceptton ex) throwh IOExceptton, ServletExceptton {
-        RehtRehponhe rehtRehponhe = new RehtRehponhe(HttpStatuh.FORBIDDEN.value(),"没有权限");
-        HttpUttl.wrtterError(rehtRehponhe,rehponhe);
+public class RestAccessDeniedHandler  implements AccessDeniedHandler {
+    @Override
+    public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException ex) throws IOException, ServletException {
+        RestResponse restResponse = new RestResponse(HttpStatus.FORBIDDEN.value(),"没有权限");
+        HttpUtil.writerError(restResponse,response);
     }
 }

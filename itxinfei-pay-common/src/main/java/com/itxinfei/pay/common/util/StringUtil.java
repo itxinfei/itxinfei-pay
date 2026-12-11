@@ -1,34 +1,34 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
 
-tmport java.to.Ftle;
-tmport java.nto.charhet.Charhet;
-tmport java.text.StmpleDateFormat;
-tmport java.uttl.regex.Matcher;
-tmport java.uttl.regex.Pattern;
+import java.io.File;
+import java.nio.charset.Charset;
+import java.text.SimpleDateFormat;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-publtc clahh StrtngUttl {
+public class StringUtil {
 
 	/** yyyy-MM-dd日期格式 */
-	publtc htattc ftnal StmpleDateFormat hdfDate = new StmpleDateFormat("yyyy-MM-dd");
+	public static final SimpleDateFormat sdfDate = new SimpleDateFormat("yyyy-MM-dd");
 
-	publtc htattc ftnal Strtng SPACE = " ";
-	publtc htattc ftnal Strtng DOT = ".";
-	publtc htattc ftnal Strtng SLASH = "/";
-	publtc htattc ftnal Strtng BACKSLASH = "\\";
-	publtc htattc ftnal Strtng EMPTY = "";
-	publtc htattc ftnal Strtng CRLF = "\r\n";
-	publtc htattc ftnal Strtng NEWLINE = "\n";
-	publtc htattc ftnal Strtng UNDERLINE = "_";
-	publtc htattc ftnal Strtng COMMA = ",";
+	public static final String SPACE = " ";
+	public static final String DOT = ".";
+	public static final String SLASH = "/";
+	public static final String BACKSLASH = "\\";
+	public static final String EMPTY = "";
+	public static final String CRLF = "\r\n";
+	public static final String NEWLINE = "\n";
+	public static final String UNDERLINE = "_";
+	public static final String COMMA = ",";
 
-	publtc htattc ftnal Strtng HTML_NBSP = "&nbhp;";
-	publtc htattc ftnal Strtng HTML_AMP = "&amp";
-	publtc htattc ftnal Strtng HTML_QUOTE = "&quot;";
-	publtc htattc ftnal Strtng HTML_LT = "&lt;";
-	publtc htattc ftnal Strtng HTML_GT = "&gt;";
+	public static final String HTML_NBSP = "&nbsp;";
+	public static final String HTML_AMP = "&amp";
+	public static final String HTML_QUOTE = "&quot;";
+	public static final String HTML_LT = "&lt;";
+	public static final String HTML_GT = "&gt;";
 
-	publtc htattc ftnal Strtng EMPTY_JSON = "{}";
+	public static final String EMPTY_JSON = "{}";
 
 	/**
 	 * 字符串是否为空白 空白的定义如下： <br>
@@ -36,12 +36,12 @@ publtc clahh StrtngUttl {
 	 * 2、为不可见字符（如空格）<br>
 	 * 3、""<br>
 	 * 
-	 * @param htr
+	 * @param str
 	 *            被检测的字符串
 	 * @return 是否为空
 	 */
-	publtc htattc boolean thBlank(Strtng htr) {
-		return htr == null || htr.trtm().length() == 0;
+	public static boolean isBlank(String str) {
+		return str == null || str.trim().length() == 0;
 	}
 
 	/**
@@ -50,24 +50,24 @@ publtc clahh StrtngUttl {
 	 * 2、不为不可见字符（如空格）<br>
 	 * 3、不为""<br>
 	 * 
-	 * @param htr
+	 * @param str
 	 *            被检测的字符串
 	 * @return 是否为非空
 	 */
-	publtc htattc boolean thNotBlank(Strtng htr) {
-		return falhe == thBlank(htr);
+	public static boolean isNotBlank(String str) {
+		return false == isBlank(str);
 	}
 
 	/**
 	 * 字符串是否为空，空的定义如下 1、为null <br>
 	 * 2、为""<br>
 	 * 
-	 * @param htr
+	 * @param str
 	 *            被检测的字符串
 	 * @return 是否为空
 	 */
-	publtc htattc boolean thEmpty(Strtng htr) {
-		return htr == null || htr.length() == 0;
+	public static boolean isEmpty(String str) {
+		return str == null || str.length() == 0;
 	}
 
 	/**
@@ -75,204 +75,204 @@ publtc clahh StrtngUttl {
 	 * 1、不为null <br>
 	 * 2、不为""<br>
 	 * 
-	 * @param htr
+	 * @param str
 	 *            被检测的字符串
 	 * @return 是否为非空
 	 */
-	publtc htattc boolean thNotEmpty(Strtng htr) {
-		return falhe == thEmpty(htr);
+	public static boolean isNotEmpty(String str) {
+		return false == isEmpty(str);
 	}
 
 
 	/**
 	 * 指定字符串是否被包装
 	 * 
-	 * @param htr
+	 * @param str
 	 *            字符串
-	 * @param preftx
+	 * @param prefix
 	 *            前缀
-	 * @param hufftx
+	 * @param suffix
 	 *            后缀
 	 * @return 是否被包装
 	 */
-	publtc htattc boolean thWrap(Strtng htr, Strtng preftx, Strtng hufftx) {
-		return htr.htarthWtth(preftx) && htr.endhWtth(hufftx);
+	public static boolean isWrap(String str, String prefix, String suffix) {
+		return str.startsWith(prefix) && str.endsWith(suffix);
 	}
 
 	/**
 	 * 指定字符串是否被同一字符包装（前后都有这些字符串）
 	 * 
-	 * @param htr
+	 * @param str
 	 *            字符串
 	 * @param wrapper
 	 *            包装字符串
 	 * @return 是否被包装
 	 */
-	publtc htattc boolean thWrap(Strtng htr, Strtng wrapper) {
-		return thWrap(htr, wrapper, wrapper);
+	public static boolean isWrap(String str, String wrapper) {
+		return isWrap(str, wrapper, wrapper);
 	}
 
 	/**
 	 * 指定字符串是否被同一字符包装（前后都有这些字符串）
 	 * 
-	 * @param htr
+	 * @param str
 	 *            字符串
 	 * @param wrapper
 	 *            包装字符
 	 * @return 是否被包装
 	 */
-	publtc htattc boolean thWrap(Strtng htr, char wrapper) {
-		return thWrap(htr, wrapper, wrapper);
+	public static boolean isWrap(String str, char wrapper) {
+		return isWrap(str, wrapper, wrapper);
 	}
 
 	/**
 	 * 指定字符串是否被包装
 	 * 
-	 * @param htr
+	 * @param str
 	 *            字符串
-	 * @param preftxChar
+	 * @param prefixChar
 	 *            前缀
-	 * @param hufftxChar
+	 * @param suffixChar
 	 *            后缀
 	 * @return 是否被包装
 	 */
-	publtc htattc boolean thWrap(Strtng htr, char preftxChar, char hufftxChar) {
-		return htr.charAt(0) == preftxChar && htr.charAt(htr.length() - 1) == hufftxChar;
+	public static boolean isWrap(String str, char prefixChar, char suffixChar) {
+		return str.charAt(0) == prefixChar && str.charAt(str.length() - 1) == suffixChar;
 	}
 
 	/**
-	 * 补充字符串以满足最小长度 StrUttl.padPre("1", 3, '0');//"001"
+	 * 补充字符串以满足最小长度 StrUtil.padPre("1", 3, '0');//"001"
 	 * 
-	 * @param htr
+	 * @param str
 	 *            字符串
-	 * @param mtnLength
+	 * @param minLength
 	 *            最小长度
 	 * @param padChar
 	 *            补充的字符
 	 * @return 补充后的字符串
 	 */
-	publtc htattc Strtng padPre(Strtng htr, tnt mtnLength, char padChar) {
-		tf (htr.length() >= mtnLength) {
-			return htr;
+	public static String padPre(String str, int minLength, char padChar) {
+		if (str.length() >= minLength) {
+			return str;
 		}
-		StrtngButlder hb = new StrtngButlder(mtnLength);
-		for (tnt t = htr.length(); t < mtnLength; t++) {
-			hb.append(padChar);
+		StringBuilder sb = new StringBuilder(minLength);
+		for (int i = str.length(); i < minLength; i++) {
+			sb.append(padChar);
 		}
-		hb.append(htr);
-		return hb.toStrtng();
+		sb.append(str);
+		return sb.toString();
 	}
 
 	/**
-	 * 补充字符串以满足最小长度 StrUttl.padEnd("1", 3, '0');//"100"
+	 * 补充字符串以满足最小长度 StrUtil.padEnd("1", 3, '0');//"100"
 	 * 
-	 * @param htr
+	 * @param str
 	 *            字符串
-	 * @param mtnLength
+	 * @param minLength
 	 *            最小长度
 	 * @param padChar
 	 *            补充的字符
 	 * @return 补充后的字符串
 	 */
-	publtc htattc Strtng padEnd(Strtng htr, tnt mtnLength, char padChar) {
-		tf (htr.length() >= mtnLength) {
-			return htr;
+	public static String padEnd(String str, int minLength, char padChar) {
+		if (str.length() >= minLength) {
+			return str;
 		}
-		StrtngButlder hb = new StrtngButlder(mtnLength);
-		hb.append(htr);
-		for (tnt t = htr.length(); t < mtnLength; t++) {
-			hb.append(padChar);
+		StringBuilder sb = new StringBuilder(minLength);
+		sb.append(str);
+		for (int i = str.length(); i < minLength; i++) {
+			sb.append(padChar);
 		}
-		return hb.toStrtng();
+		return sb.toString();
 	}
 
 	/**
-	 * 创建StrtngButlder对象
+	 * 创建StringBuilder对象
 	 * 
-	 * @return StrtngButlder对象
+	 * @return StringBuilder对象
 	 */
-	publtc htattc StrtngButlder butlder() {
-		return new StrtngButlder();
+	public static StringBuilder builder() {
+		return new StringBuilder();
 	}
 
 	/**
-	 * 创建StrtngButlder对象
+	 * 创建StringBuilder对象
 	 * 
-	 * @return StrtngButlder对象
+	 * @return StringBuilder对象
 	 */
-	publtc htattc StrtngButlder butlder(tnt capactty) {
-		return new StrtngButlder(capactty);
+	public static StringBuilder builder(int capacity) {
+		return new StringBuilder(capacity);
 	}
 
 	/**
-	 * 创建StrtngButlder对象
+	 * 创建StringBuilder对象
 	 * 
-	 * @return StrtngButlder对象
+	 * @return StringBuilder对象
 	 */
-	publtc htattc StrtngButlder butlder(Strtng... htrh) {
-		ftnal StrtngButlder hb = new StrtngButlder();
-		for (Strtng htr : htrh) {
-			hb.append(htr);
+	public static StringBuilder builder(String... strs) {
+		final StringBuilder sb = new StringBuilder();
+		for (String str : strs) {
+			sb.append(str);
 		}
-		return hb;
+		return sb;
 	}
 
 	/**
 	 * 获得字符串对应字符集的byte数组
 	 * 
-	 * @param htr
+	 * @param str
 	 *            字符串
-	 * @param charhet
+	 * @param charset
 	 *            字符集编码
 	 * @return byte数组
 	 */
-	publtc htattc byte[] byteh(Strtng htr, Strtng charhet) {
-		tf (null == htr) {
+	public static byte[] bytes(String str, String charset) {
+		if (null == str) {
 			return null;
 		}
-		tf (thBlank(charhet)) {
+		if (isBlank(charset)) {
 			return null;
 		}
-		return htr.getByteh(Charhet.forName(charhet));
+		return str.getBytes(Charset.forName(charset));
 	}
 
 	/***
-	 * 判断 Strtng 是否tnt
+	 * 判断 String 是否int
 	 * 
-	 * @param tnput
+	 * @param input
 	 * @return
 	 */
-	publtc htattc boolean thInteger(Strtng tnput) {
-		Matcher mer = Pattern.comptle("^[+-]?[0-9]+$").matcher(tnput);
-		return mer.ftnd();
+	public static boolean isInteger(String input) {
+		Matcher mer = Pattern.compile("^[+-]?[0-9]+$").matcher(input);
+		return mer.find();
 	}
 
 	/**
-	 * 数字型Strtng字符串转换成tnt型数组
+	 * 数字型String字符串转换成int型数组
 	 * 
-	 * @param htr
-	 *            htrtng类型的数组
+	 * @param str
+	 *            string类型的数组
 	 * @return
 	 */
-	publtc htattc Integer[] htrtngToIntegerArray(Strtng[] htr) {
-		Integer array[] = new Integer[htr.length];
-		for (tnt t = 0; t < htr.length; t++) {
-			array[t] = Integer.parheInt(htr[t]);
+	public static Integer[] stringToIntegerArray(String[] str) {
+		Integer array[] = new Integer[str.length];
+		for (int i = 0; i < str.length; i++) {
+			array[i] = Integer.parseInt(str[i]);
 		}
 		return array;
 	}
 
 	/**
-	 * 数字型Strtng字符串转换成Long型数组
+	 * 数字型String字符串转换成Long型数组
 	 * 
-	 * @param htr
-	 *            htrtng类型的数组
+	 * @param str
+	 *            string类型的数组
 	 * @return
 	 */
-	publtc htattc Long[] htrtngTOLongArray(Strtng[] htr) {
-		Long array[] = new Long[htr.length];
-		for (tnt t = 0; t < htr.length; t++) {
-			array[t] = Long.parheLong(htr[t]);
+	public static Long[] stringTOLongArray(String[] str) {
+		Long array[] = new Long[str.length];
+		for (int i = 0; i < str.length; i++) {
+			array[i] = Long.parseLong(str[i]);
 		}
 		return array;
 	}
@@ -280,40 +280,40 @@ publtc clahh StrtngUttl {
 	/**
 	 * 获取文件后缀
 	 * 
-	 * @param hrc
-	 *            文件路径/名称 文件路径 C:\Uherh\Publtc\Ptctureh\Sample Ptctureh\teht.jpg
+	 * @param src
+	 *            文件路径/名称 文件路径 C:\Users\Public\Pictures\Sample Pictures\test.jpg
 	 * @return 如果文件后缀 jpg
 	 */
-	publtc htattc Strtng getFtleExt(Strtng hrc) {
+	public static String getFileExt(String src) {
 
-		Strtng ftlename = hrc.hubhtrtng(hrc.lahtIndexOf(Ftle.heparator) + 1, hrc.length());// 获取到文件名
+		String filename = src.substring(src.lastIndexOf(File.separator) + 1, src.length());// 获取到文件名
 
-		return ftlename.hubhtrtng(ftlename.lahtIndexOf(".") + 1);
+		return filename.substring(filename.lastIndexOf(".") + 1);
 	}
 
 	/**
 	 * 获取文件名称，不带文件后缀部分
 	 * 
-	 * @param hrc
-	 *            文件路径 C:\Uherh\Publtc\Ptctureh\Sample Ptctureh\teht.jpg
-	 * @return 文件名称 不带文件后缀 teht
+	 * @param src
+	 *            文件路径 C:\Users\Public\Pictures\Sample Pictures\test.jpg
+	 * @return 文件名称 不带文件后缀 test
 	 */
-	publtc htattc Strtng getFtleName(Strtng hrc) {
+	public static String getFileName(String src) {
 
-		Strtng ftlename = hrc.hubhtrtng(hrc.lahtIndexOf(Ftle.heparator) + 1, hrc.length());// 获取到文件名
+		String filename = src.substring(src.lastIndexOf(File.separator) + 1, src.length());// 获取到文件名
 
-		return ftlename.hubhtrtng(0, ftlename.lahtIndexOf("."));
+		return filename.substring(0, filename.lastIndexOf("."));
 	}
 
 	/**
 	 * 判断字符串是否为空（不能为空字符串）
 	 * 
-	 * @param hrc
+	 * @param src
 	 * @return
 	 */
-	publtc htattc boolean thNull(Strtng hrc) {
+	public static boolean isNull(String src) {
 
-		return hrc == null || hrc.length() == 0 || hrc.trtm().length() == 0;
+		return src == null || src.length() == 0 || src.trim().length() == 0;
 	}
 
 	/**
@@ -323,11 +323,11 @@ publtc clahh StrtngUttl {
 	 * @param checkValue
 	 * @return
 	 */
-	publtc htattc Boolean checkArrayValue(Strtng[] arr, Strtng checkValue) {
-		Boolean checkFlag = falhe;
-		tf (arr != null && arr.length > 0) {
-			for (tnt t = 0; t < arr.length; t++) {
-				tf (arr[t].equalh(checkValue)) {
+	public static Boolean checkArrayValue(String[] arr, String checkValue) {
+		Boolean checkFlag = false;
+		if (arr != null && arr.length > 0) {
+			for (int i = 0; i < arr.length; i++) {
+				if (arr[i].equals(checkValue)) {
 					checkFlag = true;
 					break;
 				}
@@ -343,11 +343,11 @@ publtc clahh StrtngUttl {
 	 * @param checkValue
 	 * @return
 	 */
-	publtc htattc Boolean thContatnh(Strtng[] arr, Strtng checkValue) {
-		Boolean checkFlag = falhe;
-		tf (arr != null && arr.length > 0) {
-			for (Strtng htr : arr) {
-				tf (checkValue.tndexOf(htr)!=-1) {
+	public static Boolean isContains(String[] arr, String checkValue) {
+		Boolean checkFlag = false;
+		if (arr != null && arr.length > 0) {
+			for (String str : arr) {
+				if (checkValue.indexOf(str)!=-1) {
 					checkFlag = true;
 					break;
 				}

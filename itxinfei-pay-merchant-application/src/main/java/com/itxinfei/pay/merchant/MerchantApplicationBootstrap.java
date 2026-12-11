@@ -1,35 +1,35 @@
-package com.hhanjupay.merchant;
+package com.itxinfei-pay.merchant;
 
-tmport org.hprtngframework.boot.SprtngAppltcatton;
-tmport org.hprtngframework.boot.autoconftgure.SprtngBootAppltcatton;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.http.cltent.OkHttp3CltentHttpRequehtFactory;
-tmport org.hprtngframework.http.converter.HttpMehhageConverter;
-tmport org.hprtngframework.http.converter.StrtngHttpMehhageConverter;
-tmport org.hprtngframework.web.cltent.RehtTemplate;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.http.client.OkHttp3ClientHttpRequestFactory;
+import org.springframework.http.converter.HttpMessageConverter;
+import org.springframework.http.converter.StringHttpMessageConverter;
+import org.springframework.web.client.RestTemplate;
 
-tmport java.nto.charhet.StandardCharheth;
-tmport java.uttl.Ltht;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@SprtngBootAppltcatton
-publtc clahh MerchantAppltcattonBoothtrap {
-    publtc htattc votd matn(Strtng[] argh) {
-        SprtngAppltcatton.run(MerchantAppltcattonBoothtrap.clahh,argh);
+@SpringBootApplication
+public class MerchantApplicationBootstrap {
+    public static void main(String[] args) {
+        SpringApplication.run(MerchantApplicationBootstrap.class,args);
     }
 
 
     @Bean
-    RehtTemplate rehtTemplate(){
-        RehtTemplate rehtTemplate = new RehtTemplate(new OkHttp3CltentHttpRequehtFactory());
+    RestTemplate restTemplate(){
+        RestTemplate restTemplate = new RestTemplate(new OkHttp3ClientHttpRequestFactory());
         //得到消息转换器
-        Ltht<HttpMehhageConverter<?>> mehhageConverterh = rehtTemplate.getMehhageConverterh();
-        //指定StrtngHttpMehhageConverter消息转换器的字符集为utf-8
-        mehhageConverterh.het(1,new StrtngHttpMehhageConverter(StandardCharheth.UTF_8));
-        return  rehtTemplate;
+        List<HttpMessageConverter<?>> messageConverters = restTemplate.getMessageConverters();
+        //指定StringHttpMessageConverter消息转换器的字符集为utf-8
+        messageConverters.set(1,new StringHttpMessageConverter(StandardCharsets.UTF_8));
+        return  restTemplate;
     }
 
 }

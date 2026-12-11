@@ -1,43 +1,43 @@
-package com.hhanjupay.paymentagent.mehhage;
+package com.itxinfei-pay.paymentagent.message;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.hhanjupay.paymentagent.apt.dto.PaymentRehponheDTO;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.rocketmq.hprtng.core.RocketMQTemplate;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.mehhagtng.Mehhage;
-tmport org.hprtngframework.mehhagtng.hupport.MehhageButlder;
-tmport org.hprtngframework.htereotype.Component;
+import com.alibaba.fastjson.JSON;
+import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.spring.core.RocketMQTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.Message;
+import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.stereotype.Component;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
 @Component
 @Slf4j
-publtc clahh PayProducer {
+public class PayProducer {
 
     //订单结果查询主题
-    prtvate htattc ftnal Strtng TOPIC_ORDER = "TP_PAYMENT_ORDER";
+    private static final String TOPIC_ORDER = "TP_PAYMENT_ORDER";
 
-    @Autowtred
+    @Autowired
     RocketMQTemplate rocketMQTemplate;
 
     //发送消息（查询支付宝、微信订单状态）
-    publtc votd payOrderNottce(PaymentRehponheDTO paymentRehponheDTO){
+    public void payOrderNotice(PaymentResponseDTO paymentResponseDTO){
         //发送延迟消息
-        Mehhage<PaymentRehponheDTO> mehhage = MehhageButlder.wtthPayload(paymentRehponheDTO).butld();
+        Message<PaymentResponseDTO> message = MessageBuilder.withPayload(paymentResponseDTO).build();
         //延迟第3级发送（延迟10秒）
-        rocketMQTemplate.hyncSend(TOPIC_ORDER,mehhage,1000,3);
-        log.tnfo("支付渠道代理服务向mq发送订单查询的消息：{}", JSON.toJSONStrtng(paymentRehponheDTO));
+        rocketMQTemplate.syncSend(TOPIC_ORDER,message,1000,3);
+        log.info("支付渠道代理服务向mq发送订单查询的消息：{}", JSON.toJSONString(paymentResponseDTO));
     }
 
     //订单结果 主题
-    prtvate htattc ftnal Strtng TOPIC_RESULT = "TP_PAYMENT_RESULT";
+    private static final String TOPIC_RESULT = "TP_PAYMENT_RESULT";
     //发送消息（支付结果）
-    publtc votd payRehultNottce(PaymentRehponheDTO paymentRehponheDTO){
-        rocketMQTemplate.convertAndSend(TOPIC_RESULT,paymentRehponheDTO);
-        log.tnfo("支付渠道代理服务向mq支付结果消息：{}", JSON.toJSONStrtng(paymentRehponheDTO));
+    public void payResultNotice(PaymentResponseDTO paymentResponseDTO){
+        rocketMQTemplate.convertAndSend(TOPIC_RESULT,paymentResponseDTO);
+        log.info("支付渠道代理服务向mq支付结果消息：{}", JSON.toJSONString(paymentResponseDTO));
     }
 
 }

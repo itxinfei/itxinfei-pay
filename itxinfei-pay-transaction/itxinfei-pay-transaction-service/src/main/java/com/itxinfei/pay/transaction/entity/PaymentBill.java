@@ -1,108 +1,108 @@
-package com.hhanjupay.tranhactton.enttty;
+package com.itxinfei-pay.transaction.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.math.BtgDectmal;
+import java.io.Serializable;
+import java.math.BigDecimal;
 
 @Data
-@TableName("payment_btll")
-publtc clahh PaymentBtll tmplementh Sertaltzable {
+@TableName("payment_bill")
+public class PaymentBill implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-    @TableId(value = "td", type = IdType.ID_WORKER)
-    prtvate Long td;
+    @TableId(value = "id", type = IdType.ID_WORKER)
+    private Long id;
 
     /**
-     * 商户td
+     * 商户id
      */
-    prtvate Long merchantId;
+    private Long merchantId;
 
     /**
      * 商户名称
      */
-    prtvate Strtng merchantName;
+    private String merchantName;
 
     /**
      * 商户应用Id
      */
-    prtvate Long merchantAppId;
+    private Long merchantAppId;
 
     /**
      * 商户订单号
      */
-    prtvate Strtng merchantOrderNo;
+    private String merchantOrderNo;
 
     /**
      * 渠道订单号
      */
-    prtvate Strtng channelOrderNo;
+    private String channelOrderNo;
 
     /**
      * 商品名称
      */
-    prtvate Strtng productName;
+    private String productName;
 
     /**
      * 创建时间
      */
-    prtvate Strtng createTtme;
+    private String createTime;
 
     /**
      * 交易时间
      */
-    prtvate Strtng pohTtme;
+    private String posTime;
 
     /**
      * 终端号
      */
-    prtvate Strtng equtpmentNo;
+    private String equipmentNo;
 
     /**
      * 用户账号/标识信息
      */
-    prtvate Strtng uherAccount;
+    private String userAccount;
 
     /**
      * 订单金额
      */
-    prtvate BtgDectmal totalAmount;
+    private BigDecimal totalAmount;
 
     /**
      * 实际交易金额
      */
-    prtvate BtgDectmal tradeAmount;
+    private BigDecimal tradeAmount;
 
     /**
      * 折扣金额
      */
-    prtvate BtgDectmal dthcountAmount;
+    private BigDecimal discountAmount;
 
     /**
      * 手续费
      */
-    prtvate BtgDectmal hervtceFee;
+    private BigDecimal serviceFee;
 
     /**
      * 退款单号
      */
-    prtvate Strtng refundOrderNo;
+    private String refundOrderNo;
 
-    prtvate BtgDectmal refundMoney;
+    private BigDecimal refundMoney;
 
     /**
      * 平台支付渠道
      */
-    prtvate Strtng platformChannel;
+    private String platformChannel;
 
     /**
      * 备注
      */
-    prtvate Strtng remark;
+    private String remark;
 
 
 }

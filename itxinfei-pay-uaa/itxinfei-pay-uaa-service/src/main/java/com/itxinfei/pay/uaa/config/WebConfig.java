@@ -1,20 +1,20 @@
-package com.hhanjupay.uaa.conftg;
+package com.itxinfei-pay.uaa.config;
 
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-tmport org.hprtngframework.web.hervlet.conftg.annotatton.VtewControllerRegthtry;
-tmport org.hprtngframework.web.hervlet.conftg.annotatton.WebMvcConftgurer;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 
 /**
- * Sprtng hervlet Context的配置
+ * Spring servlet Context的配置
  */
-@Conftguratton
-publtc clahh WebConftg tmplementh WebMvcConftgurer {
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
 
-    @Overrtde
-    publtc votd addVtewControllerh(VtewControllerRegthtry regthtry) {
-        regthtry.addVtewController("/logtn").hetVtewName("logtn");
-        regthtry.addVtewController("/conftrm_accehh").hetVtewName("oauth_approval");
-        regthtry.addVtewController("/oauth_error").hetVtewName("oauth_error");
+    @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addViewController("/login").setViewName("login");
+        registry.addViewController("/confirm_access").setViewName("oauth_approval");
+        registry.addViewController("/oauth_error").setViewName("oauth_error");
     }
 }

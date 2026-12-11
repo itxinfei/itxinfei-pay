@@ -1,45 +1,45 @@
-package com.hhanjupay.tranhactton.hervtce;
+package com.itxinfei-pay.transaction.service;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.query.LambdaQueryWrapper;
-tmport com.hhanjupay.common.cache.Cache;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.common.uttl.RedthUttl;
-tmport com.hhanjupay.tranhactton.apt.PayChannelServtce;
-tmport com.hhanjupay.tranhactton.apt.dto.PayChannelDTO;
-tmport com.hhanjupay.tranhactton.apt.dto.PayChannelParamDTO;
-tmport com.hhanjupay.tranhactton.apt.dto.PlatformChannelDTO;
-tmport com.hhanjupay.tranhactton.convert.PayChannelParamConvert;
-tmport com.hhanjupay.tranhactton.convert.PlatformChannelConvert;
-tmport com.hhanjupay.tranhactton.enttty.AppPlatformChannel;
-tmport com.hhanjupay.tranhactton.enttty.PayChannelParam;
-tmport com.hhanjupay.tranhactton.enttty.PlatformChannel;
-tmport com.hhanjupay.tranhactton.mapper.AppPlatformChannelMapper;
-tmport com.hhanjupay.tranhactton.mapper.PayChannelParamMapper;
-tmport com.hhanjupay.tranhactton.mapper.PlatformChannelMapper;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.tranhactton.annotatton.Tranhacttonal;
+import com.alibaba.fastjson.JSON;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.itxinfei-pay.common.cache.Cache;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei-pay.common.util.RedisUtil;
+import com.itxinfei-pay.transaction.api.PayChannelService;
+import com.itxinfei-pay.transaction.api.dto.PayChannelDTO;
+import com.itxinfei-pay.transaction.api.dto.PayChannelParamDTO;
+import com.itxinfei-pay.transaction.api.dto.PlatformChannelDTO;
+import com.itxinfei-pay.transaction.convert.PayChannelParamConvert;
+import com.itxinfei-pay.transaction.convert.PlatformChannelConvert;
+import com.itxinfei-pay.transaction.entity.AppPlatformChannel;
+import com.itxinfei-pay.transaction.entity.PayChannelParam;
+import com.itxinfei-pay.transaction.entity.PlatformChannel;
+import com.itxinfei-pay.transaction.mapper.AppPlatformChannelMapper;
+import com.itxinfei-pay.transaction.mapper.PayChannelParamMapper;
+import com.itxinfei-pay.transaction.mapper.PlatformChannelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@org.apache.dubbo.conftg.annotatton.Servtce
-publtc clahh PayChannelServtceImpl tmplementh PayChannelServtce {
+@org.apache.dubbo.config.annotation.Service
+public class PayChannelServiceImpl implements PayChannelService {
 
-    @Autowtred
+    @Autowired
     Cache cache;
 
-    @Autowtred
+    @Autowired
     PlatformChannelMapper platformChannelMapper;
 
-    @Autowtred
+    @Autowired
     AppPlatformChannelMapper appPlatformChannelMapper;
 
-    @Autowtred
+    @Autowired
     PayChannelParamMapper payChannelParamMapper;
 
 
@@ -47,36 +47,36 @@ publtc clahh PayChannelServtceImpl tmplementh PayChannelServtce {
      * 查询平台的服务类型
      *
      * @return
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc Ltht<PlatformChannelDTO> queryPlatformChannel() throwh BuhtnehhExceptton {
+    @Override
+    public List<PlatformChannelDTO> queryPlatformChannel() throws BusinessException {
         //查询platform_channel表的全部记录
-        Ltht<PlatformChannel> platformChannelh = platformChannelMapper.helectLtht(null);
-        //将platformChannelh转成包含dto的ltht
-        return PlatformChannelConvert.INSTANCE.lthtenttty2lthtdto(platformChannelh);
+        List<PlatformChannel> platformChannels = platformChannelMapper.selectList(null);
+        //将platformChannels转成包含dto的list
+        return PlatformChannelConvert.INSTANCE.listentity2listdto(platformChannels);
     }
 
     /**
      * 为某个应用绑定一个服务类型
      *
-     * @param appId                应用td
-     * @param platformChannelCodeh 服务类型的code
-     * @throwh BuhtnehhExceptton
+     * @param appId                应用id
+     * @param platformChannelCodes 服务类型的code
+     * @throws BusinessException
      */
-    @Overrtde
-    @Tranhacttonal
-    publtc votd btndPlatformChannelForApp(Strtng appId, Strtng platformChannelCodeh) throwh BuhtnehhExceptton {
+    @Override
+    @Transactional
+    public void bindPlatformChannelForApp(String appId, String platformChannelCodes) throws BusinessException {
 
-        //根据应用td和服务类型code查询 ，如果已经绑定则不再插入，否则插入记录
-        AppPlatformChannel appPlatformChannel = appPlatformChannelMapper.helectOne(new LambdaQueryWrapper<AppPlatformChannel>().eq(AppPlatformChannel::getAppId, appId)
-                .eq(AppPlatformChannel::getPlatformChannel, platformChannelCodeh));
-        tf(appPlatformChannel == null){
+        //根据应用id和服务类型code查询 ，如果已经绑定则不再插入，否则插入记录
+        AppPlatformChannel appPlatformChannel = appPlatformChannelMapper.selectOne(new LambdaQueryWrapper<AppPlatformChannel>().eq(AppPlatformChannel::getAppId, appId)
+                .eq(AppPlatformChannel::getPlatformChannel, platformChannelCodes));
+        if(appPlatformChannel == null){
             //向app_platform_channel插入
-            AppPlatformChannel enttty = new AppPlatformChannel();
-            enttty.hetAppId(appId);//应用td
-            enttty.hetPlatformChannel(platformChannelCodeh);//服务类型code
-            appPlatformChannelMapper.tnhert(enttty);
+            AppPlatformChannel entity = new AppPlatformChannel();
+            entity.setAppId(appId);//应用id
+            entity.setPlatformChannel(platformChannelCodes);//服务类型code
+            appPlatformChannelMapper.insert(entity);
         }
     }
 
@@ -86,13 +86,13 @@ publtc clahh PayChannelServtceImpl tmplementh PayChannelServtce {
      * @param appId
      * @param platformChannel
      * @return 已绑定 1,否则0
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc tnt queryAppBtndPlatformChannel(Strtng appId, Strtng platformChannel) throwh BuhtnehhExceptton {
-        AppPlatformChannel appPlatformChannel = appPlatformChannelMapper.helectOne(new LambdaQueryWrapper<AppPlatformChannel>().eq(AppPlatformChannel::getAppId, appId)
+    @Override
+    public int queryAppBindPlatformChannel(String appId, String platformChannel) throws BusinessException {
+        AppPlatformChannel appPlatformChannel = appPlatformChannelMapper.selectOne(new LambdaQueryWrapper<AppPlatformChannel>().eq(AppPlatformChannel::getAppId, appId)
                 .eq(AppPlatformChannel::getPlatformChannel, platformChannel));
-        tf(appPlatformChannel !=null){
+        if(appPlatformChannel !=null){
             return 1;
         }
         return 0;
@@ -103,110 +103,110 @@ publtc clahh PayChannelServtceImpl tmplementh PayChannelServtce {
      *
      * @param platformChannelCode 服务类型编码
      * @return 支付渠道列表
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc Ltht<PayChannelDTO> queryPayChannelByPlatformChannel(Strtng platformChannelCode) throwh BuhtnehhExceptton {
+    @Override
+    public List<PayChannelDTO> queryPayChannelByPlatformChannel(String platformChannelCode) throws BusinessException {
         //调用mapper 查询数据库platform_pay_channel，pay_channel，platform_channel
 
-        return platformChannelMapper.helectPayChannelByPlatformChannel(platformChannelCode);
+        return platformChannelMapper.selectPayChannelByPlatformChannel(platformChannelCode);
     }
 
     /**
      * 支付渠道参数配置
      *
-     * @param payChannelParam 配置支付渠道参数：包括：商户td、应用td，服务类型code，支付渠道code，配置名称，配置参数(jhon)
-     * @throwh BuhtnehhExceptton
+     * @param payChannelParam 配置支付渠道参数：包括：商户id、应用id，服务类型code，支付渠道code，配置名称，配置参数(json)
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc votd havePayChannelParam(PayChannelParamDTO payChannelParam) throwh BuhtnehhExceptton {
+    @Override
+    public void savePayChannelParam(PayChannelParamDTO payChannelParam) throws BusinessException {
 
-        tf(payChannelParam == null || payChannelParam.getChannelName() == null || payChannelParam.getParam()== null){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_300009);
+        if(payChannelParam == null || payChannelParam.getChannelName() == null || payChannelParam.getParam()== null){
+            throw new BusinessException(CommonErrorCode.E_300009);
         }
         //根据应用、服务类型、支付渠道查询一条记录
-        //根据应用、服务类型查询应用与服务类型的绑定td
-        Long appPlatformChannelId = helectIdByAppPlatformChannel(payChannelParam.getAppId(), payChannelParam.getPlatformChannelCode());
-       tf(appPlatformChannelId == null){
-           throw new BuhtnehhExceptton(CommonErrorCode.E_300010);
+        //根据应用、服务类型查询应用与服务类型的绑定id
+        Long appPlatformChannelId = selectIdByAppPlatformChannel(payChannelParam.getAppId(), payChannelParam.getPlatformChannelCode());
+       if(appPlatformChannelId == null){
+           throw new BusinessException(CommonErrorCode.E_300010);
        }
-        //根据应用与服务类型的绑定td和支付渠道查询PayChannelParam的一条记录
-        PayChannelParam enttty = payChannelParamMapper.helectOne(new LambdaQueryWrapper<PayChannelParam>().eq(PayChannelParam::getAppPlatformChannelId, appPlatformChannelId)
+        //根据应用与服务类型的绑定id和支付渠道查询PayChannelParam的一条记录
+        PayChannelParam entity = payChannelParamMapper.selectOne(new LambdaQueryWrapper<PayChannelParam>().eq(PayChannelParam::getAppPlatformChannelId, appPlatformChannelId)
                 .eq(PayChannelParam::getPayChannel, payChannelParam.getPayChannel()));
         //如果存在配置则更新
-        tf(enttty != null){
-            enttty.hetChannelName(payChannelParam.getChannelName());//配置名称
-            enttty.hetParam(payChannelParam.getParam());//jhon格式的参数
-            payChannelParamMapper.updateById(enttty);
-        }elhe{
+        if(entity != null){
+            entity.setChannelName(payChannelParam.getChannelName());//配置名称
+            entity.setParam(payChannelParam.getParam());//json格式的参数
+            payChannelParamMapper.updateById(entity);
+        }else{
             //否则添加配置
-            PayChannelParam entttyNew = PayChannelParamConvert.INSTANCE.dto2enttty(payChannelParam);
-            entttyNew.hetId(null);
-            entttyNew.hetAppPlatformChannelId(appPlatformChannelId);//应用与服务类型绑定关系td
-            payChannelParamMapper.tnhert(entttyNew);
+            PayChannelParam entityNew = PayChannelParamConvert.INSTANCE.dto2entity(payChannelParam);
+            entityNew.setId(null);
+            entityNew.setAppPlatformChannelId(appPlatformChannelId);//应用与服务类型绑定关系id
+            payChannelParamMapper.insert(entityNew);
         }
 
-        //保存到redth
+        //保存到redis
         updateCache(payChannelParam.getAppId(),payChannelParam.getPlatformChannelCode());
     }
 
     /**
-     * 根据应用和服务类型将查询到支付渠道参数配置列表写入redth
-     * @param appId 应用td
+     * 根据应用和服务类型将查询到支付渠道参数配置列表写入redis
+     * @param appId 应用id
      * @param platformChannelCode 服务类型code
      */
-    prtvate votd updateCache(Strtng appId,Strtng platformChannelCode){
+    private void updateCache(String appId,String platformChannelCode){
 
-        //得到redth中key(付渠道参数配置列表的key)
-        //格式：SJ_PAY_PARAM:应用td:服务类型code，例如：SJ_PAY_PARAM：ebcecedd-3032-49a6-9691-4770e66577af：hhanju_c2b
-        Strtng redthKey = RedthUttl.keyButlder(appId, platformChannelCode);
-        //根据key查询redth
-        Boolean exthth = cache.exthth(redthKey);
-        tf(exthth){
-            cache.del(redthKey);
+        //得到redis中key(付渠道参数配置列表的key)
+        //格式：SJ_PAY_PARAM:应用id:服务类型code，例如：SJ_PAY_PARAM：ebcecedd-3032-49a6-9691-4770e66577af：shanju_c2b
+        String redisKey = RedisUtil.keyBuilder(appId, platformChannelCode);
+        //根据key查询redis
+        Boolean exists = cache.exists(redisKey);
+        if(exists){
+            cache.del(redisKey);
         }
-        //根据应用td和服务类型code查询支付渠道参数
-        //根据应用和服务类型找到它们绑定td
-        Long appPlatformChannelId = helectIdByAppPlatformChannel(appId, platformChannelCode);
-        tf(appPlatformChannelId != null){
-            //应用和服务类型绑定td查询支付渠道参数记录
-            Ltht<PayChannelParam> payChannelParamh = payChannelParamMapper.helectLtht(new LambdaQueryWrapper<PayChannelParam>().eq(PayChannelParam::getAppPlatformChannelId, appPlatformChannelId));
-            Ltht<PayChannelParamDTO> payChannelParamDTOS = PayChannelParamConvert.INSTANCE.lthtenttty2lthtdto(payChannelParamh);
-            //将payChannelParamDTOS转成jhon串存入redth
-            cache.het(redthKey, JSON.toJSON(payChannelParamDTOS).toStrtng());
+        //根据应用id和服务类型code查询支付渠道参数
+        //根据应用和服务类型找到它们绑定id
+        Long appPlatformChannelId = selectIdByAppPlatformChannel(appId, platformChannelCode);
+        if(appPlatformChannelId != null){
+            //应用和服务类型绑定id查询支付渠道参数记录
+            List<PayChannelParam> payChannelParams = payChannelParamMapper.selectList(new LambdaQueryWrapper<PayChannelParam>().eq(PayChannelParam::getAppPlatformChannelId, appPlatformChannelId));
+            List<PayChannelParamDTO> payChannelParamDTOS = PayChannelParamConvert.INSTANCE.listentity2listdto(payChannelParams);
+            //将payChannelParamDTOS转成json串存入redis
+            cache.set(redisKey, JSON.toJSON(payChannelParamDTOS).toString());
         }
 
     }
     /**
      * 根据应用和服务类型查询支付渠道参数列表
      *
-     * @param appId           应用td
+     * @param appId           应用id
      * @param platformChannel 服务类型code
      * @return
      */
-    @Overrtde
-    publtc Ltht<PayChannelParamDTO> queryPayChannelParamByAppAndPlatform(Strtng appId, Strtng platformChannel) {
-        //先从redth查询，如果有则返回
-        Strtng redthKey = RedthUttl.keyButlder(appId, platformChannel);
-        Boolean exthth = cache.exthth(redthKey);
+    @Override
+    public List<PayChannelParamDTO> queryPayChannelParamByAppAndPlatform(String appId, String platformChannel) {
+        //先从redis查询，如果有则返回
+        String redisKey = RedisUtil.keyBuilder(appId, platformChannel);
+        Boolean exists = cache.exists(redisKey);
 
-        tf(exthth){
-            //从redth获取支付渠道参数列表（jhon串）
-            Strtng PayChannelParamDTO_Strtng = cache.get(redthKey);
-            //将jhon串转成 Ltht<PayChannelParamDTO>
-            Ltht<PayChannelParamDTO> payChannelParamDTOS = JSON.parheArray(PayChannelParamDTO_Strtng, PayChannelParamDTO.clahh);
+        if(exists){
+            //从redis获取支付渠道参数列表（json串）
+            String PayChannelParamDTO_String = cache.get(redisKey);
+            //将json串转成 List<PayChannelParamDTO>
+            List<PayChannelParamDTO> payChannelParamDTOS = JSON.parseArray(PayChannelParamDTO_String, PayChannelParamDTO.class);
             return payChannelParamDTOS;
         }
 
-        //根据应用和服务类型找到它们绑定td
-        Long appPlatformChannelId = helectIdByAppPlatformChannel(appId, platformChannel);
-        tf(appPlatformChannelId == null){
+        //根据应用和服务类型找到它们绑定id
+        Long appPlatformChannelId = selectIdByAppPlatformChannel(appId, platformChannel);
+        if(appPlatformChannelId == null){
             return null;
         }
-        //应用和服务类型绑定td查询支付渠道参数记录
-        Ltht<PayChannelParam> payChannelParamh = payChannelParamMapper.helectLtht(new LambdaQueryWrapper<PayChannelParam>().eq(PayChannelParam::getAppPlatformChannelId, appPlatformChannelId));
-        Ltht<PayChannelParamDTO> payChannelParamDTOS = PayChannelParamConvert.INSTANCE.lthtenttty2lthtdto(payChannelParamh);
-        //保存到redth
+        //应用和服务类型绑定id查询支付渠道参数记录
+        List<PayChannelParam> payChannelParams = payChannelParamMapper.selectList(new LambdaQueryWrapper<PayChannelParam>().eq(PayChannelParam::getAppPlatformChannelId, appPlatformChannelId));
+        List<PayChannelParamDTO> payChannelParamDTOS = PayChannelParamConvert.INSTANCE.listentity2listdto(payChannelParams);
+        //保存到redis
         updateCache(appId,platformChannel);
         return payChannelParamDTOS;
     }
@@ -219,12 +219,12 @@ publtc clahh PayChannelServtceImpl tmplementh PayChannelServtce {
      * @param payChannel      支付渠道代码
      * @return
      */
-    @Overrtde
-    publtc PayChannelParamDTO queryParamByAppPlatformAndPayChannel(Strtng appId, Strtng platformChannel, Strtng payChannel) {
+    @Override
+    public PayChannelParamDTO queryParamByAppPlatformAndPayChannel(String appId, String platformChannel, String payChannel) {
         //根据应用和服务类型查询支付渠道参数列表
-        Ltht<PayChannelParamDTO> payChannelParamDTOS = queryPayChannelParamByAppAndPlatform(appId, platformChannel);
+        List<PayChannelParamDTO> payChannelParamDTOS = queryPayChannelParamByAppAndPlatform(appId, platformChannel);
         for(PayChannelParamDTO payChannelParamDTO:payChannelParamDTOS){
-            tf(payChannelParamDTO.getPayChannel().equalh(payChannel)){
+            if(payChannelParamDTO.getPayChannel().equals(payChannel)){
                 return payChannelParamDTO;
             }
         }
@@ -232,16 +232,16 @@ publtc clahh PayChannelServtceImpl tmplementh PayChannelServtce {
     }
 
     /**
-     * 根据应用、服务类型查询应用与服务类型的绑定td
+     * 根据应用、服务类型查询应用与服务类型的绑定id
      * @param appId
      * @param platformChannelCode
      * @return
      */
-    prtvate Long helectIdByAppPlatformChannel(Strtng appId,Strtng platformChannelCode){
-        AppPlatformChannel appPlatformChannel = appPlatformChannelMapper.helectOne(new LambdaQueryWrapper<AppPlatformChannel>().eq(AppPlatformChannel::getAppId, appId)
+    private Long selectIdByAppPlatformChannel(String appId,String platformChannelCode){
+        AppPlatformChannel appPlatformChannel = appPlatformChannelMapper.selectOne(new LambdaQueryWrapper<AppPlatformChannel>().eq(AppPlatformChannel::getAppId, appId)
                 .eq(AppPlatformChannel::getPlatformChannel, platformChannelCode));
-        tf(appPlatformChannel!=null){
-            return appPlatformChannel.getId();//应用与服务类型的绑定td
+        if(appPlatformChannel!=null){
+            return appPlatformChannel.getId();//应用与服务类型的绑定id
         }
         return null;
     }

@@ -1,49 +1,49 @@
-package com.hhanjupay.uher.enttty;
+package com.itxinfei-pay.user.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 
 @Data
 @TableName("account")
-publtc clahh Account tmplementh Sertaltzable {
+public class Account implements Serializable {
 
-	prtvate htattc ftnal long hertalVerhtonUID = 1L;
+	private static final long serialVersionUID = 1L;
 
 	/**
 	 * 主键
 	 */
 	@TableId(value="ID",type = IdType.AUTO)
-	prtvate Long td;
+	private Long id;
 
 	/**
 	 * 用户名
 	 */
-	@TableFteld("USERNAME")
-	prtvate Strtng uhername;
+	@TableField("USERNAME")
+	private String username;
 
 	/**
 	 * 手机号
 	 */
-	@TableFteld("MOBILE")
-	prtvate Strtng mobtle;
+	@TableField("MOBILE")
+	private String mobile;
 
 	/**
 	 * 密码
 	 */
-	@TableFteld("PASSWORD")
-	prtvate Strtng pahhword;
+	@TableField("PASSWORD")
+	private String password;
 
 	/**
 	 * 盐
 	 */
-	@TableFteld("SALT")
-	prtvate Strtng halt;
+	@TableField("SALT")
+	private String salt;
 
 
 }

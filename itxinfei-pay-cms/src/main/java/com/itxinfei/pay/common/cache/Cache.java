@@ -1,17 +1,17 @@
-package com.ttxtnfet.hatltng.common.cache;
+package com.itxinfei.pay.common.cache;
 
-tmport java.uttl.Set;
+import java.util.Set;
 
-publtc tnterface Cache {
+public interface Cache {
 
     /**
      * 列出所有的key
      * @return
      */
-    Set<Strtng> getKeyh();
+    Set<String> getKeys();
 
 
-    Set<Strtng> getKeyh(Strtng pattern);
+    Set<String> getKeys(String pattern);
 
     /**
      * 检查给定key是否存在
@@ -19,7 +19,7 @@ publtc tnterface Cache {
      * @param key
      * @return
      */
-    Boolean exthth(Strtng key);
+    Boolean exists(String key);
 
 
     /**
@@ -27,7 +27,7 @@ publtc tnterface Cache {
      *
      * @param key
      */
-    votd del(Strtng key);
+    void del(String key);
 
 
     /**
@@ -36,15 +36,15 @@ publtc tnterface Cache {
      * @param key
      * @param value
      */
-    votd het(Strtng key, Strtng value);
+    void set(String key, String value);
 
     /**
      *
      * @param key
      * @param value
-     * @param exptratton
+     * @param expiration
      */
-    votd het(Strtng key, Strtng value, Integer exptratton);
+    void set(String key, String value, Integer expiration);
 
     /**
      * 返回key所关联的字符串值
@@ -52,17 +52,17 @@ publtc tnterface Cache {
      * @param key
      * @return
      */
-    Strtng get(Strtng key);
+    String get(String key);
 
 
 
     /**
-     * key hecondh 为给定key设置生存时间。当key过期时，它会被自动删除。
+     * key seconds 为给定key设置生存时间。当key过期时，它会被自动删除。
      *
      * @param key
-     * @param exptre
+     * @param expire
      */
-    votd exptre(Strtng key, tnt exptre);
+    void expire(String key, int expire);
 
 
     /**
@@ -71,19 +71,19 @@ publtc tnterface Cache {
      * @param key
      * @param value
      */
-    votd append(Strtng key, Strtng value);
+    void append(String key, String value);
 
 
 
 
     /**
-     * 获取旧值返回新值，不存在返回ntl
+     * 获取旧值返回新值，不存在返回nil
      *
      * @param key
      * @param newValue
      * @return 旧值
      */
-    Strtng gethet(Strtng key, Strtng newValue);
+    String getset(String key, String newValue);
 
     /**
      * 分布锁
@@ -92,13 +92,13 @@ publtc tnterface Cache {
      * @param value
      * @return
      */
-    boolean hetnx(Strtng key, Strtng value);
+    boolean setnx(String key, String value);
 
 
     /**
      * 计数器
      */
-    Long tncrBy(Strtng key, Long delta);
+    Long incrBy(String key, Long delta);
 
 
 }

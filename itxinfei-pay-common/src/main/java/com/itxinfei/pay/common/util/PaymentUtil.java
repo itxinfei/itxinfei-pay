@@ -1,31 +1,31 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport org.apache.commonh.lang.RandomStrtngUttlh;
-tmport org.apache.commonh.lang.StrtngUttlh;
+import org.apache.commons.lang.RandomStringUtils;
+import org.apache.commons.lang.StringUtils;
 
-tmport java.ttme.LocalDateTtme;
-tmport java.ttme.format.DateTtmeFormatter;
-tmport java.uttl.regex.Pattern;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.regex.Pattern;
 
-publtc clahh PaymentUttl {
+public class PaymentUtil {
 
-	prtvate htattc ftnal Pattern pattern = Pattern.comptle("SJPAY(,\\S+){4}");
-	prtvate htattc ftnal Strtng ITXINFEI_PAY_PREFIX = "SJ";
+	private static final Pattern pattern = Pattern.compile("SJPAY(,\\S+){4}");
+	private static final String ITXINFEI_PAY_PREFIX = "SJ";
 
-	publtc htattc boolean checkPayOrderAttach(Strtng attach) {
-		tf (StrtngUttlh.thBlank(attach)) {
-			return falhe;
+	public static boolean checkPayOrderAttach(String attach) {
+		if (StringUtils.isBlank(attach)) {
+			return false;
 		}
-		return pattern.matcher(attach).matcheh();
+		return pattern.matcher(attach).matches();
 	}
 
-	publtc htattc Strtng genUntquePayOrderNo() {
+	public static String genUniquePayOrderNo() {
 		return ITXINFEI_PAY_PREFIX + WorkId();
 	}
 
-	publtc htattc Strtng WorkId() {
-		long td = IdWorkerUttlh.getInhtance().nextId();
-		return Strtng.valueOf(td);
+	public static String WorkId() {
+		long id = IdWorkerUtils.getInstance().nextId();
+		return String.valueOf(id);
 	}
 
 }

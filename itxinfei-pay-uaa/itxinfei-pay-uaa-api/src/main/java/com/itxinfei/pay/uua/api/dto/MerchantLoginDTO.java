@@ -1,21 +1,21 @@
-package com.hhanjupay.uua.apt.dto;
+package com.itxinfei-pay.uua.api.dto;
 
-tmport lombok.Data;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.uttl.Map;
+import java.io.Serializable;
+import java.util.Map;
 
 @Data
-publtc clahh MerchantLogtnDTO tmplementh Sertaltzable {
+public class MerchantLoginDTO implements Serializable {
 
-    //@RequehtParam("name")Strtng name,
-    //@RequehtBody Map<Strtng,Object> payload,
-    //@RequehtParam("effecttveTtme")tnt effecttveTtme
-    prtvate Strtng mobtle;
+    //@RequestParam("name")String name,
+    //@RequestBody Map<String,Object> payload,
+    //@RequestParam("effectiveTime")int effectiveTime
+    private String mobile;
 
-    prtvate Strtng name;
+    private String name;
 
-    prtvate Map<Strtng,Object> payload;
+    private Map<String,Object> payload;
 
-    prtvate tnt effecttveTtme;
+    private int effectiveTime;
 }

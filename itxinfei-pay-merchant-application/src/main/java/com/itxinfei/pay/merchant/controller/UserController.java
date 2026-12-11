@@ -1,29 +1,29 @@
-package com.hhanjupay.merchant.controller;
+package com.itxinfei-pay.merchant.controller;
 
-tmport com.hhanjupay.uher.apt.AuthortzattonServtce;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.RoleDTO;
-tmport to.hwagger.annotattonh.Apt;
-tmport to.hwagger.annotattonh.AptImpltcttParam;
-tmport to.hwagger.annotattonh.AptOperatton;
-tmport org.apache.dubbo.conftg.annotatton.Reference;
-tmport org.hprtngframework.web.btnd.annotatton.GetMapptng;
-tmport org.hprtngframework.web.btnd.annotatton.PathVartable;
-tmport org.hprtngframework.web.btnd.annotatton.RehtController;
+import com.itxinfei-pay.user.api.AuthorizationService;
+import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiOperation;
+import org.apache.dubbo.config.annotation.Reference;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
-@Apt(value = "商户平台-租户内自管理", tagh = "商户平台-租户管理", dehcrtptton = "商户平台-租户账号角色相关的自管理")
-@RehtController
-publtc clahh UherController {
+@Api(value = "商户平台-租户内自管理", tags = "商户平台-租户管理", description = "商户平台-租户账号角色相关的自管理")
+@RestController
+public class UserController {
 
 	@Reference
-	prtvate AuthortzattonServtce authServtce;
+	private AuthorizationService authService;
 
-	@AptOperatton("查询某租户下角色(不包含权限)")
-	@AptImpltcttParam(name = "tenantId", value = "租户td", requtred = true, dataType = "Long", paramType = "path")
-	@GetMapptng("/my/roleh/tenanth/{tenantId}")
-	publtc Ltht<RoleDTO> queryRole(@PathVartable Long tenantId){
-		return authServtce.queryRole(tenantId);
+	@ApiOperation("查询某租户下角色(不包含权限)")
+	@ApiImplicitParam(name = "tenantId", value = "租户id", required = true, dataType = "Long", paramType = "path")
+	@GetMapping("/my/roles/tenants/{tenantId}")
+	public List<RoleDTO> queryRole(@PathVariable Long tenantId){
+		return authService.queryRole(tenantId);
 	}
 
 

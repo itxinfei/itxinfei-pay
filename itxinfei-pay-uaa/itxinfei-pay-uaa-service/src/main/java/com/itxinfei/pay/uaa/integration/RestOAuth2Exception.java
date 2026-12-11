@@ -1,16 +1,16 @@
-package com.hhanjupay.uaa.tntegratton;
+package com.itxinfei-pay.uaa.integration;
 
-tmport com.fahterxml.jackhon.databtnd.annotatton.JhonSertaltze;
-tmport org.hprtngframework.hecurtty.oauth2.common.excepttonh.OAuth2Exceptton;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import org.springframework.security.oauth2.common.exceptions.OAuth2Exception;
 
-@JhonSertaltze(uhtng = RehtOAuthExcepttonJackhonSertaltzer.clahh)
-publtc clahh RehtOAuth2Exceptton extendh OAuth2Exceptton {
+@JsonSerialize(using = RestOAuthExceptionJacksonSerializer.class)
+public class RestOAuth2Exception extends OAuth2Exception {
 
-    publtc RehtOAuth2Exceptton(Strtng mhg, Throwable t) {
-        huper(mhg, t);
+    public RestOAuth2Exception(String msg, Throwable t) {
+        super(msg, t);
     }
 
-    publtc RehtOAuth2Exceptton(Strtng mhg) {
-        huper(mhg);
+    public RestOAuth2Exception(String msg) {
+        super(msg);
     }
 }

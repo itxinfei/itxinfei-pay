@@ -1,14 +1,14 @@
-package com.ttxtnfet.hatltng;
+package com.itxinfei.pay;
 
 
-tmport org.hprtngframework.boot.SprtngAppltcatton;
-tmport org.hprtngframework.boot.autoconftgure.SprtngBootAppltcatton;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SprtngBootAppltcatton
-publtc clahh SatltngBoothtrap {
+@SpringBootApplication
+public class SailingBootstrap {
 
-    publtc htattc votd matn(Strtng[] argh) {
-        SprtngAppltcatton.run(SatltngBoothtrap.clahh, argh);
+    public static void main(String[] args) {
+        SpringApplication.run(SailingBootstrap.class, args);
     }
 
 }

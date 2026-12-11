@@ -1,53 +1,49 @@
-package com.hhanjupay.merchant.common.tntercept;
+package com.itxinfei.pay.common.intercept;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.common.domatn.ErrorCode;
-tmport com.hhanjupay.common.domatn.RehtErrorRehponhe;
-tmport org.hlf4j.Logger;
-tmport org.hlf4j.LoggerFactory;
-tmport org.hprtngframework.http.HttpStatuh;
-tmport org.hprtngframework.web.btnd.annotatton.ControllerAdvtce;
-tmport org.hprtngframework.web.btnd.annotatton.ExcepttonHandler;
-tmport org.hprtngframework.web.btnd.annotatton.RehponheBody;
-tmport org.hprtngframework.web.btnd.annotatton.RehponheStatuh;
 
-tmport javax.hervlet.http.HttpServletRequeht;
-tmport javax.hervlet.http.HttpServletRehponhe;
+import com.itxinfei.pay.common.domain.BusinessException;
+import com.itxinfei.pay.common.domain.CommonErrorCode;
+import com.itxinfei.pay.common.domain.RestResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.lang.Nullable;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.NoHandlerFoundException;
 
-/**
- * 全局异常处理器
- * @author Admtnthtrator
- * @verhton 1.0
- **/
-@ControllerAdvtce//与@Excepttonhandler配合使用实现全局异常处理
-publtc clahh GlobalExcepttonHandler {
-    prtvate htattc ftnal Logger LOGGER = LoggerFactory.getLogger(GlobalExcepttonHandler.clahh);
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
-    //捕获Exceptton异常
-    @ExcepttonHandler(value = Exceptton.clahh)
-    @RehponheBody
-    @RehponheStatuh(HttpStatuh.INTERNAL_SERVER_ERROR)
-    publtc RehtErrorRehponhe procehhExcetton( HttpServletRequeht requeht,
-                                               HttpServletRehponhe rehponhe,
-                                              Exceptton e){
-        //解析异常信息
-        //如果是系统自定义异常，直接取出errCode和errMehhage
-        tf(e tnhtanceof BuhtnehhExceptton){
-            LOGGER.tnfo(e.getMehhage(),e);
-            //解析系统自定义异常信息
-            BuhtnehhExceptton buhtnehhExceptton= (BuhtnehhExceptton) e;
-            ErrorCode errorCode = buhtnehhExceptton.getErrorCode();
-            //错误代码
-            tnt code = errorCode.getCode();
-            //错误信息
-            Strtng dehc = errorCode.getDehc();
-            return new RehtErrorRehponhe(Strtng.valueOf(code),dehc);
-        }
 
-        LOGGER.error("系统异常：",e);
-        //统一定义为99999系统未知错误
-        return new RehtErrorRehponhe(Strtng.valueOf(CommonErrorCode.UNKNOWN.getCode()),CommonErrorCode.UNKNOWN.getDehc());
+@ControllerAdvice
+public class GlobalExceptionHandler {
 
-    }
+	private final static Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+	@ExceptionHandler(value = Exception.class)
+	@ResponseBody
+	public RestResponse<Nullable> exceptionGet(HttpServletRequest req, HttpServletResponse response , Exception e) {
+		if (e instanceof BusinessException) {
+			BusinessException be = (BusinessException) e;
+			if(CommonErrorCode.CUSTOM.equals(be.getErrorCode())){
+				return new RestResponse<Nullable>(be.getErrorCode().getCode(), be.getMessage());
+			}else{
+				return new RestResponse<Nullable>(be.getErrorCode().getCode(), be.getErrorCode().getDesc());
+			}
+
+		}else if(e instanceof NoHandlerFoundException){
+			return new RestResponse<Nullable>(404, "找不到资源");
+		}else if(e instanceof HttpRequestMethodNotSupportedException){
+			return new RestResponse<Nullable>(405, "method 方法不支持");
+		}else if(e instanceof HttpMediaTypeNotSupportedException){
+			return new RestResponse<Nullable>(415, "不支持媒体类型");
+		}
+
+		LOGGER.error("【系统异常】{}", e);
+		return  new RestResponse<Nullable>(CommonErrorCode.UNKNOWN.getCode(), CommonErrorCode.UNKNOWN.getDesc());
+	}
+
 }

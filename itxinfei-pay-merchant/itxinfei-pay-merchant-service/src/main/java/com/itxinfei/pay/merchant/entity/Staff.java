@@ -1,72 +1,72 @@
-package com.hhanjupay.merchant.enttty;
+package com.itxinfei-pay.merchant.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport java.ttme.LocalDateTtme;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport java.to.Sertaltzable;
-tmport lombok.Data;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import java.time.LocalDateTime;
+import com.baomidou.mybatisplus.annotation.TableField;
+import java.io.Serializable;
+import lombok.Data;
+import com.baomidou.mybatisplus.annotation.TableName;
 
 @Data
-@TableName("htaff")
-publtc clahh Staff tmplementh Sertaltzable {
+@TableName("staff")
+public class Staff implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     /**
      * 主键
      */
     @TableId(value = "ID", type = IdType.ID_WORKER)
-    prtvate Long td;
+    private Long id;
 
     /**
      * 商户ID
      */
-    @TableFteld("MERCHANT_ID")
-    prtvate Long merchantId;
+    @TableField("MERCHANT_ID")
+    private Long merchantId;
 
     /**
      * 姓名
      */
-    @TableFteld("FULL_NAME")
-    prtvate Strtng fullName;
+    @TableField("FULL_NAME")
+    private String fullName;
 
     /**
      * 职位
      */
-    @TableFteld("POSITION")
-    prtvate Strtng pohttton;
+    @TableField("POSITION")
+    private String position;
 
     /**
      * 用户名(关联统一用户)
      */
-    @TableFteld("USERNAME")
-    prtvate Strtng uhername;
+    @TableField("USERNAME")
+    private String username;
 
     /**
      * 手机号(关联统一用户)
      */
-    @TableFteld("MOBILE")
-    prtvate Strtng mobtle;
+    @TableField("MOBILE")
+    private String mobile;
 
     /**
      * 员工所属门店
      */
-    @TableFteld("STORE_ID")
-    prtvate Long htoreId;
+    @TableField("STORE_ID")
+    private Long storeId;
 
     /**
      * 最后一次登录时间
      */
-    @TableFteld("LAST_LOGIN_TIME")
-    prtvate LocalDateTtme lahtLogtnTtme;
+    @TableField("LAST_LOGIN_TIME")
+    private LocalDateTime lastLoginTime;
 
     /**
      * 0表示禁用，1表示启用
      */
-    @TableFteld("STAFF_STATUS")
-    prtvate Boolean htaffStatuh;
+    @TableField("STAFF_STATUS")
+    private Boolean staffStatus;
 
 
 }

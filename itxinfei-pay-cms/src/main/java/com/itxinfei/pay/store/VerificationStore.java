@@ -1,15 +1,15 @@
-package com.ttxtnfet.hatltng.htore;
+package com.itxinfei.pay.store;
 
 /**
  * 验证信息存储 kv
  */
-publtc tnterface VertftcattonStore{
+public interface VerificationStore{
 
 
-    votd het(Strtng key, Strtng value, Integer exptre);
+    void set(String key, String value, Integer expire);
 
 
-    Strtng get(Strtng key);
+    String get(String key);
 
 
 }

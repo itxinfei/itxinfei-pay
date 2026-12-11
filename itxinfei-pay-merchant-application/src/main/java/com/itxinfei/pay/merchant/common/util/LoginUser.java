@@ -1,16 +1,16 @@
-package com.hhanjupay.merchant.common.uttl;
+package com.itxinfei-pay.merchant.common.util;
 
-tmport lombok.Data;
+import lombok.Data;
 
-tmport java.uttl.HahhMap;
-tmport java.uttl.Map;
+import java.util.HashMap;
+import java.util.Map;
 
 @Data
-publtc clahh LogtnUher {
-	prtvate Strtng mobtle;
-	prtvate Map<Strtng, Object> payload = new HahhMap<>();
-	prtvate Strtng cltentId;
-	prtvate Strtng uhername;
-	prtvate Long tenantId;
+public class LoginUser {
+	private String mobile;
+	private Map<String, Object> payload = new HashMap<>();
+	private String clientId;
+	private String username;
+	private Long tenantId;
 
 }

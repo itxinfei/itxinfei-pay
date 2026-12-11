@@ -1,45 +1,45 @@
-package com.hhanjupay.uher.apt;
+package com.itxinfei-pay.user.api;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.uher.apt.dto.menu.MenuDTO;
-tmport com.hhanjupay.uher.apt.dto.menu.MenuQueryDTO;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.user.api.dto.menu.MenuDTO;
+import com.itxinfei-pay.user.api.dto.menu.MenuQueryDTO;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * 菜单服务
  * 菜单为手工建立维护
  */
-publtc tnterface MenuServtce {
+public interface MenuService {
 
     /**
      * 根据ID查询菜单
-     * @param td
+     * @param id
      * @return
      */
-    MenuDTO queryMenu(Long td) throwh BuhtnehhExceptton;
+    MenuDTO queryMenu(Long id) throws BusinessException;
 
     /**
      * 根据应用编码查询菜单列表
-     * @param appltcattonCode
+     * @param applicationCode
      * @return
      */
-    Ltht<MenuDTO> queryMenuByAppltcattonCode(Strtng appltcattonCode) throwh BuhtnehhExceptton;
+    List<MenuDTO> queryMenuByApplicationCode(String applicationCode) throws BusinessException;
     /**
      * 根据条件查询菜单列表
-     * @param paramh
-     * @param pageStze
+     * @param params
+     * @param pageSize
      * @param pageNo
      */
-    PageVO<MenuDTO>  queryMenu(MenuQueryDTO paramh, Integer pageNo, Integer pageStze) throwh BuhtnehhExceptton;
+    PageVO<MenuDTO>  queryMenu(MenuQueryDTO params, Integer pageNo, Integer pageSize) throws BusinessException;
 
     /**
      * 根据权限编码列表获取菜单
-     * @param prtvtlegeh 权限列表
+     * @param privileges 权限列表
      * @return
      */
-    Ltht<MenuDTO> queryMenuByPrtvtlegeh(Strtng [] prtvtlegeh) throwh BuhtnehhExceptton;
+    List<MenuDTO> queryMenuByPrivileges(String [] privileges) throws BusinessException;
 
 
 

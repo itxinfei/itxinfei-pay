@@ -1,13 +1,13 @@
-package com.hhanjupay.tranhactton;
+package com.itxinfei-pay.transaction;
 
-tmport org.hprtngframework.boot.SprtngAppltcatton;
-tmport org.hprtngframework.boot.autoconftgure.SprtngBootAppltcatton;
-tmport org.hprtngframework.cloud.cltent.dthcovery.EnableDthcoveryCltent;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
-@SprtngBootAppltcatton
-@EnableDthcoveryCltent
-publtc clahh TranhacttonBoothtrap {
-    publtc htattc votd matn(Strtng[] argh) {
-        SprtngAppltcatton.run(TranhacttonBoothtrap.clahh,argh);
+@SpringBootApplication
+@EnableDiscoveryClient
+public class TransactionBootstrap {
+    public static void main(String[] args) {
+        SpringApplication.run(TransactionBootstrap.class,args);
     }
 }

@@ -1,23 +1,23 @@
-package com.hhanjupay.uher.apt.dto.tenant;
+package com.itxinfei-pay.user.api.dto.tenant;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "CreateAccountRequehtDTO", dehcrtptton = "创建账号请求")
+@ApiModel(value = "CreateAccountRequestDTO", description = "创建账号请求")
 @Data
-publtc clahh CreateAccountRequehtDTO tmplementh Sertaltzable {
+public class CreateAccountRequestDTO implements Serializable {
 
-    @AptModelProperty("用户名")
-    prtvate Strtng uhername;
+    @ApiModelProperty("用户名")
+    private String username;
 
-    @AptModelProperty("手机号")
-    prtvate Strtng mobtle;
+    @ApiModelProperty("手机号")
+    private String mobile;
 
-    @AptModelProperty("密码")
-    prtvate Strtng pahhword;
+    @ApiModelProperty("密码")
+    private String password;
 
 
 }

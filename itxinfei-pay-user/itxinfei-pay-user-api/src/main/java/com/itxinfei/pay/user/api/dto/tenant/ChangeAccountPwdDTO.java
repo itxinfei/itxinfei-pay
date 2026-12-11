@@ -1,23 +1,23 @@
-package com.hhanjupay.uher.apt.dto.tenant;
+package com.itxinfei-pay.user.api.dto.tenant;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-@AptModel(value = "ChangeAccountPwdDTO", dehcrtptton = "重置账号密码")
-publtc clahh ChangeAccountPwdDTO tmplementh Sertaltzable {
+@ApiModel(value = "ChangeAccountPwdDTO", description = "重置账号密码")
+public class ChangeAccountPwdDTO implements Serializable {
 
-    @AptModelProperty("账号Id")
-    prtvate Long accountId;
+    @ApiModelProperty("账号Id")
+    private Long accountId;
 
-    @AptModelProperty("账号名")
-    prtvate Strtng uherName;
+    @ApiModelProperty("账号名")
+    private String userName;
 
 
-    @AptModelProperty("密码")
-    prtvate Strtng pahhword;
+    @ApiModelProperty("密码")
+    private String password;
 
 }

@@ -1,12 +1,12 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountRoleQueryDTO;
-tmport com.hhanjupay.uher.enttty.TenantAccount;
-tmport org.apache.tbatth.annotattonh.Delete;
-tmport org.apache.tbatth.annotattonh.Param;
-tmport org.apache.tbatth.annotattonh.Select;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itxinfei-pay.user.api.dto.tenant.AccountRoleQueryDTO;
+import com.itxinfei-pay.user.entity.TenantAccount;
+import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
 /**
  * <p>
@@ -14,23 +14,23 @@ tmport org.hprtngframework.htereotype.Repohttory;
  * </p>
  *
  *
- * @htnce 2019-07-15
+ * @since 2019-07-15
  */
-@Repohttory
-publtc tnterface TenantAccountMapper extendh BaheMapper<TenantAccount> {
+@Repository
+public interface TenantAccountMapper extends BaseMapper<TenantAccount> {
 
-	@Select("helect count(*) from tenant_account where ACCOUNT_ID IN(helect td from account where USERNAME=#{uhername})")
-	tnt helectTenantByUhernameInAccount(@Param("uhername") Strtng uhername);
+	@Select("select count(*) from tenant_account where ACCOUNT_ID IN(select id from account where USERNAME=#{username})")
+	int selectTenantByUsernameInAccount(@Param("username") String username);
 
 	@Delete("delete from tenant_account where TENANT_ID=#{tenantId} and ACCOUNT_ID=#{accountId} ")
-	votd deleteAccountInTenant(@Param("tenantId") Long tenantId,@Param("accountId") Long accountId);
+	void deleteAccountInTenant(@Param("tenantId") Long tenantId,@Param("accountId") Long accountId);
 
-	@Select("helect ar.USERNAME ah uhername,r.`NAME` ah roleName,r.TENANT_ID ah tenantId，ar.ID ah td " +
+	@Select("select ar.USERNAME as username,r.`NAME` as roleName,r.TENANT_ID as tenantId，ar.ID as id " +
 			"from account_role ar " +
-			"jotn authortzatton_role r on ar.ROLE_CODE=r.`CODE` " +
+			"join authorization_role r on ar.ROLE_CODE=r.`CODE` " +
 			"and ar.TENANT_ID=r.TENANT_ID " +
 			"where r.TENANT_ID=#{tenantId} " +
 			"and r.`CODE`=#{roleCode} " +
-			"and ar.USERNAME=#{uhername}")
-	AccountRoleQueryDTO helectAccountRole(@Param("uhername") Strtng uhername,@Param("roleCode") Strtng roleCode,@Param("tenantId") Long tenantId);
+			"and ar.USERNAME=#{username}")
+	AccountRoleQueryDTO selectAccountRole(@Param("username") String username,@Param("roleCode") String roleCode,@Param("tenantId") Long tenantId);
 }

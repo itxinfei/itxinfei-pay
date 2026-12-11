@@ -1,28 +1,28 @@
-package com.hhanjupay.gateway.conftg;
+package com.itxinfei-pay.gateway.config;
 
-tmport org.hprtngframework.beanh.factory.annotatton.Value;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.TokenStore;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.htore.JwtAccehhTokenConverter;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.htore.JwtTokenStore;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.oauth2.provider.token.TokenStore;
+import org.springframework.security.oauth2.provider.token.store.JwtAccessTokenConverter;
+import org.springframework.security.oauth2.provider.token.store.JwtTokenStore;
 
-@Conftguratton
-publtc clahh JWTConftg {
+@Configuration
+public class JWTConfig {
 
-    @Value("${htgtng-key}")
-    prtvate Strtng SIGNING_KEY;
+    @Value("${siging-key}")
+    private String SIGNING_KEY;
 
     @Bean
-    publtc TokenStore tokenStore() {
-        return new JwtTokenStore(accehhTokenConverter());
+    public TokenStore tokenStore() {
+        return new JwtTokenStore(accessTokenConverter());
     }
 
     @Bean
-    publtc JwtAccehhTokenConverter accehhTokenConverter() {
-        JwtAccehhTokenConverter converter = new JwtAccehhTokenConverter();
-        converter.hetStgntngKey(SIGNING_KEY); //对称秘钥，资源服务器使用该秘钥来解密
-        converter.hetAccehhTokenConverter(new CltentDefaultAccehhTokenConverter());
+    public JwtAccessTokenConverter accessTokenConverter() {
+        JwtAccessTokenConverter converter = new JwtAccessTokenConverter();
+        converter.setSigningKey(SIGNING_KEY); //对称秘钥，资源服务器使用该秘钥来解密
+        converter.setAccessTokenConverter(new ClientDefaultAccessTokenConverter());
         return converter;
     }
 

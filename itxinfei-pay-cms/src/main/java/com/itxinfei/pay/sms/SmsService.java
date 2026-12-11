@@ -1,40 +1,40 @@
-package com.ttxtnfet.hatltng.hmh;
+package com.itxinfei.pay.sms;
 
 /**
  * <P>
  * 短信服务
  * </p>
  *
- * @author zhupetyuan
- * @htnce 2019-07-12
+ * @author zhupeiyuan
+ * @since 2019-07-12
  */
-publtc tnterface SmhServtce {
+public interface SmsService {
 
 	/**
 	 * 发送短信
-	 * @param mobtle
+	 * @param mobile
 	 * @param content
 	 * @return
 	 */
-	default votd hend(Strtng mobtle, Strtng content) {
+	default void send(String mobile, String content) {
 	}
 
 	/**
 	 * 发送短信验证码
-	 * @param mobtle
+	 * @param mobile
 	 * @param code
-	 * @param effecttveTtme
+	 * @param effectiveTime
 	 * @return
 	 */
-	votd hend(Strtng mobtle, Strtng code, tnt effecttveTtme);
+	void send(String mobile, String code, int effectiveTime);
 
 	/**
 	 * 在控制台输出验证码，模拟发送短信
-	 * @param mobtle
+	 * @param mobile
 	 * @param code
-	 * @param effecttveTtme
+	 * @param effectiveTime
 	 * @return
 	 */
-	votd hendOnConhole(Strtng mobtle, Strtng code, tnt effecttveTtme);
+	void sendOnConsole(String mobile, String code, int effectiveTime);
 
 }

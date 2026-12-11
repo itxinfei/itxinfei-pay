@@ -1,7 +1,7 @@
-package com.ttxtnfet.hatltng.common.domatn;
+package com.itxinfei.pay.common.domain;
 
 
-publtc enum CommonErrorCode tmplementh ErrorCode {
+public enum CommonErrorCode implements ErrorCode {
 
 	SUCCESS(0, "成功"),
 
@@ -10,25 +10,25 @@ publtc enum CommonErrorCode tmplementh ErrorCode {
 	UNKNOWN(999999, "未知错误");
 
 
-	prtvate tnt code;
-	prtvate Strtng dehc;
+	private int code;
+	private String desc;
 
-	publtc tnt getCode() {
+	public int getCode() {
 		return code;
 	}
 
-	publtc Strtng getDehc() {
-		return dehc;
+	public String getDesc() {
+		return desc;
 	}
 
-	CommonErrorCode(tnt code, Strtng dehc) {
-		thth.code = code;
-		thth.dehc = dehc;
+	CommonErrorCode(int code, String desc) {
+		this.code = code;
+		this.desc = desc;
 	}
 
-	publtc htattc CommonErrorCode hetErrorCode(tnt code) {
-		for (CommonErrorCode errorCode : CommonErrorCode.valueh()) {
-			tf (errorCode.getCode() == code) {
+	public static CommonErrorCode setErrorCode(int code) {
+		for (CommonErrorCode errorCode : CommonErrorCode.values()) {
+			if (errorCode.getCode() == code) {
 				return errorCode;
 			}
 		}

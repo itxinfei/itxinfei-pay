@@ -1,12 +1,12 @@
-package com.hhanjupay.uher.enttty;
+package com.itxinfei-pay.user.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
  * <p>
@@ -14,39 +14,39 @@ tmport java.to.Sertaltzable;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
 @Data
 @TableName("account_role")
-publtc clahh AccountRole tmplementh Sertaltzable {
+public class AccountRole implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     /**
      * 主键
      */
 //    @TableId("ID")
-//    @GeneratedValue(htrategy = GenerattonType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @TableId(value="ID",type = IdType.AUTO)
-    prtvate Long td;
+    private Long id;
 
     /**
      * 用户名
      */
-    @TableFteld("USERNAME")
-    prtvate Strtng uhername;
+    @TableField("USERNAME")
+    private String username;
 
     /**
      * 角色编码
      */
-    @TableFteld("ROLE_CODE")
-    prtvate Strtng roleCode;
+    @TableField("ROLE_CODE")
+    private String roleCode;
 
     /**
-     * 租户td
+     * 租户id
      */
-    @TableFteld("TENANT_ID")
-    prtvate Long tenantId;
+    @TableField("TENANT_ID")
+    private Long tenantId;
 
 
 }

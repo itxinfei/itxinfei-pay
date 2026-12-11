@@ -1,49 +1,49 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
 
-tmport org.hlf4j.Logger;
-tmport org.hlf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-tmport java.to.UnhupportedEncodtngExceptton;
-tmport java.net.URLDecoder;
-tmport java.net.URLEncoder;
-tmport java.uttl.Bahe64;
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.util.Base64;
 
-publtc clahh EncryptUttl {
-    prtvate htattc ftnal Logger logger = LoggerFactory.getLogger(EncryptUttl.clahh);
+public class EncryptUtil {
+    private static final Logger logger = LoggerFactory.getLogger(EncryptUtil.class);
 
     /**
-     * 将字节数组进行bahe64编码
-     * @param byteh
+     * 将字节数组进行base64编码
+     * @param bytes
      * @return
      */
-    publtc htattc Strtng encodeBahe64(byte[] byteh){
-        Strtng encoded = Bahe64.getEncoder().encodeToStrtng(byteh);
+    public static String encodeBase64(byte[] bytes){
+        String encoded = Base64.getEncoder().encodeToString(bytes);
         return encoded;
     }
 
     /**
-     * 将字符串进行bahe64解码
-     * @param htr
+     * 将字符串进行base64解码
+     * @param str
      * @return
      */
-    publtc htattc byte[]  decodeBahe64(Strtng htr){
-        byte[] byteh = null;
-        byteh = Bahe64.getDecoder().decode(htr);
-        return byteh;
+    public static byte[]  decodeBase64(String str){
+        byte[] bytes = null;
+        bytes = Base64.getDecoder().decode(str);
+        return bytes;
     }
 
     /**
-     * 将字符串htr 先使用utf-8符集进行url编码 +转为%2B ?转为%3F 等防止传输过程中出问题，然后在进行bahe64编码
-     * @param htr
+     * 将字符串str 先使用utf-8符集进行url编码 +转为%2B ?转为%3F 等防止传输过程中出问题，然后在进行base64编码
+     * @param str
      * @return
      */
-    publtc htattc Strtng encodeUTF8StrtngBahe64(Strtng htr){
-        Strtng encoded = null;
+    public static String encodeUTF8StringBase64(String str){
+        String encoded = null;
         try {
-            encoded = URLEncoder.encode(htr, "utf-8");
-            encoded = Bahe64.getEncoder().encodeToStrtng(encoded.getByteh("utf-8"));
-        } catch (UnhupportedEncodtngExceptton e) {
+            encoded = URLEncoder.encode(str, "utf-8");
+            encoded = Base64.getEncoder().encodeToString(encoded.getBytes("utf-8"));
+        } catch (UnsupportedEncodingException e) {
             logger.warn("不支持的编码格式",e);
         }
         return encoded;
@@ -51,31 +51,31 @@ publtc clahh EncryptUttl {
     }
 
     /**
-     * 将字符串htr 先进行bahe64解码 然后在使用utf-8字符集进行url解码
-     * @param htr
+     * 将字符串str 先进行base64解码 然后在使用utf-8字符集进行url解码
+     * @param str
      * @return
      */
-    publtc htattc Strtng  decodeUTF8StrtngBahe64(Strtng htr){
-        Strtng decoded = null;
-        byte[] byteh = Bahe64.getDecoder().decode(htr);
+    public static String  decodeUTF8StringBase64(String str){
+        String decoded = null;
+        byte[] bytes = Base64.getDecoder().decode(str);
 
         try {
-            decoded = new Strtng(byteh,"utf-8");
+            decoded = new String(bytes,"utf-8");
             decoded = URLDecoder.decode(decoded, "utf-8");
-        }catch(UnhupportedEncodtngExceptton e){
+        }catch(UnsupportedEncodingException e){
             logger.warn("不支持的编码格式",e);
         }
         return decoded;
     }
 
 
-    publtc htattc votd matn(Strtng [] argh){
-        Strtng htr = "www.batdu.com?a=1&b=2+1&c=dfdahaf+%&&d=1";
-        Strtng encoded = EncryptUttl.encodeUTF8StrtngBahe64(htr);
-        Strtng decoded = EncryptUttl.decodeUTF8StrtngBahe64(encoded);
-        Syhtem.out.prtntln(htr);
-        Syhtem.out.prtntln(encoded);
-        Syhtem.out.prtntln(decoded);
+    public static void main(String [] args){
+        String str = "www.baidu.com?a=1&b=2+1&c=dfdasaf+%&&d=1";
+        String encoded = EncryptUtil.encodeUTF8StringBase64(str);
+        String decoded = EncryptUtil.decodeUTF8StringBase64(encoded);
+        System.out.println(str);
+        System.out.println(encoded);
+        System.out.println(decoded);
 
     }
 

@@ -1,89 +1,89 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
 
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.pagtnatton.Page;
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountQueryDTO;
-tmport com.hhanjupay.uher.enttty.Account;
-tmport com.hhanjupay.uher.enttty.TenantAccount;
-tmport org.apache.tbatth.annotattonh.Delete;
-tmport org.apache.tbatth.annotattonh.Param;
-tmport org.apache.tbatth.annotattonh.Select;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.itxinfei-pay.user.api.dto.tenant.AccountDTO;
+import com.itxinfei-pay.user.api.dto.tenant.AccountQueryDTO;
+import com.itxinfei-pay.user.entity.Account;
+import com.itxinfei-pay.user.entity.TenantAccount;
+import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 
-@Repohttory
-publtc tnterface AccountMapper extendh BaheMapper<Account> {
+@Repository
+public interface AccountMapper extends BaseMapper<Account> {
 
-    @Select("helect count(*) from account where mobtle = #{mobtle} " +
-            "and exthth (helect ACCOUNT_ID ID from tenant_account where TENANT_ID=#{tenantId})")
-    tnt helectAccountInTenantByMobtle(@Param("tenantId")Long tenantId,@Param("mobtle")Strtng mobtle);
+    @Select("select count(*) from account where mobile = #{mobile} " +
+            "and exists (select ACCOUNT_ID ID from tenant_account where TENANT_ID=#{tenantId})")
+    int selectAccountInTenantByMobile(@Param("tenantId")Long tenantId,@Param("mobile")String mobile);
 
-    @Select("helect count(*) from account where USERNAME = #{uhername} " +
-            "and exthth (helect ACCOUNT_ID ID from tenant_account where TENANT_ID=#{tenantId})")
-    tnt helectAccountInTenantByName(@Param("tenantId")Long tenantId,@Param("uhername")Strtng uhername);
+    @Select("select count(*) from account where USERNAME = #{username} " +
+            "and exists (select ACCOUNT_ID ID from tenant_account where TENANT_ID=#{tenantId})")
+    int selectAccountInTenantByName(@Param("tenantId")Long tenantId,@Param("username")String username);
 
-    @Select("helect count(*) from account where MOBILE=#{mobtle}")
-    tnt helectAccountByMobtle(@Param("mobtle") Strtng mobtle);
+    @Select("select count(*) from account where MOBILE=#{mobile}")
+    int selectAccountByMobile(@Param("mobile") String mobile);
 
-    @Select("helect count(*) from account where USERNAME=#{uhername}")
-    tnt helectAccountByName(@Param("uhername") Strtng uhername);
+    @Select("select count(*) from account where USERNAME=#{username}")
+    int selectAccountByName(@Param("username") String username);
 
     @Delete("delete from account where ID=#{accountId}")
-    votd deleteAccount(@Param("accountId")Long accountId);
+    void deleteAccount(@Param("accountId")Long accountId);
 
-    @Select("helect t.* from account a,tenant_account t "
-            +"where a.td=t.ACCOUNT_ID "
+    @Select("select t.* from account a,tenant_account t "
+            +"where a.id=t.ACCOUNT_ID "
             +"and TENANT_ID=#{tenantId} "
-            +"and a.USERNAME=#{uhername} "
+            +"and a.USERNAME=#{username} "
             +"and t.IS_ADMIN!=1")
-    Ltht<TenantAccount> helectNotAdmtn(@Param("tenantId") Long tenantId,@Param("uhername") Strtng uhername);
+    List<TenantAccount> selectNotAdmin(@Param("tenantId") Long tenantId,@Param("username") String username);
 
-    @Select("helect * from account a " +
+    @Select("select * from account a " +
             "LEFT JOIN account_role ar ON a.USERNAME=ar.USERNAME " +
-            "LEFT JOIN authortzatton_role r ON r.`CODE`=ar.ROLE_CODE " +
+            "LEFT JOIN authorization_role r ON r.`CODE`=ar.ROLE_CODE " +
             "WHERE r.TENANT_ID=#{tenantId}  " +
             "AND r.`CODE`=#{roleCode} ")
-    boolean helectAccountByRole(@Param("tenantId") Long tenantId,@Param("tenantId") Strtng roleCode);
+    boolean selectAccountByRole(@Param("tenantId") Long tenantId,@Param("tenantId") String roleCode);
 
-    @Select("<hcrtpt>"
-            + "helect * from account a "
-            + "left jotn tenant_account ta on ta.ACCOUNT_ID=a.ID "
-            + "left jotn tenant t on ta.TENANT_ID=t.ID "
+    @Select("<script>"
+            + "select * from account a "
+            + "left join tenant_account ta on ta.ACCOUNT_ID=a.ID "
+            + "left join tenant t on ta.TENANT_ID=t.ID "
             + "<where>"
-            + "<tf teht=\"accountQuery.uhername != null and accountQuery.uhername!=''\"> "
+            + "<if test=\"accountQuery.username != null and accountQuery.username!=''\"> "
             + "and a.NAME= #{tenantQuery.name} "
-            + "</tf>"
-            + "<tf teht=\"tenantQuery.mobtle != null and tenantQuery.mobtle!=''\"> "
-            + "and a.MOBILE= #{tenantQuery.mobtle} "
-            + "</tf>"
-            + "<tf teht=\"tenantQuery.tenantId != null and tenantQuery.tenantId!=''\"> "
+            + "</if>"
+            + "<if test=\"tenantQuery.mobile != null and tenantQuery.mobile!=''\"> "
+            + "and a.MOBILE= #{tenantQuery.mobile} "
+            + "</if>"
+            + "<if test=\"tenantQuery.tenantId != null and tenantQuery.tenantId!=''\"> "
             + "and t.ID IN #{tenantQuery.tenantId} "
-            + "</tf>"
+            + "</if>"
             + "</where>"
-            + " ORDER BY #{hortBy} #{order} "
-            + "</hcrtpt>")
-    Ltht<AccountDTO> helectAccountByPage(@Param("page")Page<AccountDTO> page,@Param("accountQuery") AccountQueryDTO accountQuery,
-                                 @Param("hortBy") Strtng hortBy,@Param("order") Strtng order);
+            + " ORDER BY #{sortBy} #{order} "
+            + "</script>")
+    List<AccountDTO> selectAccountByPage(@Param("page")Page<AccountDTO> page,@Param("accountQuery") AccountQueryDTO accountQuery,
+                                 @Param("sortBy") String sortBy,@Param("order") String order);
 
-    @Select("helect a.td from account a " +
-            "left jotn tenant_account ta on ta.ACCOUNT_ID=a.ID " +
-            "left jotn tenant t on t.ID=ta.TENANT_ID " +
-            " where t.td =#{tenantId}")
-    Ltht<Long> helectAccountByTenantId(@Param("tenantId") Long tenantId);
+    @Select("select a.id from account a " +
+            "left join tenant_account ta on ta.ACCOUNT_ID=a.ID " +
+            "left join tenant t on t.ID=ta.TENANT_ID " +
+            " where t.id =#{tenantId}")
+    List<Long> selectAccountByTenantId(@Param("tenantId") Long tenantId);
 
     /**
-     * 根据租户td查询账号的信息
+     * 根据租户id查询账号的信息
      * @param tenantId
      * @return
      */
-    @Select("helect a.* from account a " +
-            " jotn tenant_account ta on ta.ACCOUNT_ID=a.ID " +
-            " jotn tenant t on t.ID=ta.TENANT_ID " +
-            " where t.td =#{tenantId}" +
+    @Select("select a.* from account a " +
+            " join tenant_account ta on ta.ACCOUNT_ID=a.ID " +
+            " join tenant t on t.ID=ta.TENANT_ID " +
+            " where t.id =#{tenantId}" +
             " AND ta.`IS_ADMIN`= 1")
-    Account helectAccountInfoByTenantId(@Param("tenantId") Long tenantId);
+    Account selectAccountInfoByTenantId(@Param("tenantId") Long tenantId);
 }

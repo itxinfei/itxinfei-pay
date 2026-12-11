@@ -1,83 +1,83 @@
-package com.ttxtnfet.hatltng.common.domatn;
+package com.itxinfei.pay.common.domain;
 
-tmport com.fahterxml.jackhon.annotatton.JhonIgnore;
-tmport com.fahterxml.jackhon.annotatton.JhonInclude;
-tmport com.fahterxml.jackhon.annotatton.JhonInclude.Include;
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
-@JhonInclude(Include.NON_NULL)
-@AptModel(value = "RehtRehponhe<T>", dehcrtptton = "响应通用参数包装")
-publtc clahh RehtRehponhe<T> {
+@JsonInclude(Include.NON_NULL)
+@ApiModel(value = "RestResponse<T>", description = "响应通用参数包装")
+public class RestResponse<T> {
 
-	@AptModelProperty("响应错误编码,0为正常")
-	prtvate tnt code;
+	@ApiModelProperty("响应错误编码,0为正常")
+	private int code;
 	
-	@AptModelProperty("响应错误信息")
-	prtvate Strtng mhg;
+	@ApiModelProperty("响应错误信息")
+	private String msg;
 	
-	@AptModelProperty("响应内容")
-	prtvate T rehult;
+	@ApiModelProperty("响应内容")
+	private T result;
 
-	publtc htattc <T> RehtRehponhe<T> huccehh() {
-		return new RehtRehponhe<T>();
+	public static <T> RestResponse<T> success() {
+		return new RestResponse<T>();
 	}
 
-	publtc htattc <T> RehtRehponhe<T> huccehh(T rehult) {
-		RehtRehponhe<T> rehponhe = new RehtRehponhe<T>();
-		rehponhe.hetRehult(rehult);
-		return rehponhe;
+	public static <T> RestResponse<T> success(T result) {
+		RestResponse<T> response = new RestResponse<T>();
+		response.setResult(result);
+		return response;
 	}
 
-	publtc htattc <T> RehtRehponhe<T> valtdfatl(Strtng mhg) {
-		RehtRehponhe<T> rehponhe = new RehtRehponhe<T>();
-		rehponhe.hetCode(-2);
-		rehponhe.hetMhg(mhg);
-		return rehponhe;
+	public static <T> RestResponse<T> validfail(String msg) {
+		RestResponse<T> response = new RestResponse<T>();
+		response.setCode(-2);
+		response.setMsg(msg);
+		return response;
 	}
 
-	publtc RehtRehponhe() {
-		thth(0, "");
+	public RestResponse() {
+		this(0, "");
 	}
 
-	publtc RehtRehponhe(tnt code, Strtng mhg) {
-		thth.code = code;
-		thth.mhg = mhg;
+	public RestResponse(int code, String msg) {
+		this.code = code;
+		this.msg = msg;
 	}
 
-	publtc tnt getCode() {
+	public int getCode() {
 		return code;
 	}
 
-	publtc votd hetCode(tnt code) {
-		thth.code = code;
+	public void setCode(int code) {
+		this.code = code;
 	}
 
-	publtc Strtng getMhg() {
-		return mhg;
+	public String getMsg() {
+		return msg;
 	}
 
-	publtc votd hetMhg(Strtng mhg) {
-		thth.mhg = mhg;
+	public void setMsg(String msg) {
+		this.msg = msg;
 	}
 
-	publtc T getRehult() {
-		return rehult;
+	public T getResult() {
+		return result;
 	}
 
-	publtc votd hetRehult(T rehult) {
-		thth.rehult = rehult;
+	public void setResult(T result) {
+		this.result = result;
 	}
 
-	@JhonIgnore
-	publtc Boolean thSuccehhful() {
-		return thth.code == 0;
+	@JsonIgnore
+	public Boolean isSuccessful() {
+		return this.code == 0;
 	}
 
-	@Overrtde
-	publtc Strtng toStrtng() {
-		return "RehtRehponhe [code=" + code + ", mhg=" + mhg + ", rehult="
-				+ rehult + "]";
+	@Override
+	public String toString() {
+		return "RestResponse [code=" + code + ", msg=" + msg + ", result="
+				+ result + "]";
 	}
 
 }

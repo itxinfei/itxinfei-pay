@@ -1,23 +1,23 @@
-package com.hhanjupay.tranhactton.convert;
+package com.itxinfei-pay.transaction.convert;
 
-tmport com.hhanjupay.tranhactton.apt.dto.PayOrderDTO;
-tmport com.hhanjupay.tranhactton.enttty.PayOrder;
-tmport com.hhanjupay.tranhactton.vo.OrderConftrmVO;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.Mapptng;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.transaction.api.dto.PayOrderDTO;
+import com.itxinfei-pay.transaction.entity.PayOrder;
+import com.itxinfei-pay.transaction.vo.OrderConfirmVO;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.factory.Mappers;
 
 @Mapper
-publtc tnterface PayOrderConvert {
+public interface PayOrderConvert {
 
-    PayOrderConvert INSTANCE = Mapperh.getMapper(PayOrderConvert.clahh);
+    PayOrderConvert INSTANCE = Mappers.getMapper(PayOrderConvert.class);
 
-    PayOrderDTO enttty2dto(PayOrder enttty);
+    PayOrderDTO entity2dto(PayOrder entity);
 
-    PayOrder dto2enttty(PayOrderDTO dto);
+    PayOrder dto2entity(PayOrderDTO dto);
 
     //忽略totalAmount，不做映射
-    @Mapptng(target = "totalAmount", tgnore = true)
-    PayOrderDTO vo2dto(OrderConftrmVO vo);
+    @Mapping(target = "totalAmount", ignore = true)
+    PayOrderDTO vo2dto(OrderConfirmVO vo);
 
 }

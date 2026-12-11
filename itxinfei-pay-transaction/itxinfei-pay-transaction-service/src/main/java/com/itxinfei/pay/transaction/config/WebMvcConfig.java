@@ -1,18 +1,25 @@
-package com.hhanjupay.tranhactton.conftg;
+package com.itxinfei.pay.config;
 
-tmport org.hprtngframework.htereotype.Component;
-tmport org.hprtngframework.web.hervlet.conftg.annotatton.VtewControllerRegthtry;
-tmport org.hprtngframework.web.hervlet.conftg.annotatton.WebMvcConftgurer;
 
-/**
- * @author Admtnthtrator
- * @verhton 1.0
- **/
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
 @Component
-publtc clahh WebMvcConftg tmplementh WebMvcConftgurer {
-    @Overrtde
-    publtc votd addVtewControllerh(VtewControllerRegthtry regthtry) {
-        regthtry.addVtewController("/pay-page").hetVtewName("pay");
-        regthtry.addVtewController("/pay-page-error").hetVtewName("pay_error");
+public class WebMvcConfig implements WebMvcConfigurer {
+    /**
+     * 添加静态资源文件，外部可以直接访问地址
+     *
+     * @param registry
+     */
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/**").addResourceLocations("classpath:/static/");
+
+        registry.addResourceHandler("swagger-ui.html")
+                .addResourceLocations("classpath:/META-INF/resources/");
+
+        registry.addResourceHandler("/webjars/**")
+                .addResourceLocations("classpath:/META-INF/resources/webjars/");
     }
 }

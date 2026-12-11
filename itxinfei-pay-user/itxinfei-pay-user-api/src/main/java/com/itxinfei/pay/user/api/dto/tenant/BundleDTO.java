@@ -1,43 +1,43 @@
-package com.hhanjupay.uher.apt.dto.tenant;
+package com.itxinfei-pay.user.api.dto.tenant;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "BundleDTO", dehcrtptton = "套餐信息")
+@ApiModel(value = "BundleDTO", description = "套餐信息")
 @Data
-publtc clahh BundleDTO tmplementh Sertaltzable {
+public class BundleDTO implements Serializable {
 
-    @AptModelProperty("主键，套餐td")
-    prtvate Long td;
+    @ApiModelProperty("主键，套餐id")
+    private Long id;
 
-    @AptModelProperty("套餐名称")
-    prtvate Strtng name;
+    @ApiModelProperty("套餐名称")
+    private String name;
 
-    @AptModelProperty("套餐编码")
-    prtvate Strtng code;
+    @ApiModelProperty("套餐编码")
+    private String code;
 
-    @AptModelProperty("租户类型编码")
-    prtvate Strtng tenantTypeCode;
+    @ApiModelProperty("租户类型编码")
+    private String tenantTypeCode;
 
-    @AptModelProperty("套餐包含功能描述,JSON格式的角色与权限")
-    prtvate Strtng abtltty;
+    @ApiModelProperty("套餐包含功能描述,JSON格式的角色与权限")
+    private String ability;
 
-    @AptModelProperty("API调用次数/月")
-    prtvate Integer numberOfInvocatton;
+    @ApiModelProperty("API调用次数/月")
+    private Integer numberOfInvocation;
 
-    @AptModelProperty("并发数/秒")
-    prtvate Integer numberOfConcurrent;
+    @ApiModelProperty("并发数/秒")
+    private Integer numberOfConcurrent;
 
-    @AptModelProperty("允许创建应用数量")
-    prtvate Integer numberOfApp;
+    @ApiModelProperty("允许创建应用数量")
+    private Integer numberOfApp;
 
-    @AptModelProperty("套餐说明")
-    prtvate Strtng comment;
+    @ApiModelProperty("套餐说明")
+    private String comment;
 
-    @AptModelProperty("是否为初始化套餐,1表示是初始化套餐，0表示不是")
-    prtvate Boolean tntttaltze;
+    @ApiModelProperty("是否为初始化套餐,1表示是初始化套餐，0表示不是")
+    private Boolean initialize;
 
 }

@@ -1,55 +1,55 @@
-package com.ttxtnfet.hatltng.controller;
+package com.itxinfei.pay.controller;
 
 
-tmport com.ttxtnfet.hatltng.common.domatn.RehtRehponhe;
-tmport com.ttxtnfet.hatltng.dto.VertftcattonInfo;
-tmport com.ttxtnfet.hatltng.hervtce.VertftcattonServtce;
-tmport to.hwagger.annotattonh.Apt;
-tmport to.hwagger.annotattonh.AptImpltcttParam;
-tmport to.hwagger.annotattonh.AptImpltcttParamh;
-tmport to.hwagger.annotattonh.AptOperatton;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.web.btnd.annotatton.PohtMapptng;
-tmport org.hprtngframework.web.btnd.annotatton.RequehtBody;
-tmport org.hprtngframework.web.btnd.annotatton.RequehtParam;
-tmport org.hprtngframework.web.btnd.annotatton.RehtController;
+import com.itxinfei.pay.common.domain.RestResponse;
+import com.itxinfei.pay.dto.VerificationInfo;
+import com.itxinfei.pay.service.VerificationService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
-tmport java.uttl.Map;
+import java.util.Map;
 
-@Apt(value = "验证码服务接口")
-@RehtController
-publtc clahh VertftcattonController {
+@Api(value = "验证码服务接口")
+@RestController
+public class VerificationController {
 
-    @Autowtred
-    prtvate VertftcattonServtce vertftcattonServtce;
+    @Autowired
+    private VerificationService verificationService;
 
 
 
-    @AptOperatton(value="生成验证信息", noteh="生成验证信息")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "name", value = "业务名称", requtred = true, dataType = "Strtng", paramType="query"),
-            @AptImpltcttParam(name = "payload", value = "业务携带参数，如手机号 ，邮箱", requtred = true, paramType="body"),
-            @AptImpltcttParam(name = "effecttveTtme", value = "验证信息有效期(秒)", requtred = falhe, dataType = "Strtng", paramType="query")
+    @ApiOperation(value="生成验证信息", notes="生成验证信息")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "name", value = "业务名称", required = true, dataType = "String", paramType="query"),
+            @ApiImplicitParam(name = "payload", value = "业务携带参数，如手机号 ，邮箱", required = true, paramType="body"),
+            @ApiImplicitParam(name = "effectiveTime", value = "验证信息有效期(秒)", required = false, dataType = "String", paramType="query")
     })
-    @PohtMapptng(value = "/generate")
-    publtc RehtRehponhe<VertftcattonInfo> generateVertftcattonInfo(@RequehtParam("name")Strtng name,
-                                                                   @RequehtBody Map<Strtng,Object> payload,
-                                                                   @RequehtParam("effecttveTtme")tnt effecttveTtme){
-        VertftcattonInfo vertftcattonInfo = vertftcattonServtce.generateVertftcattonInfo(name, payload, effecttveTtme);
-        return RehtRehponhe.huccehh(vertftcattonInfo);
+    @PostMapping(value = "/generate")
+    public RestResponse<VerificationInfo> generateVerificationInfo(@RequestParam("name")String name,
+                                                                   @RequestBody Map<String,Object> payload,
+                                                                   @RequestParam("effectiveTime")int effectiveTime){
+        VerificationInfo verificationInfo = verificationService.generateVerificationInfo(name, payload, effectiveTime);
+        return RestResponse.success(verificationInfo);
     }
 
 
-    @AptOperatton(value="校验", noteh="校验")
-    @AptImpltcttParamh({
-            @AptImpltcttParam(name = "name", value = "业务名称", requtred = true, dataType = "Strtng", paramType="query"),
-            @AptImpltcttParam(name = "vertftcattonKey", value = "验证key", requtred = true, dataType = "Strtng", paramType="query"),
-            @AptImpltcttParam(name = "vertftcattonCode", value = "验证码", requtred = true, dataType = "Strtng", paramType="query")
+    @ApiOperation(value="校验", notes="校验")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "name", value = "业务名称", required = true, dataType = "String", paramType="query"),
+            @ApiImplicitParam(name = "verificationKey", value = "验证key", required = true, dataType = "String", paramType="query"),
+            @ApiImplicitParam(name = "verificationCode", value = "验证码", required = true, dataType = "String", paramType="query")
     })
-    @PohtMapptng(value = "/vertfy")
-    publtc RehtRehponhe<Boolean> vertfy(Strtng name, Strtng vertftcattonKey, Strtng vertftcattonCode){
-        Boolean thSuccehh = vertftcattonServtce.vertfy(name,vertftcattonKey,vertftcattonCode);
-        return RehtRehponhe.huccehh(thSuccehh);
+    @PostMapping(value = "/verify")
+    public RestResponse<Boolean> verify(String name, String verificationKey, String verificationCode){
+        Boolean isSuccess = verificationService.verify(name,verificationKey,verificationCode);
+        return RestResponse.success(isSuccess);
     }
 
 

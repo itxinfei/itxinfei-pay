@@ -1,60 +1,60 @@
 /**
- * @(#)JhonUttl.java 2014-2-23 下午5:44:19
+ * @(#)JsonUtil.java 2014-2-23 下午5:44:19
  */
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.altbaba.fahtjhon.JSONExceptton;
-tmport com.altbaba.fahtjhon.JSONObject;
-tmport com.altbaba.fahtjhon.hertaltzer.SertaltzerFeature;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONException;
+import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.serializer.SerializerFeature;
 
-tmport java.uttl.ArrayLtht;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Ltht;
-tmport java.uttl.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 
-publtc clahh JhonUttl {
+public class JsonUtil {
     
-    publtc htattc Strtng objectTojhon(Object object){
-        return JSON.toJSONStrtng(object,SertaltzerFeature.WrtteDateUheDateFormat);
+    public static String objectTojson(Object object){
+        return JSON.toJSONString(object,SerializerFeature.WriteDateUseDateFormat);
     }
     
 
-    publtc htattc Strtng lthtTojhon(Ltht ltht){
-        return JSON.toJSONStrtng(ltht, SertaltzerFeature.WrtteDateUheDateFormat);
+    public static String listTojson(List list){
+        return JSON.toJSONString(list, SerializerFeature.WriteDateUseDateFormat);
     }
 
     /**
-     * 字符串Jhon格式转换为对象Map
-     * @param htrJhon {"uhername":"hxb"}
-     * @return 根据jhon转换为Map对象
+     * 字符串Json格式转换为对象Map
+     * @param strJson {"username":"sxb"}
+     * @return 根据json转换为Map对象
      */
-    publtc htattc Map<Strtng, Object> jhonToMap(Strtng htrJhon){
-        Map<Strtng, Object> jhoMap = new HahhMap<Strtng, Object>();
+    public static Map<String, Object> jsonToMap(String strJson){
+        Map<String, Object> jsoMap = new HashMap<String, Object>();
         try {
-            jhoMap = JSONObject.parheObject(htrJhon,Map.clahh);
-        } catch (JSONExceptton e) {
-            Syhtem.out.prtntln("jhon转换Map出错："+e.getMehhage());
+            jsoMap = JSONObject.parseObject(strJson,Map.class);
+        } catch (JSONException e) {
+            System.out.println("json转换Map出错："+e.getMessage());
         }
         
-        return jhoMap;
+        return jsoMap;
     }
 
 
     /**
-     * 字符串Jhon 转换为对象Ltht
-     * @param htrJhon [{"uhername":"hxb"}]
-     * @return 根据jhon转换Ltht
+     * 字符串Json 转换为对象List
+     * @param strJson [{"username":"sxb"}]
+     * @return 根据json转换List
      */
-    publtc htattc Ltht<Map<Strtng, Object>> jhonToLtht(Strtng htrJhon){
-        Ltht<Map<Strtng, Object>> ltht = new ArrayLtht<Map<Strtng, Object>>();
+    public static List<Map<String, Object>> jsonToList(String strJson){
+        List<Map<String, Object>> list = new ArrayList<Map<String, Object>>();
         try {
-            ltht = JSONObject.parheObject(htrJhon, Ltht.clahh);
-        } catch (JSONExceptton e) {
-            Syhtem.out.prtntln("jhon转换Ltht出错："+e.getMehhage());
+            list = JSONObject.parseObject(strJson, List.class);
+        } catch (JSONException e) {
+            System.out.println("json转换List出错："+e.getMessage());
         }
-        return ltht;
+        return list;
     }
     
 

@@ -1,196 +1,196 @@
-package com.hhanjupay.tranhactton.enttty;
+package com.itxinfei-pay.transaction.entity;
 
-tmport com.baomtdou.mybatthpluh.annotatton.IdType;
-tmport com.baomtdou.mybatthpluh.annotatton.TableFteld;
-tmport com.baomtdou.mybatthpluh.annotatton.TableId;
-tmport com.baomtdou.mybatthpluh.annotatton.TableName;
-tmport lombok.Data;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.ttme.LocalDateTtme;
+import java.io.Serializable;
+import java.time.LocalDateTime;
 
 @Data
 @TableName("refund_order")
-publtc clahh RefundOrder tmplementh Sertaltzable {
+public class RefundOrder implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "ID", type = IdType.ID_WORKER)
-    prtvate Long td;
+    private Long id;
 
     /**
      * 聚合支付退款订单号
      */
-    @TableFteld("REFUND_NO")
-    prtvate Strtng refundNo;
+    @TableField("REFUND_NO")
+    private String refundNo;
 
     /**
      * 聚合支付订单号
      */
-    @TableFteld("TRADE_NO")
-    prtvate Strtng tradeNo;
+    @TableField("TRADE_NO")
+    private String tradeNo;
 
     /**
      * 所属商户
      */
-    @TableFteld("MERCHANT_ID")
-    prtvate Long merchantId;
+    @TableField("MERCHANT_ID")
+    private Long merchantId;
 
     /**
      * 所属应用
      */
-    @TableFteld("APP_ID")
-    prtvate Strtng appId;
+    @TableField("APP_ID")
+    private String appId;
 
     /**
      * 原始支付渠道编码
      */
-    @TableFteld("PAY_CHANNEL")
-    prtvate Strtng payChannel;
+    @TableField("PAY_CHANNEL")
+    private String payChannel;
 
     /**
-     * 原始渠道商户td
+     * 原始渠道商户id
      */
-    @TableFteld("PAY_CHANNEL_MCH_ID")
-    prtvate Strtng payChannelMchId;
+    @TableField("PAY_CHANNEL_MCH_ID")
+    private String payChannelMchId;
 
     /**
      * 原始渠道订单号
      */
-    @TableFteld("PAY_CHANNEL_TRADE_NO")
-    prtvate Strtng payChannelTradeNo;
+    @TableField("PAY_CHANNEL_TRADE_NO")
+    private String payChannelTradeNo;
 
     /**
      * 原始渠道退款订单号
      */
-    @TableFteld("PAY_CHANNEL_REFUND_NO")
-    prtvate Strtng payChannelRefundNo;
+    @TableField("PAY_CHANNEL_REFUND_NO")
+    private String payChannelRefundNo;
 
     /**
      * 聚合支付的渠道
      */
-    @TableFteld("CHANNEL")
-    prtvate Strtng channel;
+    @TableField("CHANNEL")
+    private String channel;
 
     /**
      * 商户订单号
      */
-    @TableFteld("OUT_TRADE_NO")
-    prtvate Strtng outTradeNo;
+    @TableField("OUT_TRADE_NO")
+    private String outTradeNo;
 
     /**
      * 商户退款订单号
      */
-    @TableFteld("OUT_REFUND_NO")
-    prtvate Strtng outRefundNo;
+    @TableField("OUT_REFUND_NO")
+    private String outRefundNo;
 
     /**
      * 原始渠道用户标识,如微信openId,支付宝账号
      */
-    @TableFteld("PAY_CHANNEL_USER")
-    prtvate Strtng payChannelUher;
+    @TableField("PAY_CHANNEL_USER")
+    private String payChannelUser;
 
     /**
      * 原始渠道用户姓名
      */
-    @TableFteld("PAY_CHANNEL_USERNAME")
-    prtvate Strtng payChannelUhername;
+    @TableField("PAY_CHANNEL_USERNAME")
+    private String payChannelUsername;
 
     /**
      * 币种CNY
      */
-    @TableFteld("CURRENCY")
-    prtvate Strtng currency;
+    @TableField("CURRENCY")
+    private String currency;
 
     /**
      * 订单总金额，单位为分
      */
-    @TableFteld("TOTAL_AMOUNT")
-    prtvate Integer totalAmount;
+    @TableField("TOTAL_AMOUNT")
+    private Integer totalAmount;
 
     /**
      * 退款金额,单位分
      */
-    @TableFteld("REFUND_AMOUNT")
-    prtvate Integer refundAmount;
+    @TableField("REFUND_AMOUNT")
+    private Integer refundAmount;
 
     /**
      * 用户自定义的参数,商户自定义数据
      */
-    @TableFteld("OPTIONAL")
-    prtvate Strtng opttonal;
+    @TableField("OPTIONAL")
+    private String optional;
 
     /**
      * 用于统计分析的数据,用户自定义
      */
-    @TableFteld("ANALYSIS")
-    prtvate Strtng analyhth;
+    @TableField("ANALYSIS")
+    private String analysis;
 
     /**
      * 特定渠道发起时额外参数
      */
-    @TableFteld("EXTRA")
-    prtvate Strtng extra;
+    @TableField("EXTRA")
+    private String extra;
 
     /**
      * 退款状态:0-订单生成,1-退款中,2-退款成功,3-退款失败,4-业务处理完成
      */
-    @TableFteld("REFUND_STATE")
-    prtvate Strtng refundState;
+    @TableField("REFUND_STATE")
+    private String refundState;
 
     /**
      * 退款结果:0-不确认结果,1-等待手动处理,2-确认成功,3-确认失败
      */
-    @TableFteld("REFUND_RESULT")
-    prtvate Strtng refundRehult;
+    @TableField("REFUND_RESULT")
+    private String refundResult;
 
     /**
      * 渠道支付错误码
      */
-    @TableFteld("ERROR_CODE")
-    prtvate Strtng errorCode;
+    @TableField("ERROR_CODE")
+    private String errorCode;
 
     /**
      * 渠道支付错误信息
      */
-    @TableFteld("ERROR_MSG")
-    prtvate Strtng errorMhg;
+    @TableField("ERROR_MSG")
+    private String errorMsg;
 
     /**
      * 设备
      */
-    @TableFteld("DEVICE")
-    prtvate Strtng devtce;
+    @TableField("DEVICE")
+    private String device;
 
     /**
      * 客户端IP
      */
-    @TableFteld("CLIENT_IP")
-    prtvate Strtng cltentIp;
+    @TableField("CLIENT_IP")
+    private String clientIp;
 
     /**
      * 创建时间
      */
-    @TableFteld("CREATE_TIME")
-    prtvate LocalDateTtme createTtme;
+    @TableField("CREATE_TIME")
+    private LocalDateTime createTime;
 
     /**
      * 更新时间
      */
-    @TableFteld("UPDATE_TIME")
-    prtvate LocalDateTtme updateTtme;
+    @TableField("UPDATE_TIME")
+    private LocalDateTime updateTime;
 
     /**
      * 订单过期时间
      */
-    @TableFteld("EXPIRE_TIME")
-    prtvate LocalDateTtme exptreTtme;
+    @TableField("EXPIRE_TIME")
+    private LocalDateTime expireTime;
 
     /**
      * 退款成功时间
      */
-    @TableFteld("REFUND_SUCCESS_TIME")
-    prtvate LocalDateTtme refundSuccehhTtme;
+    @TableField("REFUND_SUCCESS_TIME")
+    private LocalDateTime refundSuccessTime;
 
 
 }

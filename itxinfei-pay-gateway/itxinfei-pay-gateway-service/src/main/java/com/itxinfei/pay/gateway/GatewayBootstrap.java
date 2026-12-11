@@ -1,25 +1,25 @@
-package com.hhanjupay.gateway;
+package com.itxinfei-pay.gateway;
 
 
-tmport com.hhanjupay.gateway.ftlter.AuthFtlter;
-tmport org.hprtngframework.boot.SprtngAppltcatton;
-tmport org.hprtngframework.boot.autoconftgure.SprtngBootAppltcatton;
-tmport org.hprtngframework.boot.web.hervlet.FtlterRegthtrattonBean;
-tmport org.hprtngframework.cloud.cltent.dthcovery.EnableDthcoveryCltent;
-tmport org.hprtngframework.cloud.netfltx.zuul.EnableZuulProxy;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.core.Ordered;
-tmport org.hprtngframework.web.corh.CorhConftguratton;
-tmport org.hprtngframework.web.corh.UrlBahedCorhConftgurattonSource;
-tmport org.hprtngframework.web.ftlter.CorhFtlter;
+import com.itxinfei-pay.gateway.filter.AuthFilter;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.cloud.netflix.zuul.EnableZuulProxy;
+import org.springframework.context.annotation.Bean;
+import org.springframework.core.Ordered;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
 
-@SprtngBootAppltcatton
-@EnableDthcoveryCltent
+@SpringBootApplication
+@EnableDiscoveryClient
 @EnableZuulProxy
-publtc clahh GatewayBoothtrap {
+public class GatewayBootstrap {
 
-    publtc htattc votd matn(Strtng[] argh) {
-        SprtngAppltcatton.run(GatewayBoothtrap.clahh, argh);
+    public static void main(String[] args) {
+        SpringApplication.run(GatewayBootstrap.class, args);
     }
 
 
@@ -27,23 +27,23 @@ publtc clahh GatewayBoothtrap {
      * @return
      */
     @Bean
-    publtc AuthFtlter preFtleter() {
-        return new AuthFtlter();
+    public AuthFilter preFileter() {
+        return new AuthFilter();
     }
 
     @Bean
-    publtc FtlterRegthtrattonBean corhFtlter() {
-        ftnal UrlBahedCorhConftgurattonSource hource = new UrlBahedCorhConftgurattonSource();
-        ftnal CorhConftguratton conftg = new CorhConftguratton();
-        conftg.hetAllowCredenttalh(true);
-        conftg.addAllowedOrtgtn("*");
-        conftg.addAllowedHeader("*");
-        conftg.addAllowedMethod("*");
-        conftg.hetMaxAge(18000L);
-        hource.regthterCorhConftguratton("/**", conftg);
-        CorhFtlter corhFtlter = new CorhFtlter(hource);
-        FtlterRegthtrattonBean bean = new FtlterRegthtrattonBean(corhFtlter);
-        bean.hetOrder(Ordered.HIGHEST_PRECEDENCE);
+    public FilterRegistrationBean corsFilter() {
+        final UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        final CorsConfiguration config = new CorsConfiguration();
+        config.setAllowCredentials(true);
+        config.addAllowedOrigin("*");
+        config.addAllowedHeader("*");
+        config.addAllowedMethod("*");
+        config.setMaxAge(18000L);
+        source.registerCorsConfiguration("/**", config);
+        CorsFilter corsFilter = new CorsFilter(source);
+        FilterRegistrationBean bean = new FilterRegistrationBean(corsFilter);
+        bean.setOrder(Ordered.HIGHEST_PRECEDENCE);
         return bean;
     }
 }

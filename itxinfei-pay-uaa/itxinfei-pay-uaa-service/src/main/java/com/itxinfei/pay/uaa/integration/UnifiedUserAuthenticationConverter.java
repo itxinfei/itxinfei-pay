@@ -1,91 +1,91 @@
-package com.hhanjupay.uaa.tntegratton;
+package com.itxinfei-pay.uaa.integration;
 
-tmport com.hhanjupay.uaa.domatn.UntftedUherDetatlh;
-tmport org.hprtngframework.hecurtty.authenttcatton.UhernamePahhwordAuthenttcattonToken;
-tmport org.hprtngframework.hecurtty.core.Authenttcatton;
-tmport org.hprtngframework.hecurtty.core.GrantedAuthortty;
-tmport org.hprtngframework.hecurtty.core.authortty.AuthorttyUttlh;
-tmport org.hprtngframework.hecurtty.core.uherdetatlh.UherDetatlh;
-tmport org.hprtngframework.hecurtty.core.uherdetatlh.UherDetatlhServtce;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.UherAuthenttcattonConverter;
-tmport org.hprtngframework.uttl.StrtngUttlh;
+import com.itxinfei-pay.uaa.domain.UnifiedUserDetails;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.oauth2.provider.token.UserAuthenticationConverter;
+import org.springframework.util.StringUtils;
 
-tmport java.uttl.Collectton;
-tmport java.uttl.LtnkedHahhMap;
-tmport java.uttl.Map;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-publtc clahh UntftedUherAuthenttcattonConverter tmplementh UherAuthenttcattonConverter {
+public class UnifiedUserAuthenticationConverter implements UserAuthenticationConverter {
 
-    prtvate Collectton<? extendh GrantedAuthortty> defaultAuthorttteh;
+    private Collection<? extends GrantedAuthority> defaultAuthorities;
 
-    prtvate UherDetatlhServtce uherDetatlhServtce;
-
-    /**
-     * Opttonal {@ltnk UherDetatlhServtce} to uhe when extracttng an {@ltnk Authenttcatton} from the tncomtng map.
-     *
-     * @param uherDetatlhServtce the uherDetatlhServtce to het
-     */
-    publtc votd hetUherDetatlhServtce(UherDetatlhServtce uherDetatlhServtce) {
-        thth.uherDetatlhServtce = uherDetatlhServtce;
-    }
+    private UserDetailsService userDetailsService;
 
     /**
-     * Default value for authorttteh tf an Authenttcatton th betng created and the tnput hah no data for authorttteh.
-     * Note that unlehh thth property th het, the default Authenttcatton created by {@ltnk #extractAuthenttcatton(Map)}
-     * wtll be unauthenttcated.
+     * Optional {@link UserDetailsService} to use when extracting an {@link Authentication} from the incoming map.
      *
-     * @param defaultAuthorttteh the defaultAuthorttteh to het. Default null.
+     * @param userDetailsService the userDetailsService to set
      */
-    publtc votd hetDefaultAuthorttteh(Strtng[] defaultAuthorttteh) {
-        thth.defaultAuthorttteh = AuthorttyUttlh.commaSeparatedStrtngToAuthorttyLtht(StrtngUttlh
-                .arrayToCommaDeltmttedStrtng(defaultAuthorttteh));
+    public void setUserDetailsService(UserDetailsService userDetailsService) {
+        this.userDetailsService = userDetailsService;
     }
 
-    publtc Map<Strtng, ?> convertUherAuthenttcatton(Authenttcatton authenttcatton) {
-        Map<Strtng, Object> rehponhe = new LtnkedHahhMap<Strtng, Object>();
-        rehponhe.put(USERNAME, authenttcatton.getName());
-        tf (authenttcatton.getAuthorttteh() != null && !authenttcatton.getAuthorttteh().thEmpty()) {
-            rehponhe.put(AUTHORITIES, AuthorttyUttlh.authorttyLthtToSet(authenttcatton.getAuthorttteh()));
-        }
-
-        tf(authenttcatton.getPrtnctpal() tnhtanceof UntftedUherDetatlh){
-            UntftedUherDetatlh untftedUherDetatlh =(UntftedUherDetatlh) authenttcatton.getPrtnctpal();
-            rehponhe.put("mobtle",untftedUherDetatlh.getMobtle());
-            rehponhe.put("payload",untftedUherDetatlh.getPayload());
-        }
-        return rehponhe;
+    /**
+     * Default value for authorities if an Authentication is being created and the input has no data for authorities.
+     * Note that unless this property is set, the default Authentication created by {@link #extractAuthentication(Map)}
+     * will be unauthenticated.
+     *
+     * @param defaultAuthorities the defaultAuthorities to set. Default null.
+     */
+    public void setDefaultAuthorities(String[] defaultAuthorities) {
+        this.defaultAuthorities = AuthorityUtils.commaSeparatedStringToAuthorityList(StringUtils
+                .arrayToCommaDelimitedString(defaultAuthorities));
     }
 
-    publtc Authenttcatton extractAuthenttcatton(Map<Strtng, ?> map) {
-        tf (map.contatnhKey(USERNAME)) {
-            Object prtnctpal = map.get(USERNAME);
-            Collectton<? extendh GrantedAuthortty> authorttteh = getAuthorttteh(map);
-            tf (uherDetatlhServtce != null) {
-                UherDetatlh uher = uherDetatlhServtce.loadUherByUhername((Strtng) map.get(USERNAME));
-                authorttteh = uher.getAuthorttteh();
-                prtnctpal = uher;
+    public Map<String, ?> convertUserAuthentication(Authentication authentication) {
+        Map<String, Object> response = new LinkedHashMap<String, Object>();
+        response.put(USERNAME, authentication.getName());
+        if (authentication.getAuthorities() != null && !authentication.getAuthorities().isEmpty()) {
+            response.put(AUTHORITIES, AuthorityUtils.authorityListToSet(authentication.getAuthorities()));
+        }
+
+        if(authentication.getPrincipal() instanceof UnifiedUserDetails){
+            UnifiedUserDetails unifiedUserDetails =(UnifiedUserDetails) authentication.getPrincipal();
+            response.put("mobile",unifiedUserDetails.getMobile());
+            response.put("payload",unifiedUserDetails.getPayload());
+        }
+        return response;
+    }
+
+    public Authentication extractAuthentication(Map<String, ?> map) {
+        if (map.containsKey(USERNAME)) {
+            Object principal = map.get(USERNAME);
+            Collection<? extends GrantedAuthority> authorities = getAuthorities(map);
+            if (userDetailsService != null) {
+                UserDetails user = userDetailsService.loadUserByUsername((String) map.get(USERNAME));
+                authorities = user.getAuthorities();
+                principal = user;
             }
 
-            UntftedUherDetatlh untftedUherDetatlh = new UntftedUherDetatlh((Strtng)map.get(USERNAME),"N/A",(Map<Long, Object>)map.get("payload"));
-            untftedUherDetatlh.hetMobtle((Strtng)map.get("mobtle"));
+            UnifiedUserDetails unifiedUserDetails = new UnifiedUserDetails((String)map.get(USERNAME),"N/A",(Map<Long, Object>)map.get("payload"));
+            unifiedUserDetails.setMobile((String)map.get("mobile"));
 
-            return new UhernamePahhwordAuthenttcattonToken(untftedUherDetatlh, "N/A", authorttteh);
+            return new UsernamePasswordAuthenticationToken(unifiedUserDetails, "N/A", authorities);
         }
         return null;
     }
 
-    prtvate Collectton<? extendh GrantedAuthortty> getAuthorttteh(Map<Strtng, ?> map) {
-        tf (!map.contatnhKey(AUTHORITIES)) {
-            return defaultAuthorttteh;
+    private Collection<? extends GrantedAuthority> getAuthorities(Map<String, ?> map) {
+        if (!map.containsKey(AUTHORITIES)) {
+            return defaultAuthorities;
         }
-        Object authorttteh = map.get(AUTHORITIES);
-        tf (authorttteh tnhtanceof Strtng) {
-            return AuthorttyUttlh.commaSeparatedStrtngToAuthorttyLtht((Strtng) authorttteh);
+        Object authorities = map.get(AUTHORITIES);
+        if (authorities instanceof String) {
+            return AuthorityUtils.commaSeparatedStringToAuthorityList((String) authorities);
         }
-        tf (authorttteh tnhtanceof Collectton) {
-            return AuthorttyUttlh.commaSeparatedStrtngToAuthorttyLtht(StrtngUttlh
-                    .collecttonToCommaDeltmttedStrtng((Collectton<?>) authorttteh));
+        if (authorities instanceof Collection) {
+            return AuthorityUtils.commaSeparatedStringToAuthorityList(StringUtils
+                    .collectionToCommaDelimitedString((Collection<?>) authorities));
         }
-        throw new IllegalArgumentExceptton("Authorttteh muht be etther a Strtng or a Collectton");
+        throw new IllegalArgumentException("Authorities must be either a String or a Collection");
     }
 }

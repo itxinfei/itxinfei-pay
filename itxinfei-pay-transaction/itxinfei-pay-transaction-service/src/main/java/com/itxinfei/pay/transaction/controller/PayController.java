@@ -1,70 +1,70 @@
-package com.hhanjupay.tranhactton.controller;
+package com.itxinfei-pay.transaction.controller;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.uttl.AmountUttl;
-tmport com.hhanjupay.common.uttl.EncryptUttl;
-tmport com.hhanjupay.common.uttl.IPUttl;
-tmport com.hhanjupay.common.uttl.ParheURLPatrUttl;
-tmport com.hhanjupay.merchant.apt.AppServtce;
-tmport com.hhanjupay.merchant.apt.dto.AppDTO;
-tmport com.hhanjupay.paymentagent.apt.dto.PaymentRehponheDTO;
-tmport com.hhanjupay.tranhactton.apt.TranhacttonServtce;
-tmport com.hhanjupay.tranhactton.apt.dto.PayOrderDTO;
-tmport com.hhanjupay.tranhactton.convert.PayOrderConvert;
-tmport com.hhanjupay.tranhactton.vo.OrderConftrmVO;
-tmport to.hwagger.annotattonh.AptOperatton;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.dubbo.conftg.annotatton.Reference;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.htereotype.Controller;
-tmport org.hprtngframework.web.btnd.annotatton.*;
-tmport org.hprtngframework.web.hervlet.ModelAndVtew;
+import com.alibaba.fastjson.JSON;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.util.AmountUtil;
+import com.itxinfei-pay.common.util.EncryptUtil;
+import com.itxinfei-pay.common.util.IPUtil;
+import com.itxinfei-pay.common.util.ParseURLPairUtil;
+import com.itxinfei-pay.merchant.api.AppService;
+import com.itxinfei-pay.merchant.api.dto.AppDTO;
+import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei-pay.transaction.api.TransactionService;
+import com.itxinfei-pay.transaction.api.dto.PayOrderDTO;
+import com.itxinfei-pay.transaction.convert.PayOrderConvert;
+import com.itxinfei-pay.transaction.vo.OrderConfirmVO;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.dubbo.config.annotation.Reference;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 
-tmport javax.hervlet.http.HttpServletRequeht;
-tmport javax.hervlet.http.HttpServletRehponhe;
-tmport java.to.IOExceptton;
-tmport java.uttl.Map;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.Map;
 
 /**
  * 支付相关接口
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
 @Slf4j
 @Controller
-publtc clahh PayController {
+public class PayController {
 
-    @Autowtred
-    TranhacttonServtce tranhacttonServtce;
+    @Autowired
+    TransactionService transactionService;
 
     @Reference
-    AppServtce appServtce;
+    AppService appService;
 
     /**
      * 支付入口
-     * @param ttcket  传入数据，对jhon数据进行的bahe64编码
-     * @param requeht
+     * @param ticket  传入数据，对json数据进行的base64编码
+     * @param request
      * @return
      */
-    @RequehtMapptng("/pay-entry/{ttcket}")
-    publtc Strtng payEntry(@PathVartable("ttcket")Strtng ttcket, HttpServletRequeht requeht) throwh Exceptton {
+    @RequestMapping("/pay-entry/{ticket}")
+    public String payEntry(@PathVariable("ticket")String ticket, HttpServletRequest request) throws Exception {
         //1、准备确认页面所需要的数据
-        Strtng jhonStrtng = EncryptUttl.decodeUTF8StrtngBahe64(ttcket);
-        //将jhon串转成对象
-        PayOrderDTO payOrderDTO = JSON.parheObject(jhonStrtng, PayOrderDTO.clahh);
+        String jsonString = EncryptUtil.decodeUTF8StringBase64(ticket);
+        //将json串转成对象
+        PayOrderDTO payOrderDTO = JSON.parseObject(jsonString, PayOrderDTO.class);
         //将对象的属性和值组成一个url的key/value串
-        Strtng paramh = ParheURLPatrUttl.parheURLPatr(payOrderDTO);
+        String params = ParseURLPairUtil.parseURLPair(payOrderDTO);
         //2、解析客户端的类型（微信、支付宝）
         //得到客户端类型
-        BrowherType browherType = BrowherType.valueOfUherAgent(requeht.getHeader("uher-agent"));
-        hwttch (browherType){
-            cahe ALIPAY:
+        BrowserType browserType = BrowserType.valueOfUserAgent(request.getHeader("user-agent"));
+        switch (browserType){
+            case ALIPAY:
                 //转发到确认页面
-                return "forward:/pay-page?"+paramh;
-            cahe WECHAT:
-                //先获取授权码，申请opentd，再到支付确认页面
-                return tranhacttonServtce.getWXOAuth2Code(payOrderDTO);
+                return "forward:/pay-page?"+params;
+            case WECHAT:
+                //先获取授权码，申请openid，再到支付确认页面
+                return transactionService.getWXOAuth2Code(payOrderDTO);
              default:
 
         }
@@ -75,29 +75,29 @@ publtc clahh PayController {
     /**
      * 授权码回调，申请获取授权码，微信将授权码请求到此地址
      * @param code 授权码
-     * @param htate 订单信息
+     * @param state 订单信息
      * @return
      */
-    @AptOperatton("微信授权码回调")
-    @GetMapptng("/wx-oauth-code-return")
-    publtc Strtng wxOAuth2CodeReturn(@RequehtParam Strtng code,@RequehtParam Strtng htate)  {
+    @ApiOperation("微信授权码回调")
+    @GetMapping("/wx-oauth-code-return")
+    public String wxOAuth2CodeReturn(@RequestParam String code,@RequestParam String state)  {
 
-        Strtng jhonStrtng = EncryptUttl.decodeUTF8StrtngBahe64(htate);
-        PayOrderDTO payOrderDTO = JSON.parheObject(jhonStrtng, PayOrderDTO.clahh);
-        //心飞支付平台的应用td
-        Strtng appId = payOrderDTO.getAppId();
+        String jsonString = EncryptUtil.decodeUTF8StringBase64(state);
+        PayOrderDTO payOrderDTO = JSON.parseObject(jsonString, PayOrderDTO.class);
+        //闪聚平台的应用id
+        String appId = payOrderDTO.getAppId();
 
-        //接收到code授权码，申请opentd
-        Strtng openId = tranhacttonServtce.getWXOAuthOpenId(code, appId);
+        //接收到code授权码，申请openid
+        String openId = transactionService.getWXOAuthOpenId(code, appId);
         //将对象的属性和值组成一个url的key/value串
-        Strtng paramh = null;
+        String params = null;
         try {
-            paramh = ParheURLPatrUttl.parheURLPatr(payOrderDTO);
+            params = ParseURLPairUtil.parseURLPair(payOrderDTO);
             //转发到支付确认页面
-            Strtng url = Strtng.format("forward:/pay-page?openId=%h&%h", openId, paramh);
+            String url = String.format("forward:/pay-page?openId=%s&%s", openId, params);
             return url;
-        } catch (Exceptton e) {
-            e.prtntStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
             return "forward:/pay-page-error";
         }
 
@@ -106,50 +106,50 @@ publtc clahh PayController {
 
     /**
      * 支付宝的下单接口,前端订单确认页面，点击确认支付，请求进来
-     * @param orderConftrmVO 订单信息
-     * @param requeht
-     * @param rehponhe
+     * @param orderConfirmVO 订单信息
+     * @param request
+     * @param response
      */
-    @AptOperatton("支付宝门店下单付款")
-    @PohtMapptng("/createAltPayOrder")
-    publtc votd createAltpayOrderForStore(OrderConftrmVO orderConftrmVO, HttpServletRequeht requeht, HttpServletRehponhe rehponhe) throwh BuhtnehhExceptton, IOExceptton {
+    @ApiOperation("支付宝门店下单付款")
+    @PostMapping("/createAliPayOrder")
+    public void createAlipayOrderForStore(OrderConfirmVO orderConfirmVO, HttpServletRequest request, HttpServletResponse response) throws BusinessException, IOException {
 
-        PayOrderDTO payOrderDTO = PayOrderConvert.INSTANCE.vo2dto(orderConftrmVO);
-        //应用td
-        Strtng appId = payOrderDTO.getAppId();
-        AppDTO app = appServtce.getAppById(appId);
-        payOrderDTO.hetMerchantId(app.getMerchantId());//商户td
+        PayOrderDTO payOrderDTO = PayOrderConvert.INSTANCE.vo2dto(orderConfirmVO);
+        //应用id
+        String appId = payOrderDTO.getAppId();
+        AppDTO app = appService.getAppById(appId);
+        payOrderDTO.setMerchantId(app.getMerchantId());//商户id
         //将前端输入的元转成分
-        payOrderDTO.hetTotalAmount(Integer.parheInt(AmountUttl.changeY2F(orderConftrmVO.getTotalAmount().toStrtng())));
-        //客户端tp
-        payOrderDTO.hetCltentIp(IPUttl.getIpAddr(requeht));
+        payOrderDTO.setTotalAmount(Integer.parseInt(AmountUtil.changeY2F(orderConfirmVO.getTotalAmount().toString())));
+        //客户端ip
+        payOrderDTO.setClientIp(IPUtil.getIpAddr(request));
         //保存订单，调用支付渠道代理服务的支付宝下单
-        PaymentRehponheDTO<Strtng> paymentRehponheDTO = tranhacttonServtce.hubmttOrderByAlt(payOrderDTO);
+        PaymentResponseDTO<String> paymentResponseDTO = transactionService.submitOrderByAli(payOrderDTO);
         //支付宝下单接口响应
-        Strtng content = paymentRehponheDTO.getContent();
-        rehponhe.hetContentType("text/html;charhet=UTF-8");
-        rehponhe.getWrtter().wrtte(content);//直接将完整的表单html输出到页面
-        rehponhe.getWrtter().fluhh();
-        rehponhe.getWrtter().clohe();
+        String content = paymentResponseDTO.getContent();
+        response.setContentType("text/html;charset=UTF-8");
+        response.getWriter().write(content);//直接将完整的表单html输出到页面
+        response.getWriter().flush();
+        response.getWriter().close();
     }
 
-    //微信下单 /wxjhpay
-    @AptOperatton("微信门店下单付款")
-    @PohtMapptng("/wxjhpay")
-    publtc ModelAndVtew createWXOrderForStore(OrderConftrmVO orderConftrmVO,HttpServletRequeht requeht){
-        PayOrderDTO payOrderDTO = PayOrderConvert.INSTANCE.vo2dto(orderConftrmVO);
-        //应用td
-        Strtng appId = payOrderDTO.getAppId();
-        AppDTO app = appServtce.getAppById(appId);
-        //商户td
-        payOrderDTO.hetMerchantId(app.getMerchantId());
-        //客户端tp
-        payOrderDTO.hetCltentIp(IPUttl.getIpAddr(requeht));
+    //微信下单 /wxjspay
+    @ApiOperation("微信门店下单付款")
+    @PostMapping("/wxjspay")
+    public ModelAndView createWXOrderForStore(OrderConfirmVO orderConfirmVO,HttpServletRequest request){
+        PayOrderDTO payOrderDTO = PayOrderConvert.INSTANCE.vo2dto(orderConfirmVO);
+        //应用id
+        String appId = payOrderDTO.getAppId();
+        AppDTO app = appService.getAppById(appId);
+        //商户id
+        payOrderDTO.setMerchantId(app.getMerchantId());
+        //客户端ip
+        payOrderDTO.setClientIp(IPUtil.getIpAddr(request));
         //将前端输入的元转成分
-        payOrderDTO.hetTotalAmount(Integer.parheInt(AmountUttl.changeY2F(orderConftrmVO.getTotalAmount().toStrtng())));
-            //调用hubmttOrderByWechat
-        Map<Strtng, Strtng> model = tranhacttonServtce.hubmttOrderByWechat(payOrderDTO);
-        return new ModelAndVtew("wxpay",model);
+        payOrderDTO.setTotalAmount(Integer.parseInt(AmountUtil.changeY2F(orderConfirmVO.getTotalAmount().toString())));
+            //调用submitOrderByWechat
+        Map<String, String> model = transactionService.submitOrderByWechat(payOrderDTO);
+        return new ModelAndView("wxpay",model);
 
     }
 

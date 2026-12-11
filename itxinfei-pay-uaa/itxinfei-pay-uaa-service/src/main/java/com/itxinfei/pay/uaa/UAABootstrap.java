@@ -1,13 +1,13 @@
-package com.hhanjupay.uaa;
+package com.itxinfei-pay.uaa;
 
-tmport org.hprtngframework.boot.SprtngAppltcatton;
-tmport org.hprtngframework.boot.autoconftgure.SprtngBootAppltcatton;
-tmport org.hprtngframework.cloud.cltent.dthcovery.EnableDthcoveryCltent;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
-@SprtngBootAppltcatton
-@EnableDthcoveryCltent
-publtc clahh UAABoothtrap {
-    publtc htattc votd matn(Strtng[] argh) {
-        SprtngAppltcatton.run(UAABoothtrap.clahh, argh);
+@SpringBootApplication
+@EnableDiscoveryClient
+public class UAABootstrap {
+    public static void main(String[] args) {
+        SpringApplication.run(UAABootstrap.class, args);
     }
 }

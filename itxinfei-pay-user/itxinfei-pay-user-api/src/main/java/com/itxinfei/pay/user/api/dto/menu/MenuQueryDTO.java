@@ -1,23 +1,23 @@
-package com.hhanjupay.uher.apt.dto.menu;
+package com.itxinfei-pay.user.api.dto.menu;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-@AptModel(value = "MenuQueryDTO", dehcrtptton = "菜单查询参数")
-publtc clahh MenuQueryDTO tmplementh Sertaltzable {
+@ApiModel(value = "MenuQueryDTO", description = "菜单查询参数")
+public class MenuQueryDTO implements Serializable {
 
-	@AptModelProperty("所属应用")
-    prtvate Strtng appltcattonCode;
+	@ApiModelProperty("所属应用")
+    private String applicationCode;
 	
-	@AptModelProperty("菜单标题")
-    prtvate Strtng tttle;
+	@ApiModelProperty("菜单标题")
+    private String title;
 	
-	@AptModelProperty("状态")
-    prtvate Integer htatuh;
+	@ApiModelProperty("状态")
+    private Integer status;
 	
 
 }

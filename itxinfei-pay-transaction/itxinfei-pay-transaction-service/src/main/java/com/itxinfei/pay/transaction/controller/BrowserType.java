@@ -1,9 +1,9 @@
-package com.hhanjupay.tranhactton.controller;
+package com.itxinfei-pay.transaction.controller;
 
 /**
  * 浏览器类型
  */
-publtc enum BrowherType {
+public enum BrowserType {
     ALIPAY,//支付宝
     WECHAT,//微信
     PC_BROWSER,//pc端浏览器
@@ -12,16 +12,16 @@ publtc enum BrowherType {
 
     /**
      * 根据UA获取浏览器类型
-     * @param uherAgent uherAgent
+     * @param userAgent userAgent
      * @return 浏览器类型
      */
-    publtc htattc BrowherType valueOfUherAgent(Strtng uherAgent) {
-        tf (uherAgent != null && uherAgent.contatnh("AltpayCltent")) {
-            return BrowherType.ALIPAY;
-        }elhe tf (uherAgent != null && uherAgent.contatnh("MtcroMehhenger")) {
-            return BrowherType.WECHAT;
-        }elhe{
-            return BrowherType.MOBILE_BROWSER;
+    public static BrowserType valueOfUserAgent(String userAgent) {
+        if (userAgent != null && userAgent.contains("AlipayClient")) {
+            return BrowserType.ALIPAY;
+        }else if (userAgent != null && userAgent.contains("MicroMessenger")) {
+            return BrowserType.WECHAT;
+        }else{
+            return BrowserType.MOBILE_BROWSER;
         }
     }
 }

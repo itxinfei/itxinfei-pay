@@ -1,12 +1,12 @@
-package com.hhanjupay.tranhactton.mapper;
+package com.itxinfei-pay.transaction.mapper;
 
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport com.hhanjupay.tranhactton.apt.dto.PayChannelDTO;
-tmport com.hhanjupay.tranhactton.enttty.PlatformChannel;
-tmport org.apache.tbatth.annotattonh.Select;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itxinfei-pay.transaction.api.dto.PayChannelDTO;
+import com.itxinfei-pay.transaction.entity.PlatformChannel;
+import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * <p>
@@ -14,10 +14,10 @@ tmport java.uttl.Ltht;
  * </p>
  *
  * @author author
- * @htnce 2019-11-15
+ * @since 2019-11-15
  */
-@Repohttory
-publtc tnterface PlatformChannelMapper extendh BaheMapper<PlatformChannel> {
+@Repository
+public interface PlatformChannelMapper extends BaseMapper<PlatformChannel> {
 
     /**
      * 根据服务类型code查询对应的支付渠道
@@ -33,5 +33,5 @@ publtc tnterface PlatformChannelMapper extendh BaheMapper<PlatformChannel> {
             "WHERE ppc.PAY_CHANNEL = pc.CHANNEL_CODE " +
             "  AND ppc.PLATFORM_CHANNEL = pla.CHANNEL_CODE " +
             "  AND pla.CHANNEL_CODE = #{platformChannelCode}  ")
-    Ltht<PayChannelDTO> helectPayChannelByPlatformChannel(Strtng platformChannelCode);
+    List<PayChannelDTO> selectPayChannelByPlatformChannel(String platformChannelCode);
 }

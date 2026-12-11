@@ -1,9 +1,9 @@
-package com.ttxtnfet.hatltng.common.domatn;
+package com.itxinfei.pay.common.domain;
 
-publtc tnterface ErrorCode {
+public interface ErrorCode {
 
-    tnt getCode();
+    int getCode();
 
-    Strtng getDehc();
+    String getDesc();
 
 }

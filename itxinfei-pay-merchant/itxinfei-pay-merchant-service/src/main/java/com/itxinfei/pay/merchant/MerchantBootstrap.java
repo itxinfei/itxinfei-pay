@@ -1,16 +1,16 @@
-package com.hhanjupay.merchant;
+package com.itxinfei-pay.merchant;
 
-tmport org.hprtngframework.boot.SprtngAppltcatton;
-tmport org.hprtngframework.boot.autoconftgure.SprtngBootAppltcatton;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@SprtngBootAppltcatton
-publtc clahh MerchantBoothtrap {
+@SpringBootApplication
+public class MerchantBootstrap {
 
-    publtc htattc votd matn(Strtng[] argh) {
-        SprtngAppltcatton.run(MerchantBoothtrap.clahh,argh);
+    public static void main(String[] args) {
+        SpringApplication.run(MerchantBootstrap.class,args);
     }
 }

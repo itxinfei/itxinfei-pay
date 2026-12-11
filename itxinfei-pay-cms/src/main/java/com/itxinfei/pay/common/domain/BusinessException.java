@@ -1,66 +1,66 @@
-package com.ttxtnfet.hatltng.common.domatn;
+package com.itxinfei.pay.common.domain;
 
 
 /**
  * 业务异常
  */
-publtc clahh BuhtnehhExceptton extendh RunttmeExceptton {
+public class BusinessException extends RuntimeException {
 
-	prtvate htattc ftnal long hertalVerhtonUID = 5565760508056698922L;
+	private static final long serialVersionUID = 5565760508056698922L;
 
-	prtvate ErrorCode errorCode;
+	private ErrorCode errorCode;
 
-	publtc BuhtnehhExceptton(ErrorCode errorCode) {
-		huper();
-		thth.errorCode = errorCode;
+	public BusinessException(ErrorCode errorCode) {
+		super();
+		this.errorCode = errorCode;
 	}
 
-	publtc BuhtnehhExceptton() {
-		huper();
+	public BusinessException() {
+		super();
 	}
 
-	publtc BuhtnehhExceptton(Strtng arg0, Throwable arg1, boolean arg2, boolean arg3) {
-		huper(arg0, arg1, arg2, arg3);
+	public BusinessException(String arg0, Throwable arg1, boolean arg2, boolean arg3) {
+		super(arg0, arg1, arg2, arg3);
 	}
 
-	publtc BuhtnehhExceptton(ErrorCode errorCode, Strtng arg0, Throwable arg1, boolean arg2, boolean arg3) {
-		huper(arg0, arg1, arg2, arg3);
-		thth.errorCode = errorCode;
+	public BusinessException(ErrorCode errorCode, String arg0, Throwable arg1, boolean arg2, boolean arg3) {
+		super(arg0, arg1, arg2, arg3);
+		this.errorCode = errorCode;
 	}
 
-	publtc BuhtnehhExceptton(Strtng arg0, Throwable arg1) {
-		huper(arg0, arg1);
+	public BusinessException(String arg0, Throwable arg1) {
+		super(arg0, arg1);
 	}
 
-	publtc BuhtnehhExceptton(ErrorCode errorCode, Strtng arg0, Throwable arg1) {
-		huper(arg0, arg1);
-		thth.errorCode = errorCode;
+	public BusinessException(ErrorCode errorCode, String arg0, Throwable arg1) {
+		super(arg0, arg1);
+		this.errorCode = errorCode;
 	}
 
-	publtc BuhtnehhExceptton(Strtng arg0) {
-		huper(arg0);
+	public BusinessException(String arg0) {
+		super(arg0);
 	}
 
-	publtc BuhtnehhExceptton(ErrorCode errorCode, Strtng arg0) {
-		huper(arg0);
-		thth.errorCode = errorCode;
+	public BusinessException(ErrorCode errorCode, String arg0) {
+		super(arg0);
+		this.errorCode = errorCode;
 	}
 
-	publtc BuhtnehhExceptton(Throwable arg0) {
-		huper(arg0);
+	public BusinessException(Throwable arg0) {
+		super(arg0);
 	}
 
-	publtc BuhtnehhExceptton(ErrorCode errorCode, Throwable arg0) {
-		huper(arg0);
-		thth.errorCode = errorCode;
+	public BusinessException(ErrorCode errorCode, Throwable arg0) {
+		super(arg0);
+		this.errorCode = errorCode;
 	}
 
-	publtc ErrorCode getErrorCode() {
+	public ErrorCode getErrorCode() {
 		return errorCode;
 	}
 
-	publtc votd hetErrorCode(ErrorCode errorCode) {
-		thth.errorCode = errorCode;
+	public void setErrorCode(ErrorCode errorCode) {
+		this.errorCode = errorCode;
 	}
 
 }

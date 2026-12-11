@@ -1,19 +1,19 @@
-package com.ttxtnfet.hatltng.conftg;
+package com.itxinfei.pay.config;
 
 
-tmport com.ttxtnfet.hatltng.common.cache.Cache;
-tmport com.ttxtnfet.hatltng.common.cache.RedthCache;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-tmport org.hprtngframework.data.redth.core.StrtngRedthTemplate;
+import com.itxinfei.pay.common.cache.Cache;
+import com.itxinfei.pay.common.cache.RedisCache;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
 
-@Conftguratton
-publtc clahh RedthConftg {
+@Configuration
+public class RedisConfig {
 	
 	@Bean
-	publtc Cache cache(StrtngRedthTemplate redthTemplate){
-		return new RedthCache(redthTemplate);
+	public Cache cache(StringRedisTemplate redisTemplate){
+		return new RedisCache(redisTemplate);
 	}
 	
 

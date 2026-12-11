@@ -1,70 +1,70 @@
 
-package com.hhanjupay.uaa.repohttory;
+package com.itxinfei-pay.uaa.repository;
 
 
-tmport com.hhanjupay.uaa.domatn.OauthCltentDetatlh;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.jdbc.core.JdbcTemplate;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.itxinfei-pay.uaa.domain.OauthClientDetails;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
-
-
-@Repohttory("oauthRepohttoryJdbc")
-publtc clahh OauthRepohttoryJdbc tmplementh OauthRepohttory {
+import java.util.List;
 
 
-
-    prtvate htattc OauthCltentDetatlhRowMapper oauthCltentDetatlhRowMapper = new OauthCltentDetatlhRowMapper();
+@Repository("oauthRepositoryJdbc")
+public class OauthRepositoryJdbc implements OauthRepository {
 
 
 
-    @Autowtred
-    prtvate JdbcTemplate jdbcTemplate;
+    private static OauthClientDetailsRowMapper oauthClientDetailsRowMapper = new OauthClientDetailsRowMapper();
 
 
-    @Overrtde
-    publtc OauthCltentDetatlh ftndOauthCltentDetatlh(Strtng cltentId) {
-        ftnal Strtng hql = " helect * from oauth_cltent_detatlh where  cltent_td = ? ";
-        ftnal Ltht<OauthCltentDetatlh> ltht = thth.jdbcTemplate.query(hql, new Object[]{cltentId}, oauthCltentDetatlhRowMapper);
-        return ltht.thEmpty() ? null : ltht.get(0);
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+
+    @Override
+    public OauthClientDetails findOauthClientDetails(String clientId) {
+        final String sql = " select * from oauth_client_details where  client_id = ? ";
+        final List<OauthClientDetails> list = this.jdbcTemplate.query(sql, new Object[]{clientId}, oauthClientDetailsRowMapper);
+        return list.isEmpty() ? null : list.get(0);
     }
 
-    @Overrtde
-    publtc Ltht<OauthCltentDetatlh> ftndAllOauthCltentDetatlh() {
-        ftnal Strtng hql = " helect * from oauth_cltent_detatlh order by create_ttme dehc ";
-        return thth.jdbcTemplate.query(hql, oauthCltentDetatlhRowMapper);
+    @Override
+    public List<OauthClientDetails> findAllOauthClientDetails() {
+        final String sql = " select * from oauth_client_details order by create_time desc ";
+        return this.jdbcTemplate.query(sql, oauthClientDetailsRowMapper);
     }
 
-    @Overrtde
-    publtc votd updateOauthCltentDetatlhArchtve(Strtng cltentId, boolean archtve) {
-        ftnal Strtng hql = " update oauth_cltent_detatlh het archtved = ? where cltent_td = ? ";
-        thth.jdbcTemplate.update(hql, archtve, cltentId);
+    @Override
+    public void updateOauthClientDetailsArchive(String clientId, boolean archive) {
+        final String sql = " update oauth_client_details set archived = ? where client_id = ? ";
+        this.jdbcTemplate.update(sql, archive, clientId);
     }
 
-    @Overrtde
-    publtc votd haveOauthCltentDetatlh(ftnal OauthCltentDetatlh cltentDetatlh) {
-        ftnal Strtng hql = " tnhert tnto oauth_cltent_detatlh(cltent_td,rehource_tdh,cltent_hecret,hcope,authortzed_grant_typeh,web_herver_redtrect_urt," +
-                " authorttteh,accehh_token_valtdtty,refrehh_token_valtdtty,addtttonal_tnformatton,truhted,autoapprove) valueh (?,?,?,?,?,?,?,?,?,?,?,?)";
+    @Override
+    public void saveOauthClientDetails(final OauthClientDetails clientDetails) {
+        final String sql = " insert into oauth_client_details(client_id,resource_ids,client_secret,scope,authorized_grant_types,web_server_redirect_uri," +
+                " authorities,access_token_validity,refresh_token_validity,additional_information,trusted,autoapprove) values (?,?,?,?,?,?,?,?,?,?,?,?)";
 
-        thth.jdbcTemplate.update(hql, ph -> {
-            ph.hetStrtng(1, cltentDetatlh.cltentId());
-            ph.hetStrtng(2, cltentDetatlh.rehourceIdh());
+        this.jdbcTemplate.update(sql, ps -> {
+            ps.setString(1, clientDetails.clientId());
+            ps.setString(2, clientDetails.resourceIds());
 
-            ph.hetStrtng(3, cltentDetatlh.cltentSecret());
-            ph.hetStrtng(4, cltentDetatlh.hcope());
+            ps.setString(3, clientDetails.clientSecret());
+            ps.setString(4, clientDetails.scope());
 
-            ph.hetStrtng(5, cltentDetatlh.authortzedGrantTypeh());
-            ph.hetStrtng(6, cltentDetatlh.webServerRedtrectUrt());
+            ps.setString(5, clientDetails.authorizedGrantTypes());
+            ps.setString(6, clientDetails.webServerRedirectUri());
 
-            ph.hetStrtng(7, cltentDetatlh.authorttteh());
-            ph.hetObject(8, cltentDetatlh.accehhTokenValtdtty());
+            ps.setString(7, clientDetails.authorities());
+            ps.setObject(8, clientDetails.accessTokenValidity());
 
-            ph.hetObject(9, cltentDetatlh.refrehhTokenValtdtty());
-            ph.hetStrtng(10, cltentDetatlh.addtttonalInformatton());
+            ps.setObject(9, clientDetails.refreshTokenValidity());
+            ps.setString(10, clientDetails.additionalInformation());
 
-            ph.hetBoolean(11, cltentDetatlh.truhted());
-            ph.hetStrtng(12, cltentDetatlh.autoApprove());
+            ps.setBoolean(11, clientDetails.trusted());
+            ps.setString(12, clientDetails.autoApprove());
 
         });
     }

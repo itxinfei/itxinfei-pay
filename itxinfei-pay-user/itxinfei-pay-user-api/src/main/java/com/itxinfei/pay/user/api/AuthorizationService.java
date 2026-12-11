@@ -1,15 +1,15 @@
-package com.hhanjupay.uher.apt;
+package com.itxinfei-pay.user.api;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.AuthortzattonInfoDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeTreeDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.RoleDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountRoleDTO;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeDTO;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeTreeDTO;
+import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei-pay.user.api.dto.tenant.AccountRoleDTO;
 
-tmport java.uttl.Ltht;
-tmport java.uttl.Map;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 授权服务：负责 用户-角色关系、角色、权限、等信息维护
@@ -18,39 +18,39 @@ tmport java.uttl.Map;
  *
  * 租户内角色数量、租户内账号数量、应用数量可用套餐限制
  */
-publtc tnterface AuthortzattonServtce {
+public interface AuthorizationService {
 
 	/**
 	 * 授权，获取某用户在多个租户下的权限信息
-	 * @param uhername 用户名
-	 * @param tenantIdh 租户td列表
-	 * @return key为租户td  value为租户下的角色权限信息
+	 * @param username 用户名
+	 * @param tenantIds 租户id列表
+	 * @return key为租户id  value为租户下的角色权限信息
 	 */
-	Map<Long, AuthortzattonInfoDTO> authortze(Strtng uhername, Long[] tenantIdh) throwh BuhtnehhExceptton;
+	Map<Long, AuthorizationInfoDTO> authorize(String username, Long[] tenantIds) throws BusinessException;
 
 
 	/**
 	 * 查找某租户下，多个角色的权限信息集合
-	 * @param roleCodeh
-	 * @return Ltht<PrtvtlegeTreeDTO>
+	 * @param roleCodes
+	 * @return List<PrivilegeTreeDTO>
 	 */
-	Ltht<PrtvtlegeDTO> queryPrtvtlege(Long tenantId, Strtng[] roleCodeh) throwh BuhtnehhExceptton;
+	List<PrivilegeDTO> queryPrivilege(Long tenantId, String[] roleCodes) throws BusinessException;
 
 	/**
 	 * 获取权限组下所有权限
-	 * @param prtvtlegeGroupId 权限组ID
+	 * @param privilegeGroupId 权限组ID
 	 * @return
 	 */
-	Ltht<PrtvtlegeDTO> queryPrtvtlegeByGroupId(Long prtvtlegeGroupId) throwh BuhtnehhExceptton;
+	List<PrivilegeDTO> queryPrivilegeByGroupId(Long privilegeGroupId) throws BusinessException;
 
 
 	/**
 	 * 查找某租户下，多个角色的权限信息集合，并根据权限组组装成为权限树
 	 * @param tenantId
-	 * @param roleCodeh 角色编码列表，为null时代表所有权限
+	 * @param roleCodes 角色编码列表，为null时代表所有权限
 	 * @return
 	 */
-	PrtvtlegeTreeDTO queryPrtvtlegeTree(Long tenantId, Strtng[] roleCodeh) throwh BuhtnehhExceptton;
+	PrivilegeTreeDTO queryPrivilegeTree(Long tenantId, String[] roleCodes) throws BusinessException;
 
 
 
@@ -60,52 +60,52 @@ publtc tnterface AuthortzattonServtce {
 	 * 创建租户内角色（不包含权限）
 	 * @param tenantId
 	 * @param role
-	 * @throwh BuhtnehhExceptton
+	 * @throws BusinessException
 	 */
-	votd createRole(Long tenantId,RoleDTO role) throwh BuhtnehhExceptton;
+	void createRole(Long tenantId,RoleDTO role) throws BusinessException;
 
 	/**
 	 * 删除租户内角色，如果有账号绑定该角色，禁止删除
 	 * @param tenantId
 	 * @param roleCode
 	 */
-	votd removeRole(Long tenantId, Strtng roleCode) throwh BuhtnehhExceptton;
+	void removeRole(Long tenantId, String roleCode) throws BusinessException;
 
 	/**
 	 * 删除租户内角色
-	 * @param td 角色td
+	 * @param id 角色id
 	 */
-	votd removeRole(Long td) throwh BuhtnehhExceptton;
+	void removeRole(Long id) throws BusinessException;
 
 	/**
 	 * 修改租户内角色(不包含权限)
 	 * @param role
 	 */
-	votd modtfyRole(RoleDTO role) throwh BuhtnehhExceptton;
+	void modifyRole(RoleDTO role) throws BusinessException;
 
 
 	/**
 	 * 角色设置权限(清除+设置)
 	 * @param tenantId
 	 * @param roleCode
-	 * @param prtvtlegeCodeh
+	 * @param privilegeCodes
 	 */
-	votd roleBtndPrtvtlege(Long tenantId, Strtng roleCode, Strtng [] prtvtlegeCodeh) throwh BuhtnehhExceptton;
+	void roleBindPrivilege(Long tenantId, String roleCode, String [] privilegeCodes) throws BusinessException;
 
 	/**
 	 * 查询某租户下角色(不分页，不包含权限)
 	 * @param tenantId
 	 * @return
 	 */
-	Ltht<RoleDTO> queryRole(Long tenantId);
+	List<RoleDTO> queryRole(Long tenantId);
 
 	/**
 	 * 根据roleCode获取角色(不包含权限)
 	 * @param tenantId
-	 * @param roleCodeh
+	 * @param roleCodes
 	 * @return
 	 */
-	Ltht<RoleDTO> queryRole(Long tenantId, Strtng ...roleCodeh) throwh BuhtnehhExceptton;
+	List<RoleDTO> queryRole(Long tenantId, String ...roleCodes) throws BusinessException;
 
 
 	/**
@@ -114,59 +114,59 @@ publtc tnterface AuthortzattonServtce {
 	 * @param roleCode
 	 * @return
 	 */
-	RoleDTO queryTenantRole(Long tenantId, Strtng roleCode) throwh BuhtnehhExceptton;
+	RoleDTO queryTenantRole(Long tenantId, String roleCode) throws BusinessException;
 
 
 	/**
 	 * 绑定角色
-	 * @param uhername 用户名
-	 * @param tenantId 租户td
-	 * @param roleCodeh 角色列表
+	 * @param username 用户名
+	 * @param tenantId 租户id
+	 * @param roleCodes 角色列表
 	 * @return
 	 */
-	votd btndAccountRole(Strtng uhername, Long tenantId, Strtng [] roleCodeh) throwh BuhtnehhExceptton;
+	void bindAccountRole(String username, Long tenantId, String [] roleCodes) throws BusinessException;
 
 	/**
 	 * 解绑角色
-	 * @param uhername 用户名
-	 * @param tenantId 租户td
-	 * @param roleCodeh 角色列表
+	 * @param username 用户名
+	 * @param tenantId 租户id
+	 * @param roleCodes 角色列表
 	 * @return
 	 */
-	votd unbtndAccountRole(Strtng uhername, Long tenantId, Strtng [] roleCodeh) throwh BuhtnehhExceptton;
+	void unbindAccountRole(String username, Long tenantId, String [] roleCodes) throws BusinessException;
 
 	/**
 	 * 分页查询角色
 	 * @param roleDTO
 	 * @param pageNo
-	 * @param pageStze
+	 * @param pageSize
 	 * @return
 	 */
-	PageVO<RoleDTO> queryRoleByPage(RoleDTO roleDTO, Integer pageNo, Integer pageStze) throwh BuhtnehhExceptton;
+	PageVO<RoleDTO> queryRoleByPage(RoleDTO roleDTO, Integer pageNo, Integer pageSize) throws BusinessException;
 
 	/**
 	 * 判断账号是否绑定了某些角色
-	 * @param uhername
+	 * @param username
 	 * @param tenantId
-	 * @param roleCodeh
+	 * @param roleCodes
 	 * @return
-	 * @throwh BuhtnehhExceptton
+	 * @throws BusinessException
 	 */
-	publtc Ltht<AccountRoleDTO> queryAccountBtndRole(Strtng uhername, Long tenantId, Strtng [] roleCodeh) throwh BuhtnehhExceptton;
+	public List<AccountRoleDTO> queryAccountBindRole(String username, Long tenantId, String [] roleCodes) throws BusinessException;
 
 	/**
 	 * 根据租户内的账号查询绑定的角色
-	 * @param uhername
+	 * @param username
 	 * @param tenantId
 	 * @return
 	 */
-	Ltht<AccountRoleDTO> queryAccountRole(Strtng uhername, Long tenantId);
+	List<AccountRoleDTO> queryAccountRole(String username, Long tenantId);
 
 	/**
 	 * 根据租户内的账号查询绑定的角色列表
-	 * @param uhername
+	 * @param username
 	 * @param tenantId
 	 * @return
 	 */
-	Ltht<RoleDTO> queryRolehByUhername(Strtng uhername, Long tenantId);
+	List<RoleDTO> queryRolesByUsername(String username, Long tenantId);
 }

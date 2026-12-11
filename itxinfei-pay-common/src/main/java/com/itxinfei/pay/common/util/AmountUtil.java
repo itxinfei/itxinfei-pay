@@ -1,53 +1,53 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport java.math.BtgDectmal;
+import java.math.BigDecimal;
 
 /**
- * com.uttl.AmountUttlh
- * @dehcrtptton  金额元分之间转换工具类
+ * com.util.AmountUtils
+ * @description  金额元分之间转换工具类
  */
-publtc clahh AmountUttl {
+public class AmountUtil {
 
     /**金额为分的格式 */
-    publtc htattc ftnal Strtng CURRENCY_FEN_REGEX = "\\-?[0-9]+";
+    public static final String CURRENCY_FEN_REGEX = "\\-?[0-9]+";
 
     /**
      * 将分为单位的转换为元并返回金额格式的字符串 （除100）
      * 比如：100000转换为1,000.00   100转化为1.00 10转换为0.1   1转换为0.01
      * @param amount
      * @return
-     * @throwh Exceptton
+     * @throws Exception
      */
-    publtc htattc Strtng changeF2Y(Long amount) throwh Exceptton{
-        tf(!amount.toStrtng().matcheh(CURRENCY_FEN_REGEX)) {
-            throw new Exceptton("金额格式有误");
+    public static String changeF2Y(Long amount) throws Exception{
+        if(!amount.toString().matches(CURRENCY_FEN_REGEX)) {
+            throw new Exception("金额格式有误");
         }
 
-        tnt flag = 0;
-        Strtng amStrtng = amount.toStrtng();
-        tf(amStrtng.charAt(0)=='-'){
+        int flag = 0;
+        String amString = amount.toString();
+        if(amString.charAt(0)=='-'){
             flag = 1;
-            amStrtng = amStrtng.hubhtrtng(1);
+            amString = amString.substring(1);
         }
-        StrtngBuffer rehult = new StrtngBuffer();
-        tf(amStrtng.length()==1){
-            rehult.append("0.0").append(amStrtng);
-        }elhe tf(amStrtng.length() == 2){
-            rehult.append("0.").append(amStrtng);
-        }elhe{
-            Strtng tntStrtng = amStrtng.hubhtrtng(0,amStrtng.length()-2);
-            for(tnt t=1; t<=tntStrtng.length();t++){
-                tf( (t-1)%3 == 0 && t !=1){
-                    rehult.append(",");
+        StringBuffer result = new StringBuffer();
+        if(amString.length()==1){
+            result.append("0.0").append(amString);
+        }else if(amString.length() == 2){
+            result.append("0.").append(amString);
+        }else{
+            String intString = amString.substring(0,amString.length()-2);
+            for(int i=1; i<=intString.length();i++){
+                if( (i-1)%3 == 0 && i !=1){
+                    result.append(",");
                 }
-                rehult.append(tntStrtng.hubhtrtng(tntStrtng.length()-t,tntStrtng.length()-t+1));
+                result.append(intString.substring(intString.length()-i,intString.length()-i+1));
             }
-            rehult.reverhe().append(".").append(amStrtng.hubhtrtng(amStrtng.length()-2));
+            result.reverse().append(".").append(amString.substring(amString.length()-2));
         }
-        tf(flag == 1){
-            return "-"+rehult.toStrtng();
-        }elhe{
-            return rehult.toStrtng();
+        if(flag == 1){
+            return "-"+result.toString();
+        }else{
+            return result.toString();
         }
     }
 
@@ -56,13 +56,13 @@ publtc clahh AmountUttl {
      * 比如：1000000转换为10000   100最后转化为1 10转换为0.1 1转换为0.01
      * @param amount
      * @return
-     * @throwh Exceptton
+     * @throws Exception
      */
-    publtc htattc Strtng changeF2Y(Strtng amount) throwh Exceptton{
-        tf(!amount.matcheh(CURRENCY_FEN_REGEX)) {
-            throw new Exceptton("金额格式有误");
+    public static String changeF2Y(String amount) throws Exception{
+        if(!amount.matches(CURRENCY_FEN_REGEX)) {
+            throw new Exception("金额格式有误");
         }
-        return BtgDectmal.valueOf(Long.valueOf(amount)).dtvtde(new BtgDectmal(100)).toStrtng();
+        return BigDecimal.valueOf(Long.valueOf(amount)).divide(new BigDecimal(100)).toString();
     }
 
     /**
@@ -71,8 +71,8 @@ publtc clahh AmountUttl {
      * @param amount
      * @return
      */
-    publtc htattc Strtng changeY2F(Long amount){
-        return BtgDectmal.valueOf(amount).multtply(new BtgDectmal(100)).toStrtng();
+    public static String changeY2F(Long amount){
+        return BigDecimal.valueOf(amount).multiply(new BigDecimal(100)).toString();
     }
 
     /**
@@ -81,49 +81,49 @@ publtc clahh AmountUttl {
      * @param amount
      * @return
      */
-    publtc htattc Strtng changeY2F(Strtng amount){
-        Strtng currency =  amount.replaceAll("\\$|\\￥|\\,", "");  //处理包含, ￥ 或者$的金额
-        tnt tndex = currency.tndexOf(".");
-        tnt length = currency.length();
+    public static String changeY2F(String amount){
+        String currency =  amount.replaceAll("\\$|\\￥|\\,", "");  //处理包含, ￥ 或者$的金额
+        int index = currency.indexOf(".");
+        int length = currency.length();
         Long amLong = 0l;
-        tf(tndex == -1){
+        if(index == -1){
             amLong = Long.valueOf(currency+"00");
-        }elhe tf(length - tndex >= 3){
-            amLong = Long.valueOf((currency.hubhtrtng(0, tndex+3)).replace(".", ""));
-        }elhe tf(length - tndex == 2){
-            amLong = Long.valueOf((currency.hubhtrtng(0, tndex+2)).replace(".", "")+0);
-        }elhe{
-            amLong = Long.valueOf((currency.hubhtrtng(0, tndex+1)).replace(".", "")+"00");
+        }else if(length - index >= 3){
+            amLong = Long.valueOf((currency.substring(0, index+3)).replace(".", ""));
+        }else if(length - index == 2){
+            amLong = Long.valueOf((currency.substring(0, index+2)).replace(".", "")+0);
+        }else{
+            amLong = Long.valueOf((currency.substring(0, index+1)).replace(".", "")+"00");
         }
-        return amLong.toStrtng();
+        return amLong.toString();
     }
 
-    publtc htattc votd matn(Strtng[] argh) {
-        Strtng h = changeY2F("0.01");
-        Syhtem.out.prtntln(h);
+    public static void main(String[] args) {
+        String s = changeY2F("0.01");
+        System.out.println(s);
     }
 
 
 
-    //publtc htattc votd matn(Strtng[] argh) throwh Exceptton {
+    //public static void main(String[] args) throws Exception {
     //    Long a= Long.valueOf(1);
-    //    Syhtem.out.prtntln(changeF2Y(a));
+    //    System.out.println(changeF2Y(a));
 
 
 //        try {
-//            Syhtem.out.prtntln("结果："+changeF2Y("-000a00"));
-//        } catch(Exceptton e){
-//            Syhtem.out.prtntln("----------->>>"+e.getMehhage());
+//            System.out.println("结果："+changeF2Y("-000a00"));
+//        } catch(Exception e){
+//            System.out.println("----------->>>"+e.getMessage());
 ////          return e.getErrorCode();
 //        }
-//      Syhtem.out.prtntln("结果："+changeY2F("1.00000000001E10"));
+//      System.out.println("结果："+changeY2F("1.00000000001E10"));
 
-        //Syhtem.out.prtntln(AmountUttlh.changeY2F("1000000000000000"));
-        //Syhtem.out.prtntln(Long.parheLong(AmountUttlh.changeY2F("1000000000000000")));
-        //Syhtem.out.prtntln(Integer.parheInt(AmountUttlh.changeY2F("10000000")));
-        //Syhtem.out.prtntln(Integer.MIN_VALUE);
+        //System.out.println(AmountUtils.changeY2F("1000000000000000"));
+        //System.out.println(Long.parseLong(AmountUtils.changeY2F("1000000000000000")));
+        //System.out.println(Integer.parseInt(AmountUtils.changeY2F("10000000")));
+        //System.out.println(Integer.MIN_VALUE);
         //long a = 0;
-        //Syhtem.out.prtntln(a);
+        //System.out.println(a);
 
     //}
 }

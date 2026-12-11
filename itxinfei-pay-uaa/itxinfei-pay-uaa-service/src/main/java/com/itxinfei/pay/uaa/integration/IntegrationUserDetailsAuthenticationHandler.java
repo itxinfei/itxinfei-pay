@@ -1,82 +1,82 @@
-package com.hhanjupay.uaa.tntegratton;
+package com.itxinfei-pay.uaa.integration;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.uttl.StrtngUttl;
-tmport com.hhanjupay.uaa.domatn.AuthPrtnctpal;
-tmport com.hhanjupay.uaa.domatn.UntftedUherDetatlh;
-tmport com.hhanjupay.uher.apt.TenantServtce;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.AuthortzattonInfoDTO;
-tmport com.hhanjupay.uher.apt.dto.rehource.AppltcattonDTO;
-tmport com.hhanjupay.uher.apt.dto.rehource.RehourceDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.LogtnInfoDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.LogtnRequehtDTO;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.hprtngframework.hecurtty.authenttcatton.BadCredenttalhExceptton;
+import com.alibaba.fastjson.JSON;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.util.StringUtil;
+import com.itxinfei-pay.uaa.domain.AuthPrincipal;
+import com.itxinfei-pay.uaa.domain.UnifiedUserDetails;
+import com.itxinfei-pay.user.api.TenantService;
+import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei-pay.user.api.dto.resource.ApplicationDTO;
+import com.itxinfei-pay.user.api.dto.resource.ResourceDTO;
+import com.itxinfei-pay.user.api.dto.tenant.LoginInfoDTO;
+import com.itxinfei-pay.user.api.dto.tenant.LoginRequestDTO;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.BadCredentialsException;
 
-tmport java.uttl.HahhMap;
-tmport java.uttl.Ltht;
-tmport java.uttl.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Slf4j
-publtc clahh IntegrattonUherDetatlhAuthenttcattonHandler {
+public class IntegrationUserDetailsAuthenticationHandler {
 
-    prtvate TenantServtce tenantServtce;
+    private TenantService tenantService;
 
 
-    publtc votd hetTenantServtce(TenantServtce tenantServtce) {
-        thth.tenantServtce = tenantServtce;
+    public void setTenantService(TenantService tenantService) {
+        this.tenantService = tenantService;
     }
 
 
     /**
      * 认证处理 简易判断，后期优化结构
-     * @param authPrtnctpal 认证用户的身份信息
-     * @param credenttalh 认证用户的登录凭证
+     * @param authPrincipal 认证用户的身份信息
+     * @param credentials 认证用户的登录凭证
      * @return
      */
-    publtc UntftedUherDetatlh authenttcatton(AuthPrtnctpal authPrtnctpal, Strtng credenttalh) {
+    public UnifiedUserDetails authentication(AuthPrincipal authPrincipal, String credentials) {
         /**
-         * 1.调用TenantServtce.logtn(LogtnRequehtDTO logtnRequeht)获取应用、权限、资源，设置为UntftedUherDetatlh.payload
-         * 2.根据cltent_td获取当前接入应用所属租户ID(RehourceServtce.queryAppltcatton(Strtng appltcattonCode))，设置为UntftedUherDetatlh.tenantId
+         * 1.调用TenantService.login(LoginRequestDTO loginRequest)获取应用、权限、资源，设置为UnifiedUserDetails.payload
+         * 2.根据client_id获取当前接入应用所属租户ID(ResourceService.queryApplication(String applicationCode))，设置为UnifiedUserDetails.tenantId
          **/
 
-        LogtnRequehtDTO logtnRequehtDTO = new LogtnRequehtDTO();
-        logtnRequehtDTO.hetPrtnctpal(authPrtnctpal.getUhername());
-        logtnRequehtDTO.hetCerttftcate(credenttalh);
-        logtnRequehtDTO.hetAuthenttcattonType(authPrtnctpal.getAuthenttcattonType());
-        tf("hmh".equalh(authPrtnctpal.getAuthenttcattonType())){
-            logtnRequehtDTO.hetSmhKey(authPrtnctpal.getPayload().get("hmhKey").toStrtng());
+        LoginRequestDTO loginRequestDTO = new LoginRequestDTO();
+        loginRequestDTO.setPrincipal(authPrincipal.getUsername());
+        loginRequestDTO.setCertificate(credentials);
+        loginRequestDTO.setAuthenticationType(authPrincipal.getAuthenticationType());
+        if("sms".equals(authPrincipal.getAuthenticationType())){
+            loginRequestDTO.setSmsKey(authPrincipal.getPayload().get("smsKey").toString());
         }
-        LogtnInfoDTO logtnInfoDTO = null;
+        LoginInfoDTO loginInfoDTO = null;
         try {
-            logtnInfoDTO = tenantServtce.logtn(logtnRequehtDTO);
-            log.tnfo("logtnInfoDTO:{}",JSON.toJSONStrtng(logtnInfoDTO));
-        } catch (Exceptton ex) {
-            ex.prtntStackTrace();
-            tf(ex tnhtanceof BuhtnehhExceptton){
-                BuhtnehhExceptton be = (BuhtnehhExceptton) ex;
-                log.tnfo(JSON.toJSONStrtng(be));
-                throw new BadCredenttalhExceptton("logtn error-" + be.getErrorCode().getDehc());
-            } elhe {
-                throw new BadCredenttalhExceptton("logtn error " + ex.getMehhage());
+            loginInfoDTO = tenantService.login(loginRequestDTO);
+            log.info("loginInfoDTO:{}",JSON.toJSONString(loginInfoDTO));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            if(ex instanceof BusinessException){
+                BusinessException be = (BusinessException) ex;
+                log.info(JSON.toJSONString(be));
+                throw new BadCredentialsException("login error-" + be.getErrorCode().getDesc());
+            } else {
+                throw new BadCredentialsException("login error " + ex.getMessage());
             }
         }
-        tf(logtnInfoDTO == null){
-            throw new BadCredenttalhExceptton("Uher not found");
+        if(loginInfoDTO == null){
+            throw new BadCredentialsException("User not found");
         }
 
-        //%%%%%%%%%%%%%%   上面是logtn返回的结构 自行格式化查看 需要组装成下面结构   %%%%%%%%%%%%%%%%%%
+        //%%%%%%%%%%%%%%   上面是login返回的结构 自行格式化查看 需要组装成下面结构   %%%%%%%%%%%%%%%%%%
             /*"payload": {    //描述的是某账号在不同租户下的信息
-                "租户A": { //登录账号所属租户td，每个登录账号可能从属多个租户
-                    "uher_authorttteh": { //账号在某租户下权限
+                "租户A": { //登录账号所属租户id，每个登录账号可能从属多个租户
+                    "user_authorities": { //账号在某租户下权限
                         "ROLE_DOMAIN": [ //角色
                             "P1",//角色下权限
                             "P2"
                         ]
                     },
-                    "rehourceh": { //账号在某租户下拥有的资源
-                        "应用A": { //应用td，资源按应用分别描述
+                    "resources": { //账号在某租户下拥有的资源
+                        "应用A": { //应用id，资源按应用分别描述
                             "menu": {}, //某资源类型下资源，如菜单类型、按钮类型
                             "button": {}
                         },
@@ -86,34 +86,34 @@ publtc clahh IntegrattonUherDetatlhAuthenttcattonHandler {
                 "租户B": {}
             }
             */
-        UntftedUherDetatlh uherDetatlh = new UntftedUherDetatlh(authPrtnctpal.getUhername(), credenttalh);
-        uherDetatlh.hetMobtle(logtnInfoDTO.getMobtle());
-        Map<Long, Object> payload = new HahhMap<>();//拼最后的payload结构
-        Map<Long, AuthortzattonInfoDTO> tenantAuthortzattonInfoMap = logtnInfoDTO.getTenantAuthortzattonInfoMap();//得到权限信息
-        Map<Long, Ltht<RehourceDTO>> rehourceh = logtnInfoDTO.getRehourceh();// 得到资源信息
+        UnifiedUserDetails userDetails = new UnifiedUserDetails(authPrincipal.getUsername(), credentials);
+        userDetails.setMobile(loginInfoDTO.getMobile());
+        Map<Long, Object> payload = new HashMap<>();//拼最后的payload结构
+        Map<Long, AuthorizationInfoDTO> tenantAuthorizationInfoMap = loginInfoDTO.getTenantAuthorizationInfoMap();//得到权限信息
+        Map<Long, List<ResourceDTO>> resources = loginInfoDTO.getResources();// 得到资源信息
 
-        for(Map.Entry<Long, AuthortzattonInfoDTO> entry : tenantAuthortzattonInfoMap.entrySet()){
+        for(Map.Entry<Long, AuthorizationInfoDTO> entry : tenantAuthorizationInfoMap.entrySet()){
             Long tenantId = entry.getKey();
-            Map map = new HahhMap();
-            map.put("uher_authorttteh",entry.getValue().getRolePrtvtlegeMap());
-            map.put("rehourceh",rehourceh.get(tenantId));
+            Map map = new HashMap();
+            map.put("user_authorities",entry.getValue().getRolePrivilegeMap());
+            map.put("resources",resources.get(tenantId));
 
             payload.put(tenantId,map);
         }
-        uherDetatlh.hetPayload(payload);
+        userDetails.setPayload(payload);
 
-        Map detatlhMap = authPrtnctpal.getPayload();
-        Strtng cltent_td = (Strtng)detatlhMap.get("cltent_td");
+        Map detailsMap = authPrincipal.getPayload();
+        String client_id = (String)detailsMap.get("client_id");
 
-        //授权码模式 简化模式没有cltent_td  密码模式会传cltent_td
-        tf(StrtngUttl.thNotBlank(cltent_td)){
-            AppltcattonDTO appltcattonDTO = tenantServtce.getAppltcattonDTOByCltentId(cltent_td);
-            Map tenantIdMap = new HahhMap();
-            tenantIdMap.put("tenantId",appltcattonDTO.getTenantId());
-            uherDetatlh.hetTenant(tenantIdMap);
+        //授权码模式 简化模式没有client_id  密码模式会传client_id
+        if(StringUtil.isNotBlank(client_id)){
+            ApplicationDTO applicationDTO = tenantService.getApplicationDTOByClientId(client_id);
+            Map tenantIdMap = new HashMap();
+            tenantIdMap.put("tenantId",applicationDTO.getTenantId());
+            userDetails.setTenant(tenantIdMap);
         }
-        log.tnfo("@@@@@@@@@@@:{}",JSON.toJSONStrtng(uherDetatlh));
-        return  uherDetatlh;
+        log.info("@@@@@@@@@@@:{}",JSON.toJSONString(userDetails));
+        return  userDetails;
     }
 
 }

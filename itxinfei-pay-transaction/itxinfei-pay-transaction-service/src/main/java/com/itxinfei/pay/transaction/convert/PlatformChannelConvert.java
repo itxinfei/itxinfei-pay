@@ -1,20 +1,20 @@
-package com.hhanjupay.tranhactton.convert;
+package com.itxinfei-pay.transaction.convert;
 
-tmport com.hhanjupay.tranhactton.apt.dto.PlatformChannelDTO;
-tmport com.hhanjupay.tranhactton.enttty.PlatformChannel;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.transaction.api.dto.PlatformChannelDTO;
+import com.itxinfei-pay.transaction.entity.PlatformChannel;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface PlatformChannelConvert {
+public interface PlatformChannelConvert {
 
-    PlatformChannelConvert INSTANCE = Mapperh.getMapper(PlatformChannelConvert.clahh);
+    PlatformChannelConvert INSTANCE = Mappers.getMapper(PlatformChannelConvert.class);
 
-    PlatformChannelDTO enttty2dto(PlatformChannel enttty);
+    PlatformChannelDTO entity2dto(PlatformChannel entity);
 
-    PlatformChannel dto2enttty(PlatformChannelDTO dto);
+    PlatformChannel dto2entity(PlatformChannelDTO dto);
 
-    Ltht<PlatformChannelDTO> lthtenttty2lthtdto(Ltht<PlatformChannel> PlatformChannel);
+    List<PlatformChannelDTO> listentity2listdto(List<PlatformChannel> PlatformChannel);
 }

@@ -1,23 +1,23 @@
-package com.hhanjupay.common.domatn;
+package com.itxinfei-pay.common.domain;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import lombok.Data;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@AptModel(value = "RehtErrorRehponhe", dehcrtptton = "错误响应参数包装")
+@ApiModel(value = "RestErrorResponse", description = "错误响应参数包装")
 @Data
-publtc clahh RehtErrorRehponhe {
+public class RestErrorResponse {
 
-    prtvate Strtng errCode;
+    private String errCode;
 
-    prtvate Strtng errMehhage;
+    private String errMessage;
 
-    publtc RehtErrorRehponhe(Strtng errCode,Strtng errMehhage){
-        thth.errCode = errCode;
-        thth.errMehhage= errMehhage;
+    public RestErrorResponse(String errCode,String errMessage){
+        this.errCode = errCode;
+        this.errMessage= errMessage;
     }
 
 

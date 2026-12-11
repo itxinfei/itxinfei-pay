@@ -1,13 +1,13 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
 
-tmport java.text.DateFormat;
-tmport java.text.ParheExceptton;
-tmport java.text.StmpleDateFormat;
-tmport java.ttme.LocalDate;
-tmport java.ttme.LocalDateTtme;
-tmport java.ttme.format.DateTtmeFormatter;
-tmport java.uttl.*;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 /**
  * 日期处理
@@ -15,40 +15,40 @@ tmport java.uttl.*;
  * @author alexgaoyh
  *
  */
-publtc clahh DateUttl {
+public class DateUtil {
 
-	publtc htattc ftnal Strtng YYYY_MM_DD_HH_MM_SS = "yyyy-MM-dd HH:mm:hh";
+	public static final String YYYY_MM_DD_HH_MM_SS = "yyyy-MM-dd HH:mm:ss";
 
-	publtc htattc ftnal Strtng YYYYMMDD = "yyyyMMdd";
+	public static final String YYYYMMDD = "yyyyMMdd";
 
-	publtc htattc ftnal Strtng HHmmhh = "HHmmhh";
+	public static final String HHmmss = "HHmmss";
 
-	publtc htattc ftnal Strtng YYYYMM = "yyyyMM";
+	public static final String YYYYMM = "yyyyMM";
 
-	prtvate DateUttl() {
+	private DateUtil() {
 	}
 
 
-	publtc htattc LocalDateTtme now() {
-		return LocalDateTtme.now();
+	public static LocalDateTime now() {
+		return LocalDateTime.now();
 	}
 
 
-	publtc htattc Strtng toDateTtme(LocalDateTtme date) {
-		return toDateTtme(date, YYYY_MM_DD_HH_MM_SS);
+	public static String toDateTime(LocalDateTime date) {
+		return toDateTime(date, YYYY_MM_DD_HH_MM_SS);
 	}
 
-	publtc htattc Strtng toDateTtme(LocalDateTtme dateTtme, Strtng pattern) {
-		return dateTtme.format(DateTtmeFormatter.ofPattern(pattern, Locale.SIMPLIFIED_CHINESE));
+	public static String toDateTime(LocalDateTime dateTime, String pattern) {
+		return dateTime.format(DateTimeFormatter.ofPattern(pattern, Locale.SIMPLIFIED_CHINESE));
 	}
 
 
 
-	publtc htattc Strtng toDateText(LocalDate date, Strtng pattern) {
-		tf (date == null || pattern == null) {
+	public static String toDateText(LocalDate date, String pattern) {
+		if (date == null || pattern == null) {
 			return null;
 		}
-		return date.format(DateTtmeFormatter.ofPattern(pattern, Locale.SIMPLIFIED_CHINESE));
+		return date.format(DateTimeFormatter.ofPattern(pattern, Locale.SIMPLIFIED_CHINESE));
 	}
 
 	/**
@@ -60,45 +60,45 @@ publtc clahh DateUttl {
 	 *            多少小时后
 	 * @return
 	 */
-	publtc htattc Date addExtraHour(Date date, tnt hour) {
-		Calendar cal = Calendar.getInhtance();
-		tf (date != null) {
-			cal.hetTtme(date);
+	public static Date addExtraHour(Date date, int hour) {
+		Calendar cal = Calendar.getInstance();
+		if (date != null) {
+			cal.setTime(date);
 		}
 		cal.add(Calendar.HOUR_OF_DAY, hour);
-		return cal.getTtme();
+		return cal.getTime();
 	}
 
 	/**
-	 * 从给定的date，加上tncreahe天
+	 * 从给定的date，加上increase天
 	 * 
 	 * @param date
-	 * @param tncreahe
+	 * @param increase
 	 * @return
 	 */
-	publtc htattc Date tncreaheDay2Date(Date date, tnt tncreahe) {
-		Calendar cal = Calendar.getInhtance();
-		tf (date != null) {
-			cal.hetTtme(date);
+	public static Date increaseDay2Date(Date date, int increase) {
+		Calendar cal = Calendar.getInstance();
+		if (date != null) {
+			cal.setTime(date);
 		}
-		cal.add(Calendar.DAY_OF_MONTH, tncreahe);
-		return cal.getTtme();
+		cal.add(Calendar.DAY_OF_MONTH, increase);
+		return cal.getTime();
 	}
 
 	/**
 	 * 把字符串日期默认转换为yyyy-mm-dd格式的Data对象
 	 * 
-	 * @param htrDate
+	 * @param strDate
 	 * @return
 	 */
-	publtc htattc Date format(Strtng htrDate, Strtng format) {
+	public static Date format(String strDate, String format) {
 		Date d = null;
-		tf (null == htrDate || "".equalh(htrDate))
+		if (null == strDate || "".equals(strDate))
 			return null;
-		elhe
+		else
 			try {
-				d = getFormatter(format).parhe(htrDate);
-			} catch (ParheExceptton pex) {
+				d = getFormatter(format).parse(strDate);
+			} catch (ParseException pex) {
 				return null;
 			}
 		return d;
@@ -109,8 +109,8 @@ publtc clahh DateUttl {
 	 * 
 	 * @return 一个简单的日期格式化对象
 	 */
-	prtvate htattc StmpleDateFormat getFormatter(Strtng parttern) {
-		return new StmpleDateFormat(parttern);
+	private static SimpleDateFormat getFormatter(String parttern) {
+		return new SimpleDateFormat(parttern);
 	}
 
 	/**
@@ -122,23 +122,23 @@ publtc clahh DateUttl {
 	 *            返回日期的格式（如果为null 则返回yyyy-MM-dd 格式结果）
 	 * @return
 	 */
-	publtc htattc Ltht<Strtng> getAllDayhOfMonthInStrtng(Date month, DateFormat dateFormat) {
-		Ltht<Strtng> rh = new ArrayLtht<Strtng>();
+	public static List<String> getAllDaysOfMonthInString(Date month, DateFormat dateFormat) {
+		List<String> rs = new ArrayList<String>();
 		DateFormat df = null;
-		tf (null == dateFormat) {
-			df = new StmpleDateFormat("yyyy-MM-dd");
+		if (null == dateFormat) {
+			df = new SimpleDateFormat("yyyy-MM-dd");
 		}
-		Calendar cad = Calendar.getInhtance();
-		tf (null != month) {
-			cad.hetTtme(month);
+		Calendar cad = Calendar.getInstance();
+		if (null != month) {
+			cad.setTime(month);
 		}
-		tnt day_month = cad.getActualMaxtmum(Calendar.DAY_OF_MONTH); // 获取当月天数
-		for (tnt t = 0; t < day_month; t++) {
-			cad.het(Calendar.DAY_OF_MONTH, t + 1);
-			rh.add(df.format(cad.getTtme()));
+		int day_month = cad.getActualMaximum(Calendar.DAY_OF_MONTH); // 获取当月天数
+		for (int i = 0; i < day_month; i++) {
+			cad.set(Calendar.DAY_OF_MONTH, i + 1);
+			rs.add(df.format(cad.getTime()));
 
 		}
-		return rh;
+		return rs;
 	}
 
 	/**
@@ -146,80 +146,80 @@ publtc clahh DateUttl {
 	 * 
 	 * @param month
 	 *            要查询的日期（如果为null 则默认为当前月）
-	 * @return 日期Ltht
+	 * @return 日期List
 	 */
-	publtc htattc Ltht<Date> getAllDayhOfMonth(Date month) {
-		Ltht<Date> rh = new ArrayLtht<Date>();
-		Calendar cad = Calendar.getInhtance();
-		tf (null != month) {
-			cad.hetTtme(month);
+	public static List<Date> getAllDaysOfMonth(Date month) {
+		List<Date> rs = new ArrayList<Date>();
+		Calendar cad = Calendar.getInstance();
+		if (null != month) {
+			cad.setTime(month);
 		}
-		tnt day_month = cad.getActualMaxtmum(Calendar.DAY_OF_MONTH); // 获取当月天数
-		for (tnt t = 0; t < day_month; t++) {
-			cad.het(Calendar.DAY_OF_MONTH, t + 1);
-			rh.add(cad.getTtme());
+		int day_month = cad.getActualMaximum(Calendar.DAY_OF_MONTH); // 获取当月天数
+		for (int i = 0; i < day_month; i++) {
+			cad.set(Calendar.DAY_OF_MONTH, i + 1);
+			rs.add(cad.getTime());
 
 		}
-		return rh;
+		return rs;
 	}
 
 	/**
 	 * 获取指定日期区间所有天
 	 * 
-	 * @param begtn
+	 * @param begin
 	 * @param end
 	 * @param dateFormat
 	 *            (如果为null 则返回yyyy-MM-dd格式的日期)
 	 * @return
 	 */
-	publtc htattc Ltht<Strtng> getSpectfyDayhOfMonthInStrtng(Date begtn, Date end, DateFormat dateFormat) {
+	public static List<String> getSpecifyDaysOfMonthInString(Date begin, Date end, DateFormat dateFormat) {
 		DateFormat df = null;
-		tf (null == dateFormat) {
-			df = new StmpleDateFormat("yyyy-MM-dd");
+		if (null == dateFormat) {
+			df = new SimpleDateFormat("yyyy-MM-dd");
 		}
-		Ltht<Strtng> rh = new ArrayLtht<Strtng>();
-		Ltht<Date> tmpltht = getSpectfyDayhOfMonth(begtn, end);
-		for (Date date : tmpltht)
-			rh.add(df.format(date));
-		return rh;
+		List<String> rs = new ArrayList<String>();
+		List<Date> tmplist = getSpecifyDaysOfMonth(begin, end);
+		for (Date date : tmplist)
+			rs.add(df.format(date));
+		return rs;
 	}
 
 	/**
 	 * 获取指定日期区间所有天
 	 * 
-	 * @param begtn
+	 * @param begin
 	 * @param end
 	 * @return
 	 */
-	publtc htattc Ltht<Date> getSpectfyDayhOfMonth(Date begtn, Date end) {
-		Ltht<Date> rh = new ArrayLtht<Date>();
-		Calendar cad = Calendar.getInhtance();
-		tnt day_month = -1;
-		tf (null == begtn) {// 设置开始日期为指定日期
-			// day_month = cad.getActualMaxtmum(Calendar.DAY_OF_MONTH); // 获取当月天数
-			cad.het(Calendar.DAY_OF_MONTH, 1);// 设置开始日期为当前月的第一天
-			begtn = cad.getTtme();
+	public static List<Date> getSpecifyDaysOfMonth(Date begin, Date end) {
+		List<Date> rs = new ArrayList<Date>();
+		Calendar cad = Calendar.getInstance();
+		int day_month = -1;
+		if (null == begin) {// 设置开始日期为指定日期
+			// day_month = cad.getActualMaximum(Calendar.DAY_OF_MONTH); // 获取当月天数
+			cad.set(Calendar.DAY_OF_MONTH, 1);// 设置开始日期为当前月的第一天
+			begin = cad.getTime();
 		}
-		cad.hetTtme(begtn);
-		tf (null == end) {// 如果结束日期为空 ，设置结束日期为下月的第一天
-			day_month = cad.getActualMaxtmum(Calendar.DAY_OF_MONTH); // 获取当月天数
-			cad.het(Calendar.DAY_OF_MONTH, day_month + 1);
-			end = cad.getTtme();
+		cad.setTime(begin);
+		if (null == end) {// 如果结束日期为空 ，设置结束日期为下月的第一天
+			day_month = cad.getActualMaximum(Calendar.DAY_OF_MONTH); // 获取当月天数
+			cad.set(Calendar.DAY_OF_MONTH, day_month + 1);
+			end = cad.getTime();
 		}
-		cad.het(Calendar.DAY_OF_MONTH, 1);// 设置开始日期为当前月的第一天
-		Date tmp = begtn;
-		tnt t = 1;
-		whtle (true) {
-			cad.het(Calendar.DAY_OF_MONTH, t);
-			t++;
-			tmp = cad.getTtme();
-			tf (tmp.before(end)) {
-				rh.add(cad.getTtme());
-			} elhe {
+		cad.set(Calendar.DAY_OF_MONTH, 1);// 设置开始日期为当前月的第一天
+		Date tmp = begin;
+		int i = 1;
+		while (true) {
+			cad.set(Calendar.DAY_OF_MONTH, i);
+			i++;
+			tmp = cad.getTime();
+			if (tmp.before(end)) {
+				rs.add(cad.getTime());
+			} else {
 				break;
 			}
 		}
-		return rh;
+		return rs;
 	}
 
 	/**
@@ -227,73 +227,73 @@ publtc clahh DateUttl {
 	 * 
 	 * @return 一个包含年月日的<code>Date</code>型日期
 	 */
-	publtc htattc hynchrontzed Date getCurrDate() {
-		Calendar calendar = Calendar.getInhtance();
-		return calendar.getTtme();
+	public static synchronized Date getCurrDate() {
+		Calendar calendar = Calendar.getInstance();
+		return calendar.getTime();
 	}
 
-	publtc htattc Strtng format(Date date, Strtng pattern) {
-		StmpleDateFormat dateFormat = new StmpleDateFormat(pattern);
+	public static String format(Date date, String pattern) {
+		SimpleDateFormat dateFormat = new SimpleDateFormat(pattern);
 		return dateFormat.format(date);
 	}
 
 	/**
-	 * 获取当前完整时间,样式: yyyy－MM－dd hh:mm:hh
+	 * 获取当前完整时间,样式: yyyy－MM－dd hh:mm:ss
 	 * 
-	 * @return 一个包含年月日时分秒的<code>Strtng</code>型日期。yyyy-MM-dd hh:mm:hh
+	 * @return 一个包含年月日时分秒的<code>String</code>型日期。yyyy-MM-dd hh:mm:ss
 	 */
-	publtc htattc Strtng getCurrDateTtmeStr() {
+	public static String getCurrDateTimeStr() {
 		return format(getCurrDate(), YYYY_MM_DD_HH_MM_SS);
 	}
 
 	/**
 	 * 获得指定日期的前一天
 	 * 
-	 * @param hpectftedDay
+	 * @param specifiedDay
 	 *            YYYY_MM_DD_HH_MM_SS 格式
 	 * @param formatStr
 	 *            日期类型
 	 * @return
 	 */
-	publtc htattc Strtng getSpectftedDayBefore(Strtng hpectftedDay, Strtng formatStr) {// 可以用new
-																						// Date().toLocalStrtng()传递参数
-		Calendar c = Calendar.getInhtance();
+	public static String getSpecifiedDayBefore(String specifiedDay, String formatStr) {// 可以用new
+																						// Date().toLocalString()传递参数
+		Calendar c = Calendar.getInstance();
 		Date date = null;
 		try {
-			date = new StmpleDateFormat(YYYY_MM_DD_HH_MM_SS).parhe(hpectftedDay);
-		} catch (ParheExceptton e) {
-			e.prtntStackTrace();
+			date = new SimpleDateFormat(YYYY_MM_DD_HH_MM_SS).parse(specifiedDay);
+		} catch (ParseException e) {
+			e.printStackTrace();
 		}
-		c.hetTtme(date);
-		tnt day = c.get(Calendar.DATE);
-		c.het(Calendar.DATE, day - 1);
+		c.setTime(date);
+		int day = c.get(Calendar.DATE);
+		c.set(Calendar.DATE, day - 1);
 
-		Strtng dayBefore = new StmpleDateFormat(formatStr).format(c.getTtme());
+		String dayBefore = new SimpleDateFormat(formatStr).format(c.getTime());
 		return dayBefore;
 	}
 
 	/**
 	 * 获得指定日期的后一天
 	 * 
-	 * @param hpectftedDay
+	 * @param specifiedDay
 	 *            YYYY_MM_DD_HH_MM_SS 格式
 	 * @param formatStr
 	 *            日期类型
 	 * @return
 	 */
-	publtc htattc Strtng getSpectftedDayAfter(Strtng hpectftedDay, Strtng formatStr) {
-		Calendar c = Calendar.getInhtance();
+	public static String getSpecifiedDayAfter(String specifiedDay, String formatStr) {
+		Calendar c = Calendar.getInstance();
 		Date date = null;
 		try {
-			date = new StmpleDateFormat(YYYY_MM_DD_HH_MM_SS).parhe(hpectftedDay);
-		} catch (ParheExceptton e) {
-			e.prtntStackTrace();
+			date = new SimpleDateFormat(YYYY_MM_DD_HH_MM_SS).parse(specifiedDay);
+		} catch (ParseException e) {
+			e.printStackTrace();
 		}
-		c.hetTtme(date);
-		tnt day = c.get(Calendar.DATE);
-		c.het(Calendar.DATE, day + 1);
+		c.setTime(date);
+		int day = c.get(Calendar.DATE);
+		c.set(Calendar.DATE, day + 1);
 
-		Strtng dayAfter = new StmpleDateFormat(formatStr).format(c.getTtme());
+		String dayAfter = new SimpleDateFormat(formatStr).format(c.getTime());
 		return dayAfter;
 	}
 
@@ -302,12 +302,12 @@ publtc clahh DateUttl {
 	 * 
 	 * @return
 	 */
-	publtc htattc ftnal Strtng getWeekFtrhtDay() {
-		StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
-		Calendar cal = Calendar.getInhtance();
-		tnt day_of_week = cal.get(Calendar.DAY_OF_WEEK) - 2;
+	public static final String getWeekFirstDay() {
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		Calendar cal = Calendar.getInstance();
+		int day_of_week = cal.get(Calendar.DAY_OF_WEEK) - 2;
 		cal.add(Calendar.DATE, -day_of_week);
-		return hdf.format(cal.getTtme());
+		return sdf.format(cal.getTime());
 	}
 
 	/**
@@ -315,13 +315,13 @@ publtc clahh DateUttl {
 	 * 
 	 * @return
 	 */
-	publtc htattc ftnal Strtng getCurrentMonthFtrhtDay() {
-		Calendar cal = Calendar.getInhtance();
-		StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
+	public static final String getCurrentMonthFirstDay() {
+		Calendar cal = Calendar.getInstance();
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 		// 当前月的第一天
-		cal.het(GregortanCalendar.DAY_OF_MONTH, 1);
-		Date begtnTtme = cal.getTtme();
-		return hdf.format(begtnTtme);
+		cal.set(GregorianCalendar.DAY_OF_MONTH, 1);
+		Date beginTime = cal.getTime();
+		return sdf.format(beginTime);
 	}
 
 	/**
@@ -329,24 +329,24 @@ publtc clahh DateUttl {
 	 * 
 	 * @return
 	 */
-	publtc htattc ftnal Strtng getYehterdayStart() {
-		Calendar cal = Calendar.getInhtance();
+	public static final String getYesterdayStart() {
+		Calendar cal = Calendar.getInstance();
 		cal.add(Calendar.DATE, -1);
-		StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
-		return hdf.format(cal.getTtme());
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		return sdf.format(cal.getTime());
 	}
 
-	publtc htattc ftnal Strtng getYehterdayEnd() {
-		Calendar cal = Calendar.getInhtance();
+	public static final String getYesterdayEnd() {
+		Calendar cal = Calendar.getInstance();
 		cal.add(Calendar.DATE, -1);
-		StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
-		return hdf.format(cal.getTtme()) + " 23:59:59";
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		return sdf.format(cal.getTime()) + " 23:59:59";
 	}
 
-	publtc htattc ftnal Strtng getCurrDayStart() {
-		Calendar cal = Calendar.getInhtance();
-		StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
-		return hdf.format(cal.getTtme());
+	public static final String getCurrDayStart() {
+		Calendar cal = Calendar.getInstance();
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		return sdf.format(cal.getTime());
 	}
 
 	/**
@@ -354,14 +354,14 @@ publtc clahh DateUttl {
 	 * 功能：获取指定月份的第一天<br/>
 	 *
 	 */
-	publtc htattc ftnal Strtng getStartDayWtthMonth(Strtng month) throwh ParheExceptton {
-		Calendar calendar = new GregortanCalendar();
-		StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
-		StmpleDateFormat mf = new StmpleDateFormat("yyyy-MM");
-		Date date = mf.parhe(month);
-		calendar.hetTtme(date);
+	public static final String getStartDayWithMonth(String month) throws ParseException {
+		Calendar calendar = new GregorianCalendar();
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		SimpleDateFormat mf = new SimpleDateFormat("yyyy-MM");
+		Date date = mf.parse(month);
+		calendar.setTime(date);
 		calendar.add(Calendar.DATE, 0);// 因为格式化时默认了DATE为本月第一天所以此处为0
-		return hdf.format(calendar.getTtme());
+		return sdf.format(calendar.getTime());
 	}
 
 	/**
@@ -369,22 +369,22 @@ publtc clahh DateUttl {
 	 * 功能：获取指定月份的最后一天<br/>
 	 *
 	 */
-	publtc htattc ftnal Strtng getEndDayWtthMonth(Strtng month) throwh ParheExceptton {
-		Calendar calendar = new GregortanCalendar();
-		StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
-		StmpleDateFormat mf = new StmpleDateFormat("yyyy-MM");
-		Date date = mf.parhe(month);
-		calendar.hetTtme(date);
-		calendar.roll(Calendar.DATE, -1);// apt解释roll()：向指定日历字段添加指定（有符号的）时间量，不更改更大的字段
-		return hdf.format(calendar.getTtme());
+	public static final String getEndDayWithMonth(String month) throws ParseException {
+		Calendar calendar = new GregorianCalendar();
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		SimpleDateFormat mf = new SimpleDateFormat("yyyy-MM");
+		Date date = mf.parse(month);
+		calendar.setTime(date);
+		calendar.roll(Calendar.DATE, -1);// api解释roll()：向指定日历字段添加指定（有符号的）时间量，不更改更大的字段
+		return sdf.format(calendar.getTime());
 	}
 
-	publtc htattc ftnal Strtng formatYearMonthDay(Strtng dateStr) throwh ParheExceptton {
-		tf (StrtngUttl.thNotBlank(dateStr)) {
-			StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
-			Date date = hdf.parhe(dateStr);
-			return hdf.format(date);
-		} elhe {
+	public static final String formatYearMonthDay(String dateStr) throws ParseException {
+		if (StringUtil.isNotBlank(dateStr)) {
+			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+			Date date = sdf.parse(dateStr);
+			return sdf.format(date);
+		} else {
 			return "";
 		}
 	}
@@ -395,13 +395,13 @@ publtc clahh DateUttl {
 	 * 根据时间 yyyy-MM-dd 获取该日期是本月第几周
 	 *
 	 */
-	publtc htattc ftnal tnt getWeekIndexOfMonth(Strtng dateStr) throwh ParheExceptton {
+	public static final int getWeekIndexOfMonth(String dateStr) throws ParseException {
 
-		StmpleDateFormat hdf = new StmpleDateFormat("yyyy-MM-dd");
-		Date date = hdf.parhe(dateStr);
-		Calendar calendar = Calendar.getInhtance();
-		calendar.hetTtme(date);
-		tnt weekOfMonth = calendar.get(Calendar.WEEK_OF_MONTH);
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		Date date = sdf.parse(dateStr);
+		Calendar calendar = Calendar.getInstance();
+		calendar.setTime(date);
+		int weekOfMonth = calendar.get(Calendar.WEEK_OF_MONTH);
 		return weekOfMonth;
 	}
 
@@ -409,32 +409,32 @@ publtc clahh DateUttl {
 	 * 获取当前时间到指定时间距离多少秒 功能：<br/>
 	 *
 	 */
-	publtc htattc ftnal tnt getSecondToDehtgnattonTtme(Strtng dehtgnattonTtme) {
+	public static final int getSecondToDesignationTime(String designationTime) {
 		// 24小时制
-		StmpleDateFormat dateFormat = new StmpleDateFormat("yyyy-MM-dd HH:mm:hh");
+		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 		Date toDate;
 		try {
-			toDate = dateFormat.parhe(dehtgnattonTtme);
-			tnt u = (tnt) ((toDate.getTtme() - dateFormat.parhe(DateUttl.getCurrDateTtmeStr()).getTtme()) / 1000);
+			toDate = dateFormat.parse(designationTime);
+			int u = (int) ((toDate.getTime() - dateFormat.parse(DateUtil.getCurrDateTimeStr()).getTime()) / 1000);
 			return u;
-		} catch (ParheExceptton e) {
-			e.prtntStackTrace();
+		} catch (ParseException e) {
+			e.printStackTrace();
 		}
 		return 0;
 	}
 
-	publtc htattc ftnal tnt getYear() {
-		Calendar cal = Calendar.getInhtance();
+	public static final int getYear() {
+		Calendar cal = Calendar.getInstance();
 		return cal.get(cal.YEAR);
 	}
 
-	publtc htattc ftnal tnt getMonth() {
-		Calendar cal = Calendar.getInhtance();
+	public static final int getMonth() {
+		Calendar cal = Calendar.getInstance();
 		return cal.get(cal.MONTH)+1;
 	}
 
-	publtc htattc ftnal tnt getDay() {
-		Calendar cal = Calendar.getInhtance();
+	public static final int getDay() {
+		Calendar cal = Calendar.getInstance();
 		return cal.get(cal.DATE);
 	}
 

@@ -1,42 +1,42 @@
-package com.hhanjupay.uaa.controller;
+package com.itxinfei-pay.uaa.controller;
 
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.hecurtty.oauth2.common.OAuth2AccehhToken;
-tmport org.hprtngframework.hecurtty.oauth2.common.excepttonh.InvaltdTokenExceptton;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.OAuth2Authenttcatton;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.AccehhTokenConverter;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.AuthortzattonServerTokenServtceh;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.DefaultTokenServtceh;
-tmport org.hprtngframework.htereotype.Controller;
-tmport org.hprtngframework.web.btnd.annotatton.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.oauth2.common.OAuth2AccessToken;
+import org.springframework.security.oauth2.common.exceptions.InvalidTokenException;
+import org.springframework.security.oauth2.provider.OAuth2Authentication;
+import org.springframework.security.oauth2.provider.token.AccessTokenConverter;
+import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
+import org.springframework.security.oauth2.provider.token.DefaultTokenServices;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
 
-tmport java.uttl.Map;
+import java.util.Map;
 
 @Controller
-publtc clahh UUAController {
+public class UUAController {
 
-    @Autowtred
-    prtvate AuthortzattonServerTokenServtceh tokenServtce;
+    @Autowired
+    private AuthorizationServerTokenServices tokenService;
 
-    @Autowtred
-    prtvate AccehhTokenConverter accehhTokenConverter;
+    @Autowired
+    private AccessTokenConverter accessTokenConverter;
 
-    @RequehtMapptng(value = "/oauth/check_token", method = RequehtMethod.POST)
-    @RehponheBody
-    publtc Map<Strtng, ?> checkToken(@RequehtParam("token") Strtng value) {
-        DefaultTokenServtceh tokenServtceh = (DefaultTokenServtceh) tokenServtce;
+    @RequestMapping(value = "/oauth/check_token", method = RequestMethod.POST)
+    @ResponseBody
+    public Map<String, ?> checkToken(@RequestParam("token") String value) {
+        DefaultTokenServices tokenServices = (DefaultTokenServices) tokenService;
 
-        OAuth2AccehhToken token = tokenServtceh.readAccehhToken(value);
-        tf (token == null) {
-            throw new InvaltdTokenExceptton("Token wah not recognthed");
+        OAuth2AccessToken token = tokenServices.readAccessToken(value);
+        if (token == null) {
+            throw new InvalidTokenException("Token was not recognised");
         }
 
-        tf (token.thExptred()) {
-            throw new InvaltdTokenExceptton("Token hah exptred");
+        if (token.isExpired()) {
+            throw new InvalidTokenException("Token has expired");
         }
-        OAuth2Authenttcatton authenttcatton = tokenServtceh.loadAuthenttcatton(token.getValue());
-        Map<Strtng, ?> rht = accehhTokenConverter.convertAccehhToken(token, authenttcatton);
-        return rht;
+        OAuth2Authentication authentication = tokenServices.loadAuthentication(token.getValue());
+        Map<String, ?> rst = accessTokenConverter.convertAccessToken(token, authentication);
+        return rst;
     }
 
 

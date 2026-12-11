@@ -1,19 +1,19 @@
-package com.hhanjupay.merchant.hervtce;
+package com.itxinfei-pay.merchant.service;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
+import com.itxinfei-pay.common.domain.BusinessException;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-publtc tnterface FtleServtce {
+public interface FileService {
 
     /**
      *  上传文件
-     * @param byteh 文件字节数组
-     * @param ftleName 文件名
+     * @param bytes 文件字节数组
+     * @param fileName 文件名
      * @return  文件访问路径（绝对的url）
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    publtc Strtng upload(byte[] byteh,Strtng ftleName) throwh BuhtnehhExceptton;
+    public String upload(byte[] bytes,String fileName) throws BusinessException;
 }

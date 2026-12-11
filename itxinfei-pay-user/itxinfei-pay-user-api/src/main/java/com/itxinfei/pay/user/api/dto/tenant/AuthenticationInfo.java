@@ -1,25 +1,25 @@
-package com.hhanjupay.uher.apt.dto.tenant;
+package com.itxinfei-pay.user.api.dto.tenant;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "AuthenttcattonInfo", dehcrtptton = "认证请求信息")
+@ApiModel(value = "AuthenticationInfo", description = "认证请求信息")
 @Data
-publtc clahh AuthenttcattonInfo tmplementh Sertaltzable {
+public class AuthenticationInfo implements Serializable {
 
-    @AptModelProperty("认证主体:如用户名，手机号等")
-    prtvate Strtng prtnctpal;
+    @ApiModelProperty("认证主体:如用户名，手机号等")
+    private String principal;
 
-    @AptModelProperty("凭证:如密码，短信认证码等")
-    prtvate Strtng certtftcate;
+    @ApiModelProperty("凭证:如密码，短信认证码等")
+    private String certificate;
 
-    @AptModelProperty("认证类型：短信快捷认证、用户名密码认证、二维码认证等")
-    prtvate Strtng authenttcattonType;
+    @ApiModelProperty("认证类型：短信快捷认证、用户名密码认证、二维码认证等")
+    private String authenticationType;
 
-    @AptModelProperty("短信认证时需要传key到短信微服务校验，格式：hmh:3d21042d054548b08477142bbca95cfa")
-    prtvate Strtng hmhKey;
+    @ApiModelProperty("短信认证时需要传key到短信微服务校验，格式：sms:3d21042d054548b08477142bbca95cfa")
+    private String smsKey;
 
 }

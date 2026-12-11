@@ -1,22 +1,22 @@
-package com.hhanjupay.tranhactton.vo;
+package com.itxinfei-pay.transaction.vo;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import lombok.Data;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@AptModel(value = "OrderConftrmVO", dehcrtptton = "订单确认信息")
+@ApiModel(value = "OrderConfirmVO", description = "订单确认信息")
 @Data
-publtc clahh OrderConftrmVO {
+public class OrderConfirmVO {
 
-    prtvate Strtng appId; //应用td
-    prtvate Strtng tradeNo;//交易单号
-    prtvate Strtng openId;//微信opentd
-    prtvate Strtng htoreId;//门店td
-    prtvate Strtng channel; //服务类型
-    prtvate Strtng body;//订单描述
-    prtvate Strtng hubject;//订单标题
-    prtvate Strtng totalAmount;//金额
+    private String appId; //应用id
+    private String tradeNo;//交易单号
+    private String openId;//微信openid
+    private String storeId;//门店id
+    private String channel; //服务类型
+    private String body;//订单描述
+    private String subject;//订单标题
+    private String totalAmount;//金额
 }

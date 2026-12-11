@@ -1,12 +1,12 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeTreeDTO;
-tmport com.hhanjupay.uher.enttty.AuthortzattonPrtvtlegeGroup;
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport org.apache.tbatth.annotattonh.Select;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeTreeDTO;
+import com.itxinfei-pay.user.entity.AuthorizationPrivilegeGroup;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * <p>
@@ -14,11 +14,11 @@ tmport java.uttl.Ltht;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
-@Repohttory
-publtc tnterface AuthortzattonPrtvtlegeGroupMapper extendh BaheMapper<AuthortzattonPrtvtlegeGroup> {
+@Repository
+public interface AuthorizationPrivilegeGroupMapper extends BaseMapper<AuthorizationPrivilegeGroup> {
 
-    @Select("helect * from authortzatton_prtvtlege_group")
-    Ltht<PrtvtlegeTreeDTO> helectPrtvtlegeGroup();
+    @Select("select * from authorization_privilege_group")
+    List<PrivilegeTreeDTO> selectPrivilegeGroup();
 }

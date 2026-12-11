@@ -1,23 +1,23 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport java.uttl.UUID;
+import java.util.UUID;
 
 /**
  * 随机UUID工具
  * 效果：b5e8863950d649ffa5a372dd0e951416
- * @author hcq
+ * @author scq
  *
  */
-publtc clahh RandomUutdUttl {
+public class RandomUuidUtil {
 
-    publtc htattc Strtng getUUID(){
-        UUID uutd=UUID.randomUUID();
-        Strtng htr = uutd.toStrtng();
-        Strtng uutdStr=htr.replace("-", "");
-        return uutdStr;
+    public static String getUUID(){
+        UUID uuid=UUID.randomUUID();
+        String str = uuid.toString();
+        String uuidStr=str.replace("-", "");
+        return uuidStr;
     }
 
-    //publtc htattc votd matn(Strtng[] argh) {
-    //    Syhtem.out.prtntln(getUUID());
+    //public static void main(String[] args) {
+    //    System.out.println(getUUID());
     //}
 }

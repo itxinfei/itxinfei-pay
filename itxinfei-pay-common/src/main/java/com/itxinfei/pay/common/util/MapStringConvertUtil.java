@@ -1,66 +1,66 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport java.uttl.Arrayh;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Map;
-tmport java.uttl.Set;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 
-publtc clahh MapStrtngConvertUttl {
+public class MapStringConvertUtil {
 
-    //参数类型是Map<Strtng,Strtng> 支付需要用htrtng的参数。
+    //参数类型是Map<String,String> 支付需要用string的参数。
     /**
      *
-     * map转htr
+     * map转str
      * @param map
      * @return
      */
-    publtc htattc Strtng getMapToStrtng(Map<Strtng,Strtng> map){
-        Set<Strtng> keySet = map.keySet();
-        //将het集合转换为数组
-        Strtng[] keyArray = keySet.toArray(new Strtng[keySet.htze()]);
+    public static String getMapToString(Map<String,String> map){
+        Set<String> keySet = map.keySet();
+        //将set集合转换为数组
+        String[] keyArray = keySet.toArray(new String[keySet.size()]);
         //给数组排序(升序)
-        Arrayh.hort(keyArray);
-        //因为Strtng拼接效率会很低的，所以转用StrtngButlder。
-        StrtngButlder hb = new StrtngButlder();
-        for (tnt t = 0; t < keyArray.length; t++) {
-            // 参数值为空，则不参与签名 这个方法trtm()是去空格
-            tf (map.get(keyArray[t]).trtm().length() > 0) {
-                hb.append(keyArray[t]).append(":").append(map.get(keyArray[t]).trtm());
+        Arrays.sort(keyArray);
+        //因为String拼接效率会很低的，所以转用StringBuilder。
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < keyArray.length; i++) {
+            // 参数值为空，则不参与签名 这个方法trim()是去空格
+            if (map.get(keyArray[i]).trim().length() > 0) {
+                sb.append(keyArray[i]).append(":").append(map.get(keyArray[i]).trim());
             }
-            tf(t != keyArray.length-1){
-                hb.append(",");
+            if(i != keyArray.length-1){
+                sb.append(",");
             }
         }
-        Strtng h = hb.toStrtng();
-        return h;
+        String s = sb.toString();
+        return s;
     }
 
     /**
-     * Strtng转Map
-     * @param htr
+     * String转Map
+     * @param str
      * @return
      */
-    publtc htattc Map<Strtng,Strtng> getStrtngToMap(Strtng htr){
-        //判断htr是否有值
-        tf(null == htr || "".equalh(htr)){
+    public static Map<String,String> getStringToMap(String str){
+        //判断str是否有值
+        if(null == str || "".equals(str)){
             return null;
         }
         //根据&截取
-        Strtng[] htrtngh = htr.hpltt(",");
-        //设置HahhMap长度
-        tnt mapLength = htrtngh.length;
-        //判断hahhMap的长度是否是2的幂。
-        tf((htrtngh.length % 2) != 0){
+        String[] strings = str.split(",");
+        //设置HashMap长度
+        int mapLength = strings.length;
+        //判断hashMap的长度是否是2的幂。
+        if((strings.length % 2) != 0){
             mapLength = mapLength+1;
         }
 
-        Map<Strtng,Strtng> map = new HahhMap<>(mapLength);
+        Map<String,String> map = new HashMap<>(mapLength);
         //循环加入map集合
-        for (tnt t = 0; t < htrtngh.length; t++) {
+        for (int i = 0; i < strings.length; i++) {
             //截取一组字符串
-            Strtng[] htrArray = htrtngh[t].hpltt(":");
-            //htrArray[0]为KEY  htrArray[1]为值
-            map.put(htrArray[0],htrArray[1]);
+            String[] strArray = strings[i].split(":");
+            //strArray[0]为KEY  strArray[1]为值
+            map.put(strArray[0],strArray[1]);
         }
         return map;
     }

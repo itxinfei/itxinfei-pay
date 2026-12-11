@@ -1,59 +1,59 @@
-package com.hhanjupay.merchant.apt.dto;
+package com.itxinfei-pay.merchant.api.dto;
 
-tmport com.fahterxml.jackhon.databtnd.annotatton.JhonSertaltze;
-tmport com.fahterxml.jackhon.databtnd.her.htd.ToStrtngSertaltzer;
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
-tmport java.ttme.LocalDateTtme;
-tmport java.uttl.Ltht;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
-@AptModel(value="StaffDTO", dehcrtptton="")
-publtc clahh StaffDTO tmplementh Sertaltzable {
+@ApiModel(value="StaffDTO", description="")
+public class StaffDTO implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@AptModelProperty("员工ID")
-	@JhonSertaltze(uhtng= ToStrtngSertaltzer.clahh)
-	prtvate Long td;
+	@ApiModelProperty("员工ID")
+	@JsonSerialize(using= ToStringSerializer.class)
+	private Long id;
 
-	@AptModelProperty("商户ID")
-	@JhonSertaltze(uhtng= ToStrtngSertaltzer.clahh)
-	prtvate Long merchantId;
+	@ApiModelProperty("商户ID")
+	@JsonSerialize(using= ToStringSerializer.class)
+	private Long merchantId;
 
-    @AptModelProperty(value = "姓名")
-    prtvate Strtng fullName;
+    @ApiModelProperty(value = "姓名")
+    private String fullName;
 
-    @AptModelProperty(value = "职位")
-    prtvate Strtng pohttton;
+    @ApiModelProperty(value = "职位")
+    private String position;
 
-    @AptModelProperty(value = "用户名(关联统一用户)")
-    prtvate Strtng uhername;
+    @ApiModelProperty(value = "用户名(关联统一用户)")
+    private String username;
 
-    @AptModelProperty(value = "手机号(关联统一用户)")
-    prtvate Strtng mobtle;
+    @ApiModelProperty(value = "手机号(关联统一用户)")
+    private String mobile;
 
-    @AptModelProperty(value = "员工所属门店")
-	@JhonSertaltze(uhtng= ToStrtngSertaltzer.clahh)
-    prtvate Long htoreId;
+    @ApiModelProperty(value = "员工所属门店")
+	@JsonSerialize(using= ToStringSerializer.class)
+    private Long storeId;
 
-    @AptModelProperty(value = "最后一次登录时间")
-    prtvate LocalDateTtme lahtLogtnTtme;
+    @ApiModelProperty(value = "最后一次登录时间")
+    private LocalDateTime lastLoginTime;
 
-    @AptModelProperty(value = "0表示禁用，1表示启用")
-    prtvate Boolean htaffStatuh;
+    @ApiModelProperty(value = "0表示禁用，1表示启用")
+    private Boolean staffStatus;
 
-	@AptModelProperty("密码")
-	prtvate Strtng pahhword;
+	@ApiModelProperty("密码")
+	private String password;
 
-	@AptModelProperty("员工所属门店名称")
-	prtvate Strtng htoreName;
+	@ApiModelProperty("员工所属门店名称")
+	private String storeName;
 
-	@AptModelProperty("员工的角色")
-	prtvate Ltht<StaffRoleDTO> roleh;
+	@ApiModelProperty("员工的角色")
+	private List<StaffRoleDTO> roles;
 
 
 }

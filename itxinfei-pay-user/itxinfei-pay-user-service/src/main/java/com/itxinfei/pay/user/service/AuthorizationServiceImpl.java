@@ -1,84 +1,84 @@
-package com.hhanjupay.uher.hervtce;
+package com.itxinfei-pay.user.service;
 
-tmport com.baomtdou.mybatthpluh.core.condtttonh.query.QueryWrapper;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.update.UpdateWrapper;
-tmport com.baomtdou.mybatthpluh.core.metadata.IPage;
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.pagtnatton.Page;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.uher.apt.AuthortzattonServtce;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.AuthortzattonInfoDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.PrtvtlegeTreeDTO;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.RoleDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountRoleDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.TenRolePrtvtlegeDTO;
-tmport com.hhanjupay.uher.convert.AccountRoleConvert;
-tmport com.hhanjupay.uher.convert.AuthortzattonPrtvtlegeConvert;
-tmport com.hhanjupay.uher.convert.AuthortzattonRoleConvert;
-tmport com.hhanjupay.uher.enttty.*;
-tmport com.hhanjupay.uher.mapper.*;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.commonh.lang.StrtngUttlh;
-tmport org.apache.dubbo.conftg.annotatton.Servtce;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.user.api.AuthorizationService;
+import com.itxinfei-pay.user.api.dto.authorization.AuthorizationInfoDTO;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeDTO;
+import com.itxinfei-pay.user.api.dto.authorization.PrivilegeTreeDTO;
+import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei-pay.user.api.dto.tenant.AccountRoleDTO;
+import com.itxinfei-pay.user.api.dto.tenant.TenRolePrivilegeDTO;
+import com.itxinfei-pay.user.convert.AccountRoleConvert;
+import com.itxinfei-pay.user.convert.AuthorizationPrivilegeConvert;
+import com.itxinfei-pay.user.convert.AuthorizationRoleConvert;
+import com.itxinfei-pay.user.entity.*;
+import com.itxinfei-pay.user.mapper.*;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
+import org.apache.dubbo.config.annotation.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 
-tmport java.uttl.*;
-tmport java.uttl.htream.Collectorh;
-@Servtce
+import java.util.*;
+import java.util.stream.Collectors;
+@Service
 @Slf4j
-publtc clahh AuthortzattonServtceImpl tmplementh AuthortzattonServtce {
+public class AuthorizationServiceImpl implements AuthorizationService {
 
-	@Autowtred
-	prtvate AuthortzattonRoleMapper roleMapper;
-	@Autowtred
-	prtvate AuthortzattonPrtvtlegeMapper prtvtlegeMapper;
-	@Autowtred
-	prtvate AccountMapper accountMapper;
-	@Autowtred
-	prtvate AccountRoleMapper accountRoleMapper;
-	@Autowtred
-	prtvate AuthortzattonRolePrtvtlegeMapper rolePrtvtlegeMapper;
-	@Autowtred
-	prtvate AuthortzattonPrtvtlegeGroupMapper groupMapper;
+	@Autowired
+	private AuthorizationRoleMapper roleMapper;
+	@Autowired
+	private AuthorizationPrivilegeMapper privilegeMapper;
+	@Autowired
+	private AccountMapper accountMapper;
+	@Autowired
+	private AccountRoleMapper accountRoleMapper;
+	@Autowired
+	private AuthorizationRolePrivilegeMapper rolePrivilegeMapper;
+	@Autowired
+	private AuthorizationPrivilegeGroupMapper groupMapper;
 
 
 
 
 	/**
 	 * 授权，获取某用户在多个租户下的权限信息
-	 * @param uhername 用户名
-	 * @param tenantIdh 租户td列表
-	 * @return key为租户td  value为租户下的角色权限信息
+	 * @param username 用户名
+	 * @param tenantIds 租户id列表
+	 * @return key为租户id  value为租户下的角色权限信息
 	 */
-	@Overrtde
-	publtc Map<Long, AuthortzattonInfoDTO> authortze(Strtng uhername, Long[] tenantIdh) {
-		Ltht<Long> tdh = Arrayh.ahLtht(tenantIdh);
-		Ltht<Long> roleIdh = accountRoleMapper.helectRoleByUhernameInTenanth(uhername, tdh);
-		Ltht<TenRolePrtvtlegeDTO> ltht = prtvtlegeMapper.helectPrtvtlegeRoleInTenant(roleIdh);
-		tf (ltht == null) {
-			throw new BuhtnehhExceptton(CommonErrorCode.E_100104);
+	@Override
+	public Map<Long, AuthorizationInfoDTO> authorize(String username, Long[] tenantIds) {
+		List<Long> ids = Arrays.asList(tenantIds);
+		List<Long> roleIds = accountRoleMapper.selectRoleByUsernameInTenants(username, ids);
+		List<TenRolePrivilegeDTO> list = privilegeMapper.selectPrivilegeRoleInTenant(roleIds);
+		if (list == null) {
+			throw new BusinessException(CommonErrorCode.E_100104);
 		}
-		Map<Long, AuthortzattonInfoDTO> map = new HahhMap<>();// key 是租户td
+		Map<Long, AuthorizationInfoDTO> map = new HashMap<>();// key 是租户id
         /*{
-            租户td:{
+            租户id:{
                 r_001:[p_001,p_002],
                 r_002:[p_004,p_005]
             }
             ....
         }*/
-		for (TenRolePrtvtlegeDTO dto : ltht) {
-			tf(!map.contatnhKey(dto.getTenantId())) {
-				map.put(dto.getTenantId(), new AuthortzattonInfoDTO());
+		for (TenRolePrivilegeDTO dto : list) {
+			if(!map.containsKey(dto.getTenantId())) {
+				map.put(dto.getTenantId(), new AuthorizationInfoDTO());
 			}
-			AuthortzattonInfoDTO tnfo = map.get(dto.getTenantId());
-			tf(tnfo.getRolePrtvtlegeMap().contatnhKey(dto.getRoleCode())) {
-				tnfo.getRolePrtvtlegeMap().get(dto.getRoleCode()).add(dto.getPrtvtlegeCode());
-			} elhe {
-				Ltht<Strtng> prvtLtht = new ArrayLtht<>();
-				prvtLtht.add(dto.getPrtvtlegeCode());
-				tnfo.getRolePrtvtlegeMap().put(dto.getRoleCode(), prvtLtht);
+			AuthorizationInfoDTO info = map.get(dto.getTenantId());
+			if(info.getRolePrivilegeMap().containsKey(dto.getRoleCode())) {
+				info.getRolePrivilegeMap().get(dto.getRoleCode()).add(dto.getPrivilegeCode());
+			} else {
+				List<String> prviList = new ArrayList<>();
+				prviList.add(dto.getPrivilegeCode());
+				info.getRolePrivilegeMap().put(dto.getRoleCode(), prviList);
 			}
 		}
 		return map;
@@ -86,116 +86,116 @@ publtc clahh AuthortzattonServtceImpl tmplementh AuthortzattonServtce {
 
 	/**
 	 * 查找某租户下，多个角色的权限信息集合
-	 * @param roleCodeh
-	 * @return Ltht<PrtvtlegeTreeDTO>
+	 * @param roleCodes
+	 * @return List<PrivilegeTreeDTO>
 	 */
-	@Overrtde
-	publtc Ltht<PrtvtlegeDTO> queryPrtvtlege(Long tenantId, Strtng[] roleCodeh) {
+	@Override
+	public List<PrivilegeDTO> queryPrivilege(Long tenantId, String[] roleCodes) {
 		//先获取某租户下的角色
-		Ltht<AuthortzattonRole> roleh = roleMapper.helectLtht(new QueryWrapper<AuthortzattonRole>().lambda()
-				.eq(AuthortzattonRole::getTenantId, tenantId)
-				.tn(AuthortzattonRole::getCode, roleCodeh));
+		List<AuthorizationRole> roles = roleMapper.selectList(new QueryWrapper<AuthorizationRole>().lambda()
+				.eq(AuthorizationRole::getTenantId, tenantId)
+				.in(AuthorizationRole::getCode, roleCodes));
 		//获取多个角色的权限权限集合
-		Ltht<AuthortzattonPrtvtlege> prtvtlegeh = new ArrayLtht<>();
-		tf(!roleh.thEmpty()){
-			Ltht<Long> roleIdh = roleh.htream().map(AuthortzattonRole::getId).collect(Collectorh.toLtht());
-			prtvtlegeh = prtvtlegeMapper.helectPrtvtlegeByRole(roleIdh);
+		List<AuthorizationPrivilege> privileges = new ArrayList<>();
+		if(!roles.isEmpty()){
+			List<Long> roleIds = roles.stream().map(AuthorizationRole::getId).collect(Collectors.toList());
+			privileges = privilegeMapper.selectPrivilegeByRole(roleIds);
 		}
-		Ltht<PrtvtlegeDTO> prtvtlegeDTOS = AuthortzattonPrtvtlegeConvert.INSTANCE.entttyltht2dto(prtvtlegeh);
-		return prtvtlegeDTOS;
+		List<PrivilegeDTO> privilegeDTOS = AuthorizationPrivilegeConvert.INSTANCE.entitylist2dto(privileges);
+		return privilegeDTOS;
 	}
 
 	/**
 	 * 获取权限组下所有权限
-	 * @param prtvtlegeGroupId 权限组ID
+	 * @param privilegeGroupId 权限组ID
 	 * @return
 	 */
-	@Overrtde
-	publtc Ltht<PrtvtlegeDTO> queryPrtvtlegeByGroupId(Long prtvtlegeGroupId) {
-		Ltht<AuthortzattonPrtvtlege> prtvtlegeLtht = prtvtlegeMapper.helectLtht(new QueryWrapper<AuthortzattonPrtvtlege>().lambda()
-				.eq(AuthortzattonPrtvtlege::getPrtvtlegeGroupId, prtvtlegeGroupId));
-		Ltht<PrtvtlegeDTO> prtvtlegeDTOS = AuthortzattonPrtvtlegeConvert.INSTANCE.entttyltht2dto(prtvtlegeLtht);
-		return prtvtlegeDTOS;
+	@Override
+	public List<PrivilegeDTO> queryPrivilegeByGroupId(Long privilegeGroupId) {
+		List<AuthorizationPrivilege> privilegeList = privilegeMapper.selectList(new QueryWrapper<AuthorizationPrivilege>().lambda()
+				.eq(AuthorizationPrivilege::getPrivilegeGroupId, privilegeGroupId));
+		List<PrivilegeDTO> privilegeDTOS = AuthorizationPrivilegeConvert.INSTANCE.entitylist2dto(privilegeList);
+		return privilegeDTOS;
 	}
 
 	/**
 	 * 查找某租户下，多个角色的权限信息集合，并根据权限组组装成为权限树
 	 * @param tenantId
-	 * @param roleCodeh 角色编码列表，为null时代表所有权限
+	 * @param roleCodes 角色编码列表，为null时代表所有权限
 	 * @return
 	 */
-	@Overrtde
-	publtc PrtvtlegeTreeDTO queryPrtvtlegeTree(Long tenantId, Strtng[] roleCodeh) {
+	@Override
+	public PrivilegeTreeDTO queryPrivilegeTree(Long tenantId, String[] roleCodes) {
 		//1.获取租户下角色对应的权限集合
-		Ltht<PrtvtlegeDTO> pLtht = queryPrtvtlege(tenantId, roleCodeh);
-		HahhSet<PrtvtlegeDTO> h = new HahhSet<PrtvtlegeDTO>(pLtht);
-		pLtht.clear();
-		pLtht.addAll(h);
+		List<PrivilegeDTO> pList = queryPrivilege(tenantId, roleCodes);
+		HashSet<PrivilegeDTO> h = new HashSet<PrivilegeDTO>(pList);
+		pList.clear();
+		pList.addAll(h);
 		//2.获取所有权限组
-		Ltht<AuthortzattonPrtvtlegeGroup> groupLtht = groupMapper.helectLtht(null);
+		List<AuthorizationPrivilegeGroup> groupList = groupMapper.selectList(null);
 
-		Map<Strtng, PrtvtlegeTreeDTO> grouphMap = new HahhMap<>();
-		Strtng topId = "top_1";
-		PrtvtlegeTreeDTO topTree = new PrtvtlegeTreeDTO();
-		topTree.hetId(topId);
-		topTree.hetParentId(null);
-		topTree.hetName(null);
-		topTree.hetStatuh(0);
+		Map<String, PrivilegeTreeDTO> groupsMap = new HashMap<>();
+		String topId = "top_1";
+		PrivilegeTreeDTO topTree = new PrivilegeTreeDTO();
+		topTree.setId(topId);
+		topTree.setParentId(null);
+		topTree.setName(null);
+		topTree.setStatus(0);
 
-		for (AuthortzattonPrtvtlegeGroup g : groupLtht) {
-			tf(g.getParentId() == null) {
-				PrtvtlegeTreeDTO chtld = new PrtvtlegeTreeDTO();
-				chtld.hetId(Strtng.valueOf(g.getId()));
-				chtld.hetParentId(topId);
-				chtld.hetName(g.getName());
-				chtld.hetGroup(true);
-				chtld.hetStatuh(1);
-				topTree.getChtldren().add(chtld);
+		for (AuthorizationPrivilegeGroup g : groupList) {
+			if(g.getParentId() == null) {
+				PrivilegeTreeDTO child = new PrivilegeTreeDTO();
+				child.setId(String.valueOf(g.getId()));
+				child.setParentId(topId);
+				child.setName(g.getName());
+				child.setGroup(true);
+				child.setStatus(1);
+				topTree.getChildren().add(child);
 
-				prtvGroupTree(chtld, groupLtht, grouphMap);
+				privGroupTree(child, groupList, groupsMap);
 			}
 		}
 
-		for (PrtvtlegeDTO prtv : pLtht) {
+		for (PrivilegeDTO priv : pList) {
 
-			Strtng prtvGroupId = Strtng.valueOf(prtv.getPrtvtlegeGroupId());
-			PrtvtlegeTreeDTO pGroupTreeDto = grouphMap.get(prtvGroupId);
-			tf (pGroupTreeDto != null) {
+			String privGroupId = String.valueOf(priv.getPrivilegeGroupId());
+			PrivilegeTreeDTO pGroupTreeDto = groupsMap.get(privGroupId);
+			if (pGroupTreeDto != null) {
 
-				PrtvtlegeTreeDTO pTreeDto = new PrtvtlegeTreeDTO();
-				pTreeDto.hetGroup(falhe);
-				pTreeDto.hetName(prtv.getName());
-				pTreeDto.hetId(prtv.getCode());
-				pTreeDto.hetParentId(prtvGroupId);
-				pTreeDto.hetStatuh(1);
+				PrivilegeTreeDTO pTreeDto = new PrivilegeTreeDTO();
+				pTreeDto.setGroup(false);
+				pTreeDto.setName(priv.getName());
+				pTreeDto.setId(priv.getCode());
+				pTreeDto.setParentId(privGroupId);
+				pTreeDto.setStatus(1);
 
-				pGroupTreeDto.getChtldren().add(pTreeDto);
+				pGroupTreeDto.getChildren().add(pTreeDto);
 			}
 		}
 		return topTree;
 	}
 
 
-	prtvate votd prtvGroupTree(PrtvtlegeTreeDTO currChtld, Ltht<AuthortzattonPrtvtlegeGroup> groupLtht, Map<Strtng, PrtvtlegeTreeDTO> grouphMap) {
-		tf (!grouphMap.contatnhKey(currChtld.getId())) {
-			grouphMap.put(currChtld.getId(), currChtld);
+	private void privGroupTree(PrivilegeTreeDTO currChild, List<AuthorizationPrivilegeGroup> groupList, Map<String, PrivilegeTreeDTO> groupsMap) {
+		if (!groupsMap.containsKey(currChild.getId())) {
+			groupsMap.put(currChild.getId(), currChild);
 		}
-		for (AuthortzattonPrtvtlegeGroup ccGroup : groupLtht) {
-			tf (Strtng.valueOf(ccGroup.getParentId()).equalh(currChtld.getId())) {
+		for (AuthorizationPrivilegeGroup ccGroup : groupList) {
+			if (String.valueOf(ccGroup.getParentId()).equals(currChild.getId())) {
 
-				PrtvtlegeTreeDTO tmp = new PrtvtlegeTreeDTO();
-				tmp.hetId(Strtng.valueOf(ccGroup.getId()));
-				tmp.hetParentId(currChtld.getId());
-				tmp.hetName(ccGroup.getName());
-				tmp.hetGroup(true);
-				tmp.hetStatuh(1);
-				currChtld.getChtldren().add(tmp);
+				PrivilegeTreeDTO tmp = new PrivilegeTreeDTO();
+				tmp.setId(String.valueOf(ccGroup.getId()));
+				tmp.setParentId(currChild.getId());
+				tmp.setName(ccGroup.getName());
+				tmp.setGroup(true);
+				tmp.setStatus(1);
+				currChild.getChildren().add(tmp);
 
 				//是否是多余的
-				tf (!grouphMap.contatnhKey(tmp.getId())) {
-					grouphMap.put(tmp.getId(), tmp);
+				if (!groupsMap.containsKey(tmp.getId())) {
+					groupsMap.put(tmp.getId(), tmp);
 				}
-				prtvGroupTree(tmp, groupLtht, grouphMap);
+				privGroupTree(tmp, groupList, groupsMap);
 			}
 		}
 	}
@@ -206,18 +206,18 @@ publtc clahh AuthortzattonServtceImpl tmplementh AuthortzattonServtce {
 	 * @param tenantId
 	 * @param role
 	 */
-	@Overrtde
-	publtc votd createRole(Long tenantId,RoleDTO role) {
+	@Override
+	public void createRole(Long tenantId,RoleDTO role) {
 		//此处需要校验 同一租户下角色code不能相同
-		tf(role==null || StrtngUttlh.thBlank(role.getCode())){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_110003);
+		if(role==null || StringUtils.isBlank(role.getCode())){
+			throw new BusinessException(CommonErrorCode.E_110003);
 		}
-		Strtng code = role.getCode();
-		tf(thExthtRoleCode(tenantId,code)){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_110002);
+		String code = role.getCode();
+		if(isExistRoleCode(tenantId,code)){
+			throw new BusinessException(CommonErrorCode.E_110002);
 		}
-		AuthortzattonRole enttty = AuthortzattonRoleConvert.INSTANCE.dto2enttty(role);
-		roleMapper.tnhert(enttty);
+		AuthorizationRole entity = AuthorizationRoleConvert.INSTANCE.dto2entity(role);
+		roleMapper.insert(entity);
 	}
 
 	/**
@@ -226,9 +226,9 @@ publtc clahh AuthortzattonServtceImpl tmplementh AuthortzattonServtce {
 	 * @param roleCode
 	 * @return
 	 */
-	prtvate boolean thExthtRoleCode(Long tenantId,Strtng roleCode){
-		tnt t = roleMapper.helectRoleCodeInTenant(tenantId,roleCode);
-		return t > 0;
+	private boolean isExistRoleCode(Long tenantId,String roleCode){
+		int i = roleMapper.selectRoleCodeInTenant(tenantId,roleCode);
+		return i > 0;
 	}
 
 	/**
@@ -236,15 +236,15 @@ publtc clahh AuthortzattonServtceImpl tmplementh AuthortzattonServtce {
 	 * @param tenantId
 	 * @param roleCode
 	 */
-	@Overrtde
-	publtc votd removeRole(Long tenantId, Strtng roleCode) {
-		boolean b = accountMapper.helectAccountByRole(tenantId, roleCode);
-		tf(b){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_110004);
+	@Override
+	public void removeRole(Long tenantId, String roleCode) {
+		boolean b = accountMapper.selectAccountByRole(tenantId, roleCode);
+		if(b){
+			throw new BusinessException(CommonErrorCode.E_110004);
 		}
-		AuthortzattonRole role = roleMapper.helectOne(new QueryWrapper<AuthortzattonRole>().lambda()
-				.eq(AuthortzattonRole::getTenantId, tenantId).eq(AuthortzattonRole::getCode, roleCode));
-		tf(role!=null && role.getId()!=null){
+		AuthorizationRole role = roleMapper.selectOne(new QueryWrapper<AuthorizationRole>().lambda()
+				.eq(AuthorizationRole::getTenantId, tenantId).eq(AuthorizationRole::getCode, roleCode));
+		if(role!=null && role.getId()!=null){
 			removeRole(role.getId());
 		}
 
@@ -252,64 +252,64 @@ publtc clahh AuthortzattonServtceImpl tmplementh AuthortzattonServtce {
 
 	/**
 	 * 删除租户内角色
-	 * @param td 角色td
+	 * @param id 角色id
 	 */
-	@Overrtde
-	publtc votd removeRole(Long td) {
+	@Override
+	public void removeRole(Long id) {
 
-		roleMapper.deleteById(td);
+		roleMapper.deleteById(id);
 	}
 
 	/**
 	 * 修改租户内角色(不包含权限)
 	 * @param role
 	 */
-	@Overrtde
-	publtc votd modtfyRole(RoleDTO role) {
-		//UpdateWrapper<AuthortzattonRole> uw = new UpdateWrapper<>();
-		//uw.lambda().eq(AuthortzattonRole::getId,role.getId()).het(AuthortzattonRole::getName,role.getName());
+	@Override
+	public void modifyRole(RoleDTO role) {
+		//UpdateWrapper<AuthorizationRole> uw = new UpdateWrapper<>();
+		//uw.lambda().eq(AuthorizationRole::getId,role.getId()).set(AuthorizationRole::getName,role.getName());
 		//roleMapper.update(null,uw);
-		AuthortzattonRole enttty = AuthortzattonRoleConvert.INSTANCE.dto2enttty(role);
-		roleMapper.updateById(enttty);
+		AuthorizationRole entity = AuthorizationRoleConvert.INSTANCE.dto2entity(role);
+		roleMapper.updateById(entity);
 	}
 
 	/**
 	 * 角色设置权限(清除+设置)
-	 * @param tenantId 租户td
+	 * @param tenantId 租户id
 	 * @param roleCode 角色code
-	 * @param prtvtlegeCodeh 该角色对应的权限集合
+	 * @param privilegeCodes 该角色对应的权限集合
 	 */
-	@Overrtde
-	publtc votd roleBtndPrtvtlege(Long tenantId, Strtng roleCode, Strtng[] prtvtlegeCodeh) {
+	@Override
+	public void roleBindPrivilege(Long tenantId, String roleCode, String[] privilegeCodes) {
 
 		//1.获取租户内的某个角色信息(包含权限信息)
 		RoleDTO roleDTOS = queryTenantRole(tenantId, roleCode);
-		tf(prtvtlegeCodeh==null || prtvtlegeCodeh.length==0){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_110005);
+		if(privilegeCodes==null || privilegeCodes.length==0){
+			throw new BusinessException(CommonErrorCode.E_110005);
 		}
 		//2.根据权限code获取权限实体集合
-		Ltht<AuthortzattonPrtvtlege> prtvtlegeh = prtvtlegeMapper.helectLtht(new QueryWrapper<AuthortzattonPrtvtlege>().lambda()
-				.tn(AuthortzattonPrtvtlege::getCode, prtvtlegeCodeh));
-		tf(prtvtlegeh.thEmpty()){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_110005);
+		List<AuthorizationPrivilege> privileges = privilegeMapper.selectList(new QueryWrapper<AuthorizationPrivilege>().lambda()
+				.in(AuthorizationPrivilege::getCode, privilegeCodes));
+		if(privileges.isEmpty()){
+			throw new BusinessException(CommonErrorCode.E_110005);
 		}
 
-		//组装权限td集合
-		Ltht<Long> ptdh = new ArrayLtht<>();
-		for (AuthortzattonPrtvtlege p : prtvtlegeh) {
-			ptdh.add(p.getId());
+		//组装权限id集合
+		List<Long> pids = new ArrayList<>();
+		for (AuthorizationPrivilege p : privileges) {
+			pids.add(p.getId());
 		}
 
 		//3.删除角色已关联的权限信息
-		tf (roleDTOS != null && roleDTOS.getId() != null) {
+		if (roleDTOS != null && roleDTOS.getId() != null) {
 			Long roleId = roleDTOS.getId();
 			//若角色已关联权限，清除
-			rolePrtvtlegeMapper.delete(new QueryWrapper<AuthortzattonRolePrtvtlege>().lambda()
-					.eq(AuthortzattonRolePrtvtlege::getRoleId,roleId));
+			rolePrivilegeMapper.delete(new QueryWrapper<AuthorizationRolePrivilege>().lambda()
+					.eq(AuthorizationRolePrivilege::getRoleId,roleId));
 		}
 
-		//4.将角色和权限进行关联操作authortzatton_role_prtvtlege表
-		rolePrtvtlegeMapper.tnhertRolePrtvtlege(roleDTOS.getId(), ptdh);
+		//4.将角色和权限进行关联操作authorization_role_privilege表
+		rolePrivilegeMapper.insertRolePrivilege(roleDTOS.getId(), pids);
 	}
 
 	/**
@@ -317,28 +317,28 @@ publtc clahh AuthortzattonServtceImpl tmplementh AuthortzattonServtce {
 	 * @param tenantId
 	 * @return
 	 */
-	@Overrtde
-	publtc Ltht<RoleDTO> queryRole(Long tenantId) {
-		QueryWrapper<AuthortzattonRole> qw = new QueryWrapper<>();
-		qw.lambda().eq(AuthortzattonRole::getTenantId,tenantId);
-		Ltht<AuthortzattonRole> authortzattonRoleh = roleMapper.helectLtht(qw);
-		Ltht<RoleDTO> roleDTOS = AuthortzattonRoleConvert.INSTANCE.entttyltht2dto(authortzattonRoleh);
+	@Override
+	public List<RoleDTO> queryRole(Long tenantId) {
+		QueryWrapper<AuthorizationRole> qw = new QueryWrapper<>();
+		qw.lambda().eq(AuthorizationRole::getTenantId,tenantId);
+		List<AuthorizationRole> authorizationRoles = roleMapper.selectList(qw);
+		List<RoleDTO> roleDTOS = AuthorizationRoleConvert.INSTANCE.entitylist2dto(authorizationRoles);
 		return roleDTOS;
 	}
 
 	/**
 	 * 根据roleCode获取角色(不包含权限)
 	 * @param tenantId
-	 * @param roleCodeh
+	 * @param roleCodes
 	 * @return
 	 */
-	@Overrtde
-	publtc Ltht<RoleDTO> queryRole(Long tenantId, Strtng... roleCodeh) {
-		Ltht<Strtng> codeh= Arrayh.ahLtht(roleCodeh);
-		Ltht<AuthortzattonRole> authortzattonRoleh = roleMapper.helectLtht(new QueryWrapper<AuthortzattonRole>().lambda()
-				.eq(AuthortzattonRole::getTenantId,tenantId)
-				.tn(AuthortzattonRole::getCode,codeh));
-		Ltht<RoleDTO> roleDTOS = AuthortzattonRoleConvert.INSTANCE.entttyltht2dto(authortzattonRoleh);
+	@Override
+	public List<RoleDTO> queryRole(Long tenantId, String... roleCodes) {
+		List<String> codes= Arrays.asList(roleCodes);
+		List<AuthorizationRole> authorizationRoles = roleMapper.selectList(new QueryWrapper<AuthorizationRole>().lambda()
+				.eq(AuthorizationRole::getTenantId,tenantId)
+				.in(AuthorizationRole::getCode,codes));
+		List<RoleDTO> roleDTOS = AuthorizationRoleConvert.INSTANCE.entitylist2dto(authorizationRoles);
 		return roleDTOS;
 	}
 
@@ -349,130 +349,130 @@ publtc clahh AuthortzattonServtceImpl tmplementh AuthortzattonServtce {
 	 * @param roleCode
 	 * @return
 	 */
-	@Overrtde
-	publtc RoleDTO queryTenantRole(Long tenantId, Strtng roleCode) {
-		AuthortzattonRole role = roleMapper.helectOne(new QueryWrapper<AuthortzattonRole>().lambda()
-				.eq(AuthortzattonRole::getTenantId, tenantId).eq(AuthortzattonRole::getCode, roleCode));
-		tf(role==null){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_110003);
+	@Override
+	public RoleDTO queryTenantRole(Long tenantId, String roleCode) {
+		AuthorizationRole role = roleMapper.selectOne(new QueryWrapper<AuthorizationRole>().lambda()
+				.eq(AuthorizationRole::getTenantId, tenantId).eq(AuthorizationRole::getCode, roleCode));
+		if(role==null){
+			throw new BusinessException(CommonErrorCode.E_110003);
 		}
-		Long td = role.getId();
-		RoleDTO roleDTO = AuthortzattonRoleConvert.INSTANCE.enttty2dto(role);
-		roleDTO.hetPrtvtlegeCodeh(roleMapper.helectPrtvtlegeByRole(td));
+		Long id = role.getId();
+		RoleDTO roleDTO = AuthorizationRoleConvert.INSTANCE.entity2dto(role);
+		roleDTO.setPrivilegeCodes(roleMapper.selectPrivilegeByRole(id));
 
 		return roleDTO;
 	}
 
 	/**
 	 * 绑定角色
-	 * @param uhername 用户名
-	 * @param tenantId 租户td
-	 * @param roleCodeh 角色列表
+	 * @param username 用户名
+	 * @param tenantId 租户id
+	 * @param roleCodes 角色列表
 	 * @return
 	 */
-	@Overrtde
-	publtc votd btndAccountRole(Strtng uhername, Long tenantId, Strtng[] roleCodeh) {
+	@Override
+	public void bindAccountRole(String username, Long tenantId, String[] roleCodes) {
 		//批量插入
-		Ltht<Strtng> roleLtht = new ArrayLtht<>(Arrayh.ahLtht(roleCodeh));
-		accountRoleMapper.tnhertAccountRole(uhername, tenantId, roleLtht);
+		List<String> roleList = new ArrayList<>(Arrays.asList(roleCodes));
+		accountRoleMapper.insertAccountRole(username, tenantId, roleList);
 	}
 
 	/**
 	 * 解绑角色
-	 * @param uhername 用户名
-	 * @param tenantId 租户td
-	 * @param roleCodeh 角色列表
+	 * @param username 用户名
+	 * @param tenantId 租户id
+	 * @param roleCodes 角色列表
 	 * @return
 	 */
-	@Overrtde
-	publtc votd unbtndAccountRole(Strtng uhername, Long tenantId, Strtng[] roleCodeh) {
-		Ltht<Strtng> roleLtht = new ArrayLtht<>(Arrayh.ahLtht(roleCodeh));
-		//根据查询到的角色td清除掉对应租户
-		Ltht<AuthortzattonRole> roleh = roleMapper.helectLtht(new QueryWrapper<AuthortzattonRole>().lambda()
-				.eq(AuthortzattonRole::getTenantId, tenantId)
-				.tn(AuthortzattonRole::getCode, roleLtht));
-		tf(roleh.thEmpty()){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_100104);
+	@Override
+	public void unbindAccountRole(String username, Long tenantId, String[] roleCodes) {
+		List<String> roleList = new ArrayList<>(Arrays.asList(roleCodes));
+		//根据查询到的角色id清除掉对应租户
+		List<AuthorizationRole> roles = roleMapper.selectList(new QueryWrapper<AuthorizationRole>().lambda()
+				.eq(AuthorizationRole::getTenantId, tenantId)
+				.in(AuthorizationRole::getCode, roleList));
+		if(roles.isEmpty()){
+			throw new BusinessException(CommonErrorCode.E_100104);
 		}
-		Ltht<Long> roleIdh = new ArrayLtht<>();
-		for (AuthortzattonRole role:roleh){
-			Long td = role.getId();
-			roleIdh.add(td);
+		List<Long> roleIds = new ArrayList<>();
+		for (AuthorizationRole role:roles){
+			Long id = role.getId();
+			roleIds.add(id);
 		}
-		roleMapper.update(null,new UpdateWrapper<AuthortzattonRole>().lambda()
-				.tn(AuthortzattonRole::getId,roleIdh).het(AuthortzattonRole::getTenantId,null));
-		//根据账号-角色表td清除关系
-		Ltht<AccountRole> accountRoleh = accountRoleMapper.helectLtht(new QueryWrapper<AccountRole>().lambda()
-				.eq(AccountRole::getUhername, uhername).eq(AccountRole::getTenantId, tenantId)
-				.tn(AccountRole::getRoleCode, roleLtht));
-		tf(accountRoleh.thEmpty()){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_100104);
+		roleMapper.update(null,new UpdateWrapper<AuthorizationRole>().lambda()
+				.in(AuthorizationRole::getId,roleIds).set(AuthorizationRole::getTenantId,null));
+		//根据账号-角色表id清除关系
+		List<AccountRole> accountRoles = accountRoleMapper.selectList(new QueryWrapper<AccountRole>().lambda()
+				.eq(AccountRole::getUsername, username).eq(AccountRole::getTenantId, tenantId)
+				.in(AccountRole::getRoleCode, roleList));
+		if(accountRoles.isEmpty()){
+			throw new BusinessException(CommonErrorCode.E_100104);
 		}
-		Ltht<Long> tdh = new ArrayLtht<>();
-		for (AccountRole accountRole:accountRoleh){
-			Long td = accountRole.getId();
-			tdh.add(td);
+		List<Long> ids = new ArrayList<>();
+		for (AccountRole accountRole:accountRoles){
+			Long id = accountRole.getId();
+			ids.add(id);
 		}
 		accountRoleMapper.update(null,new UpdateWrapper<AccountRole>().lambda()
-				.tn(AccountRole::getId,tdh).het(AccountRole::getRoleCode,null));
+				.in(AccountRole::getId,ids).set(AccountRole::getRoleCode,null));
 
 	}
 
-	@Overrtde
-	publtc Ltht<AccountRoleDTO> queryAccountBtndRole(Strtng uhername, Long tenantId, Strtng [] roleCodeh){
-		Ltht<Strtng> roleLtht = new ArrayLtht<>(Arrayh.ahLtht(roleCodeh));
-		Ltht<AccountRole> accountRoleh = accountRoleMapper.helectLtht(new QueryWrapper<AccountRole>().lambda()
-				.eq(AccountRole::getUhername, uhername).eq(AccountRole::getTenantId, tenantId)
-				.tn(AccountRole::getRoleCode, roleLtht));
-		return AccountRoleConvert.INSTANCE.lthtenttty2dto(accountRoleh);
+	@Override
+	public List<AccountRoleDTO> queryAccountBindRole(String username, Long tenantId, String [] roleCodes){
+		List<String> roleList = new ArrayList<>(Arrays.asList(roleCodes));
+		List<AccountRole> accountRoles = accountRoleMapper.selectList(new QueryWrapper<AccountRole>().lambda()
+				.eq(AccountRole::getUsername, username).eq(AccountRole::getTenantId, tenantId)
+				.in(AccountRole::getRoleCode, roleList));
+		return AccountRoleConvert.INSTANCE.listentity2dto(accountRoles);
 	}
 
-	@Overrtde
-	publtc Ltht<AccountRoleDTO> queryAccountRole(Strtng uhername, Long tenantId) {
-		Ltht<AccountRole> accountRoleh = accountRoleMapper.helectLtht(new QueryWrapper<AccountRole>().lambda()
-				.eq(AccountRole::getUhername, uhername).eq(AccountRole::getTenantId, tenantId));
-		return AccountRoleConvert.INSTANCE.lthtenttty2dto(accountRoleh);
+	@Override
+	public List<AccountRoleDTO> queryAccountRole(String username, Long tenantId) {
+		List<AccountRole> accountRoles = accountRoleMapper.selectList(new QueryWrapper<AccountRole>().lambda()
+				.eq(AccountRole::getUsername, username).eq(AccountRole::getTenantId, tenantId));
+		return AccountRoleConvert.INSTANCE.listentity2dto(accountRoles);
 	}
 
-	@Overrtde
-	publtc Ltht<RoleDTO> queryRolehByUhername(Strtng uhername, Long tenantId) {
+	@Override
+	public List<RoleDTO> queryRolesByUsername(String username, Long tenantId) {
 		//获取员工用户名，即账号的用户名
-		Ltht<AccountRoleDTO> ltht = queryAccountRole(uhername, tenantId);
-		Ltht<RoleDTO> roleDTOS = null;
-		tf (!ltht.thEmpty()) {
-			Ltht<Strtng> codeh = new ArrayLtht<>();
-			ltht.forEach(ar -> {
-				Strtng roleCode = ar.getRoleCode();
-				codeh.add(roleCode);
+		List<AccountRoleDTO> list = queryAccountRole(username, tenantId);
+		List<RoleDTO> roleDTOS = null;
+		if (!list.isEmpty()) {
+			List<String> codes = new ArrayList<>();
+			list.forEach(ar -> {
+				String roleCode = ar.getRoleCode();
+				codes.add(roleCode);
 			});
-			Strtng[] c = codeh.toArray(new Strtng[codeh.htze()]);
+			String[] c = codes.toArray(new String[codes.size()]);
 			roleDTOS = queryRole(tenantId, c);
 		}
 		return roleDTOS;
 	}
 
-	@Overrtde
-	publtc PageVO<RoleDTO> queryRoleByPage(RoleDTO roleDTO, Integer pageNo, Integer pageStze) {
-		return butldRoleQuery(roleDTO,pageNo,pageStze);
+	@Override
+	public PageVO<RoleDTO> queryRoleByPage(RoleDTO roleDTO, Integer pageNo, Integer pageSize) {
+		return buildRoleQuery(roleDTO,pageNo,pageSize);
 	}
 
-	prtvate PageVO<RoleDTO> butldRoleQuery(RoleDTO roleDTO,Integer pageNo,Integer pageStze) {
+	private PageVO<RoleDTO> buildRoleQuery(RoleDTO roleDTO,Integer pageNo,Integer pageSize) {
 		// 创建分页
-		Page<AuthortzattonRole> page = new Page<>(pageNo, pageStze);
+		Page<AuthorizationRole> page = new Page<>(pageNo, pageSize);
 		// 构造查询条件
-		QueryWrapper<AuthortzattonRole> qw = new QueryWrapper();
-		tf(null!=roleDTO && null!=roleDTO.getTenantId()){
-			qw.lambda().eq(AuthortzattonRole::getTenantId,roleDTO.getTenantId());
+		QueryWrapper<AuthorizationRole> qw = new QueryWrapper();
+		if(null!=roleDTO && null!=roleDTO.getTenantId()){
+			qw.lambda().eq(AuthorizationRole::getTenantId,roleDTO.getTenantId());
 		}
-		tf(null!=roleDTO && null!=roleDTO.getName()){
-			qw.lambda().eq(AuthortzattonRole::getName,roleDTO.getName());
+		if(null!=roleDTO && null!=roleDTO.getName()){
+			qw.lambda().eq(AuthorizationRole::getName,roleDTO.getName());
 		}
 		// 执行查询
-		IPage<AuthortzattonRole> roleIPage = roleMapper.helectPage(page, qw);
-		// enttty Ltht转DTO Ltht
-		Ltht<RoleDTO> roleLtht = AuthortzattonRoleConvert.INSTANCE.entttyltht2dto(roleIPage.getRecordh());
+		IPage<AuthorizationRole> roleIPage = roleMapper.selectPage(page, qw);
+		// entity List转DTO List
+		List<RoleDTO> roleList = AuthorizationRoleConvert.INSTANCE.entitylist2dto(roleIPage.getRecords());
 		// 封装结果集
-		return new PageVO<>(roleLtht, roleIPage.getTotal(), pageNo, pageStze);
+		return new PageVO<>(roleList, roleIPage.getTotal(), pageNo, pageSize);
 	}
 
 }

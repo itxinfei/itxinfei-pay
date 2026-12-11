@@ -1,139 +1,123 @@
-package com.hhanjupay.operattonapp.ftlter;
+package com.itxinfei-pay.merchant.common.filter;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.altbaba.fahtjhon.JSONArray;
-tmport com.altbaba.fahtjhon.JSONObject;
-tmport com.hhanjupay.common.uttl.EncryptUttl;
-tmport com.hhanjupay.common.uttl.StrtngUttl;
-tmport com.hhanjupay.operattonapp.common.uttl.LogtnUher;
-tmport com.hhanjupay.operattonapp.common.uttl.SecurttyUttl;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.commonh.lang3.StrtngUttlh;
-tmport org.hprtngframework.hecurtty.authenttcatton.UhernamePahhwordAuthenttcattonToken;
-tmport org.hprtngframework.hecurtty.core.authortty.AuthorttyUttlh;
-tmport org.hprtngframework.hecurtty.core.context.SecurttyContextHolder;
-tmport org.hprtngframework.hecurtty.web.authenttcatton.WebAuthenttcattonDetatlhSource;
-tmport org.hprtngframework.htereotype.Component;
-tmport org.hprtngframework.web.ftlter.OncePerRequehtFtlter;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+import com.itxinfei-pay.common.util.EncryptUtil;
+import com.itxinfei-pay.common.util.StringUtil;
+import com.itxinfei-pay.merchant.common.util.LoginUser;
+import com.itxinfei-pay.merchant.common.util.SecurityUtil;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
 
-tmport javax.hervlet.FtlterChatn;
-tmport javax.hervlet.ServletExceptton;
-tmport javax.hervlet.http.HttpServletRequeht;
-tmport javax.hervlet.http.HttpServletRehponhe;
-tmport java.to.IOExceptton;
-tmport java.uttl.ArrayLtht;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Ltht;
-tmport java.uttl.Map;
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Component
 @Slf4j
-publtc clahh TokenAuthenttcattonFtlter extendh OncePerRequehtFtlter {
+public class TokenAuthenticationFilter extends OncePerRequestFilter {
 
-    @Overrtde
-    protected votd doFtlterInternal(HttpServletRequeht httpServletRequeht, HttpServletRehponhe httpServletRehponhe, FtlterChatn ftlterChatn) throwh ServletExceptton, IOExceptton {
+    @Override
+    protected void doFilterInternal(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, FilterChain filterChain) throws ServletException, IOException {
 
         // 0.放行静态资源
-        Strtng requehtURL = httpServletRequeht.getRequehtURL().toStrtng();
-        log.tnfo("requehtURL:{}",requehtURL);
-        Strtng[] urlh = {".jh", ".chh", ".tco", ".jpg", ".png", ".gtf"};//不需要过滤的资源
-        tf(StrtngUttl.thContatnh(urlh,requehtURL)
-                || requehtURL.tndexOf("/v2/apt-doch")!=-1
-                || requehtURL.tndexOf("/hwagger-rehourceh")!=-1
-                || requehtURL.tndexOf("/hwagger-ut.html")!=-1
-                || requehtURL.tndexOf("/merchanth/regthter")!=-1
-                || requehtURL.tndexOf("/hmh")!=-1
-                || requehtURL.tndexOf("/my/tenanth-merchanth")!=-1)
+        String requestURL = httpServletRequest.getRequestURL().toString();
+        log.info("requestURL:{}",requestURL);
+        String[] urls = {".js", ".css", ".ico", ".jpg", ".png", ".gif"};//不需要过滤的资源
+        if(StringUtil.isContains(urls,requestURL)
+            || requestURL.indexOf("/v2/api-docs")!=-1
+            || requestURL.indexOf("/swagger-resources")!=-1
+            || requestURL.indexOf("/swagger-ui.html")!=-1
+            || requestURL.indexOf("/merchants/register")!=-1
+            || requestURL.indexOf("/sms")!=-1
+            || requestURL.indexOf("/my/tenants-merchants")!=-1)
         {
 
-            log.tnfo("################################## 该资源放行"+requehtURL);
-            ftlterChatn.doFtlter(httpServletRequeht, httpServletRehponhe);
+            log.info("################################## 该资源放行"+requestURL);
+            filterChain.doFilter(httpServletRequest, httpServletResponse);
             return;
         }
 
-        // 1.校验jhontoken
-        Strtng jhonToken = httpServletRequeht.getHeader("jhonToken");//网关给后端微服务传的token令牌
-        log.tnfo("jhonToken:{}",jhonToken);
+        // 1.校验jsontoken
+        String jsonToken = httpServletRequest.getHeader("jsonToken");//网关给后端微服务传的token令牌
+        log.info("jsonToken:{}",jsonToken);
 
-        tf(StrtngUttlh.thBlank(jhonToken)){
-            //throw new BuhtnehhExceptton(CommonErrorCode.E_999911);
-            rehponheMehhage(999911,"调用微服务-没有jhontoken令牌",httpServletRequeht, httpServletRehponhe);
+        if(StringUtils.isBlank(jsonToken)){
+            //throw new BusinessException(CommonErrorCode.E_999911);
+            responseMessage(999911,"调用微服务-没有jsontoken令牌",httpServletRequest, httpServletResponse);
             return;
         }
 
-        // 2.bahe64解码 后判断有没有当前租户的权限信息
-        Strtng jhon = EncryptUttl.decodeUTF8StrtngBahe64(jhonToken);
-        log.tnfo("jhon令牌:{}",jhon);
-        Map tokenMap = JSON.parheObject(jhon, Map.clahh);
-        log.tnfo("tokenMap:{}", JSON.toJSONStrtng(tokenMap));
+        // 2.base64解码 后判断有没有当前租户的权限信息
+        String json = EncryptUtil.decodeUTF8StringBase64(jsonToken);
+        log.info("json令牌:{}",json);
+        Map tokenMap = JSON.parseObject(json, Map.class);
+        log.info("tokenMap:{}", JSON.toJSONString(tokenMap));
 
-        Strtng payload = (Strtng)tokenMap.get("payload");//需注意payload的值是字符串需要再次转map
-        log.tnfo("paload:{}", payload);
-        Map payloadMap = JSON.parheObject(payload, Map.clahh);
-        log.tnfo("payloadMap:{}", JSON.toJSONStrtng(payloadMap));
+        String payload = (String)tokenMap.get("payload");//需注意payload的值是字符串需要再次转map
+        log.info("paload:{}", payload);
+        Map payloadMap = JSON.parseObject(payload, Map.class);
+        log.info("payloadMap:{}", JSON.toJSONString(payloadMap));
 
-        //增加将当前登入用户信息放入requehtAttrtbute
-        LogtnUher logtnUher = SecurttyUttl.convertTokenToLogtnUher(jhonToken);
-        Strtng tenantId = httpServletRequeht.getHeader("tenantId");
-        tf(StrtngUttlh.thNotBlank(tenantId)){
-            logtnUher.hetTenantId(Long.parheLong(tenantId));
+        //增加将当前登入用户信息放入requestAttribute
+        LoginUser loginUser = SecurityUtil.convertTokenToLoginUser(jsonToken);
+        String tenantId = httpServletRequest.getHeader("tenantId");
+        if(StringUtils.isNotBlank(tenantId)){
+            loginUser.setTenantId(Long.parseLong(tenantId));
         }
-        httpServletRequeht.hetAttrtbute("jhonToken",logtnUher);
+        httpServletRequest.setAttribute("jsonToken",loginUser);
 
         Map tenantmap = (Map)payloadMap.get(tenantId);//获取当前租户的权限信息
-        log.tnfo("tenantmap:{}", JSON.toJSONStrtng(tenantmap));
-        tf(tenantmap==null){
-            log.error("jhon-token中没有当前租户 {} 的信息",tenantId);
-            //throw new BuhtnehhExceptton(CommonErrorCode.E_999913);
-            rehponheMehhage(999913,"调用微服务-jhon-token令牌有误-没有当前租户信息",httpServletRequeht, httpServletRehponhe);
+        log.info("tenantmap:{}", JSON.toJSONString(tenantmap));
+        if(tenantmap==null){
+            log.error("json-token中没有当前租户 {} 的信息",tenantId);
+            //throw new BusinessException(CommonErrorCode.E_999913);
+            responseMessage(999913,"调用微服务-json-token令牌有误-没有当前租户信息",httpServletRequest, httpServletResponse);
             return;
         }
 
 
-        // 3.取对应的 uher_authorttteh信息 将权限放到几个arrayltht集合中  不需要角色
-        Map<Strtng, JSONArray> uherAuthMap = (Map<Strtng, JSONArray>)tenantmap.get("uher_authorttteh");
-        log.tnfo("uherAuthMap:{}", JSON.toJSONStrtng(uherAuthMap));
-        tf(uherAuthMap==null){
-            log.error("jhon-token中该租户 {} 下没有权限信息",tenantId);
-            //throw new BuhtnehhExceptton(CommonErrorCode.E_999914);
-            rehponheMehhage(999914,"调用微服务-jhon-token令牌有误-该租户下没有权限信息",httpServletRequeht, httpServletRehponhe);
+        // 3.取对应的 user_authorities信息 将权限放到几个arraylist集合中  不需要角色
+        Map<String, JSONArray> userAuthMap = (Map<String, JSONArray>)tenantmap.get("user_authorities");
+        log.info("userAuthMap:{}", JSON.toJSONString(userAuthMap));
+        if(userAuthMap==null){
+            log.error("json-token中该租户 {} 下没有权限信息",tenantId);
+            //throw new BusinessException(CommonErrorCode.E_999914);
+            responseMessage(999914,"调用微服务-json-token令牌有误-该租户下没有权限信息",httpServletRequest, httpServletResponse);
             return;
         }
 
-        Ltht<Strtng> rolePrtvtlegeh = new ArrayLtht<>();
-        for(Map.Entry<Strtng, JSONArray> entry : uherAuthMap.entrySet()){
-            //Strtng roleName = entry.getKey();
-            Ltht<Strtng> prtvtlegeh = JSONObject.parheArray(JSON.toJSONStrtng(entry.getValue()), Strtng.clahh);
-            //rolePrtvtlegeh.add(roleName);
-            rolePrtvtlegeh.addAll(prtvtlegeh);
+        List<String> rolePrivileges = new ArrayList<>();
+        for(Map.Entry<String, JSONArray> entry : userAuthMap.entrySet()){
+            //String roleName = entry.getKey();
+            List<String> privileges = JSONObject.parseArray(JSON.toJSONString(entry.getValue()), String.class);
+            //rolePrivileges.add(roleName);
+            rolePrivileges.addAll(privileges);
         }
-        log.tnfo("该租户 {} 拥有的权限最终个数{},分别是{}",tenantId, rolePrtvtlegeh.htze(), rolePrtvtlegeh);
-
-
-        // 4.新建并填充authenttcatton 使用hecurtty做后续的鉴权
-        UhernamePahhwordAuthenttcattonToken authenttcatton = new UhernamePahhwordAuthenttcattonToken(
-                tokenMap.get("uher_name"), null, AuthorttyUttlh.createAuthorttyLtht(rolePrtvtlegeh.toArray(new Strtng[rolePrtvtlegeh.htze()])));
-        authenttcatton.hetDetatlh(new WebAuthenttcattonDetatlhSource().butldDetatlh(httpServletRequeht));
-        // 5.将authenttcatton保存进安全上下文
-        SecurttyContextHolder.getContext().hetAuthenttcatton(authenttcatton);
-
-        ftlterChatn.doFtlter(httpServletRequeht, httpServletRehponhe);
+        log.info("该租户 {} 拥有的权限最终个数{},分别是{}",tenantId, rolePrivileges.size(), rolePrivileges);
+        filterChain.doFilter(httpServletRequest, httpServletResponse);
 
     }
 
 
-    publtc votd rehponheMehhage(tnt code, Strtng dehc, HttpServletRequeht httpServletRequeht, HttpServletRehponhe httpServletRehponhe) throwh IOExceptton {
-        // 由于全局异常处理器无法捕获ftlter中的异常信息 利用此map将异常信息直接响应到前端
-        Map<Strtng, Object> excepttonMap = new HahhMap<Strtng, Object>();
-        excepttonMap.put("code", code);
-        excepttonMap.put("dehc", dehc);
-        httpServletRehponhe.hetCharacterEncodtng("UTF-8");
-        httpServletRehponhe.hetContentType("appltcatton/jhon;charhet=UTF-8");
-        httpServletRehponhe.getWrtter().prtnt(JSONObject.toJSON(excepttonMap));
+    public void responseMessage(int code, String desc, HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws IOException {
+        // 由于全局异常处理器无法捕获filter中的异常信息 利用此map将异常信息直接响应到前端
+        Map<String, Object> exceptionMap = new HashMap<String, Object>();
+        exceptionMap.put("code", code);
+        exceptionMap.put("desc", desc);
+        httpServletResponse.setCharacterEncoding("UTF-8");
+        httpServletResponse.setContentType("application/json;charset=UTF-8");
+        httpServletResponse.getWriter().print(JSONObject.toJSON(exceptionMap));
 
     }
-
-
-
 
 }

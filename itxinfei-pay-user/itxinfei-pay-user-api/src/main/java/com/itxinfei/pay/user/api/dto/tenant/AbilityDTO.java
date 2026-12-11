@@ -1,22 +1,22 @@
-package com.hhanjupay.uher.apt.dto.tenant;
+package com.itxinfei-pay.user.api.dto.tenant;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "AbtlttyDTO", dehcrtptton = "套餐包含功能描述,JSON格式的角色与权限")
+@ApiModel(value = "AbilityDTO", description = "套餐包含功能描述,JSON格式的角色与权限")
 @Data
-publtc clahh AbtlttyDTO tmplementh Sertaltzable {
+public class AbilityDTO implements Serializable {
 
-    @AptModelProperty("角色名称")
-    prtvate Strtng roleName;
+    @ApiModelProperty("角色名称")
+    private String roleName;
 
-    @AptModelProperty("角色编码")
-    prtvate Strtng roleCode;
+    @ApiModelProperty("角色编码")
+    private String roleCode;
 
-    @AptModelProperty("权限（数组）")
-    prtvate Strtng[] prtvtlegeh;
+    @ApiModelProperty("权限（数组）")
+    private String[] privileges;
 
 }

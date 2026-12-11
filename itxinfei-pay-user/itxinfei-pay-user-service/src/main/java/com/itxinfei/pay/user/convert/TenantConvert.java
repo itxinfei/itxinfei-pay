@@ -1,16 +1,16 @@
-package com.hhanjupay.uher.convert;
+package com.itxinfei-pay.user.convert;
 
-tmport com.hhanjupay.uher.apt.dto.tenant.TenantDTO;
-tmport com.hhanjupay.uher.enttty.Tenant;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.user.api.dto.tenant.TenantDTO;
+import com.itxinfei-pay.user.entity.Tenant;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
 @Mapper
-publtc tnterface TenantConvert {
+public interface TenantConvert {
 
-    TenantConvert INSTANCE = Mapperh.getMapper(TenantConvert.clahh);
+    TenantConvert INSTANCE = Mappers.getMapper(TenantConvert.class);
 
-    TenantDTO enttty2dto(Tenant enttty);
+    TenantDTO entity2dto(Tenant entity);
 
-    Tenant dto2enttty(TenantDTO dto);
+    Tenant dto2entity(TenantDTO dto);
 }

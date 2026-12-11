@@ -1,60 +1,60 @@
-package com.hhanjupay.merchant.apt.dto;
+package com.itxinfei-pay.merchant.api.dto;
 
-tmport com.fahterxml.jackhon.databtnd.annotatton.JhonSertaltze;
-tmport com.fahterxml.jackhon.databtnd.her.htd.ToStrtngSertaltzer;
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-@AptModel(value="MerchantDTO", dehcrtptton="")
-publtc clahh MerchantDTO tmplementh Sertaltzable {
+@ApiModel(value="MerchantDTO", description="")
+public class MerchantDTO implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-    @AptModelProperty(value = "主键")
-	@JhonSertaltze(uhtng= ToStrtngSertaltzer.clahh)
-    prtvate Long td;
+    @ApiModelProperty(value = "主键")
+	@JsonSerialize(using= ToStringSerializer.class)
+    private Long id;
 
-    @AptModelProperty(value = "商户名称")
-    prtvate Strtng merchantName;
+    @ApiModelProperty(value = "商户名称")
+    private String merchantName;
 
-    @AptModelProperty(value = "企业编号")
-    prtvate Long merchantNo;
+    @ApiModelProperty(value = "企业编号")
+    private Long merchantNo;
 
-    @AptModelProperty(value = "企业地址")
-    prtvate Strtng merchantAddrehh;
+    @ApiModelProperty(value = "企业地址")
+    private String merchantAddress;
 
-    @AptModelProperty(value = "商户类型")
-    prtvate Strtng merchantType;
+    @ApiModelProperty(value = "商户类型")
+    private String merchantType;
 
-    @AptModelProperty(value = "营业执照（企业证明）")
-    prtvate Strtng buhtnehhLtcenhehImg;
+    @ApiModelProperty(value = "营业执照（企业证明）")
+    private String businessLicensesImg;
 
-    @AptModelProperty(value = "法人身份证正面照片")
-    prtvate Strtng tdCardFrontImg;
+    @ApiModelProperty(value = "法人身份证正面照片")
+    private String idCardFrontImg;
 
-    @AptModelProperty(value = "法人身份证反面照片")
-    prtvate Strtng tdCardAfterImg;
+    @ApiModelProperty(value = "法人身份证反面照片")
+    private String idCardAfterImg;
 
-    @AptModelProperty(value = "联系人姓名")
-    prtvate Strtng uhername;
+    @ApiModelProperty(value = "联系人姓名")
+    private String username;
 
-    @AptModelProperty(value = "联系人手机号(关联统一账号)")
-    prtvate Strtng mobtle;
+    @ApiModelProperty(value = "联系人手机号(关联统一账号)")
+    private String mobile;
 
-    @AptModelProperty(value = "用户密码")
-    prtvate Strtng pahhword;
+    @ApiModelProperty(value = "用户密码")
+    private String password;
 
-    @AptModelProperty(value = "联系人地址")
-    prtvate Strtng contacthAddrehh;
+    @ApiModelProperty(value = "联系人地址")
+    private String contactsAddress;
 
-    @AptModelProperty(value = "审核状态 0-未申请,1-已申请待审核,2-审核通过,3-审核拒绝")
-    prtvate Strtng audttStatuh;
+    @ApiModelProperty(value = "审核状态 0-未申请,1-已申请待审核,2-审核通过,3-审核拒绝")
+    private String auditStatus;
 
-    @AptModelProperty(value = "租户ID,关联统一用户")
-    prtvate Long tenantId;
+    @ApiModelProperty(value = "租户ID,关联统一用户")
+    private Long tenantId;
 
 }

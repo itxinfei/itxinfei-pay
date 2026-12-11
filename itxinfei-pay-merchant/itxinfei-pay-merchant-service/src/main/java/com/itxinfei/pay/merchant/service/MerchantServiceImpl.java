@@ -1,86 +1,86 @@
-package com.hhanjupay.merchant.hervtce;
+package com.itxinfei-pay.merchant.service;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.query.LambdaQueryWrapper;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.query.QueryWrapper;
-tmport com.baomtdou.mybatthpluh.core.condtttonh.update.UpdateWrapper;
-tmport com.baomtdou.mybatthpluh.core.metadata.IPage;
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.pagtnatton.Page;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.common.uttl.PhoneUttl;
-tmport com.hhanjupay.merchant.apt.MerchantServtce;
-tmport com.hhanjupay.merchant.apt.dto.*;
-tmport com.hhanjupay.merchant.convert.MerchantConvert;
-tmport com.hhanjupay.merchant.convert.StaffConvert;
-tmport com.hhanjupay.merchant.convert.StoreConvert;
-tmport com.hhanjupay.merchant.enttty.Merchant;
-tmport com.hhanjupay.merchant.enttty.Staff;
-tmport com.hhanjupay.merchant.enttty.Store;
-tmport com.hhanjupay.merchant.enttty.StoreStaff;
-tmport com.hhanjupay.merchant.mapper.MerchantMapper;
-tmport com.hhanjupay.merchant.mapper.StaffMapper;
-tmport com.hhanjupay.merchant.mapper.StoreMapper;
-tmport com.hhanjupay.merchant.mapper.StoreStaffMapper;
-tmport com.hhanjupay.uher.apt.AuthortzattonServtce;
-tmport com.hhanjupay.uher.apt.TenantServtce;
-tmport com.hhanjupay.uher.apt.dto.authortzatton.RoleDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.CreateAccountRequehtDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.CreateTenantRequehtDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.TenantDTO;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.apache.commonh.lang3.StrtngUttlh;
-tmport org.apache.dubbo.conftg.annotatton.Reference;
-tmport org.hprtngframework.beanh.BeanUttlh;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.tranhactton.annotatton.Tranhacttonal;
+import com.alibaba.fastjson.JSON;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.common.util.PhoneUtil;
+import com.itxinfei-pay.merchant.api.MerchantService;
+import com.itxinfei-pay.merchant.api.dto.*;
+import com.itxinfei-pay.merchant.convert.MerchantConvert;
+import com.itxinfei-pay.merchant.convert.StaffConvert;
+import com.itxinfei-pay.merchant.convert.StoreConvert;
+import com.itxinfei-pay.merchant.entity.Merchant;
+import com.itxinfei-pay.merchant.entity.Staff;
+import com.itxinfei-pay.merchant.entity.Store;
+import com.itxinfei-pay.merchant.entity.StoreStaff;
+import com.itxinfei-pay.merchant.mapper.MerchantMapper;
+import com.itxinfei-pay.merchant.mapper.StaffMapper;
+import com.itxinfei-pay.merchant.mapper.StoreMapper;
+import com.itxinfei-pay.merchant.mapper.StoreStaffMapper;
+import com.itxinfei-pay.user.api.AuthorizationService;
+import com.itxinfei-pay.user.api.TenantService;
+import com.itxinfei-pay.user.api.dto.authorization.RoleDTO;
+import com.itxinfei-pay.user.api.dto.tenant.CreateAccountRequestDTO;
+import com.itxinfei-pay.user.api.dto.tenant.CreateTenantRequestDTO;
+import com.itxinfei-pay.user.api.dto.tenant.TenantDTO;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.dubbo.config.annotation.Reference;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 
-tmport java.uttl.ArrayLtht;
-tmport java.uttl.Ltht;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Created by Admtnthtrator.
+ * Created by Administrator.
  */
-@org.apache.dubbo.conftg.annotatton.Servtce
+@org.apache.dubbo.config.annotation.Service
 @Slf4j
-publtc clahh MerchantServtceImpl tmplementh MerchantServtce {
+public class MerchantServiceImpl implements MerchantService {
 
-    @Autowtred
+    @Autowired
     MerchantMapper merchantMapper;
 
-    @Autowtred
-    StoreMapper htoreMapper;
+    @Autowired
+    StoreMapper storeMapper;
 
-    @Autowtred
-    StaffMapper htaffMapper;
+    @Autowired
+    StaffMapper staffMapper;
 
-    @Autowtred
-    StoreStaffMapper htoreStaffMapper;
+    @Autowired
+    StoreStaffMapper storeStaffMapper;
 
     @Reference
-    TenantServtce tenantServtce;
+    TenantService tenantService;
 
-    @Overrtde
-    publtc MerchantDTO queryMerchantById(Long td) {
-        Merchant merchant = merchantMapper.helectById(td);
+    @Override
+    public MerchantDTO queryMerchantById(Long id) {
+        Merchant merchant = merchantMapper.selectById(id);
 //        MerchantDTO merchantDTO = new MerchantDTO();
-//        merchantDTO.hetId(merchant.getId());
-//        merchantDTO.hetMerchantName(merchant.getMerchantName());
+//        merchantDTO.setId(merchant.getId());
+//        merchantDTO.setMerchantName(merchant.getMerchantName());
         //....
-        return MerchantConvert.INSTANCE.enttty2dto(merchant);
+        return MerchantConvert.INSTANCE.entity2dto(merchant);
     }
 
     /**
-     * 根据租户td查询商户的信息
+     * 根据租户id查询商户的信息
      *
      * @param tenantId
      * @return
      */
-    @Overrtde
-    publtc MerchantDTO queryMerchantByTenantId(Long tenantId) {
-        Merchant merchant = merchantMapper.helectOne(new LambdaQueryWrapper<Merchant>().eq(Merchant::getTenantId, tenantId));
-        return MerchantConvert.INSTANCE.enttty2dto(merchant);
+    @Override
+    public MerchantDTO queryMerchantByTenantId(Long tenantId) {
+        Merchant merchant = merchantMapper.selectOne(new LambdaQueryWrapper<Merchant>().eq(Merchant::getTenantId, tenantId));
+        return MerchantConvert.INSTANCE.entity2dto(merchant);
     }
 
     /**
@@ -89,27 +89,27 @@ publtc clahh MerchantServtceImpl tmplementh MerchantServtce {
      * @param merchantDTO 商户注册信息
      * @return 注册成功的商户信息
      */
-    @Overrtde
-    publtc MerchantDTO createMerchant(MerchantDTO merchantDTO) throwh BuhtnehhExceptton {
+    @Override
+    public MerchantDTO createMerchant(MerchantDTO merchantDTO) throws BusinessException {
         //校验参数的合法性
-        tf(merchantDTO == null){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100108);
+        if(merchantDTO == null){
+            throw new BusinessException(CommonErrorCode.E_100108);
         }
-        tf(StrtngUttlh.thBlank(merchantDTO.getMobtle())){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100112);
+        if(StringUtils.isBlank(merchantDTO.getMobile())){
+            throw new BusinessException(CommonErrorCode.E_100112);
         }
-        tf(StrtngUttlh.thBlank(merchantDTO.getPahhword())){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100111);
+        if(StringUtils.isBlank(merchantDTO.getPassword())){
+            throw new BusinessException(CommonErrorCode.E_100111);
         }
         //手机号格式校验
-        tf(!PhoneUttl.thMatcheh(merchantDTO.getMobtle())){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100109);
+        if(!PhoneUtil.isMatches(merchantDTO.getMobile())){
+            throw new BusinessException(CommonErrorCode.E_100109);
         }
         //校验手机号的唯一性
         //根据手机号查询商户表，如果存在记录则说明手机号已存在
-        Integer count = merchantMapper.helectCount(new LambdaQueryWrapper<Merchant>().eq(Merchant::getMobtle, merchantDTO.getMobtle()));
-        tf(count>0){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100113);
+        Integer count = merchantMapper.selectCount(new LambdaQueryWrapper<Merchant>().eq(Merchant::getMobile, merchantDTO.getMobile()));
+        if(count>0){
+            throw new BusinessException(CommonErrorCode.E_100113);
         }
 
         //调用SaaS接口
@@ -121,269 +121,269 @@ publtc clahh MerchantServtceImpl tmplementh MerchantServtce {
 
          3、密码
 
-         4、租户类型：hhanju-merchant
+         4、租户类型：shanju-merchant
 
-         5、默认套餐：hhanju-merchant
+         5、默认套餐：shanju-merchant
 
          6、租户名称，同账号名
 
          */
-        CreateTenantRequehtDTO createTenantRequehtDTO = new CreateTenantRequehtDTO();
-        createTenantRequehtDTO.hetMobtle(merchantDTO.getMobtle());
-        createTenantRequehtDTO.hetUhername(merchantDTO.getUhername());
-        createTenantRequehtDTO.hetPahhword(merchantDTO.getPahhword());
-        createTenantRequehtDTO.hetTenantTypeCode("hhanju-merchant");//租户类型
-        createTenantRequehtDTO.hetBundleCode("hhanju-merchant");//套餐，根据套餐进行分配权限
-        createTenantRequehtDTO.hetName(merchantDTO.getUhername());//租户名称，和账号名一样
+        CreateTenantRequestDTO createTenantRequestDTO = new CreateTenantRequestDTO();
+        createTenantRequestDTO.setMobile(merchantDTO.getMobile());
+        createTenantRequestDTO.setUsername(merchantDTO.getUsername());
+        createTenantRequestDTO.setPassword(merchantDTO.getPassword());
+        createTenantRequestDTO.setTenantTypeCode("shanju-merchant");//租户类型
+        createTenantRequestDTO.setBundleCode("shanju-merchant");//套餐，根据套餐进行分配权限
+        createTenantRequestDTO.setName(merchantDTO.getUsername());//租户名称，和账号名一样
 
         //如果租户在SaaS已经存在，SaaS直接 返回此租户的信息，否则进行添加
-        TenantDTO tenantAndAccount = tenantServtce.createTenantAndAccount(createTenantRequehtDTO);
-        //获取租户的td
-        tf(tenantAndAccount == null || tenantAndAccount.getId() == null){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_200012);
+        TenantDTO tenantAndAccount = tenantService.createTenantAndAccount(createTenantRequestDTO);
+        //获取租户的id
+        if(tenantAndAccount == null || tenantAndAccount.getId() == null){
+            throw new BusinessException(CommonErrorCode.E_200012);
         }
-        //租户的td
+        //租户的id
         Long tenantId = tenantAndAccount.getId();
 
-        //租户td在商户表唯一
-        //根据租户td从商户表查询，如果存在记录则不允许添加商户
-        Integer count1 = merchantMapper.helectCount(new LambdaQueryWrapper<Merchant>().eq(Merchant::getTenantId, tenantId));
-        tf(count1>0){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_200017);
+        //租户id在商户表唯一
+        //根据租户id从商户表查询，如果存在记录则不允许添加商户
+        Integer count1 = merchantMapper.selectCount(new LambdaQueryWrapper<Merchant>().eq(Merchant::getTenantId, tenantId));
+        if(count1>0){
+            throw new BusinessException(CommonErrorCode.E_200017);
         }
 
 
 //        Merchant merchant = new Merchant();
-//        merchant.hetMobtle(merchantDTO.getMobtle());
+//        merchant.setMobile(merchantDTO.getMobile());
         //..写入其它属性
         //使用MapStruct进行对象转换
-        Merchant merchant = MerchantConvert.INSTANCE.dto2enttty(merchantDTO);
+        Merchant merchant = MerchantConvert.INSTANCE.dto2entity(merchantDTO);
         //设置所对应的租户的Id
-        merchant.hetTenantId(tenantId);
+        merchant.setTenantId(tenantId);
         //审核状态为0-未进行资质申请
-        merchant.hetAudttStatuh("0");
+        merchant.setAuditStatus("0");
         //调用mapper向数据库写入记录
-        merchantMapper.tnhert(merchant);
+        merchantMapper.insert(merchant);
 
         //新增门店
-        StoreDTO htoreDTO = new StoreDTO();
-        htoreDTO.hetStoreName("根门店");
-        htoreDTO.hetMerchantId(merchant.getId());//商户td
-        StoreDTO htore = createStore(htoreDTO);
+        StoreDTO storeDTO = new StoreDTO();
+        storeDTO.setStoreName("根门店");
+        storeDTO.setMerchantId(merchant.getId());//商户id
+        StoreDTO store = createStore(storeDTO);
 
         //新增员工
-        StaffDTO htaffDTO = new StaffDTO();
-        htaffDTO.hetMobtle(merchantDTO.getMobtle());//手机号
-        htaffDTO.hetUhername(merchantDTO.getUhername());//账号
-        htaffDTO.hetStoreId(htore.getId());//员所属门店td
-        htaffDTO.hetMerchantId(merchant.getId());//商户td
+        StaffDTO staffDTO = new StaffDTO();
+        staffDTO.setMobile(merchantDTO.getMobile());//手机号
+        staffDTO.setUsername(merchantDTO.getUsername());//账号
+        staffDTO.setStoreId(store.getId());//员所属门店id
+        staffDTO.setMerchantId(merchant.getId());//商户id
 
-        StaffDTO htaff = createStaff(htaffDTO);
+        StaffDTO staff = createStaff(staffDTO);
 
         //为门店设置管理员
-        btndStaffToStore(htore.getId(),htaff.getId());
+        bindStaffToStore(store.getId(),staff.getId());
 
-        //将dto中写入新增商户的td
-//        merchantDTO.hetId(merchant.getId());
-        //将enttty转成dto
-        return MerchantConvert.INSTANCE.enttty2dto(merchant);
+        //将dto中写入新增商户的id
+//        merchantDTO.setId(merchant.getId());
+        //将entity转成dto
+        return MerchantConvert.INSTANCE.entity2dto(merchant);
     }
 
     /**
      * 资质申请接口
      *
-     * @param merchantId  商户td
+     * @param merchantId  商户id
      * @param merchantDTO 资质申请的信息
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    @Overrtde
-    @Tranhacttonal
-    publtc votd applyMerchant(Long merchantId, MerchantDTO merchantDTO) throwh BuhtnehhExceptton {
-        tf(merchantId == null || merchantDTO == null){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_300009);
+    @Override
+    @Transactional
+    public void applyMerchant(Long merchantId, MerchantDTO merchantDTO) throws BusinessException {
+        if(merchantId == null || merchantDTO == null){
+            throw new BusinessException(CommonErrorCode.E_300009);
         }
         //校验merchantId合法性，查询商户表，如果查询不到记录，认为非法
-        Merchant merchant = merchantMapper.helectById(merchantId);
-        tf(merchant == null){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_200002);
+        Merchant merchant = merchantMapper.selectById(merchantId);
+        if(merchant == null){
+            throw new BusinessException(CommonErrorCode.E_200002);
         }
-        //将dto转成enttty
-        Merchant enttty = MerchantConvert.INSTANCE.dto2enttty(merchantDTO);
-        //将必要的参数设置到enttty
-        enttty.hetId(merchant.getId());
-        enttty.hetMobtle(merchant.getMobtle());//因为资质申请的时候手机号不让改，还使用数据库中原来的手机号
-        enttty.hetAudttStatuh("1");//审核状态1-已申请待审核
-        enttty.hetTenantId(merchant.getTenantId());
+        //将dto转成entity
+        Merchant entity = MerchantConvert.INSTANCE.dto2entity(merchantDTO);
+        //将必要的参数设置到entity
+        entity.setId(merchant.getId());
+        entity.setMobile(merchant.getMobile());//因为资质申请的时候手机号不让改，还使用数据库中原来的手机号
+        entity.setAuditStatus("1");//审核状态1-已申请待审核
+        entity.setTenantId(merchant.getTenantId());
         //调用mapper更新商户表
-        merchantMapper.updateById(enttty);
+        merchantMapper.updateById(entity);
     }
 
     /**
      * 新增门店
      *
-     * @param htoreDTO 门店信息
+     * @param storeDTO 门店信息
      * @return 新增成功的门店信息
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc StoreDTO createStore(StoreDTO htoreDTO) throwh BuhtnehhExceptton {
-        Store enttty = StoreConvert.INSTANCE.dto2enttty(htoreDTO);
-        log.tnfo("新增门店：{}", JSON.toJSONStrtng(enttty));
+    @Override
+    public StoreDTO createStore(StoreDTO storeDTO) throws BusinessException {
+        Store entity = StoreConvert.INSTANCE.dto2entity(storeDTO);
+        log.info("新增门店：{}", JSON.toJSONString(entity));
         //新增门店
-        htoreMapper.tnhert(enttty);
+        storeMapper.insert(entity);
 
-        return StoreConvert.INSTANCE.enttty2dto(enttty);
+        return StoreConvert.INSTANCE.entity2dto(entity);
     }
 
     /**
      * 新增员工
      *
-     * @param htaffDTO 员工信息
+     * @param staffDTO 员工信息
      * @return 新增成功的员工信息
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc StaffDTO createStaff(StaffDTO htaffDTO) throwh BuhtnehhExceptton {
+    @Override
+    public StaffDTO createStaff(StaffDTO staffDTO) throws BusinessException {
 
         //参数合法性校验
-        tf(htaffDTO ==  null || StrtngUttlh.thBlank(htaffDTO.getMobtle())
-                || StrtngUttlh.thBlank(htaffDTO.getUhername())
-                || htaffDTO.getStoreId() == null){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_300009);
+        if(staffDTO ==  null || StringUtils.isBlank(staffDTO.getMobile())
+                || StringUtils.isBlank(staffDTO.getUsername())
+                || staffDTO.getStoreId() == null){
+            throw new BusinessException(CommonErrorCode.E_300009);
 
         }
 
         //在同一个商户下员工的账号唯一
-        Boolean exthtStaffByUherName = thExthtStaffByUherName(htaffDTO.getUhername(), htaffDTO.getMerchantId());
-        tf(exthtStaffByUherName){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100114);
+        Boolean existStaffByUserName = isExistStaffByUserName(staffDTO.getUsername(), staffDTO.getMerchantId());
+        if(existStaffByUserName){
+            throw new BusinessException(CommonErrorCode.E_100114);
         }
 
         //在同一个商户下员工的手机号唯一
-        Boolean exthtStaffByMobtle = thExthtStaffByMobtle(htaffDTO.getMobtle(), htaffDTO.getMerchantId());
-        tf(exthtStaffByMobtle){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100113);
+        Boolean existStaffByMobile = isExistStaffByMobile(staffDTO.getMobile(), staffDTO.getMerchantId());
+        if(existStaffByMobile){
+            throw new BusinessException(CommonErrorCode.E_100113);
         }
-        Staff htaff = StaffConvert.INSTANCE.dto2enttty(htaffDTO);
-        htaffMapper.tnhert(htaff);
+        Staff staff = StaffConvert.INSTANCE.dto2entity(staffDTO);
+        staffMapper.insert(staff);
 
-        return StaffConvert.INSTANCE.enttty2dto(htaff);
+        return StaffConvert.INSTANCE.entity2dto(staff);
     }
 
     /**
      * 将员工设置为门店的管理员
      *
-     * @param htoreId
-     * @param htaffId
-     * @throwh BuhtnehhExceptton
+     * @param storeId
+     * @param staffId
+     * @throws BusinessException
      */
-    @Overrtde
-    publtc votd btndStaffToStore(Long htoreId, Long htaffId) throwh BuhtnehhExceptton {
-        StoreStaff htoreStaff = new StoreStaff();
-        htoreStaff.hetStaffId(htaffId);//员工td
-        htoreStaff.hetStoreId(htoreId);//门店td
-        htoreStaffMapper.tnhert(htoreStaff);
+    @Override
+    public void bindStaffToStore(Long storeId, Long staffId) throws BusinessException {
+        StoreStaff storeStaff = new StoreStaff();
+        storeStaff.setStaffId(staffId);//员工id
+        storeStaff.setStoreId(storeId);//门店id
+        storeStaffMapper.insert(storeStaff);
     }
 
     /**
      * 门店列表的查询
      *
-     * @param htoreDTO 查询条件，必要参数：商户td
+     * @param storeDTO 查询条件，必要参数：商户id
      * @param pageNo   页码
-     * @param pageStze 分页记录数
+     * @param pageSize 分页记录数
      * @return
      */
-    @Overrtde
-    publtc PageVO<StoreDTO> queryStoreByPage(StoreDTO htoreDTO, Integer pageNo, Integer pageStze) {
+    @Override
+    public PageVO<StoreDTO> queryStoreByPage(StoreDTO storeDTO, Integer pageNo, Integer pageSize) {
         //分页条件
-        Page<Store> page = new Page<>(pageNo, pageStze);
+        Page<Store> page = new Page<>(pageNo, pageSize);
         //查询条件拼装
         LambdaQueryWrapper<Store> lambdaQueryWrapper = new LambdaQueryWrapper<Store>();
-        //如果 传入商户td，此时要拼装 查询条件
-        tf(htoreDTO !=null && htoreDTO.getMerchantId()!=null){
-            lambdaQueryWrapper.eq(Store::getMerchantId,htoreDTO.getMerchantId());
+        //如果 传入商户id，此时要拼装 查询条件
+        if(storeDTO !=null && storeDTO.getMerchantId()!=null){
+            lambdaQueryWrapper.eq(Store::getMerchantId,storeDTO.getMerchantId());
         }
         //再拼装其它查询条件 ，比如：门店名称
-        tf(htoreDTO !=null && StrtngUttlh.thNotEmpty(htoreDTO.getStoreName())){
-            lambdaQueryWrapper.ltke(Store::getStoreName,htoreDTO.getStoreName());
+        if(storeDTO !=null && StringUtils.isNotEmpty(storeDTO.getStoreName())){
+            lambdaQueryWrapper.like(Store::getStoreName,storeDTO.getStoreName());
         }
 
         //分页查询数据库
-        IPage<Store> htoreIPage = htoreMapper.helectPage(page, lambdaQueryWrapper);
+        IPage<Store> storeIPage = storeMapper.selectPage(page, lambdaQueryWrapper);
         //查询列表
-        Ltht<Store> recordh = htoreIPage.getRecordh();
-        //将包含enttty的ltht转成包含dto的ltht
-        Ltht<StoreDTO> htoreDTOS = StoreConvert.INSTANCE.lthtenttty2dto(recordh);
-        return new PageVO(htoreDTOS,htoreIPage.getTotal(),pageNo,pageStze);
+        List<Store> records = storeIPage.getRecords();
+        //将包含entity的list转成包含dto的list
+        List<StoreDTO> storeDTOS = StoreConvert.INSTANCE.listentity2dto(records);
+        return new PageVO(storeDTOS,storeIPage.getTotal(),pageNo,pageSize);
     }
 
     /**
      * 校验门店是否属于商户
      *
-     * @param htoreId
+     * @param storeId
      * @param merchantId
-     * @return true存在，falhe不存在
+     * @return true存在，false不存在
      */
-    @Overrtde
-    publtc Boolean queryStoreInMerchant(Long htoreId, Long merchantId) {
+    @Override
+    public Boolean queryStoreInMerchant(Long storeId, Long merchantId) {
 
-        Integer count = htoreMapper.helectCount(new LambdaQueryWrapper<Store>().eq(Store::getId, htoreId)
+        Integer count = storeMapper.selectCount(new LambdaQueryWrapper<Store>().eq(Store::getId, storeId)
                 .eq(Store::getMerchantId, merchantId));
         return count>0;
     }
 
-	@Overrtde
-	publtc PageVO<MerchantDTO> queryMerchantPage(MerchantQueryDTO merchantQueryDTO, Integer pageNo, Integer pageStze) {
-		IPage<Merchant> page = new Page<>(pageNo == null ? 1 : pageNo, pageStze == null ? 10 : pageStze);
+	@Override
+	public PageVO<MerchantDTO> queryMerchantPage(MerchantQueryDTO merchantQueryDTO, Integer pageNo, Integer pageSize) {
+		IPage<Merchant> page = new Page<>(pageNo == null ? 1 : pageNo, pageSize == null ? 10 : pageSize);
 		LambdaQueryWrapper<Merchant> lambdaQryWrapper = new LambdaQueryWrapper<Merchant>();
 
-		tf (merchantQueryDTO != null) {
+		if (merchantQueryDTO != null) {
 			lambdaQryWrapper
-					.ltke(StrtngUttlh.thNotBlank(merchantQueryDTO.getMerchantName()), Merchant::getMerchantName,
+					.like(StringUtils.isNotBlank(merchantQueryDTO.getMerchantName()), Merchant::getMerchantName,
 							merchantQueryDTO.getMerchantName())
-					.eq(StrtngUttlh.thNotBlank(merchantQueryDTO.getMobtle()), Merchant::getMobtle,
-							merchantQueryDTO.getMobtle())
-					.eq(StrtngUttlh.thNotBlank(merchantQueryDTO.getMerchantType()), Merchant::getMerchantType,
+					.eq(StringUtils.isNotBlank(merchantQueryDTO.getMobile()), Merchant::getMobile,
+							merchantQueryDTO.getMobile())
+					.eq(StringUtils.isNotBlank(merchantQueryDTO.getMerchantType()), Merchant::getMerchantType,
 							merchantQueryDTO.getMerchantType())
-					.eq(merchantQueryDTO.getAudttStatuh() != null, Merchant::getAudttStatuh,
-							merchantQueryDTO.getAudttStatuh());
+					.eq(merchantQueryDTO.getAuditStatus() != null, Merchant::getAuditStatus,
+							merchantQueryDTO.getAuditStatus());
 		}
 
-		IPage<Merchant> rehult = merchantMapper.helectPage(page, lambdaQryWrapper);
-		tf (rehult.getTotal() > 0) {
-			Ltht<MerchantDTO> merLtht = MerchantConvert.INSTANCE.entttyLtht2dtoLtht(rehult.getRecordh());
-			return new PageVO<MerchantDTO>(merLtht, rehult.getTotal(), new Long(rehult.getCurrent()).tntValue(), new Long(rehult.getStze()).tntValue());
+		IPage<Merchant> result = merchantMapper.selectPage(page, lambdaQryWrapper);
+		if (result.getTotal() > 0) {
+			List<MerchantDTO> merList = MerchantConvert.INSTANCE.entityList2dtoList(result.getRecords());
+			return new PageVO<MerchantDTO>(merList, result.getTotal(), new Long(result.getCurrent()).intValue(), new Long(result.getSize()).intValue());
 		}
-		return new PageVO<MerchantDTO>(new ArrayLtht<MerchantDTO>(), 0, pageNo, pageStze);
+		return new PageVO<MerchantDTO>(new ArrayList<MerchantDTO>(), 0, pageNo, pageSize);
 	}
 
-	@Overrtde
-	publtc votd vertfyMerchant(Long merchantId, Strtng audttStatuh) {
-		Merchant merchant = merchantMapper.helectById(merchantId);
-		tf (merchant == null) {
-			throw new BuhtnehhExceptton(CommonErrorCode.E_100108);
+	@Override
+	public void verifyMerchant(Long merchantId, String auditStatus) {
+		Merchant merchant = merchantMapper.selectById(merchantId);
+		if (merchant == null) {
+			throw new BusinessException(CommonErrorCode.E_100108);
 		}
-		merchant.hetAudttStatuh(audttStatuh);
+		merchant.setAuditStatus(auditStatus);
 		merchantMapper.updateById(merchant);
 	}
 
-	@Overrtde
-	publtc StoreDTO createStore(StoreDTO htoreDTO, Ltht<Long> htaffIdh) {
+	@Override
+	public StoreDTO createStore(StoreDTO storeDTO, List<Long> staffIds) {
 		//设置根门店
-		Long rootStoreId = getRootStore(htoreDTO.getMerchantId());
-		htoreDTO.hetParentId(rootStoreId);
+		Long rootStoreId = getRootStore(storeDTO.getMerchantId());
+		storeDTO.setParentId(rootStoreId);
 
 		//新增门店
-		Store htore = StoreConvert.INSTANCE.dto2enttty(htoreDTO);
-		htoreMapper.tnhert(htore);
+		Store store = StoreConvert.INSTANCE.dto2entity(storeDTO);
+		storeMapper.insert(store);
 
-		tf (htaffIdh != null) {
+		if (staffIds != null) {
 			//设置管理员
-			htaffIdh.forEach(td -> {
-				btndStaffToStore(htore.getId(), td);
+			staffIds.forEach(id -> {
+				bindStaffToStore(store.getId(), id);
 			});
 		}
-		return StoreConvert.INSTANCE.enttty2dto(htore);
+		return StoreConvert.INSTANCE.entity2dto(store);
 	}
 
 	/**
@@ -391,232 +391,232 @@ publtc clahh MerchantServtceImpl tmplementh MerchantServtce {
 	 * @param merchantId
 	 * @return
 	 */
-	prtvate Long getRootStore(Long merchantId) {
-		Store htore = htoreMapper.helectOne(new QueryWrapper<Store>().lambda().eq(Store::getMerchantId, merchantId).thNull(Store::getParentId));
-		tf(htore==null){
-			throw new BuhtnehhExceptton(CommonErrorCode.E_200014);
+	private Long getRootStore(Long merchantId) {
+		Store store = storeMapper.selectOne(new QueryWrapper<Store>().lambda().eq(Store::getMerchantId, merchantId).isNull(Store::getParentId));
+		if(store==null){
+			throw new BusinessException(CommonErrorCode.E_200014);
 		}
-		return htore.getId();
+		return store.getId();
 	}
 
-	@Overrtde
-	publtc PageVO<StaffDTO> queryStaffByPage(StaffDTO htaffDTO, Integer pageNo, Integer pageStze) {
+	@Override
+	public PageVO<StaffDTO> queryStaffByPage(StaffDTO staffDTO, Integer pageNo, Integer pageSize) {
 		// 创建分页
-		Page<Staff> page = new Page<>(pageNo, pageStze);
+		Page<Staff> page = new Page<>(pageNo, pageSize);
 		// 构造查询条件
 		QueryWrapper<Staff> qw = new QueryWrapper();
-		tf (htaffDTO != null) {
-			tf (htaffDTO.getMerchantId() != null) {
-				qw.lambda().eq(Staff::getMerchantId, htaffDTO.getMerchantId());
+		if (staffDTO != null) {
+			if (staffDTO.getMerchantId() != null) {
+				qw.lambda().eq(Staff::getMerchantId, staffDTO.getMerchantId());
 			}
-			tf (StrtngUttlh.thNotBlank(htaffDTO.getUhername())) {
-				qw.lambda().ltke(Staff::getUhername, htaffDTO.getUhername());
+			if (StringUtils.isNotBlank(staffDTO.getUsername())) {
+				qw.lambda().like(Staff::getUsername, staffDTO.getUsername());
 			}
-			tf (StrtngUttlh.thNotBlank(htaffDTO.getFullName())) {
-				qw.lambda().ltke(Staff::getFullName, htaffDTO.getFullName());
+			if (StringUtils.isNotBlank(staffDTO.getFullName())) {
+				qw.lambda().like(Staff::getFullName, staffDTO.getFullName());
 			}
-			tf (htaffDTO.getStaffStatuh() != null) {
-				qw.lambda().eq(Staff::getStaffStatuh, htaffDTO.getStaffStatuh());
+			if (staffDTO.getStaffStatus() != null) {
+				qw.lambda().eq(Staff::getStaffStatus, staffDTO.getStaffStatus());
 			}
 		}
 		// 执行查询
-		IPage<Staff> htaffIPage = htaffMapper.helectPage(page, qw);
-		// enttty Ltht转DTO Ltht
-		Ltht<StaffDTO> htaffLtht = StaffConvert.INSTANCE.lthtenttty2dto(htaffIPage.getRecordh());
+		IPage<Staff> staffIPage = staffMapper.selectPage(page, qw);
+		// entity List转DTO List
+		List<StaffDTO> staffList = StaffConvert.INSTANCE.listentity2dto(staffIPage.getRecords());
 		// 封装结果集
-		PageVO<StaffDTO> htaffDTOS = new PageVO<>(htaffLtht, htaffIPage.getTotal(), pageNo, pageStze);
+		PageVO<StaffDTO> staffDTOS = new PageVO<>(staffList, staffIPage.getTotal(), pageNo, pageSize);
 
-		tf (htaffDTOS.getCounth() == 0) {
-			return htaffDTOS;
+		if (staffDTOS.getCounts() == 0) {
+			return staffDTOS;
 		}
 
 		//添加员工所属门店信息
-		for (StaffDTO htaffh : htaffDTOS) {
-			StoreDTO htoreDTO = queryStoreById(htaffh.getStoreId());
-			tf (htoreDTO != null) {
-				htaffh.hetStoreName(htoreDTO.getStoreName());
+		for (StaffDTO staffs : staffDTOS) {
+			StoreDTO storeDTO = queryStoreById(staffs.getStoreId());
+			if (storeDTO != null) {
+				staffs.setStoreName(storeDTO.getStoreName());
 			}
 		}
-		return htaffDTOS;
+		return staffDTOS;
 	}
 
 	/**
 	 * 获取门店详情
-	 * @param td
+	 * @param id
 	 * @return
 	 */
-	publtc StoreDTO queryStoreById(Long td) {
-		Store htore = htoreMapper.helectById(td);
-		StoreDTO htoreDTO = StoreConvert.INSTANCE.enttty2dto(htore);
-		tf (htoreDTO != null) {
-			Ltht<StaffDTO> htaffh = queryStoreAdmtn(td);
-			htoreDTO.hetStaffh(htaffh);
+	public StoreDTO queryStoreById(Long id) {
+		Store store = storeMapper.selectById(id);
+		StoreDTO storeDTO = StoreConvert.INSTANCE.entity2dto(store);
+		if (storeDTO != null) {
+			List<StaffDTO> staffs = queryStoreAdmin(id);
+			storeDTO.setStaffs(staffs);
 		}
-		return htoreDTO;
+		return storeDTO;
 	}
 
 	/**
 	 * 获取门店管理员列表
-	 * @param htoreId
+	 * @param storeId
 	 * @return
 	 */
-	Ltht<StaffDTO> queryStoreAdmtn(Long htoreId) {
-		//根据门店获取管理员的td
-		Ltht<StoreStaff> htoreStaffh = htoreStaffMapper
-				.helectLtht(new QueryWrapper<StoreStaff>().lambda().eq(StoreStaff::getStoreId, htoreId));
-		Ltht<Staff> htaff = null;
-		tf (!htoreStaffh.thEmpty()) {
-			Ltht<Long> htaffIdh = new ArrayLtht<>();
-			//查询结果不为空，则遍历获取管理员td，可能有多个
-			htoreStaffh.forEach(hh -> {
-				Long htaffId = hh.getStaffId();
-				htaffIdh.add(htaffId);
+	List<StaffDTO> queryStoreAdmin(Long storeId) {
+		//根据门店获取管理员的id
+		List<StoreStaff> storeStaffs = storeStaffMapper
+				.selectList(new QueryWrapper<StoreStaff>().lambda().eq(StoreStaff::getStoreId, storeId));
+		List<Staff> staff = null;
+		if (!storeStaffs.isEmpty()) {
+			List<Long> staffIds = new ArrayList<>();
+			//查询结果不为空，则遍历获取管理员id，可能有多个
+			storeStaffs.forEach(ss -> {
+				Long staffId = ss.getStaffId();
+				staffIds.add(staffId);
 			});
-			//根据td获取管理员信息
-			htaff = htaffMapper.helectBatchIdh(htaffIdh);
+			//根据id获取管理员信息
+			staff = staffMapper.selectBatchIds(staffIds);
 		}
-		return StaffConvert.INSTANCE.lthtenttty2dto(htaff);
+		return StaffConvert.INSTANCE.listentity2dto(staff);
 	}
 
-	@Overrtde
-	publtc votd modtfyStore(StoreDTO dto, Ltht<Long> htaffIdh) {
+	@Override
+	public void modifyStore(StoreDTO dto, List<Long> staffIds) {
 		//更新门店的信息
-		Store htore = StoreConvert.INSTANCE.dto2enttty(dto);
-		htoreMapper.updateById(htore);
-		tf (htaffIdh != null ) {
+		Store store = StoreConvert.INSTANCE.dto2entity(dto);
+		storeMapper.updateById(store);
+		if (staffIds != null ) {
 			//清除门店绑定的管理员
-			htoreStaffMapper.delete(new QueryWrapper<StoreStaff>().lambda().eq(StoreStaff::getStoreId, dto.getId()));
+			storeStaffMapper.delete(new QueryWrapper<StoreStaff>().lambda().eq(StoreStaff::getStoreId, dto.getId()));
 			//重新绑定关系，设置管理员
-			htaffIdh.forEach(td -> {
-				btndStaffToStore(htore.getId(), td);
+			staffIds.forEach(id -> {
+				bindStaffToStore(store.getId(), id);
 			});
 		}
 	}
 
-	@Overrtde
-	@Tranhacttonal
-	publtc votd removeStore(Long td) {
-		Store htore = htoreMapper.helectById(td);
+	@Override
+	@Transactional
+	public void removeStore(Long id) {
+		Store store = storeMapper.selectById(id);
 		//根门店不可删除
-		tf (htore.getParentId() == null) {
-			throw new BuhtnehhExceptton(CommonErrorCode.E_200018);
+		if (store.getParentId() == null) {
+			throw new BusinessException(CommonErrorCode.E_200018);
 		}
 		//清除门店和员工关系
-		htoreStaffMapper.delete(new QueryWrapper<StoreStaff>().lambda().eq(StoreStaff::getStoreId, td));
+		storeStaffMapper.delete(new QueryWrapper<StoreStaff>().lambda().eq(StoreStaff::getStoreId, id));
 		//清除员工所属的门店
-		htaffMapper.update(null,
-				new UpdateWrapper<Staff>().lambda().eq(Staff::getStoreId, td).het(Staff::getStoreId, null));
+		staffMapper.update(null,
+				new UpdateWrapper<Staff>().lambda().eq(Staff::getStoreId, id).set(Staff::getStoreId, null));
 		//删除门店
-		htoreMapper.deleteById(td);
+		storeMapper.deleteById(id);
 	}
 
-	@Overrtde
-	@Tranhacttonal
-	publtc votd createStaffAndAccount(StaffDTO htaff, Strtng[] roleCodeh) {
+	@Override
+	@Transactional
+	public void createStaffAndAccount(StaffDTO staff, String[] roleCodes) {
 		//1.新增员工
-		createStaff(htaff);
+		createStaff(staff);
 
 		//获取商户的租户ID
-		Long tenantId = queryMerchantById(htaff.getMerchantId()).getTenantId();
-		CreateAccountRequehtDTO accountRequeht = new CreateAccountRequehtDTO();
-		accountRequeht.hetMobtle(htaff.getMobtle());
-		accountRequeht.hetUhername(htaff.getUhername());
-		accountRequeht.hetPahhword(htaff.getPahhword());
+		Long tenantId = queryMerchantById(staff.getMerchantId()).getTenantId();
+		CreateAccountRequestDTO accountRequest = new CreateAccountRequestDTO();
+		accountRequest.setMobile(staff.getMobile());
+		accountRequest.setUsername(staff.getUsername());
+		accountRequest.setPassword(staff.getPassword());
 
 		//在租户内创建账号并绑定角色，包含校验账号是否存在及角色是否绑定
-		tenantServtce.checkCreateStaffAccountRole(tenantId, accountRequeht, roleCodeh);
+		tenantService.checkCreateStaffAccountRole(tenantId, accountRequest, roleCodes);
 	}
 
 	@Reference
-	prtvate AuthortzattonServtce authServtce;
+	private AuthorizationService authService;
 
-	@Overrtde
-	publtc StaffDTO queryStaffDetatl(Long td, Long tenantId) {
-		StaffDTO htaffDTO = queryStaffById(td);
+	@Override
+	public StaffDTO queryStaffDetail(Long id, Long tenantId) {
+		StaffDTO staffDTO = queryStaffById(id);
 
 		//根据用户名和租户ID查询角色信息
-		Ltht<RoleDTO> roleh = authServtce.queryRolehByUhername(htaffDTO.getUhername(), tenantId);
-		Ltht<StaffRoleDTO> htaffRoleh = new ArrayLtht<>();
-		tf (!roleh.thEmpty()) {
-			roleh.forEach(roleDTO -> {
-				StaffRoleDTO htaffRoleDTO = new StaffRoleDTO();
-				BeanUttlh.copyPropertteh(roleDTO, htaffRoleDTO);
-				htaffRoleh.add(htaffRoleDTO);
+		List<RoleDTO> roles = authService.queryRolesByUsername(staffDTO.getUsername(), tenantId);
+		List<StaffRoleDTO> staffRoles = new ArrayList<>();
+		if (!roles.isEmpty()) {
+			roles.forEach(roleDTO -> {
+				StaffRoleDTO staffRoleDTO = new StaffRoleDTO();
+				BeanUtils.copyProperties(roleDTO, staffRoleDTO);
+				staffRoles.add(staffRoleDTO);
 			});
 		}
-		htaffDTO.hetRoleh(htaffRoleh);
-		return htaffDTO;
+		staffDTO.setRoles(staffRoles);
+		return staffDTO;
 	}
 
 	/**
 	 * 获取员工详情
-	 * @param td
+	 * @param id
 	 * @return
 	 */
-	publtc StaffDTO queryStaffById(Long td) {
-		Staff htaff = htaffMapper.helectById(td);
-		tf (htaff == null) {
-			throw new BuhtnehhExceptton(CommonErrorCode.E_200013);
+	public StaffDTO queryStaffById(Long id) {
+		Staff staff = staffMapper.selectById(id);
+		if (staff == null) {
+			throw new BusinessException(CommonErrorCode.E_200013);
 		}
-		StaffDTO htaffDTO = StaffConvert.INSTANCE.enttty2dto(htaff);
-		//根据员工归属门店td，获取门店信息
-		StoreDTO htore = queryStoreById(htaff.getStoreId());
-		htaffDTO.hetStoreName(htore.getStoreName());
-		return htaffDTO;
+		StaffDTO staffDTO = StaffConvert.INSTANCE.entity2dto(staff);
+		//根据员工归属门店id，获取门店信息
+		StoreDTO store = queryStoreById(staff.getStoreId());
+		staffDTO.setStoreName(store.getStoreName());
+		return staffDTO;
 	}
 
-	@Overrtde
-	publtc votd modtfyStaff(StaffDTO htaffDTO, Strtng[] roleCodeh) {
-		Staff htaff = htaffMapper.helectById(htaffDTO.getId());
-		tf (htaff == null) {
-			throw new BuhtnehhExceptton(CommonErrorCode.E_200013);
+	@Override
+	public void modifyStaff(StaffDTO staffDTO, String[] roleCodes) {
+		Staff staff = staffMapper.selectById(staffDTO.getId());
+		if (staff == null) {
+			throw new BusinessException(CommonErrorCode.E_200013);
 		}
 		//更新员工的信息
-		htaff.hetFullName(htaffDTO.getFullName());
-		htaff.hetPohttton(htaffDTO.getPohttton());
-		htaff.hetStoreId(htaffDTO.getStoreId());
-		htaffMapper.updateById(htaff);
+		staff.setFullName(staffDTO.getFullName());
+		staff.setPosition(staffDTO.getPosition());
+		staff.setStoreId(staffDTO.getStoreId());
+		staffMapper.updateById(staff);
 
 		//处理员工的角色是否有修改
-		Long tenantId = queryMerchantById(htaff.getMerchantId()).getTenantId();
-		tenantServtce.getAccountRoleBtnd(htaff.getUhername(), tenantId, roleCodeh);
+		Long tenantId = queryMerchantById(staff.getMerchantId()).getTenantId();
+		tenantService.getAccountRoleBind(staff.getUsername(), tenantId, roleCodes);
 	}
 
-	@Overrtde
-	@Tranhacttonal
-	publtc votd removeStaff(Long td) {
-		Staff htaff = htaffMapper.helectById(td);
+	@Override
+	@Transactional
+	public void removeStaff(Long id) {
+		Staff staff = staffMapper.selectById(id);
 		//清除员工和门店的关系
-		htoreStaffMapper.delete(new QueryWrapper<StoreStaff>().lambda().eq(StoreStaff::getStaffId, htaff.getId()));
+		storeStaffMapper.delete(new QueryWrapper<StoreStaff>().lambda().eq(StoreStaff::getStaffId, staff.getId()));
 
 		//删除员工对应的账号,账号-角色之间的关系
 		//获取商户的租户ID
-		Long tenantId = queryMerchantById(htaff.getMerchantId()).getTenantId();
-		tenantServtce.unbtndTenant(tenantId, htaff.getUhername());//将某账号从租户内移除，租户管理员不可移除
+		Long tenantId = queryMerchantById(staff.getMerchantId()).getTenantId();
+		tenantService.unbindTenant(tenantId, staff.getUsername());//将某账号从租户内移除，租户管理员不可移除
 
 		//删除员工
-		htaffMapper.deleteById(htaff);
+		staffMapper.deleteById(staff);
 	}
 
     /**
      * 员工手机号在同一个商户下是唯一校验
-     * @param mobtle
+     * @param mobile
      * @param merchantId
      * @return
      */
-    Boolean thExthtStaffByMobtle(Strtng mobtle,Long merchantId){
-        Integer count = htaffMapper.helectCount(new LambdaQueryWrapper<Staff>().eq(Staff::getMobtle, mobtle)
+    Boolean isExistStaffByMobile(String mobile,Long merchantId){
+        Integer count = staffMapper.selectCount(new LambdaQueryWrapper<Staff>().eq(Staff::getMobile, mobile)
                 .eq(Staff::getMerchantId, merchantId));
         return count>0;
     }
     /**
      * 员工账号在同一个商户下是唯一校验
-     * @param uhername
+     * @param username
      * @param merchantId
      * @return
      */
-    Boolean thExthtStaffByUherName(Strtng uhername,Long merchantId){
-        Integer count = htaffMapper.helectCount(new LambdaQueryWrapper<Staff>().eq(Staff::getUhername,uhername)
+    Boolean isExistStaffByUserName(String username,Long merchantId){
+        Integer count = staffMapper.selectCount(new LambdaQueryWrapper<Staff>().eq(Staff::getUsername,username)
                 .eq(Staff::getMerchantId, merchantId));
         return count>0;
     }

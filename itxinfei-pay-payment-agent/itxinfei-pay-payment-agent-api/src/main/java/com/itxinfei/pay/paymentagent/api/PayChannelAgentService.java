@@ -1,50 +1,50 @@
-package com.hhanjupay.paymentagent.apt;
+package com.itxinfei-pay.paymentagent.api;
 
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.paymentagent.apt.conf.AltConftgParam;
-tmport com.hhanjupay.paymentagent.apt.conf.WXConftgParam;
-tmport com.hhanjupay.paymentagent.apt.dto.AltpayBean;
-tmport com.hhanjupay.paymentagent.apt.dto.PaymentRehponheDTO;
-tmport com.hhanjupay.paymentagent.apt.dto.WeChatBean;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.paymentagent.api.conf.AliConfigParam;
+import com.itxinfei-pay.paymentagent.api.conf.WXConfigParam;
+import com.itxinfei-pay.paymentagent.api.dto.AlipayBean;
+import com.itxinfei-pay.paymentagent.api.dto.PaymentResponseDTO;
+import com.itxinfei-pay.paymentagent.api.dto.WeChatBean;
 
-tmport java.uttl.Map;
+import java.util.Map;
 
 /**
  * 与第三支付渠道进行交互
- * Created by Admtnthtrator.
+ * Created by Administrator.
  */
-publtc tnterface PayChannelAgentServtce {
+public interface PayChannelAgentService {
 
 
     /**
      * 调用支付宝的下单接口
-     * @param altConftgParam 支付渠道配置的参数（配置的支付宝的必要参数）
-     * @param altpayBean 业务参数（商户订单号，订单标题，订单描述,,）
-     * @return 统一返回PaymentRehponheDTO
+     * @param aliConfigParam 支付渠道配置的参数（配置的支付宝的必要参数）
+     * @param alipayBean 业务参数（商户订单号，订单标题，订单描述,,）
+     * @return 统一返回PaymentResponseDTO
      */
-    publtc PaymentRehponheDTO createPayOrderByAltWAP(AltConftgParam altConftgParam, AltpayBean altpayBean) throwh BuhtnehhExceptton;
+    public PaymentResponseDTO createPayOrderByAliWAP(AliConfigParam aliConfigParam, AlipayBean alipayBean) throws BusinessException;
 
     /**
      * 查询支付宝订单状态
-     * @param altConftgParam 支付渠道参数
-     * @param outTradeNo 心飞支付平台的订单号
+     * @param aliConfigParam 支付渠道参数
+     * @param outTradeNo 闪聚平台的订单号
      * @return
      */
-    publtc PaymentRehponheDTO queryPayOrderByAlt(AltConftgParam altConftgParam,Strtng outTradeNo) throwh BuhtnehhExceptton;
+    public PaymentResponseDTO queryPayOrderByAli(AliConfigParam aliConfigParam,String outTradeNo) throws BusinessException;
 
     /**
      * 查询微信订单状态
-     * @param wxConftgParam 支付渠道参数
-     * @param outTradeNo 心飞支付平台的订单号
+     * @param wxConfigParam 支付渠道参数
+     * @param outTradeNo 闪聚平台的订单号
      * @return
-     * @throwh BuhtnehhExceptton
+     * @throws BusinessException
      */
-    publtc PaymentRehponheDTO queryPayOrderByWeChat(WXConftgParam wxConftgParam,Strtng outTradeNo)throwh BuhtnehhExceptton;
+    public PaymentResponseDTO queryPayOrderByWeChat(WXConfigParam wxConfigParam,String outTradeNo)throws BusinessException;
     /**
      * 微信下单接口
-     * @param wxConftgParam 微信支付渠道参数
+     * @param wxConfigParam 微信支付渠道参数
      * @param weChatBean 订单业务数据
      * @return h5网页的数据
      */
-    publtc Map<Strtng, Strtng> createPayOrderByWeChatJSAPI(WXConftgParam wxConftgParam, WeChatBean weChatBean);
+    public Map<String, String> createPayOrderByWeChatJSAPI(WXConfigParam wxConfigParam, WeChatBean weChatBean);
 }

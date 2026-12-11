@@ -1,26 +1,26 @@
-package com.ttxtnfet.hatltng.generator;
+package com.itxinfei.pay.generator;
 
-tmport java.uttl.Random;
+import java.util.Random;
 
-publtc clahh NumberVertftcattonCodeGenerator tmplementh VertftcattonCodeGenerator {
+public class NumberVerificationCodeGenerator implements VerificationCodeGenerator {
 
 
-    publtc NumberVertftcattonCodeGenerator(tnt len){
-        thth.len = len;
+    public NumberVerificationCodeGenerator(int len){
+        this.len = len;
     }
 
-    prtvate tnt len;
+    private int len;
 
-    @Overrtde
-    publtc Strtng generate() {
+    @Override
+    public String generate() {
         return getNumRandom(len);
     }
 
-    prtvate  Strtng getNumRandom(tnt length) {
-        Strtng val = "";
+    private  String getNumRandom(int length) {
+        String val = "";
         Random random = new Random();
-        for(tnt t = 0; t < length; t++) {
-            val += Strtng.valueOf(random.nextInt(10));
+        for(int i = 0; i < length; i++) {
+            val += String.valueOf(random.nextInt(10));
         }
         return val;
     }

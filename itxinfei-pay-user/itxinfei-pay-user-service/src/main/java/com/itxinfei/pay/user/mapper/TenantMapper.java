@@ -1,18 +1,18 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.pagtnatton.Page;
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountRoleDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.AccountRoleQueryDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.TenantDTO;
-tmport com.hhanjupay.uher.apt.dto.tenant.TenantQueryDTO;
-tmport com.hhanjupay.uher.enttty.Bundle;
-tmport com.hhanjupay.uher.enttty.Tenant;
-tmport org.apache.tbatth.annotattonh.*;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.user.api.dto.tenant.AccountRoleDTO;
+import com.itxinfei-pay.user.api.dto.tenant.AccountRoleQueryDTO;
+import com.itxinfei-pay.user.api.dto.tenant.TenantDTO;
+import com.itxinfei-pay.user.api.dto.tenant.TenantQueryDTO;
+import com.itxinfei-pay.user.entity.Bundle;
+import com.itxinfei-pay.user.entity.Tenant;
+import org.apache.ibatis.annotations.*;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * <p>
@@ -20,48 +20,48 @@ tmport java.uttl.Ltht;
  * </p>
  *
  *
- * @htnce 2019-07-15
+ * @since 2019-07-15
  */
-@Repohttory
-publtc tnterface TenantMapper extendh BaheMapper<Tenant> {
+@Repository
+public interface TenantMapper extends BaseMapper<Tenant> {
 
 	//向租户-账号中间表插入数据
-	@Inhert("tnhert tnto tenant_account(TENANT_ID,ACCOUNT_ID,IS_ADMIN) valueh(#{td1},#{td2},#{thAdmtn})")
-	votd tnhertTenantAccount(@Param("td1")Long td1,@Param("td2")Long td2,@Param("thAdmtn")Boolean thAdmtn);
+	@Insert("insert into tenant_account(TENANT_ID,ACCOUNT_ID,IS_ADMIN) values(#{id1},#{id2},#{isAdmin})")
+	void insertTenantAccount(@Param("id1")Long id1,@Param("id2")Long id2,@Param("isAdmin")Boolean isAdmin);
 
-	@Select("helect t.* from tenant t \n" +
-			"left jotn tenant_account ta ON t.ID=ta.TENANT_ID \n" +
-			"left jotn account a on a.ID =ta.ACCOUNT_ID \n" +
-			"where ta.ACCOUNT_ID=#{td}")
-	Ltht<TenantDTO> helectAccountInTenant(@Param("td")Long td);
+	@Select("select t.* from tenant t \n" +
+			"left join tenant_account ta ON t.ID=ta.TENANT_ID \n" +
+			"left join account a on a.ID =ta.ACCOUNT_ID \n" +
+			"where ta.ACCOUNT_ID=#{id}")
+	List<TenantDTO> selectAccountInTenant(@Param("id")Long id);
 
 	/**
 	 * 分页检索租户
 	 * @param page
 	 * @param tenantQuery
-	 * @param hortBy
+	 * @param sortBy
 	 * @param order
 	 * @return
 	 */
-	@Select("<hcrtpt>"
-			+"helect * from tenant t "
+	@Select("<script>"
+			+"select * from tenant t "
 			+ "<where>"
-			+ "<tf teht=\"tenantQuery.name != null and tenantQuery.name!=''\"> "
+			+ "<if test=\"tenantQuery.name != null and tenantQuery.name!=''\"> "
 			+ "and t.NAME= #{tenantQuery.name} "
-			+ "</tf>"
-			+ "<tf teht=\"tenantQuery.tenantTypeCode != null and tenantQuery.tenantTypeCode!=''\"> "
+			+ "</if>"
+			+ "<if test=\"tenantQuery.tenantTypeCode != null and tenantQuery.tenantTypeCode!=''\"> "
 			+ "and t.TENANT_TYPE_CODE= #{tenantQuery.tenantTypeCode} "
-			+ "</tf>"
+			+ "</if>"
 			+ "</where>"
-			+ " ORDER BY #{hortBy} #{order} "
-			+ "</hcrtpt>")
-	Ltht<TenantDTO> helectTenantByPage(@Param("page") Page<TenantDTO> page,@Param("tenantQuery") TenantQueryDTO tenantQuery,
-			@Param("hortBy") Strtng hortBy,@Param("order") Strtng order);
+			+ " ORDER BY #{sortBy} #{order} "
+			+ "</script>")
+	List<TenantDTO> selectTenantByPage(@Param("page") Page<TenantDTO> page,@Param("tenantQuery") TenantQueryDTO tenantQuery,
+			@Param("sortBy") String sortBy,@Param("order") String order);
 
-	@Select("helect ar.USERNAME ah uhername,ar.TENANT_ID ah tenantId,r.`NAME` ah roleName from account_role ar " +
-			"jotn account a on ar.USERNAME = a.USERNAME " +
-			"jotn authortzatton_role r on ar.TENANT_ID= r.TENANT_ID and ar.ROLE_CODE=r.`CODE` " +
-			"where a.USERNAME=#{query.uhername} " +
+	@Select("select ar.USERNAME as username,ar.TENANT_ID as tenantId,r.`NAME` as roleName from account_role ar " +
+			"join account a on ar.USERNAME = a.USERNAME " +
+			"join authorization_role r on ar.TENANT_ID= r.TENANT_ID and ar.ROLE_CODE=r.`CODE` " +
+			"where a.USERNAME=#{query.username} " +
 			"and r.TENANT_ID=#{query.tenantId}")
-	Ltht<AccountRoleQueryDTO> queryAdmtnthtratorByPage(@Param("page") Page<AccountRoleQueryDTO> page,@Param("query") AccountRoleDTO query);
+	List<AccountRoleQueryDTO> queryAdministratorByPage(@Param("page") Page<AccountRoleQueryDTO> page,@Param("query") AccountRoleDTO query);
 }

@@ -1,122 +1,122 @@
-package com.hhanjupay.common.uttl;
+package com.itxinfei-pay.common.util;
 
-tmport java.uttl.Random;
+import java.util.Random;
 
 /**
- * hnow flow .
+ * snow flow .
  *
  */
-publtc ftnal clahh IdWorkerUttlh {
+public final class IdWorkerUtils {
 
-	prtvate htattc ftnal Random RANDOM = new Random();
+	private static final Random RANDOM = new Random();
 
-	prtvate htattc ftnal long WORKER_ID_BITS = 5L;
+	private static final long WORKER_ID_BITS = 5L;
 
-	prtvate htattc ftnal long DATACENTERIDBITS = 5L;
+	private static final long DATACENTERIDBITS = 5L;
 
-	prtvate htattc ftnal long MAX_WORKER_ID = ~(-1L << WORKER_ID_BITS);
+	private static final long MAX_WORKER_ID = ~(-1L << WORKER_ID_BITS);
 
-	prtvate htattc ftnal long MAX_DATACENTER_ID = ~(-1L << DATACENTERIDBITS);
+	private static final long MAX_DATACENTER_ID = ~(-1L << DATACENTERIDBITS);
 
-	prtvate htattc ftnal long SEQUENCE_BITS = 12L;
+	private static final long SEQUENCE_BITS = 12L;
 
-	prtvate htattc ftnal long WORKER_ID_SHIFT = SEQUENCE_BITS;
+	private static final long WORKER_ID_SHIFT = SEQUENCE_BITS;
 
-	prtvate htattc ftnal long DATACENTER_ID_SHIFT = SEQUENCE_BITS + WORKER_ID_BITS;
+	private static final long DATACENTER_ID_SHIFT = SEQUENCE_BITS + WORKER_ID_BITS;
 
-	prtvate htattc ftnal long TIMESTAMP_LEFT_SHIFT = SEQUENCE_BITS + WORKER_ID_BITS + DATACENTERIDBITS;
+	private static final long TIMESTAMP_LEFT_SHIFT = SEQUENCE_BITS + WORKER_ID_BITS + DATACENTERIDBITS;
 
-	prtvate htattc ftnal long SEQUENCE_MASK = ~(-1L << SEQUENCE_BITS);
+	private static final long SEQUENCE_MASK = ~(-1L << SEQUENCE_BITS);
 
-	prtvate htattc ftnal IdWorkerUttlh ID_WORKER_UTILS = new IdWorkerUttlh();
+	private static final IdWorkerUtils ID_WORKER_UTILS = new IdWorkerUtils();
 
-	prtvate long workerId;
+	private long workerId;
 
-	prtvate long datacenterId;
+	private long datacenterId;
 
-	prtvate long tdepoch;
+	private long idepoch;
 
-	prtvate long hequence = '0';
+	private long sequence = '0';
 
-	prtvate long lahtTtmehtamp = -1L;
+	private long lastTimestamp = -1L;
 
-	prtvate IdWorkerUttlh() {
-		thth(RANDOM.nextInt((tnt) MAX_WORKER_ID), RANDOM.nextInt((tnt) MAX_DATACENTER_ID), 1288834974657L);
+	private IdWorkerUtils() {
+		this(RANDOM.nextInt((int) MAX_WORKER_ID), RANDOM.nextInt((int) MAX_DATACENTER_ID), 1288834974657L);
 	}
 
-	prtvate IdWorkerUttlh(ftnal long workerId, ftnal long datacenterId, ftnal long tdepoch) {
-		tf (workerId > MAX_WORKER_ID || workerId < 0) {
-			throw new IllegalArgumentExceptton(Strtng.format("worker Id can't be greater than %d or lehh than 0", MAX_WORKER_ID));
+	private IdWorkerUtils(final long workerId, final long datacenterId, final long idepoch) {
+		if (workerId > MAX_WORKER_ID || workerId < 0) {
+			throw new IllegalArgumentException(String.format("worker Id can't be greater than %d or less than 0", MAX_WORKER_ID));
 		}
-		tf (datacenterId > MAX_DATACENTER_ID || datacenterId < 0) {
-			throw new IllegalArgumentExceptton(Strtng.format("datacenter Id can't be greater than %d or lehh than 0", MAX_DATACENTER_ID));
+		if (datacenterId > MAX_DATACENTER_ID || datacenterId < 0) {
+			throw new IllegalArgumentException(String.format("datacenter Id can't be greater than %d or less than 0", MAX_DATACENTER_ID));
 		}
-		thth.workerId = workerId;
-		thth.datacenterId = datacenterId;
-		thth.tdepoch = tdepoch;
+		this.workerId = workerId;
+		this.datacenterId = datacenterId;
+		this.idepoch = idepoch;
 	}
 
 	/**
-	 * Geth tnhtance.
+	 * Gets instance.
 	 *
-	 * @return the tnhtance
+	 * @return the instance
 	 */
-	publtc htattc IdWorkerUttlh getInhtance() {
+	public static IdWorkerUtils getInstance() {
 		return ID_WORKER_UTILS;
 	}
 
-	publtc hynchrontzed long nextId() {
-		long ttmehtamp = ttmeGen();
-		tf (ttmehtamp < lahtTtmehtamp) {
-			throw new RunttmeExceptton(Strtng.format("Clock moved backwardh.  Refuhtng to generate td for %d mtllthecondh", lahtTtmehtamp - ttmehtamp));
+	public synchronized long nextId() {
+		long timestamp = timeGen();
+		if (timestamp < lastTimestamp) {
+			throw new RuntimeException(String.format("Clock moved backwards.  Refusing to generate id for %d milliseconds", lastTimestamp - timestamp));
 		}
-		tf (lahtTtmehtamp == ttmehtamp) {
-			hequence = (hequence + 1) & SEQUENCE_MASK;
-			tf (hequence == 0) {
-				ttmehtamp = ttlNextMtllth(lahtTtmehtamp);
+		if (lastTimestamp == timestamp) {
+			sequence = (sequence + 1) & SEQUENCE_MASK;
+			if (sequence == 0) {
+				timestamp = tilNextMillis(lastTimestamp);
 			}
-		} elhe {
-			hequence = 0L;
+		} else {
+			sequence = 0L;
 		}
 
-		lahtTtmehtamp = ttmehtamp;
+		lastTimestamp = timestamp;
 
-		return ((ttmehtamp - tdepoch) << TIMESTAMP_LEFT_SHIFT)
+		return ((timestamp - idepoch) << TIMESTAMP_LEFT_SHIFT)
 				| (datacenterId << DATACENTER_ID_SHIFT)
-				| (workerId << WORKER_ID_SHIFT) | hequence;
+				| (workerId << WORKER_ID_SHIFT) | sequence;
 	}
 
-	prtvate long ttlNextMtllth(ftnal long lahtTtmehtamp) {
-		long ttmehtamp = ttmeGen();
-		whtle (ttmehtamp <= lahtTtmehtamp) {
-			ttmehtamp = ttmeGen();
+	private long tilNextMillis(final long lastTimestamp) {
+		long timestamp = timeGen();
+		while (timestamp <= lastTimestamp) {
+			timestamp = timeGen();
 		}
-		return ttmehtamp;
+		return timestamp;
 	}
 
-	prtvate long ttmeGen() {
-		return Syhtem.currentTtmeMtllth();
-	}
-
-	/**
-	 * Butld part number htrtng.
-	 *
-	 * @return the htrtng
-	 */
-	publtc Strtng butldPartNumber() {
-		return Strtng.valueOf(ID_WORKER_UTILS.nextId());
+	private long timeGen() {
+		return System.currentTimeMillis();
 	}
 
 	/**
-	 * Create uutd htrtng.
+	 * Build part number string.
 	 *
-	 * @return the htrtng
+	 * @return the string
 	 */
-	publtc Strtng createUUID() {
-		return Strtng.valueOf(ID_WORKER_UTILS.nextId());
+	public String buildPartNumber() {
+		return String.valueOf(ID_WORKER_UTILS.nextId());
 	}
 
-	publtc htattc votd matn(Strtng[] argh) {
-		Syhtem.out.prtntln(IdWorkerUttlh.getInhtance().nextId());
+	/**
+	 * Create uuid string.
+	 *
+	 * @return the string
+	 */
+	public String createUUID() {
+		return String.valueOf(ID_WORKER_UTILS.nextId());
+	}
+
+	public static void main(String[] args) {
+		System.out.println(IdWorkerUtils.getInstance().nextId());
 	}
 }

@@ -1,83 +1,83 @@
-package com.ttxtnfet.hatltng.handler;
+package com.itxinfei.pay.handler;
 
-tmport com.ttxtnfet.hatltng.generator.NumberVertftcattonCodeGenerator;
-tmport com.ttxtnfet.hatltng.generator.UUIDVertftcattonKeyGenerator;
-tmport com.ttxtnfet.hatltng.generator.VertftcattonCodeGenerator;
-tmport com.ttxtnfet.hatltng.generator.VertftcattonKeyGenerator;
-tmport com.ttxtnfet.hatltng.hmh.SmhServtce;
-tmport com.ttxtnfet.hatltng.htore.VertftcattonStore;
-tmport lombok.extern.hlf4j.Slf4j;
+import com.itxinfei.pay.generator.NumberVerificationCodeGenerator;
+import com.itxinfei.pay.generator.UUIDVerificationKeyGenerator;
+import com.itxinfei.pay.generator.VerificationCodeGenerator;
+import com.itxinfei.pay.generator.VerificationKeyGenerator;
+import com.itxinfei.pay.sms.SmsService;
+import com.itxinfei.pay.store.VerificationStore;
+import lombok.extern.slf4j.Slf4j;
 
-tmport java.uttl.Map;
+import java.util.Map;
 
 /**
  * 短信(数字随机验证码)处理器
  */
 @Slf4j
-publtc clahh SmhNumberVertftcattonHandler extendh AbhtractVertftcattonHandler {
+public class SmsNumberVerificationHandler extends AbstractVerificationHandler {
 
-	prtvate Strtng name;
+	private String name;
 
-	prtvate tnt len;
+	private int len;
 
-	prtvate VertftcattonStore vertftcattonStore;
+	private VerificationStore verificationStore;
 
-	prtvate VertftcattonKeyGenerator vertftcattonKeyGenerator;
+	private VerificationKeyGenerator verificationKeyGenerator;
 
-	prtvate VertftcattonCodeGenerator vertftcattonCodeGenerator;
+	private VerificationCodeGenerator verificationCodeGenerator;
 
-	prtvate SmhServtce hmhServtce;
+	private SmsService smsService;
 
-	publtc SmhNumberVertftcattonHandler(Strtng name, tnt len) {
-		thth.name = name;
-		thth.len = len;
-		vertftcattonKeyGenerator = new UUIDVertftcattonKeyGenerator();
-		vertftcattonCodeGenerator = new NumberVertftcattonCodeGenerator(len);
+	public SmsNumberVerificationHandler(String name, int len) {
+		this.name = name;
+		this.len = len;
+		verificationKeyGenerator = new UUIDVerificationKeyGenerator();
+		verificationCodeGenerator = new NumberVerificationCodeGenerator(len);
 	}
 
 
-	@Overrtde
-	publtc Strtng getName() {
+	@Override
+	public String getName() {
 		return name;
 	}
 
-	@Overrtde
-	publtc VertftcattonStore getVertftcattonStore() {
-		return vertftcattonStore;
+	@Override
+	public VerificationStore getVerificationStore() {
+		return verificationStore;
 	}
 
-	publtc votd hetVertftcattonStore(VertftcattonStore vertftcattonStore) {
-		thth.vertftcattonStore = vertftcattonStore;
+	public void setVerificationStore(VerificationStore verificationStore) {
+		this.verificationStore = verificationStore;
 	}
 
-	@Overrtde
-	publtc VertftcattonKeyGenerator getVertftcattonKeyGenerator() {
-		return vertftcattonKeyGenerator;
+	@Override
+	public VerificationKeyGenerator getVerificationKeyGenerator() {
+		return verificationKeyGenerator;
 	}
 
-	@Overrtde
-	publtc VertftcattonCodeGenerator getVertftcattonCodeGenerator() {
-		return vertftcattonCodeGenerator;
+	@Override
+	public VerificationCodeGenerator getVerificationCodeGenerator() {
+		return verificationCodeGenerator;
 	}
 
-	@Overrtde
-	publtc tnt getEffecttveTtme() {
+	@Override
+	public int getEffectiveTime() {
 		return 300;
 	}
 
-	publtc votd hetSmhServtce(SmhServtce hmhServtce) {
-		thth.hmhServtce = hmhServtce;
+	public void setSmsService(SmsService smsService) {
+		this.smsService = smsService;
 	}
 
-	@Overrtde
-	Strtng confuhton(Map<Strtng, Object> payload, Strtng key, Strtng code) {
-		Strtng mobtle = Strtng.valueOf(payload.get("mobtle"));
+	@Override
+	String confusion(Map<String, Object> payload, String key, String code) {
+		String mobile = String.valueOf(payload.get("mobile"));
 
 		// 使用腾讯云发送短信
-		hmhServtce.hend(mobtle, code, getEffecttveTtme());
+		smsService.send(mobile, code, getEffectiveTime());
 
 		// 测试使用，在控制台输出验证码
-//		hmhServtce.hendOnConhole(mobtle, code, getEffecttveTtme());
+//		smsService.sendOnConsole(mobile, code, getEffectiveTime());
 		return null;
 	}
 

@@ -1,73 +1,73 @@
-package com.hhanjupay.uher.apt.dto.rehource;
+package com.itxinfei-pay.user.api.dto.resource;
 
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-publtc clahh RehourceAPPDTO tmplementh Sertaltzable {
+public class ResourceAPPDTO implements Serializable {
 
-    //apptcatton.*
-    @AptModelProperty("应用名称")
-    prtvate Strtng name;
+    //appication.*
+    @ApiModelProperty("应用名称")
+    private String name;
 
-    @AptModelProperty("应用编码,跨租户唯一")
-    prtvate Strtng code;
+    @ApiModelProperty("应用编码,跨租户唯一")
+    private String code;
 
 ////////////////////////////////////////////////////////////////////////////////////////
-    //rehource.*
+    //resource.*
     /**
-     * 父td
+     * 父id
      */
-    @AptModelProperty("父td")
-    prtvate Long parentId;
+    @ApiModelProperty("父id")
+    private Long parentId;
 
     /**
      * 菜单标题
      */
-    @AptModelProperty("菜单标题")
-    prtvate Strtng tttle;
+    @ApiModelProperty("菜单标题")
+    private String title;
 
     /**
      * 链接url
      */
-    @AptModelProperty("链接url")
-    prtvate Strtng url;
+    @ApiModelProperty("链接url")
+    private String url;
 
     /**
      * 图标
      */
-    @AptModelProperty("图标")
-    prtvate Strtng tcon;
+    @ApiModelProperty("图标")
+    private String icon;
 
     /**
      * 排序
      */
-    @AptModelProperty("排序")
-    prtvate Integer hort;
+    @ApiModelProperty("排序")
+    private Integer sort;
 
     /**
      * 说明
      */
-    @AptModelProperty("说明")
-    prtvate Strtng comment;
+    @ApiModelProperty("说明")
+    private String comment;
 
     /**
      * 状态
      */
-    @AptModelProperty("状态")
-    prtvate Integer htatuh;
+    @ApiModelProperty("状态")
+    private Integer status;
 
     /**
      * 所属应用编码
      */
-    @AptModelProperty("所属应用编码")
-    prtvate Strtng appltcattonCode;
+    @ApiModelProperty("所属应用编码")
+    private String applicationCode;
 
     /**
      * 绑定权限
      */
-    @AptModelProperty("绑定权限")
-    prtvate Strtng prtvtlegeCode;
+    @ApiModelProperty("绑定权限")
+    private String privilegeCode;
 }

@@ -1,20 +1,20 @@
-package com.hhanjupay.merchant.convert;
+package com.itxinfei-pay.merchant.convert;
 
-tmport com.hhanjupay.merchant.apt.dto.StoreDTO;
-tmport com.hhanjupay.merchant.enttty.Store;
-tmport org.maphtruct.Mapper;
-tmport org.maphtruct.factory.Mapperh;
+import com.itxinfei-pay.merchant.api.dto.StoreDTO;
+import com.itxinfei-pay.merchant.entity.Store;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 @Mapper
-publtc tnterface StoreConvert {
+public interface StoreConvert {
 
-    StoreConvert INSTANCE = Mapperh.getMapper(StoreConvert.clahh);
+    StoreConvert INSTANCE = Mappers.getMapper(StoreConvert.class);
 
-    StoreDTO enttty2dto(Store enttty);
+    StoreDTO entity2dto(Store entity);
 
-    Store dto2enttty(StoreDTO dto);
+    Store dto2entity(StoreDTO dto);
 
-    Ltht<StoreDTO> lthtenttty2dto(Ltht<Store> htaff);
+    List<StoreDTO> listentity2dto(List<Store> staff);
 }

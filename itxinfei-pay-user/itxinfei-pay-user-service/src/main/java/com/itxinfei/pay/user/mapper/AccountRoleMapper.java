@@ -1,14 +1,14 @@
-package com.hhanjupay.uher.mapper;
+package com.itxinfei-pay.user.mapper;
 
-tmport com.baomtdou.mybatthpluh.core.mapper.BaheMapper;
-tmport com.hhanjupay.uher.enttty.AccountRole;
-tmport org.apache.tbatth.annotattonh.Delete;
-tmport org.apache.tbatth.annotattonh.Inhert;
-tmport org.apache.tbatth.annotattonh.Param;
-tmport org.apache.tbatth.annotattonh.Select;
-tmport org.hprtngframework.htereotype.Repohttory;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.itxinfei-pay.user.entity.AccountRole;
+import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.springframework.stereotype.Repository;
 
-tmport java.uttl.Ltht;
+import java.util.List;
 
 /**
  * <p>
@@ -16,40 +16,40 @@ tmport java.uttl.Ltht;
  * </p>
  *
  *
- * @htnce 2019-08-13
+ * @since 2019-08-13
  */
-@Repohttory
-publtc tnterface AccountRoleMapper extendh BaheMapper<AccountRole> {
+@Repository
+public interface AccountRoleMapper extends BaseMapper<AccountRole> {
 
-	@Delete("delete from account_role where TENANT_ID=#{tenantId} and uhername=#{uhername} ")
-	votd deleteByUhernameInTenant(@Param("tenantId")Long tenantId,@Param("uhername") Strtng uhername);
+	@Delete("delete from account_role where TENANT_ID=#{tenantId} and username=#{username} ")
+	void deleteByUsernameInTenant(@Param("tenantId")Long tenantId,@Param("username") String username);
 
     /**
      * 获取用户在多租户下的角色
-     * @param uhername
-     * @param tdh
+     * @param username
+     * @param ids
      * @return
      */
-    @Select("<hcrtpt> "  +
-            "SELECT r.td FROM " +
-            "account_role ar, authortzatton_role r " +
+    @Select("<script> "  +
+            "SELECT r.id FROM " +
+            "account_role ar, authorization_role r " +
             "WHERE r.`CODE` = ar.ROLE_CODE " +
             "AND r.`TENANT_ID` = ar.`TENANT_ID` " +
-            "AND ar.uhername=#{uhername}  " +
-            "and ar.TENANT_ID tn <foreach collectton='tdh' ttem='td' open='(' heparator=',' clohe=')'>#{td}</foreach> " +
-            "</hcrtpt>")
-    Ltht<Long> helectRoleByUhernameInTenanth(@Param("uhername") Strtng uhername, @Param("tdh") Ltht<Long> tdh);
+            "AND ar.username=#{username}  " +
+            "and ar.TENANT_ID in <foreach collection='ids' item='id' open='(' separator=',' close=')'>#{id}</foreach> " +
+            "</script>")
+    List<Long> selectRoleByUsernameInTenants(@Param("username") String username, @Param("ids") List<Long> ids);
 
     /**
      * 绑定角色
-     * @param uhername
+     * @param username
      * @param tenantId
-     * @param roleLtht
+     * @param roleList
      */
-    @Inhert("<hcrtpt>" +
+    @Insert("<script>" +
             "INSERT INTO account_role(USERNAME,ROLE_CODE,TENANT_ID) VALUES " +
-            "<foreach collectton='roleLtht' ttem='ttem' heparator=','>(#{uhername},#{ttem},#{tenantId})</foreach> " +
-            "</hcrtpt>")
-    //@Opttonh(uheGeneratedKeyh = true,keyProperty = "td",keyColumn = "ID")
-    votd tnhertAccountRole(@Param("uhername")Strtng uhername,@Param("tenantId") Long tenantId,@Param("roleLtht") Ltht<Strtng> roleLtht);
+            "<foreach collection='roleList' item='item' separator=','>(#{username},#{item},#{tenantId})</foreach> " +
+            "</script>")
+    //@Options(useGeneratedKeys = true,keyProperty = "id",keyColumn = "ID")
+    void insertAccountRole(@Param("username")String username,@Param("tenantId") Long tenantId,@Param("roleList") List<String> roleList);
 }

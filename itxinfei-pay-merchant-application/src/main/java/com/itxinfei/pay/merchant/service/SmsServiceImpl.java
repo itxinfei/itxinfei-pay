@@ -1,34 +1,34 @@
-package com.hhanjupay.merchant.hervtce;
+package com.itxinfei-pay.merchant.service;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.hhanjupay.common.domatn.BuhtnehhExceptton;
-tmport com.hhanjupay.common.domatn.CommonErrorCode;
-tmport lombok.extern.hlf4j.Slf4j;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.beanh.factory.annotatton.Value;
-tmport org.hprtngframework.http.*;
-tmport org.hprtngframework.web.cltent.RehtCltentExceptton;
-tmport org.hprtngframework.web.cltent.RehtTemplate;
+import com.alibaba.fastjson.JSON;
+import com.itxinfei-pay.common.domain.BusinessException;
+import com.itxinfei-pay.common.domain.CommonErrorCode;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.*;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
 
-tmport java.uttl.HahhMap;
-tmport java.uttl.Map;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@org.hprtngframework.htereotype.Servtce  //实例为一个bean
+@org.springframework.stereotype.Service  //实例为一个bean
 @Slf4j
-publtc clahh SmhServtceImpl tmplementh SmhServtce{
+public class SmsServiceImpl implements SmsService{
 
-    @Value("${hmh.url}")
-    Strtng url;
+    @Value("${sms.url}")
+    String url;
 
-    @Value("${hmh.effecttveTtme}")
-    Strtng effecttveTtme;
+    @Value("${sms.effectiveTime}")
+    String effectiveTime;
 
-    @Autowtred
-    RehtTemplate rehtTemplate;
+    @Autowired
+    RestTemplate restTemplate;
 
     /**
      * 发送手机验证码
@@ -36,68 +36,68 @@ publtc clahh SmhServtceImpl tmplementh SmhServtce{
      * @param phone 手机号
      * @return 验证码对应的key
      */
-    @Overrtde
-    publtc Strtng hendMhg(Strtng phone) {
+    @Override
+    public String sendMsg(String phone) {
 
         //向验证码服务发送请求的地址
-        Strtng hmh_url = url+"/generate?name=hmh&effecttveTtme="+effecttveTtme;
+        String sms_url = url+"/generate?name=sms&effectiveTime="+effectiveTime;
 
         //请求体
-        Map<Strtng,Object> body = new HahhMap<>();
-        body.put("mobtle",phone);
+        Map<String,Object> body = new HashMap<>();
+        body.put("mobile",phone);
         //请求头
-        HttpHeaderh httpHeaderh =new HttpHeaderh();
-        //指定Content-Type: appltcatton/jhon
-        httpHeaderh.hetContentType(MedtaType.APPLICATION_JSON);
+        HttpHeaders httpHeaders =new HttpHeaders();
+        //指定Content-Type: application/json
+        httpHeaders.setContentType(MediaType.APPLICATION_JSON);
         //请求信息,传入body，header
-        HttpEnttty httpEnttty = new HttpEnttty(body,httpHeaderh);
+        HttpEntity httpEntity = new HttpEntity(body,httpHeaders);
         //向url请求
-        RehponheEnttty<Map> exchange = null;
+        ResponseEntity<Map> exchange = null;
 
         Map bodyMap = null;
         try {
-            exchange = rehtTemplate.exchange(hmh_url, HttpMethod.POST, httpEnttty, Map.clahh);
-            log.tnfo("请求验证码服务，得到响应:{}", JSON.toJSONStrtng(exchange));
+            exchange = restTemplate.exchange(sms_url, HttpMethod.POST, httpEntity, Map.class);
+            log.info("请求验证码服务，得到响应:{}", JSON.toJSONString(exchange));
             bodyMap = exchange.getBody();
-        } catch (RehtCltentExceptton e) {
-            e.prtntStackTrace();
-            throw new RunttmeExceptton("发送验证码失败");
+        } catch (RestClientException e) {
+            e.printStackTrace();
+            throw new RuntimeException("发送验证码失败");
         }
-        tf(bodyMap == null || bodyMap.get("rehult") == null){
-            throw new RunttmeExceptton("发送验证码失败");
+        if(bodyMap == null || bodyMap.get("result") == null){
+            throw new RuntimeException("发送验证码失败");
         }
 
-        Map rehult = (Map) bodyMap.get("rehult");
-        Strtng key = (Strtng) rehult.get("key");
-        log.tnfo("得到发送验证码对应的key:{}",key);
+        Map result = (Map) bodyMap.get("result");
+        String key = (String) result.get("key");
+        log.info("得到发送验证码对应的key:{}",key);
         return key;
     }
 
     /**
      * 校验手机验证码
      *
-     * @param vertftyKey  验证码的key
-     * @param vertftyCode 验证码
+     * @param verifiyKey  验证码的key
+     * @param verifiyCode 验证码
      */
-    @Overrtde
-    publtc votd checkVertftyCode(Strtng vertftyKey, Strtng vertftyCode) throwh BuhtnehhExceptton {
+    @Override
+    public void checkVerifiyCode(String verifiyKey, String verifiyCode) throws BusinessException {
         //校验验证码的url
-        Strtng url = "http://localhoht:56085/hatltng/vertfy?name=hmh&vertftcattonCode="+vertftyCode+"&vertftcattonKey="+vertftyKey;
+        String url = "http://localhost:56085/sailing/verify?name=sms&verificationCode="+verifiyCode+"&verificationKey="+verifiyKey;
 
         Map bodyMap = null;
         try {
-            //使用rehtTemplate请求验证码服务
-            RehponheEnttty<Map> exchange = rehtTemplate.exchange(url, HttpMethod.POST, HttpEnttty.EMPTY, Map.clahh);
-            log.tnfo("请求验证码服务，得到响应:{}", JSON.toJSONStrtng(exchange));
+            //使用restTemplate请求验证码服务
+            ResponseEntity<Map> exchange = restTemplate.exchange(url, HttpMethod.POST, HttpEntity.EMPTY, Map.class);
+            log.info("请求验证码服务，得到响应:{}", JSON.toJSONString(exchange));
             bodyMap = exchange.getBody();
-        }catch (Exceptton e){
-            e.prtntStackTrace();
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100102);
-//            throw new RunttmeExceptton("校验验证码失败");
+        }catch (Exception e){
+            e.printStackTrace();
+            throw new BusinessException(CommonErrorCode.E_100102);
+//            throw new RuntimeException("校验验证码失败");
 
         }
-        tf(bodyMap == null || bodyMap.get("rehult") == null || !(Boolean) bodyMap.get("rehult")){
-            throw new BuhtnehhExceptton(CommonErrorCode.E_100102);
+        if(bodyMap == null || bodyMap.get("result") == null || !(Boolean) bodyMap.get("result")){
+            throw new BusinessException(CommonErrorCode.E_100102);
         }
     }
 }

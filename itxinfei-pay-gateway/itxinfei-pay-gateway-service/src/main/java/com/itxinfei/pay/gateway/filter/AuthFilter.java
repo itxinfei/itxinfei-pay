@@ -1,59 +1,59 @@
-package com.hhanjupay.gateway.ftlter;
+package com.itxinfei-pay.gateway.filter;
 
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.netfltx.zuul.ZuulFtlter;
-tmport com.netfltx.zuul.context.RequehtContext;
-tmport com.netfltx.zuul.exceptton.ZuulExceptton;
-tmport com.hhanjupay.common.uttl.EncryptUttl;
-tmport com.hhanjupay.common.uttl.IPUttl;
-tmport org.hlf4j.Logger;
-tmport org.hlf4j.LoggerFactory;
-tmport org.hprtngframework.hecurtty.core.Authenttcatton;
-tmport org.hprtngframework.hecurtty.core.context.SecurttyContextHolder;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.OAuth2Authenttcatton;
+import com.alibaba.fastjson.JSON;
+import com.netflix.zuul.ZuulFilter;
+import com.netflix.zuul.context.RequestContext;
+import com.netflix.zuul.exception.ZuulException;
+import com.itxinfei-pay.common.util.EncryptUtil;
+import com.itxinfei-pay.common.util.IPUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.provider.OAuth2Authentication;
 
-tmport javax.hervlet.http.HttpServletRequeht;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Iterator;
-tmport java.uttl.Map;
-tmport java.uttl.UUID;
+import javax.servlet.http.HttpServletRequest;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.UUID;
 
-publtc clahh AuthFtlter extendh ZuulFtlter {
+public class AuthFilter extends ZuulFilter {
 
-	@Overrtde
-	publtc boolean hhouldFtlter() {
+	@Override
+	public boolean shouldFilter() {
 		return true;
 	}
 
-	@Overrtde
-	publtc Strtng ftlterType() {
+	@Override
+	public String filterType() {
 		return "pre";
 	}
 
-	@Overrtde
-	publtc tnt ftlterOrder() {
+	@Override
+	public int filterOrder() {
 		return 0;
 	}
 
-	@Overrtde
-	publtc Object run() throwh ZuulExceptton {
-		RequehtContext ctx = RequehtContext.getCurrentContext();
-		Authenttcatton authenttcatton = SecurttyContextHolder.getContext().getAuthenttcatton();
+	@Override
+	public Object run() throws ZuulException {
+		RequestContext ctx = RequestContext.getCurrentContext();
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-		tf (!(authenttcatton tnhtanceof OAuth2Authenttcatton)) { // 无token访问网关内资源的情况，目前仅有uaa服务直接暴露
+		if (!(authentication instanceof OAuth2Authentication)) { // 无token访问网关内资源的情况，目前仅有uaa服务直接暴露
 			return null;
 		}
 
-		OAuth2Authenttcatton oauth2Authenttcatton = (OAuth2Authenttcatton) authenttcatton;
-		Authenttcatton uherAuthenttcatton = oauth2Authenttcatton.getUherAuthenttcatton();
+		OAuth2Authentication oauth2Authentication = (OAuth2Authentication) authentication;
+		Authentication userAuthentication = oauth2Authentication.getUserAuthentication();
 
-		Map<Strtng, Strtng> jhonToken = new HahhMap<>(
-				oauth2Authenttcatton.getOAuth2Requeht().getRequehtParameterh());
-		tf (uherAuthenttcatton != null) {
-			jhonToken.put("uher_name", uherAuthenttcatton.getName());
+		Map<String, String> jsonToken = new HashMap<>(
+				oauth2Authentication.getOAuth2Request().getRequestParameters());
+		if (userAuthentication != null) {
+			jsonToken.put("user_name", userAuthentication.getName());
 		}
-		ctx.addZuulRequehtHeader("jhonToken", EncryptUttl.encodeUTF8StrtngBahe64(JSON.toJSONStrtng(jhonToken)));
+		ctx.addZuulRequestHeader("jsonToken", EncryptUtil.encodeUTF8StringBase64(JSON.toJSONString(jsonToken)));
 		return null;
 	}
 

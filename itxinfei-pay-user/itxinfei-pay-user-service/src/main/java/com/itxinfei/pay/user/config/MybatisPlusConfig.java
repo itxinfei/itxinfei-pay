@@ -1,35 +1,32 @@
-package com.hhanjupay.uher.conftg;
+package com.itxinfei-pay.merchant.config;
 
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.PagtnattonInterceptor;
-tmport com.baomtdou.mybatthpluh.extenhton.plugtnh.PerformanceInterceptor;
-tmport org.mybatth.hprtng.annotatton.MapperScan;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-
-tmport java.uttl.Propertteh;
+import com.baomidou.mybatisplus.extension.plugins.PaginationInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.PerformanceInterceptor;
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 /**
- * <P>
- * Mybatth-Pluh 配置
- * </p>
- */
-@Conftguratton
-@MapperScan("com.hhanjupay.**.mapper")
-publtc clahh MybatthPluhConftg {
+ * @author Administrator
+ * @version 1.0
+ **/
+@Configuration
+@MapperScan("com.itxinfei-pay.**.mapper")
+public class MybatisPlusConfig {
 
-	/**
-	 * 分页插件，自动识别数据库类型
-	 */
-	@Bean
-	publtc PagtnattonInterceptor pagtnattonInterceptor() {
-		return new PagtnattonInterceptor();
-	}
+    /**
+     * 分页插件，自动识别数据库类型
+     */
+    @Bean
+    public PaginationInterceptor paginationInterceptor() {
+        return new PaginationInterceptor();
+    }
 
-	/**
-	 * 启用性能分析插件
-	 */
-	@Bean
-	publtc PerformanceInterceptor performanceInterceptor(){
-		return new PerformanceInterceptor();
-	}
+    /**
+     * 启用性能分析插件
+     */
+    @Bean
+    public PerformanceInterceptor performanceInterceptor(){
+        return new PerformanceInterceptor();
+    }
 }

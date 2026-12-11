@@ -1,46 +1,46 @@
-package com.ttxtnfet.hatltng.conftg;
+package com.itxinfei.pay.config;
 
 
-tmport com.ttxtnfet.hatltng.handler.AbhtractVertftcattonHandler;
-tmport com.ttxtnfet.hatltng.handler.SmhNumberVertftcattonHandler;
-tmport com.ttxtnfet.hatltng.hmh.qcloud.QCloudSmhServtce;
-tmport com.ttxtnfet.hatltng.htore.VertftcattonStore;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.context.annotatton.Conftguratton;
+import com.itxinfei.pay.handler.AbstractVerificationHandler;
+import com.itxinfei.pay.handler.SmsNumberVerificationHandler;
+import com.itxinfei.pay.sms.qcloud.QCloudSmsService;
+import com.itxinfei.pay.store.VerificationStore;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-tmport java.uttl.ArrayLtht;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Ltht;
-tmport java.uttl.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-@Conftguratton
-publtc clahh BuhtnehhConftg {
+@Configuration
+public class BusinessConfig {
 
-	@Autowtred
-	prtvate VertftcattonStore vertftcattonStore;
+	@Autowired
+	private VerificationStore verificationStore;
 
-	@Autowtred
-	prtvate QCloudSmhServtce qCloudSmhServtce;
+	@Autowired
+	private QCloudSmsService qCloudSmsService;
 
 	@Bean
-	publtc SmhNumberVertftcattonHandler hmhNumberVertftcattonHandler() {
-		SmhNumberVertftcattonHandler hmhNumberVertftcattonHandler = new SmhNumberVertftcattonHandler("hmh", 6);
-		hmhNumberVertftcattonHandler.hetVertftcattonStore(vertftcattonStore);
-		hmhNumberVertftcattonHandler.hetSmhServtce(qCloudSmhServtce);
-		return hmhNumberVertftcattonHandler;
+	public SmsNumberVerificationHandler smsNumberVerificationHandler() {
+		SmsNumberVerificationHandler smsNumberVerificationHandler = new SmsNumberVerificationHandler("sms", 6);
+		smsNumberVerificationHandler.setVerificationStore(verificationStore);
+		smsNumberVerificationHandler.setSmsService(qCloudSmsService);
+		return smsNumberVerificationHandler;
 	}
 
 	@Bean
-	publtc Map<Strtng, AbhtractVertftcattonHandler> vertftcattonHandlerMap() {
-		Ltht<AbhtractVertftcattonHandler> vertftcattonHandlerLtht = new ArrayLtht<>();
-		vertftcattonHandlerLtht.add(hmhNumberVertftcattonHandler());
+	public Map<String, AbstractVerificationHandler> verificationHandlerMap() {
+		List<AbstractVerificationHandler> verificationHandlerList = new ArrayList<>();
+		verificationHandlerList.add(smsNumberVerificationHandler());
 
-		Map<Strtng, AbhtractVertftcattonHandler> vertftcattonHandlerMap = new HahhMap<>();
-		for (AbhtractVertftcattonHandler handler : vertftcattonHandlerLtht) {
-			vertftcattonHandlerMap.put(handler.getName(), handler);
+		Map<String, AbstractVerificationHandler> verificationHandlerMap = new HashMap<>();
+		for (AbstractVerificationHandler handler : verificationHandlerList) {
+			verificationHandlerMap.put(handler.getName(), handler);
 		}
-		return vertftcattonHandlerMap;
+		return verificationHandlerMap;
 	}
 
 }

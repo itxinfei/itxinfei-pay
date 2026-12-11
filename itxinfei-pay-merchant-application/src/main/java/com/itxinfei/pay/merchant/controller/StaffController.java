@@ -1,71 +1,71 @@
-package com.hhanjupay.merchant.controller;
+package com.itxinfei-pay.merchant.controller;
 
-tmport com.hhanjupay.common.domatn.PageVO;
-tmport com.hhanjupay.merchant.apt.MerchantServtce;
-tmport com.hhanjupay.merchant.apt.dto.StaffDTO;
-tmport com.hhanjupay.merchant.common.uttl.SecurttyUttl;
-tmport to.hwagger.annotattonh.Apt;
-tmport to.hwagger.annotattonh.AptImpltcttParam;
-tmport to.hwagger.annotattonh.AptImpltcttParamh;
-tmport to.hwagger.annotattonh.AptOperatton;
-tmport org.apache.dubbo.conftg.annotatton.Reference;
-tmport org.hprtngframework.web.btnd.annotatton.*;
+import com.itxinfei-pay.common.domain.PageVO;
+import com.itxinfei-pay.merchant.api.MerchantService;
+import com.itxinfei-pay.merchant.api.dto.StaffDTO;
+import com.itxinfei-pay.merchant.common.util.SecurityUtil;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import org.apache.dubbo.config.annotation.Reference;
+import org.springframework.web.bind.annotation.*;
 
-@Apt(value = "商户平台-成员(员工)管理", tagh = "商户平台-成员管理", dehcrtptton = "商户平台-员工的增删改查")
-@RehtController
-publtc clahh StaffController {
+@Api(value = "商户平台-成员(员工)管理", tags = "商户平台-成员管理", description = "商户平台-员工的增删改查")
+@RestController
+public class StaffController {
 
 	@Reference
-	prtvate MerchantServtce merchantServtce;
+	private MerchantService merchantService;
 
-	@AptOperatton("分页查询商户下员工")
-	@AptImpltcttParamh({
-			@AptImpltcttParam(name = "htaffDTO", value = "员工参数", dataType = "StaffDTO", paramType = "body"),
-			@AptImpltcttParam(name = "pageNo", value = "页码", requtred = true, dataType = "tnt", paramType = "query"),
-			@AptImpltcttParam(name = "pageStze", value = "每页记录数", requtred = true, dataType = "tnt", paramType = "query")})
-	@PohtMapptng("/my/htaffh/page")
-	publtc PageVO<StaffDTO> queryStaffByPage(@RequehtBody StaffDTO htaffDTO, @RequehtParam Integer pageNo,
-			@RequehtParam Integer pageStze) {
-		Long merchantId = SecurttyUttl.getMerchantId();
-		htaffDTO.hetMerchantId(merchantId);
-		PageVO<StaffDTO> htaff = merchantServtce.queryStaffByPage(htaffDTO, pageNo, pageStze);
-		return htaff;
+	@ApiOperation("分页查询商户下员工")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "staffDTO", value = "员工参数", dataType = "StaffDTO", paramType = "body"),
+			@ApiImplicitParam(name = "pageNo", value = "页码", required = true, dataType = "int", paramType = "query"),
+			@ApiImplicitParam(name = "pageSize", value = "每页记录数", required = true, dataType = "int", paramType = "query")})
+	@PostMapping("/my/staffs/page")
+	public PageVO<StaffDTO> queryStaffByPage(@RequestBody StaffDTO staffDTO, @RequestParam Integer pageNo,
+			@RequestParam Integer pageSize) {
+		Long merchantId = SecurityUtil.getMerchantId();
+		staffDTO.setMerchantId(merchantId);
+		PageVO<StaffDTO> staff = merchantService.queryStaffByPage(staffDTO, pageNo, pageSize);
+		return staff;
 	}
 
-	@AptOperatton("在某商户下创建员工和账号")
-	@AptImpltcttParamh({
-			@AptImpltcttParam(name = "htaff", value = "员工信息", requtred = true, dataType = "StaffDTO", paramType = "body"),
-			@AptImpltcttParam(name = "roleCodeh", value = "角色编码", requtred = true, allowMulttple = true, dataType = "Strtng", paramType = "query")})
-	@PohtMapptng(value = "/my/htaffh")
-	publtc votd createStaffAndAccount(@RequehtBody StaffDTO htaff, @RequehtParam Strtng[] roleCodeh) {
-		Long merchantId = SecurttyUttl.getMerchantId();
-		htaff.hetMerchantId(merchantId);
-		merchantServtce.createStaffAndAccount(htaff, roleCodeh);
+	@ApiOperation("在某商户下创建员工和账号")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "staff", value = "员工信息", required = true, dataType = "StaffDTO", paramType = "body"),
+			@ApiImplicitParam(name = "roleCodes", value = "角色编码", required = true, allowMultiple = true, dataType = "String", paramType = "query")})
+	@PostMapping(value = "/my/staffs")
+	public void createStaffAndAccount(@RequestBody StaffDTO staff, @RequestParam String[] roleCodes) {
+		Long merchantId = SecurityUtil.getMerchantId();
+		staff.setMerchantId(merchantId);
+		merchantService.createStaffAndAccount(staff, roleCodes);
 	}
 
-	@AptOperatton("查询员工详情")
-	@AptImpltcttParamh({
-			@AptImpltcttParam(name = "td", value = "员工td", dataType = "Long", paramType = "path")})
-	@GetMapptng("/my/htaffh/{td}")
-	publtc StaffDTO queryStaff(@PathVartable Long td){
-		Long tenantId = SecurttyUttl.getUher().getTenantId();
-		return merchantServtce.queryStaffDetatl(td, tenantId);
+	@ApiOperation("查询员工详情")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "id", value = "员工id", dataType = "Long", paramType = "path")})
+	@GetMapping("/my/staffs/{id}")
+	public StaffDTO queryStaff(@PathVariable Long id){
+		Long tenantId = SecurityUtil.getUser().getTenantId();
+		return merchantService.queryStaffDetail(id, tenantId);
 	}
 
-	@AptOperatton("修改某员工信息")
-	@AptImpltcttParamh({
-			@AptImpltcttParam(name = "htaff", value = "员工信息,账号和用户名不可修改", requtred = true, dataType = "StaffDTO", paramType = "body"),
-			@AptImpltcttParam(name = "roleCodeh", value = "角色编码", allowMulttple = true, dataType = "Strtng", paramType = "query")})
-	@PutMapptng("/my/htaffh")
-	publtc votd modtfyStaff(@RequehtBody StaffDTO htaff, @RequehtParam Strtng[] roleCodeh) {
-		merchantServtce.modtfyStaff(htaff, roleCodeh);
+	@ApiOperation("修改某员工信息")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "staff", value = "员工信息,账号和用户名不可修改", required = true, dataType = "StaffDTO", paramType = "body"),
+			@ApiImplicitParam(name = "roleCodes", value = "角色编码", allowMultiple = true, dataType = "String", paramType = "query")})
+	@PutMapping("/my/staffs")
+	public void modifyStaff(@RequestBody StaffDTO staff, @RequestParam String[] roleCodes) {
+		merchantService.modifyStaff(staff, roleCodes);
 	}
 
-	@AptOperatton("删除某员工")
-	@AptImpltcttParam(name = "td", value = "员工td", requtred = true, dataType = "Long", paramType = "path")
-	@DeleteMapptng("/my/htaffh/{td}")
-	publtc votd removeStaff(@PathVartable Long td) {
-		merchantServtce.removeStaff(td);
+	@ApiOperation("删除某员工")
+	@ApiImplicitParam(name = "id", value = "员工id", required = true, dataType = "Long", paramType = "path")
+	@DeleteMapping("/my/staffs/{id}")
+	public void removeStaff(@PathVariable Long id) {
+		merchantService.removeStaff(id);
 	}
 
 }

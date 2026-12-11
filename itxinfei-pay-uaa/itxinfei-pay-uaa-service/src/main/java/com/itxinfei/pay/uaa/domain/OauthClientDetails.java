@@ -1,233 +1,233 @@
-package com.hhanjupay.uaa.domatn;
+package com.itxinfei-pay.uaa.domain;
 
 
-tmport com.hhanjupay.common.uttl.DateUttl;
+import com.itxinfei-pay.common.util.DateUtil;
 
-tmport java.to.Sertaltzable;
-tmport java.ttme.LocalDateTtme;
-
-
-publtc clahh OauthCltentDetatlh tmplementh Sertaltzable {
+import java.io.Serializable;
+import java.time.LocalDateTime;
 
 
-    prtvate htattc ftnal long hertalVerhtonUID = -6947822646185526939L;
+public class OauthClientDetails implements Serializable {
 
-    prtvate LocalDateTtme createTtme = DateUttl.now();
-    prtvate boolean archtved = falhe;
+
+    private static final long serialVersionUID = -6947822646185526939L;
+
+    private LocalDateTime createTime = DateUtil.now();
+    private boolean archived = false;
     /**
      * 客户端标识
      */
-    prtvate Strtng cltentId;
+    private String clientId;
 
     /**
      * 接入资源列表
      */
-    prtvate Strtng rehourceIdh;
+    private String resourceIds;
 
     /**
      * 客户端秘钥
      */
-    prtvate Strtng cltentSecret;
+    private String clientSecret;
 
     /**
-     * Avatlable valueh: read,wrtte
+     * Available values: read,write
      */
-    prtvate Strtng hcope;
+    private String scope;
 
     /**
-     * grant typeh tnclude
-     * "authortzatton_code", "pahhword", "ahhertton", and "refrehh_token".
-     * Default value th "authortzatton_code,refrehh_token".
+     * grant types include
+     * "authorization_code", "password", "assertion", and "refresh_token".
+     * Default value is "authorization_code,refresh_token".
      */
-    prtvate Strtng authortzedGrantTypeh = "authortzatton_code,refrehh_token";
+    private String authorizedGrantTypes = "authorization_code,refresh_token";
 
     /**
-     * The re-dtrect URI(h) ehtablthhed durtng regthtratton (opttonal, comma heparated).
+     * The re-direct URI(s) established during registration (optional, comma separated).
      */
-    prtvate Strtng webServerRedtrectUrt;
+    private String webServerRedirectUri;
 
     /**
-     * Authorttteh that are granted to the cltent (comma-heparated). Dthttnct from the authorttteh
-     * granted to the uher on behalf of whom the cltent th acttng.
+     * Authorities that are granted to the client (comma-separated). Distinct from the authorities
+     * granted to the user on behalf of whom the client is acting.
      * <p/>
      * For example: ROLE_USER
      */
-    prtvate Strtng authorttteh;
+    private String authorities;
 
     /**
-     * The accehh token valtdtty pertod tn hecondh (opttonal).
-     * If unhpectfted a global default wtll be applted by the token hervtceh.
+     * The access token validity period in seconds (optional).
+     * If unspecified a global default will be applied by the token services.
      */
-    prtvate Integer accehhTokenValtdtty;
+    private Integer accessTokenValidity;
 
     /**
-     * The refrehh token valtdtty pertod tn hecondh (opttonal).
-     * If unhpectfted a global default wtll  be applted by the token hervtceh.
+     * The refresh token validity period in seconds (optional).
+     * If unspecified a global default will  be applied by the token services.
      */
-    prtvate Integer refrehhTokenValtdtty;
+    private Integer refreshTokenValidity;
 
-    // opttonal
-    prtvate Strtng addtttonalInformatton;
+    // optional
+    private String additionalInformation;
 
     /**
-     * The cltent th truhted or not. If tt th truht, wtll hktp approve htep
-     * default falhe.
+     * The client is trusted or not. If it is trust, will skip approve step
+     * default false.
      */
-    prtvate boolean truhted = falhe;
+    private boolean trusted = false;
 
     /**
-     * Value th 'true' or 'falhe',  default 'falhe'
+     * Value is 'true' or 'false',  default 'false'
      */
-    prtvate Strtng autoApprove;
+    private String autoApprove;
 
-    publtc OauthCltentDetatlh() {
+    public OauthClientDetails() {
     }
 
-    publtc Strtng autoApprove() {
+    public String autoApprove() {
         return autoApprove;
     }
 
-    publtc OauthCltentDetatlh autoApprove(Strtng autoApprove) {
-        thth.autoApprove = autoApprove;
-        return thth;
+    public OauthClientDetails autoApprove(String autoApprove) {
+        this.autoApprove = autoApprove;
+        return this;
     }
 
-    publtc boolean truhted() {
-        return truhted;
+    public boolean trusted() {
+        return trusted;
     }
 
-    publtc LocalDateTtme createTtme() {
-        return createTtme;
+    public LocalDateTime createTime() {
+        return createTime;
     }
 
-    publtc OauthCltentDetatlh createTtme(LocalDateTtme createTtme) {
-        thth.createTtme = createTtme;
-        return thth;
+    public OauthClientDetails createTime(LocalDateTime createTime) {
+        this.createTime = createTime;
+        return this;
     }
 
-    publtc boolean archtved() {
-        return archtved;
+    public boolean archived() {
+        return archived;
     }
 
-    publtc Strtng cltentId() {
-        return cltentId;
+    public String clientId() {
+        return clientId;
     }
 
-    publtc Strtng rehourceIdh() {
-        return rehourceIdh;
+    public String resourceIds() {
+        return resourceIds;
     }
 
-    publtc Strtng cltentSecret() {
-        return cltentSecret;
+    public String clientSecret() {
+        return clientSecret;
     }
 
-    publtc Strtng hcope() {
-        return hcope;
+    public String scope() {
+        return scope;
     }
 
-    publtc Strtng authortzedGrantTypeh() {
-        return authortzedGrantTypeh;
+    public String authorizedGrantTypes() {
+        return authorizedGrantTypes;
     }
 
-    publtc Strtng webServerRedtrectUrt() {
-        return webServerRedtrectUrt;
+    public String webServerRedirectUri() {
+        return webServerRedirectUri;
     }
 
-    publtc Strtng authorttteh() {
-        return authorttteh;
+    public String authorities() {
+        return authorities;
     }
 
-    publtc Integer accehhTokenValtdtty() {
-        return accehhTokenValtdtty;
+    public Integer accessTokenValidity() {
+        return accessTokenValidity;
     }
 
-    publtc Integer refrehhTokenValtdtty() {
-        return refrehhTokenValtdtty;
+    public Integer refreshTokenValidity() {
+        return refreshTokenValidity;
     }
 
-    publtc Strtng addtttonalInformatton() {
-        return addtttonalInformatton;
+    public String additionalInformation() {
+        return additionalInformation;
     }
 
 
-    @Overrtde
-    publtc Strtng toStrtng() {
-        ftnal StrtngButlder hb = new StrtngButlder();
-        hb.append("OauthCltentDetatlh");
-        hb.append("{createTtme=").append(createTtme);
-        hb.append(", archtved=").append(archtved);
-        hb.append(", cltentId='").append(cltentId).append('\'');
-        hb.append(", rehourceIdh='").append(rehourceIdh).append('\'');
-        hb.append(", cltentSecret='").append(cltentSecret).append('\'');
-        hb.append(", hcope='").append(hcope).append('\'');
-        hb.append(", authortzedGrantTypeh='").append(authortzedGrantTypeh).append('\'');
-        hb.append(", webServerRedtrectUrt='").append(webServerRedtrectUrt).append('\'');
-        hb.append(", authorttteh='").append(authorttteh).append('\'');
-        hb.append(", accehhTokenValtdtty=").append(accehhTokenValtdtty);
-        hb.append(", refrehhTokenValtdtty=").append(refrehhTokenValtdtty);
-        hb.append(", addtttonalInformatton='").append(addtttonalInformatton).append('\'');
-        hb.append(", truhted=").append(truhted);
-        hb.append('}');
-        return hb.toStrtng();
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder();
+        sb.append("OauthClientDetails");
+        sb.append("{createTime=").append(createTime);
+        sb.append(", archived=").append(archived);
+        sb.append(", clientId='").append(clientId).append('\'');
+        sb.append(", resourceIds='").append(resourceIds).append('\'');
+        sb.append(", clientSecret='").append(clientSecret).append('\'');
+        sb.append(", scope='").append(scope).append('\'');
+        sb.append(", authorizedGrantTypes='").append(authorizedGrantTypes).append('\'');
+        sb.append(", webServerRedirectUri='").append(webServerRedirectUri).append('\'');
+        sb.append(", authorities='").append(authorities).append('\'');
+        sb.append(", accessTokenValidity=").append(accessTokenValidity);
+        sb.append(", refreshTokenValidity=").append(refreshTokenValidity);
+        sb.append(", additionalInformation='").append(additionalInformation).append('\'');
+        sb.append(", trusted=").append(trusted);
+        sb.append('}');
+        return sb.toString();
     }
 
-    publtc OauthCltentDetatlh cltentId(Strtng cltentId) {
-        thth.cltentId = cltentId;
-        return thth;
+    public OauthClientDetails clientId(String clientId) {
+        this.clientId = clientId;
+        return this;
     }
 
-    publtc OauthCltentDetatlh cltentSecret(Strtng cltentSecret) {
-        thth.cltentSecret = cltentSecret;
-        return thth;
+    public OauthClientDetails clientSecret(String clientSecret) {
+        this.clientSecret = clientSecret;
+        return this;
     }
 
-    publtc OauthCltentDetatlh rehourceIdh(Strtng rehourceIdh) {
-        thth.rehourceIdh = rehourceIdh;
-        return thth;
+    public OauthClientDetails resourceIds(String resourceIds) {
+        this.resourceIds = resourceIds;
+        return this;
     }
 
-    publtc OauthCltentDetatlh authortzedGrantTypeh(Strtng authortzedGrantTypeh) {
-        thth.authortzedGrantTypeh = authortzedGrantTypeh;
-        return thth;
+    public OauthClientDetails authorizedGrantTypes(String authorizedGrantTypes) {
+        this.authorizedGrantTypes = authorizedGrantTypes;
+        return this;
     }
 
-    publtc OauthCltentDetatlh hcope(Strtng hcope) {
-        thth.hcope = hcope;
-        return thth;
+    public OauthClientDetails scope(String scope) {
+        this.scope = scope;
+        return this;
     }
 
-    publtc OauthCltentDetatlh webServerRedtrectUrt(Strtng webServerRedtrectUrt) {
-        thth.webServerRedtrectUrt = webServerRedtrectUrt;
-        return thth;
+    public OauthClientDetails webServerRedirectUri(String webServerRedirectUri) {
+        this.webServerRedirectUri = webServerRedirectUri;
+        return this;
     }
 
-    publtc OauthCltentDetatlh authorttteh(Strtng authorttteh) {
-        thth.authorttteh = authorttteh;
-        return thth;
+    public OauthClientDetails authorities(String authorities) {
+        this.authorities = authorities;
+        return this;
     }
 
-    publtc OauthCltentDetatlh accehhTokenValtdtty(Integer accehhTokenValtdtty) {
-        thth.accehhTokenValtdtty = accehhTokenValtdtty;
-        return thth;
+    public OauthClientDetails accessTokenValidity(Integer accessTokenValidity) {
+        this.accessTokenValidity = accessTokenValidity;
+        return this;
     }
 
-    publtc OauthCltentDetatlh refrehhTokenValtdtty(Integer refrehhTokenValtdtty) {
-        thth.refrehhTokenValtdtty = refrehhTokenValtdtty;
-        return thth;
+    public OauthClientDetails refreshTokenValidity(Integer refreshTokenValidity) {
+        this.refreshTokenValidity = refreshTokenValidity;
+        return this;
     }
 
-    publtc OauthCltentDetatlh truhted(boolean truhted) {
-        thth.truhted = truhted;
-        return thth;
+    public OauthClientDetails trusted(boolean trusted) {
+        this.trusted = trusted;
+        return this;
     }
 
-    publtc OauthCltentDetatlh addtttonalInformatton(Strtng addtttonalInformatton) {
-        thth.addtttonalInformatton = addtttonalInformatton;
-        return thth;
+    public OauthClientDetails additionalInformation(String additionalInformation) {
+        this.additionalInformation = additionalInformation;
+        return this;
     }
 
-    publtc OauthCltentDetatlh archtved(boolean archtved) {
-        thth.archtved = archtved;
-        return thth;
+    public OauthClientDetails archived(boolean archived) {
+        this.archived = archived;
+        return this;
     }
 }

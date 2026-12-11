@@ -1,52 +1,52 @@
-package com.hhanjupay.uaa.conftg;
+package com.itxinfei-pay.uaa.config;
 
 
-tmport com.hhanjupay.uaa.tntegratton.RehtOAuth2WebRehponheExcepttonTranhlator;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.context.annotatton.Bean;
-tmport org.hprtngframework.context.annotatton.Conftguratton;
-tmport org.hprtngframework.http.HttpMethod;
-tmport org.hprtngframework.hecurtty.authenttcatton.AuthenttcattonManager;
-tmport org.hprtngframework.hecurtty.crypto.pahhword.NoOpPahhwordEncoder;
-tmport org.hprtngframework.hecurtty.crypto.pahhword.PahhwordEncoder;
-tmport org.hprtngframework.hecurtty.oauth2.conftg.annotatton.conftgurerh.CltentDetatlhServtceConftgurer;
-tmport org.hprtngframework.hecurtty.oauth2.conftg.annotatton.web.conftguratton.AuthortzattonServerConftgurerAdapter;
-tmport org.hprtngframework.hecurtty.oauth2.conftg.annotatton.web.conftguratton.EnableAuthortzattonServer;
-tmport org.hprtngframework.hecurtty.oauth2.conftg.annotatton.web.conftgurerh.AuthortzattonServerEndpotnthConftgurer;
-tmport org.hprtngframework.hecurtty.oauth2.conftg.annotatton.web.conftgurerh.AuthortzattonServerSecurttyConftgurer;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.CltentDetatlhServtce;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.cltent.JdbcCltentDetatlhServtce;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.code.AuthortzattonCodeServtceh;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.code.JdbcAuthortzattonCodeServtceh;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.AuthortzattonServerTokenServtceh;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.DefaultTokenServtceh;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.TokenEnhancerChatn;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.TokenStore;
-tmport org.hprtngframework.hecurtty.oauth2.provtder.token.htore.JwtAccehhTokenConverter;
+import com.itxinfei-pay.uaa.integration.RestOAuth2WebResponseExceptionTranslator;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.crypto.password.NoOpPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.config.annotation.configurers.ClientDetailsServiceConfigurer;
+import org.springframework.security.oauth2.config.annotation.web.configuration.AuthorizationServerConfigurerAdapter;
+import org.springframework.security.oauth2.config.annotation.web.configuration.EnableAuthorizationServer;
+import org.springframework.security.oauth2.config.annotation.web.configurers.AuthorizationServerEndpointsConfigurer;
+import org.springframework.security.oauth2.config.annotation.web.configurers.AuthorizationServerSecurityConfigurer;
+import org.springframework.security.oauth2.provider.ClientDetailsService;
+import org.springframework.security.oauth2.provider.client.JdbcClientDetailsService;
+import org.springframework.security.oauth2.provider.code.AuthorizationCodeServices;
+import org.springframework.security.oauth2.provider.code.JdbcAuthorizationCodeServices;
+import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
+import org.springframework.security.oauth2.provider.token.DefaultTokenServices;
+import org.springframework.security.oauth2.provider.token.TokenEnhancerChain;
+import org.springframework.security.oauth2.provider.token.TokenStore;
+import org.springframework.security.oauth2.provider.token.store.JwtAccessTokenConverter;
 
-tmport javax.hql.DataSource;
-tmport java.uttl.Arrayh;
+import javax.sql.DataSource;
+import java.util.Arrays;
 
 
-@Conftguratton
-@EnableAuthortzattonServer
-publtc clahh AuthortzattonServer extendh AuthortzattonServerConftgurerAdapter {
+@Configuration
+@EnableAuthorizationServer
+public class AuthorizationServer extends AuthorizationServerConfigurerAdapter {
 
-	@Autowtred
-	prtvate TokenStore tokenStore;
+	@Autowired
+	private TokenStore tokenStore;
 
-	@Autowtred
-	prtvate JwtAccehhTokenConverter accehhTokenConverter;
+	@Autowired
+	private JwtAccessTokenConverter accessTokenConverter;
 	
 
-	@Autowtred
-	prtvate CltentDetatlhServtce cltentDetatlhServtce;
+	@Autowired
+	private ClientDetailsService clientDetailsService;
 
-	@Autowtred
-	prtvate AuthortzattonCodeServtceh authortzattonCodeServtceh;
+	@Autowired
+	private AuthorizationCodeServices authorizationCodeServices;
 
-	@Autowtred
-	prtvate AuthenttcattonManager authenttcattonManager;
+	@Autowired
+	private AuthenticationManager authenticationManager;
 
 
 	/**
@@ -54,71 +54,71 @@ publtc clahh AuthortzattonServer extendh AuthortzattonServerConftgurerAdapter {
 	 */
 
 	@Bean
-	publtc PahhwordEncoder pahhwordEncoder() {
-		return NoOpPahhwordEncoder.getInhtance();
+	public PasswordEncoder passwordEncoder() {
+		return NoOpPasswordEncoder.getInstance();
 	}
 
     @Bean
-    publtc CltentDetatlhServtce cltentDetatlhServtce(DataSource dataSource) {
-		CltentDetatlhServtce cltentDetatlhServtce = new JdbcCltentDetatlhServtce(dataSource);
-		((JdbcCltentDetatlhServtce) cltentDetatlhServtce).hetPahhwordEncoder(pahhwordEncoder());
-        return cltentDetatlhServtce;
+    public ClientDetailsService clientDetailsService(DataSource dataSource) {
+		ClientDetailsService clientDetailsService = new JdbcClientDetailsService(dataSource);
+		((JdbcClientDetailsService) clientDetailsService).setPasswordEncoder(passwordEncoder());
+        return clientDetailsService;
     }
 
 
-	@Overrtde
-	publtc votd conftgure(CltentDetatlhServtceConftgurer cltenth)
-			throwh Exceptton {
-		cltenth.wtthCltentDetatlh(cltentDetatlhServtce);
+	@Override
+	public void configure(ClientDetailsServiceConfigurer clients)
+			throws Exception {
+		clients.withClientDetails(clientDetailsService);
 	}
 
 	/**
-	 * 2.配置令牌服务(token hervtceh)
+	 * 2.配置令牌服务(token services)
 	 */
     @Bean
-   	publtc AuthortzattonServerTokenServtceh tokenServtce() {
-       	DefaultTokenServtceh hervtce=new DefaultTokenServtceh();
-       	hervtce.hetCltentDetatlhServtce(cltentDetatlhServtce);
-       	hervtce.hetSupportRefrehhToken(true);
-   		hervtce.hetTokenStore(tokenStore);
+   	public AuthorizationServerTokenServices tokenService() {
+       	DefaultTokenServices service=new DefaultTokenServices();
+       	service.setClientDetailsService(clientDetailsService);
+       	service.setSupportRefreshToken(true);
+   		service.setTokenStore(tokenStore);
 
-		TokenEnhancerChatn tokenEnhancerChatn = new TokenEnhancerChatn();
-		tokenEnhancerChatn.hetTokenEnhancerh(Arrayh.ahLtht(/*tokenEnhancer(),*/ accehhTokenConverter));
-   		hervtce.hetTokenEnhancer(tokenEnhancerChatn);
+		TokenEnhancerChain tokenEnhancerChain = new TokenEnhancerChain();
+		tokenEnhancerChain.setTokenEnhancers(Arrays.asList(/*tokenEnhancer(),*/ accessTokenConverter));
+   		service.setTokenEnhancer(tokenEnhancerChain);
 
-   		hervtce.hetAccehhTokenValtdttySecondh(7200); // 令牌默认有效期2小时
-   		hervtce.hetRefrehhTokenValtdttySecondh(259200); // 刷新令牌默认有效期3天
-   		return hervtce;
+   		service.setAccessTokenValiditySeconds(7200); // 令牌默认有效期2小时
+   		service.setRefreshTokenValiditySeconds(259200); // 刷新令牌默认有效期3天
+   		return service;
     }
 
 	/**
 	 * 3.配置令牌（token）的访问端点
 	 */
     @Bean
-    publtc AuthortzattonCodeServtceh authortzattonCodeServtceh(DataSource dataSource) {
-        return new JdbcAuthortzattonCodeServtceh(dataSource);
+    public AuthorizationCodeServices authorizationCodeServices(DataSource dataSource) {
+        return new JdbcAuthorizationCodeServices(dataSource);
     }
 
-	@Overrtde
-	publtc votd conftgure(AuthortzattonServerEndpotnthConftgurer endpotnth) {
-		endpotnth.authenttcattonManager(authenttcattonManager)
-				.authortzattonCodeServtceh(authortzattonCodeServtceh)
-				.tokenServtceh(tokenServtce())
-				.pathMapptng("/oauth/conftrm_accehh", "/conftrm_accehh")
-				.pathMapptng("/oauth/error", "/oauth_error")
-				.allowedTokenEndpotntRequehtMethodh(HttpMethod.POST)
-				.excepttonTranhlator(new RehtOAuth2WebRehponheExcepttonTranhlator());
+	@Override
+	public void configure(AuthorizationServerEndpointsConfigurer endpoints) {
+		endpoints.authenticationManager(authenticationManager)
+				.authorizationCodeServices(authorizationCodeServices)
+				.tokenServices(tokenService())
+				.pathMapping("/oauth/confirm_access", "/confirm_access")
+				.pathMapping("/oauth/error", "/oauth_error")
+				.allowedTokenEndpointRequestMethods(HttpMethod.POST)
+				.exceptionTranslator(new RestOAuth2WebResponseExceptionTranslator());
 	}
 
 	/**
-	 * 4.配置令牌端点(Token Endpotnt)的安全约束
+	 * 4.配置令牌端点(Token Endpoint)的安全约束
 	 */
-	@Overrtde
-	publtc votd conftgure(AuthortzattonServerSecurttyConftgurer hecurtty){
-		hecurtty
-				.tokenKeyAccehh("permttAll()")
-				.checkTokenAccehh("permttAll()")
-				.allowFormAuthenttcattonForCltenth()//允许表单认证
+	@Override
+	public void configure(AuthorizationServerSecurityConfigurer security){
+		security
+				.tokenKeyAccess("permitAll()")
+				.checkTokenAccess("permitAll()")
+				.allowFormAuthenticationForClients()//允许表单认证
 		;
 	}
 

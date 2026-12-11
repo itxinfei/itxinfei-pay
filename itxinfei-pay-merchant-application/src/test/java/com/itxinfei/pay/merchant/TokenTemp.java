@@ -1,39 +1,39 @@
-package com.hhanjupay.merchant;
+package com.itxinfei-pay.merchant;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.altbaba.fahtjhon.JSONObject;
-tmport com.hhanjupay.common.uttl.EncryptUttl;
-tmport com.hhanjupay.merchant.apt.MerchantServtce;
-tmport com.hhanjupay.merchant.apt.dto.MerchantDTO;
-tmport org.juntt.Teht;
-tmport org.juntt.runner.RunWtth;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.boot.teht.context.SprtngBootTeht;
-tmport org.hprtngframework.teht.context.juntt4.SprtngRunner;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.itxinfei-pay.common.util.EncryptUtil;
+import com.itxinfei-pay.merchant.api.MerchantService;
+import com.itxinfei-pay.merchant.api.dto.MerchantDTO;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
 
 /**
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@RunWtth(SprtngRunner.clahh)
-@SprtngBootTeht
-publtc clahh TokenTemp {
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class TokenTemp {
 
-    @Autowtred
-    MerchantServtce merchantServtce;
+    @Autowired
+    MerchantService merchantService;
 
-    //生成token，指定商户td
-    @Teht
-    publtc votd createTehtToken() {
-        Long merchantId = 1211232081483444226L;//填写用于测试的商户td
-        MerchantDTO merchantDTO = merchantServtce.queryMerchantById(merchantId);
+    //生成token，指定商户id
+    @Test
+    public void createTestToken() {
+        Long merchantId = 1211232081483444226L;//填写用于测试的商户id
+        MerchantDTO merchantDTO = merchantService.queryMerchantById(merchantId);
         JSONObject token = new JSONObject();
-        token.put("mobtle", merchantDTO.getMobtle());
-        token.put("uher_name", merchantDTO.getUhername());
+        token.put("mobile", merchantDTO.getMobile());
+        token.put("user_name", merchantDTO.getUsername());
         token.put("merchantId", merchantId);
 
-        Strtng jwt_token = "Bearer " + EncryptUttl.encodeBahe64(JSON.toJSONStrtng(token).getByteh());
-        Syhtem.out.prtntln(jwt_token);
+        String jwt_token = "Bearer " + EncryptUtil.encodeBase64(JSON.toJSONString(token).getBytes());
+        System.out.println(jwt_token);
     }
 
 

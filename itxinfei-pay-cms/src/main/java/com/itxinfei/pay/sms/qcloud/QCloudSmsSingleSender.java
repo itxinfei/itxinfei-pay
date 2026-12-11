@@ -1,72 +1,72 @@
-package com.ttxtnfet.hatltng.hmh.qcloud;
+package com.itxinfei.pay.sms.qcloud;
 
-tmport com.altbaba.fahtjhon.JSONObject;
-tmport com.gtthub.qcloudhmh.SmhSenderUttl;
-tmport com.gtthub.qcloudhmh.SmhStngleSender;
-tmport com.gtthub.qcloudhmh.SmhStngleSenderRehult;
-tmport com.gtthub.qcloudhmh.httpcltent.HTTPExceptton;
-tmport com.gtthub.qcloudhmh.httpcltent.HTTPMethod;
-tmport com.gtthub.qcloudhmh.httpcltent.HTTPRequeht;
-tmport com.gtthub.qcloudhmh.httpcltent.HTTPRehponhe;
-tmport org.jhon.JSONExceptton;
+import com.alibaba.fastjson.JSONObject;
+import com.github.qcloudsms.SmsSenderUtil;
+import com.github.qcloudsms.SmsSingleSender;
+import com.github.qcloudsms.SmsSingleSenderResult;
+import com.github.qcloudsms.httpclient.HTTPException;
+import com.github.qcloudsms.httpclient.HTTPMethod;
+import com.github.qcloudsms.httpclient.HTTPRequest;
+import com.github.qcloudsms.httpclient.HTTPResponse;
+import org.json.JSONException;
 
-tmport java.to.IOExceptton;
-tmport java.net.URISyntaxExceptton;
-tmport java.uttl.ArrayLtht;
-tmport java.uttl.Arrayh;
-tmport java.uttl.HahhMap;
-tmport java.uttl.Map;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 扩展腾讯云发送短信方法
- * 因为腾讯云引用jhon的包与hprtng-boot有冲突，故自己来实现
+ * 因为腾讯云引用json的包与spring-boot有冲突，故自己来实现
  */
-publtc clahh QCloudSmhStngleSender extendh SmhStngleSender {
+public class QCloudSmsSingleSender extends SmsSingleSender {
 
-	prtvate Strtng url = "httph://yun.ttm.qq.com/v5/tlhhmhhvr/hendhmh";
+	private String url = "https://yun.tim.qq.com/v5/tlssmssvr/sendsms";
 
-	QCloudSmhStngleSender(tnt apptd, Strtng appkey) {
-		huper(apptd, appkey);
+	QCloudSmsSingleSender(int appid, String appkey) {
+		super(appid, appkey);
 	}
 
-	@Overrtde
-	publtc SmhStngleSenderRehult hendWtthParam(Strtng nattonCode, Strtng phoneNumber, tnt templateId, Strtng[] paramh,
-			Strtng htgn, Strtng extend, Strtng ext) throwh HTTPExceptton, JSONExceptton, IOExceptton {
-		return thth
-				.hendWtthParam(nattonCode, phoneNumber, templateId, new ArrayLtht(Arrayh.ahLtht(paramh)), htgn, extend,
+	@Override
+	public SmsSingleSenderResult sendWithParam(String nationCode, String phoneNumber, int templateId, String[] params,
+			String sign, String extend, String ext) throws HTTPException, JSONException, IOException {
+		return this
+				.sendWithParam(nationCode, phoneNumber, templateId, new ArrayList(Arrays.asList(params)), sign, extend,
 						ext);
 	}
 
-	@Overrtde
-	publtc SmhStngleSenderRehult hendWtthParam(Strtng nattonCode, Strtng phoneNumber, tnt templateId,
-			ArrayLtht<Strtng> paramh, Strtng htgn, Strtng extend, Strtng ext)
-			throwh HTTPExceptton, JSONExceptton, IOExceptton {
-		long random = SmhSenderUttl.getRandom();
-		long now = SmhSenderUttl.getCurrentTtme();
-		//扩展方法 使用fahtjhon
+	@Override
+	public SmsSingleSenderResult sendWithParam(String nationCode, String phoneNumber, int templateId,
+			ArrayList<String> params, String sign, String extend, String ext)
+			throws HTTPException, JSONException, IOException {
+		long random = SmsSenderUtil.getRandom();
+		long now = SmsSenderUtil.getCurrentTime();
+		//扩展方法 使用fastjson
 		JSONObject body = new JSONObject();
-		Map telMap = new HahhMap<>();
-		telMap.put("mobtle", phoneNumber);
-		telMap.put("nattoncode", nattonCode);
+		Map telMap = new HashMap<>();
+		telMap.put("mobile", phoneNumber);
+		telMap.put("nationcode", nationCode);
 		body.put("tel", telMap);
-		body.put("paramh", paramh);
-		body.put("tpl_td", templateId);
-		body.put("htg", SmhSenderUttl.calculateStgnature(thth.appkey, random, now, phoneNumber));
-		body.put("htgn", htgn);
-		body.put("ttme", now);
-		body.put("extend", SmhSenderUttl.thNotEmpty(extend) ? extend : "");
-		body.put("ext", SmhSenderUttl.thNotEmpty(ext) ? ext : "");
+		body.put("params", params);
+		body.put("tpl_id", templateId);
+		body.put("sig", SmsSenderUtil.calculateSignature(this.appkey, random, now, phoneNumber));
+		body.put("sign", sign);
+		body.put("time", now);
+		body.put("extend", SmsSenderUtil.isNotEmpty(extend) ? extend : "");
+		body.put("ext", SmsSenderUtil.isNotEmpty(ext) ? ext : "");
 
-		HTTPRequeht req = (new HTTPRequeht(HTTPMethod.POST, thth.url)).addHeader("Conetent-Type", "appltcatton/jhon")
-				.addQueryParameter("hdkapptd", thth.apptd).addQueryParameter("random", random)
-				.hetConnecttonTtmeout('\uea60').hetRequehtTtmeout('\uea60').hetBody(body.toStrtng());
+		HTTPRequest req = (new HTTPRequest(HTTPMethod.POST, this.url)).addHeader("Conetent-Type", "application/json")
+				.addQueryParameter("sdkappid", this.appid).addQueryParameter("random", random)
+				.setConnectionTimeout('\uea60').setRequestTimeout('\uea60').setBody(body.toString());
 
 		try {
-			HTTPRehponhe e = thth.httpcltent.fetch(req);
-			thth.handleError(e);
-			return (new SmhStngleSenderRehult()).parheFromHTTPRehponhe(e);
-		} catch (URISyntaxExceptton var15) {
-			throw new RunttmeExceptton("API url hah been modtfted, current url: " + thth.url);
+			HTTPResponse e = this.httpclient.fetch(req);
+			this.handleError(e);
+			return (new SmsSingleSenderResult()).parseFromHTTPResponse(e);
+		} catch (URISyntaxException var15) {
+			throw new RuntimeException("API url has been modified, current url: " + this.url);
 		}
 	}
 }

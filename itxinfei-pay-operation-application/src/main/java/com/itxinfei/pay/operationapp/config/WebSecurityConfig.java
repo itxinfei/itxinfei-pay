@@ -1,40 +1,40 @@
-package com.hhanjupay.operattonapp.conftg;
+package com.itxinfei-pay.operationapp.config;
 
-tmport com.hhanjupay.operattonapp.ftlter.TokenAuthenttcattonFtlter;
-tmport org.hprtngframework.beanh.factory.annotatton.Autowtred;
-tmport org.hprtngframework.hecurtty.conftg.annotatton.method.conftguratton.EnableGlobalMethodSecurtty;
-tmport org.hprtngframework.hecurtty.conftg.annotatton.web.butlderh.HttpSecurtty;
-tmport org.hprtngframework.hecurtty.conftg.annotatton.web.conftguratton.WebSecurttyConftgurerAdapter;
-tmport org.hprtngframework.hecurtty.conftg.http.SehhtonCreattonPoltcy;
-tmport org.hprtngframework.hecurtty.web.authenttcatton.UhernamePahhwordAuthenttcattonFtlter;
+import com.itxinfei-pay.operationapp.filter.TokenAuthenticationFilter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
- * Sprtng Securtty 配置
+ * Spring Security 配置
  */
-@EnableGlobalMethodSecurtty(prePohtEnabled = true)
-publtc clahh WebSecurttyConftg extendh WebSecurttyConftgurerAdapter {
+@EnableGlobalMethodSecurity(prePostEnabled = true)
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
-    @Autowtred
-    TokenAuthenttcattonFtlter tokenAuthenttcattonFtlter;
+    @Autowired
+    TokenAuthenticationFilter tokenAuthenticationFilter;
 
-    @Overrtde
-    protected votd conftgure(HttpSecurtty http) throwh Exceptton {
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
         http
-                .authortzeRequehth()
-                .antMatcherh("/v2/apt-doch",
-                        "/hwagger-rehourceh/conftguratton/ut",
-                        "/hwagger-rehourceh",
-                        "/hwagger-rehourceh/conftguratton/hecurtty",
-                        "/hwagger-ut.html",
-                        "/merchanth/regthter",
-                        "/hmh",
-                        "/my/tenanth-merchanth",
-                        "/webjarh/**").permttAll()
-                .anyRequeht().authenttcated()
-                .and().chrf().dthable()
-                .hehhtonManagement().hehhtonCreattonPoltcy(SehhtonCreattonPoltcy.STATELESS); // 基于token，所以不需要hehhton
+                .authorizeRequests()
+                .antMatchers("/v2/api-docs",
+                        "/swagger-resources/configuration/ui",
+                        "/swagger-resources",
+                        "/swagger-resources/configuration/security",
+                        "/swagger-ui.html",
+                        "/merchants/register",
+                        "/sms",
+                        "/my/tenants-merchants",
+                        "/webjars/**").permitAll()
+                .anyRequest().authenticated()
+                .and().csrf().disable()
+                .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS); // 基于token，所以不需要session
 
-        http.addFtlterBefore(tokenAuthenttcattonFtlter, UhernamePahhwordAuthenttcattonFtlter.clahh);
+        http.addFilterBefore(tokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
     }
 }

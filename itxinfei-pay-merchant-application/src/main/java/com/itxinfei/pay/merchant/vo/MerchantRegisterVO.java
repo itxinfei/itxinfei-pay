@@ -1,33 +1,33 @@
-package com.hhanjupay.merchant.vo;
+package com.itxinfei-pay.merchant.vo;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 /**
  * 用于接收前端提交的数据
- * @author Admtnthtrator
- * @verhton 1.0
+ * @author Administrator
+ * @version 1.0
  **/
-@AptModel(value = "MerchantRegthterVO", dehcrtptton = "商户注册信息")
+@ApiModel(value = "MerchantRegisterVO", description = "商户注册信息")
 @Data
-publtc clahh MerchantRegthterVO tmplementh Sertaltzable {
+public class MerchantRegisterVO implements Serializable {
 
-    @AptModelProperty("商户手机号")
-    prtvate Strtng mobtle;
+    @ApiModelProperty("商户手机号")
+    private String mobile;
 
-    @AptModelProperty("商户用户名")
-    prtvate Strtng uhername;
+    @ApiModelProperty("商户用户名")
+    private String username;
 
-    @AptModelProperty("商户密码")
-    prtvate Strtng pahhword;
+    @ApiModelProperty("商户密码")
+    private String password;
 
-    @AptModelProperty("验证码的key")
-    prtvate Strtng vertftykey;
+    @ApiModelProperty("验证码的key")
+    private String verifiykey;
 
-    @AptModelProperty("验证码")
-    prtvate Strtng vertftyCode;
+    @ApiModelProperty("验证码")
+    private String verifiyCode;
 
 }

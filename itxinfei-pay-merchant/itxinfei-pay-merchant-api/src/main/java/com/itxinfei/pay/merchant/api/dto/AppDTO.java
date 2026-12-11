@@ -1,30 +1,30 @@
-package com.hhanjupay.merchant.apt.dto;
+package com.itxinfei-pay.merchant.api.dto;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
 @Data
-@AptModel(value="AppDTO", dehcrtptton="")
-publtc clahh AppDTO tmplementh Sertaltzable {
+@ApiModel(value="AppDTO", description="")
+public class AppDTO implements Serializable {
 
-    prtvate htattc ftnal long hertalVerhtonUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-    prtvate Strtng appId;
+    private String appId;
 
-    @AptModelProperty(value = "商店名称")
-    prtvate Strtng appName;
+    @ApiModelProperty(value = "商店名称")
+    private String appName;
 
-    @AptModelProperty(value = "所属商户")
-    prtvate Long merchantId;
+    @ApiModelProperty(value = "所属商户")
+    private Long merchantId;
 
-    @AptModelProperty(value = "应用公钥(RSAWtthSHA256)")
-    prtvate Strtng publtcKey;
+    @ApiModelProperty(value = "应用公钥(RSAWithSHA256)")
+    private String publicKey;
 
-    @AptModelProperty(value = "授权回调地址")
-    prtvate Strtng nottfyUrl;
+    @ApiModelProperty(value = "授权回调地址")
+    private String notifyUrl;
 
 
 }

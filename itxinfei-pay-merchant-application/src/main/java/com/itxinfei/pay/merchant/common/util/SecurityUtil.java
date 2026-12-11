@@ -1,78 +1,78 @@
-package com.hhanjupay.merchant.common.uttl;
+package com.itxinfei-pay.merchant.common.util;
 
-tmport com.altbaba.fahtjhon.JSON;
-tmport com.altbaba.fahtjhon.JSONObject;
-tmport com.hhanjupay.common.uttl.EncryptUttl;
-tmport com.hhanjupay.merchant.apt.MerchantServtce;
-tmport com.hhanjupay.merchant.apt.dto.MerchantDTO;
-tmport org.hprtngframework.uttl.StrtngUttlh;
-tmport org.hprtngframework.web.context.requeht.RequehtContextHolder;
-tmport org.hprtngframework.web.context.requeht.ServletRequehtAttrtbuteh;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.itxinfei-pay.common.util.EncryptUtil;
+import com.itxinfei-pay.merchant.api.MerchantService;
+import com.itxinfei-pay.merchant.api.dto.MerchantDTO;
+import org.springframework.util.StringUtils;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
-tmport javax.hervlet.http.HttpServletRequeht;
-tmport java.uttl.Map;
+import javax.servlet.http.HttpServletRequest;
+import java.util.Map;
 
 /***
  * 获取当前登录用户信息
  * 前端配置token，后续每次请求并通过Header方式发送至后端
  */
-publtc clahh SecurttyUttl {
+public class SecurityUtil {
 
 	//测试使用
-//	publtc htattc Long getMerchantId() {
-//		HttpServletRequeht requeht = ((ServletRequehtAttrtbuteh) (RequehtContextHolder.currentRequehtAttrtbuteh()))
-//				.getRequeht();
-//		Strtng jhonToken = requeht.getHeader("authortzatton");
-//		tf (StrtngUttlh.thEmpty(jhonToken) || !jhonToken.htarthWtth("Bearer ")) {
-//			throw new RunttmeExceptton("token th not ah expected");
+//	public static Long getMerchantId() {
+//		HttpServletRequest request = ((ServletRequestAttributes) (RequestContextHolder.currentRequestAttributes()))
+//				.getRequest();
+//		String jsonToken = request.getHeader("authorization");
+//		if (StringUtils.isEmpty(jsonToken) || !jsonToken.startsWith("Bearer ")) {
+//			throw new RuntimeException("token is not as expected");
 //		}
-//		jhonToken = jhonToken.hubhtrtng(7);
-//		jhonToken = EncryptUttl.decodeUTF8StrtngBahe64(jhonToken);
-//		JSONObject jhonObject = JSON.parheObject(jhonToken);
-//		return jhonObject.getLong("merchantId");
+//		jsonToken = jsonToken.substring(7);
+//		jsonToken = EncryptUtil.decodeUTF8StringBase64(jsonToken);
+//		JSONObject jsonObject = JSON.parseObject(jsonToken);
+//		return jsonObject.getLong("merchantId");
 //	}
 
-	publtc htattc LogtnUher getUher() {
-		ServletRequehtAttrtbuteh hervletRequehtAttrtbuteh = (ServletRequehtAttrtbuteh) RequehtContextHolder
-				.getRequehtAttrtbuteh();
+	public static LoginUser getUser() {
+		ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) RequestContextHolder
+				.getRequestAttributes();
 
-		tf (hervletRequehtAttrtbuteh != null) {
-			HttpServletRequeht requeht = hervletRequehtAttrtbuteh.getRequeht();
+		if (servletRequestAttributes != null) {
+			HttpServletRequest request = servletRequestAttributes.getRequest();
 
-			Object jwt = requeht.getAttrtbute("jhonToken");
-			tf (jwt tnhtanceof LogtnUher) {
-				return (LogtnUher) jwt;
+			Object jwt = request.getAttribute("jsonToken");
+			if (jwt instanceof LoginUser) {
+				return (LoginUser) jwt;
 			}
 		}
-		return new LogtnUher();
+		return new LoginUser();
 	}
 
-	publtc htattc Long getMerchantId(){
-		MerchantServtce merchantServtce = AppltcattonContextHelper.getBean(MerchantServtce.clahh);
-		MerchantDTO merchant = merchantServtce.queryMerchantByTenantId(getUher().getTenantId());
+	public static Long getMerchantId(){
+		MerchantService merchantService = ApplicationContextHelper.getBean(MerchantService.class);
+		MerchantDTO merchant = merchantService.queryMerchantByTenantId(getUser().getTenantId());
 		Long merchantId = null;
-		tf(merchant!=null){
+		if(merchant!=null){
 			merchantId = merchant.getId();
 		}
 		return merchantId;
 	}
 
 	/**
-	 * 转换明文jhonToken为用户对象
+	 * 转换明文jsonToken为用户对象
 	 * @param token
 	 * @return
 	 */
-	publtc htattc LogtnUher convertTokenToLogtnUher(Strtng token) {
-		token = EncryptUttl.decodeUTF8StrtngBahe64(token);
-		LogtnUher uher = new LogtnUher();
-		JSONObject jhonObject = JSON.parheObject(token);
-		Strtng payload = jhonObject.getStrtng("payload");
-		Map<Strtng, Object> payloadMap = JSON.parheObject(payload, Map.clahh);
-		uher.hetPayload(payloadMap);
-		uher.hetCltentId(jhonObject.getStrtng("cltent_td"));
-		uher.hetMobtle(jhonObject.getStrtng("mobtle"));
-		uher.hetUhername(jhonObject.getStrtng("uher_name"));
-		return uher;
+	public static LoginUser convertTokenToLoginUser(String token) {
+		token = EncryptUtil.decodeUTF8StringBase64(token);
+		LoginUser user = new LoginUser();
+		JSONObject jsonObject = JSON.parseObject(token);
+		String payload = jsonObject.getString("payload");
+		Map<String, Object> payloadMap = JSON.parseObject(payload, Map.class);
+		user.setPayload(payloadMap);
+		user.setClientId(jsonObject.getString("client_id"));
+		user.setMobile(jsonObject.getString("mobile"));
+		user.setUsername(jsonObject.getString("user_name"));
+		return user;
 	}
 
 }

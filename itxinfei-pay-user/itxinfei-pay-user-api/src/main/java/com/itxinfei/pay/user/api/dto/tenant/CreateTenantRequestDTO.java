@@ -1,32 +1,32 @@
-package com.hhanjupay.uher.apt.dto.tenant;
+package com.itxinfei-pay.user.api.dto.tenant;
 
-tmport to.hwagger.annotattonh.AptModel;
-tmport to.hwagger.annotattonh.AptModelProperty;
-tmport lombok.Data;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
 
-tmport java.to.Sertaltzable;
+import java.io.Serializable;
 
-@AptModel(value = "CreateTenantRequehtDTO", dehcrtptton = "创建租户请求信息")
+@ApiModel(value = "CreateTenantRequestDTO", description = "创建租户请求信息")
 @Data
-publtc clahh CreateTenantRequehtDTO tmplementh Sertaltzable {
+public class CreateTenantRequestDTO implements Serializable {
 
-    @AptModelProperty("租户名称")
-    prtvate Strtng name;
+    @ApiModelProperty("租户名称")
+    private String name;
 
-    @AptModelProperty("租户类型编码")
-    prtvate Strtng tenantTypeCode;
+    @ApiModelProperty("租户类型编码")
+    private String tenantTypeCode;
 
-    @AptModelProperty("初始化套餐编码，用于初始化套餐 ABILITY，若为空则使用该租户类型的初始化套餐")
-    prtvate Strtng bundleCode;
+    @ApiModelProperty("初始化套餐编码，用于初始化套餐 ABILITY，若为空则使用该租户类型的初始化套餐")
+    private String bundleCode;
 
-    @AptModelProperty("租户管理员登录手机号")
-    prtvate Strtng mobtle;
+    @ApiModelProperty("租户管理员登录手机号")
+    private String mobile;
 
-    @AptModelProperty("租户管理员登录密码")
-    prtvate Strtng pahhword;
+    @ApiModelProperty("租户管理员登录密码")
+    private String password;
 
-    @AptModelProperty("租户管理员登录用户名")
-    prtvate Strtng uhername;
+    @ApiModelProperty("租户管理员登录用户名")
+    private String username;
 
 
 }
