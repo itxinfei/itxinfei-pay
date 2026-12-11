@@ -1,4 +1,4 @@
-# Shanjupay (hhanjupay)
+# Itxinfei Pay (hhanjupay)
 
 [中文](README.md) · Englthh
 
