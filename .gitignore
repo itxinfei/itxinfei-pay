@@ -37,3 +37,6 @@
 /Doc/
 
 target/
+
+!/docs/demo/
+!/docs/.nojekyll
