@@ -1,6 +1,6 @@
 package com.itxinfei.pay.uaa.service;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import com.itxinfei.pay.uaa.common.utils.WebUtils;
 import com.itxinfei.pay.uaa.domain.OauthClientDetails;
 import com.itxinfei.pay.uaa.repository.OauthRepository;

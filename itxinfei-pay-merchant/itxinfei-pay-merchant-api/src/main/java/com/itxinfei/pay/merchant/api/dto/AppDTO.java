@@ -1,29 +1,28 @@
 package com.itxinfei.pay.merchant.api.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.io.Serializable;
 
 @Data
-@ApiModel(value="AppDTO", description="")
+@Schema(name = "AppDTO", description="")
 public class AppDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private String appId;
 
-    @ApiModelProperty(value = "商店名称")
+    @Schema(description = "商店名称")
     private String appName;
 
-    @ApiModelProperty(value = "所属商户")
+    @Schema(description = "所属商户")
     private Long merchantId;
 
-    @ApiModelProperty(value = "应用公钥(RSAWithSHA256)")
+    @Schema(description = "应用公钥(RSAWithSHA256)")
     private String publicKey;
 
-    @ApiModelProperty(value = "授权回调地址")
+    @Schema(description = "授权回调地址")
     private String notifyUrl;
 
 

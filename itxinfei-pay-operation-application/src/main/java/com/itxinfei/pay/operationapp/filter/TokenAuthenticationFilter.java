@@ -1,8 +1,8 @@
 package com.itxinfei.pay.operationapp.filter;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import com.itxinfei.pay.common.util.EncryptUtil;
 import com.itxinfei.pay.common.util.StringUtil;
 import com.itxinfei.pay.operationapp.common.util.LoginUser;
@@ -16,10 +16,10 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -103,7 +103,7 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
         List<String> rolePrivileges = new ArrayList<>();
         for(Map.Entry<String, JSONArray> entry : userAuthMap.entrySet()){
             //String roleName = entry.getKey();
-            List<String> privileges = JSONObject.parseArray(JSON.toJSONString(entry.getValue()), String.class);
+            List<String> privileges = entry.getValue().toJavaList(String.class);
             //rolePrivileges.add(roleName);
             rolePrivileges.addAll(privileges);
         }
@@ -129,7 +129,7 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
         exceptionMap.put("desc", desc);
         httpServletResponse.setCharacterEncoding("UTF-8");
         httpServletResponse.setContentType("application/json;charset=UTF-8");
-        httpServletResponse.getWriter().print(JSONObject.toJSON(exceptionMap));
+        httpServletResponse.getWriter().print(JSON.toJSONString(exceptionMap));
 
     }
 
@@ -137,3 +137,4 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
 
 
 }
+

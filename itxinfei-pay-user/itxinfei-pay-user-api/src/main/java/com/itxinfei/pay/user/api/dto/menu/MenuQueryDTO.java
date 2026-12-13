@@ -1,22 +1,21 @@
 package com.itxinfei.pay.user.api.dto.menu;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.io.Serializable;
 
 @Data
-@ApiModel(value = "MenuQueryDTO", description = "菜单查询参数")
+@Schema(name = "MenuQueryDTO", description = "菜单查询参数")
 public class MenuQueryDTO implements Serializable {
 
-	@ApiModelProperty("所属应用")
+	@Schema(description = "所属应用")
     private String applicationCode;
 	
-	@ApiModelProperty("菜单标题")
+	@Schema(description = "菜单标题")
     private String title;
 	
-	@ApiModelProperty("状态")
+	@Schema(description = "状态")
     private Integer status;
 	
 

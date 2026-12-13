@@ -1,22 +1,21 @@
 package com.itxinfei.pay.user.api.dto.tenant;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.io.Serializable;
 
-@ApiModel(value = "CreateAccountRequestDTO", description = "创建账号请求")
+@Schema(name = "CreateAccountRequestDTO", description = "创建账号请求")
 @Data
 public class CreateAccountRequestDTO implements Serializable {
 
-    @ApiModelProperty("用户名")
+    @Schema(description = "用户名")
     private String username;
 
-    @ApiModelProperty("手机号")
+    @Schema(description = "手机号")
     private String mobile;
 
-    @ApiModelProperty("密码")
+    @Schema(description = "密码")
     private String password;
 
 

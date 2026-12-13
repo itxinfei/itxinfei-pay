@@ -1,5 +1,7 @@
 package com.itxinfei.pay.merchant.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.itxinfei.pay.common.domain.PageVO;
 import com.itxinfei.pay.common.util.QRCodeUtil;
 import com.itxinfei.pay.merchant.api.MerchantService;
@@ -8,10 +10,6 @@ import com.itxinfei.pay.merchant.api.dto.StoreDTO;
 import com.itxinfei.pay.merchant.common.util.SecurityUtil;
 import com.itxinfei.pay.transaction.api.TransactionService;
 import com.itxinfei.pay.transaction.api.dto.QRCodeDto;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.Reference;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,7 +23,7 @@ import java.util.List;
  * @author Administrator
  * @version 1.0
  **/
-@Api(value = "商户平台-门店管理", tags = "商户平台-门店管理", description = "商户平台-门店的增删改查")
+@Tag(name = "商户平台-门店管理", description = "商户平台-门店的增删改查")
 @RestController
 @Slf4j
 public class StoreController {
@@ -44,12 +42,7 @@ public class StoreController {
     @Reference
     TransactionService transactionService;
 
-    @ApiOperation("门店列表查询")
-    @ApiImplicitParams({
-			@ApiImplicitParam(name = "storeDTO", value = "门店dto", dataType = "StoreDTO", paramType = "body"),
-            @ApiImplicitParam(name="pageNo",value = "页码",required = true,dataType = "int",paramType = "query"),
-            @ApiImplicitParam(name="pageSize",value = "每页记录数",required = true,dataType = "int",paramType = "query")
-    })
+    @Operation(summary = "门店列表查询")
     @PostMapping("/my/stores/merchants/page")
     public PageVO<StoreDTO> queryStoreByPage(@RequestBody StoreDTO storeDTO, Integer pageNo,Integer pageSize){
         //商户id
@@ -61,11 +54,7 @@ public class StoreController {
         return storeDTOS;
     }
 
-    @ApiOperation("生成商户应用门店的二维码")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "appId", value = "商户应用id", required = true, dataType = "String", paramType = "path"),
-            @ApiImplicitParam(name = "storeId", value = "商户门店id", required = true, dataType = "String", paramType = "path"),
-    })
+    @Operation(summary = "生成商户应用门店的二维码")
     @GetMapping(value = "/my/apps/{appId}/stores/{storeId}/app-store-qrcode")
     public String createCScanBStoreQRCode(@PathVariable("storeId") Long storeId, @PathVariable("appId")String appId) throws IOException {
 
@@ -96,10 +85,7 @@ public class StoreController {
 
     }
 
-	@ApiOperation("在某商户下新增门店，并设置管理员")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "store", value = "门店信息", required = true, dataType = "StoreDTO", paramType = "body"),
-			@ApiImplicitParam(name = "staffIds", value = "管理员id集合", required = true, allowMultiple = true, dataType = "Long", paramType = "query")})
+	@Operation(summary = "在某商户下新增门店，并设置管理员")
 	@PostMapping(value = "/my/stores")
 	public void createStore(@RequestBody StoreDTO store, @RequestParam List<Long> staffIds) {
 		store.setMerchantId(SecurityUtil.getMerchantId());
@@ -107,27 +93,23 @@ public class StoreController {
 		merchantService.createStore(store, staffIds);
 	}
 
-	@ApiOperation("查询某个门店的信息")
-	@ApiImplicitParam(name = "id", value = "门店id", dataType = "Long", paramType = "path")
+	@Operation(summary = "查询某个门店的信息")
 	@GetMapping("/my/stores/{id}")
 	public StoreDTO queryStaff(@PathVariable Long id) {
 		return merchantService.queryStoreById(id);
 	}
 
-	@ApiOperation("修改某门店信息")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "store", value = "门店信息", required = true, dataType = "StoreDTO", paramType = "body"),
-			@ApiImplicitParam(name = "staffIds", value = "管理员id集合", required = true, allowMultiple = true, dataType = "Long", paramType = "query")
-	})
+	@Operation(summary = "修改某门店信息")
 	@PutMapping("/my/stores")
 	public void modifyStaff(@RequestBody StoreDTO store, @RequestParam List<Long> staffIds) {
 		merchantService.modifyStore(store, staffIds);
 	}
 
-	@ApiOperation("删除某门店")
-	@ApiImplicitParam(name = "id", value = "门店id", required = true, dataType = "Long", paramType = "path")
+	@Operation(summary = "删除某门店")
 	@DeleteMapping("/my/stores/{id}")
 	public void removeStore(@PathVariable Long id) {
 		merchantService.removeStore(id);
 	}
 }
+
+

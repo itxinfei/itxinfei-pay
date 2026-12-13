@@ -17,7 +17,7 @@ public class Merchant implements Serializable {
     /**
      * 主键
      */
-    @TableId(value = "ID", type = IdType.ID_WORKER)
+    @TableId(value = "ID", type = IdType.ASSIGN_ID)
     private Long id;
 
     /**

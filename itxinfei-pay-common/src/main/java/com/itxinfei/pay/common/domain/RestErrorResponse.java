@@ -1,13 +1,13 @@
 package com.itxinfei.pay.common.domain;
 
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
  * @author Administrator
  * @version 1.0
  **/
-@ApiModel(value = "RestErrorResponse", description = "错误响应参数包装")
+@Schema(name = "RestErrorResponse", description = "错误响应参数包装")
 @Data
 public class RestErrorResponse {
 

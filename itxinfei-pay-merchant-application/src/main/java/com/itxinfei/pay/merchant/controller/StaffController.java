@@ -1,28 +1,22 @@
 package com.itxinfei.pay.merchant.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.itxinfei.pay.common.domain.PageVO;
 import com.itxinfei.pay.merchant.api.MerchantService;
 import com.itxinfei.pay.merchant.api.dto.StaffDTO;
 import com.itxinfei.pay.merchant.common.util.SecurityUtil;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import org.apache.dubbo.config.annotation.Reference;
 import org.springframework.web.bind.annotation.*;
 
-@Api(value = "商户平台-成员(员工)管理", tags = "商户平台-成员管理", description = "商户平台-员工的增删改查")
+@Tag(name = "商户平台-成员(员工)管理", description = "商户平台-员工的增删改查")
 @RestController
 public class StaffController {
 
 	@Reference
 	private MerchantService merchantService;
 
-	@ApiOperation("分页查询商户下员工")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "staffDTO", value = "员工参数", dataType = "StaffDTO", paramType = "body"),
-			@ApiImplicitParam(name = "pageNo", value = "页码", required = true, dataType = "int", paramType = "query"),
-			@ApiImplicitParam(name = "pageSize", value = "每页记录数", required = true, dataType = "int", paramType = "query")})
+	@Operation(summary = "分页查询商户下员工")
 	@PostMapping("/my/staffs/page")
 	public PageVO<StaffDTO> queryStaffByPage(@RequestBody StaffDTO staffDTO, @RequestParam Integer pageNo,
 			@RequestParam Integer pageSize) {
@@ -32,10 +26,7 @@ public class StaffController {
 		return staff;
 	}
 
-	@ApiOperation("在某商户下创建员工和账号")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "staff", value = "员工信息", required = true, dataType = "StaffDTO", paramType = "body"),
-			@ApiImplicitParam(name = "roleCodes", value = "角色编码", required = true, allowMultiple = true, dataType = "String", paramType = "query")})
+	@Operation(summary = "在某商户下创建员工和账号")
 	@PostMapping(value = "/my/staffs")
 	public void createStaffAndAccount(@RequestBody StaffDTO staff, @RequestParam String[] roleCodes) {
 		Long merchantId = SecurityUtil.getMerchantId();
@@ -43,29 +34,24 @@ public class StaffController {
 		merchantService.createStaffAndAccount(staff, roleCodes);
 	}
 
-	@ApiOperation("查询员工详情")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "id", value = "员工id", dataType = "Long", paramType = "path")})
+	@Operation(summary = "查询员工详情")
 	@GetMapping("/my/staffs/{id}")
 	public StaffDTO queryStaff(@PathVariable Long id){
 		Long tenantId = SecurityUtil.getUser().getTenantId();
 		return merchantService.queryStaffDetail(id, tenantId);
 	}
 
-	@ApiOperation("修改某员工信息")
-	@ApiImplicitParams({
-			@ApiImplicitParam(name = "staff", value = "员工信息,账号和用户名不可修改", required = true, dataType = "StaffDTO", paramType = "body"),
-			@ApiImplicitParam(name = "roleCodes", value = "角色编码", allowMultiple = true, dataType = "String", paramType = "query")})
+	@Operation(summary = "修改某员工信息")
 	@PutMapping("/my/staffs")
 	public void modifyStaff(@RequestBody StaffDTO staff, @RequestParam String[] roleCodes) {
 		merchantService.modifyStaff(staff, roleCodes);
 	}
 
-	@ApiOperation("删除某员工")
-	@ApiImplicitParam(name = "id", value = "员工id", required = true, dataType = "Long", paramType = "path")
+	@Operation(summary = "删除某员工")
 	@DeleteMapping("/my/staffs/{id}")
 	public void removeStaff(@PathVariable Long id) {
 		merchantService.removeStaff(id);
 	}
 
 }
+

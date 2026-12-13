@@ -1,13 +1,13 @@
 package com.itxinfei.pay.transaction.vo;
 
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
  * @author Administrator
  * @version 1.0
  **/
-@ApiModel(value = "OrderConfirmVO", description = "订单确认信息")
+@Schema(name = "OrderConfirmVO", description = "订单确认信息")
 @Data
 public class OrderConfirmVO {
 

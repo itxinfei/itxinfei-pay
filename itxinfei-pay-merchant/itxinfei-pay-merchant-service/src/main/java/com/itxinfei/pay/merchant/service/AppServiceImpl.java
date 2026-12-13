@@ -109,7 +109,7 @@ public class AppServiceImpl implements AppService {
      */
     @Override
     public Boolean queryAppInMerchant(String appId, Long merchantId) {
-        Integer count = appMapper.selectCount(new LambdaQueryWrapper<App>().eq(App::getAppId, appId)
+        Long count = appMapper.selectCount(new LambdaQueryWrapper<App>().eq(App::getAppId, appId)
                 .eq(App::getMerchantId, merchantId));
 
         return count>0;
@@ -117,7 +117,8 @@ public class AppServiceImpl implements AppService {
 
     //判断应用名称是否存在
     private Boolean isExistAppName(String appName){
-        Integer count = appMapper.selectCount(new LambdaQueryWrapper<App>().eq(App::getAppName, appName));
+        Long count = appMapper.selectCount(new LambdaQueryWrapper<App>().eq(App::getAppName, appName));
         return count >0;
     }
 }
+

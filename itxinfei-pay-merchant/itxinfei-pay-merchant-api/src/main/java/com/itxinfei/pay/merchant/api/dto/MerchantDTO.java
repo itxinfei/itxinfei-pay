@@ -1,60 +1,59 @@
 package com.itxinfei.pay.merchant.api.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
 
 @Data
-@ApiModel(value="MerchantDTO", description="")
+@Schema(name = "MerchantDTO", description="")
 public class MerchantDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "主键")
+    @Schema(description = "主键")
 	@JsonSerialize(using= ToStringSerializer.class)
     private Long id;
 
-    @ApiModelProperty(value = "商户名称")
+    @Schema(description = "商户名称")
     private String merchantName;
 
-    @ApiModelProperty(value = "企业编号")
+    @Schema(description = "企业编号")
     private Long merchantNo;
 
-    @ApiModelProperty(value = "企业地址")
+    @Schema(description = "企业地址")
     private String merchantAddress;
 
-    @ApiModelProperty(value = "商户类型")
+    @Schema(description = "商户类型")
     private String merchantType;
 
-    @ApiModelProperty(value = "营业执照（企业证明）")
+    @Schema(description = "营业执照（企业证明）")
     private String businessLicensesImg;
 
-    @ApiModelProperty(value = "法人身份证正面照片")
+    @Schema(description = "法人身份证正面照片")
     private String idCardFrontImg;
 
-    @ApiModelProperty(value = "法人身份证反面照片")
+    @Schema(description = "法人身份证反面照片")
     private String idCardAfterImg;
 
-    @ApiModelProperty(value = "联系人姓名")
+    @Schema(description = "联系人姓名")
     private String username;
 
-    @ApiModelProperty(value = "联系人手机号(关联统一账号)")
+    @Schema(description = "联系人手机号(关联统一账号)")
     private String mobile;
 
-    @ApiModelProperty(value = "用户密码")
+    @Schema(description = "用户密码")
     private String password;
 
-    @ApiModelProperty(value = "联系人地址")
+    @Schema(description = "联系人地址")
     private String contactsAddress;
 
-    @ApiModelProperty(value = "审核状态 0-未申请,1-已申请待审核,2-审核通过,3-审核拒绝")
+    @Schema(description = "审核状态 0-未申请,1-已申请待审核,2-审核通过,3-审核拒绝")
     private String auditStatus;
 
-    @ApiModelProperty(value = "租户ID,关联统一用户")
+    @Schema(description = "租户ID,关联统一用户")
     private Long tenantId;
 
 }

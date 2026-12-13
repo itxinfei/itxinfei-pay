@@ -21,7 +21,7 @@ spring:
         file-extension: yaml
         namespace: bb6c3c09-08d6-42a1-b4da-0796083661b2 #2ed00aaa-b760-4171-baa9-83d92e509a41 # 默认开发环境郑州区 命令行注入
         group: ITXINFEI_PAY_GROUP # 聚合支付业务组
-        ext-config:
+        extension-configs:
           - refresh: true
             data-id: spring-boot-http.yaml # spring boot http配置
             group: COMMON_GROUP # 通用配置组

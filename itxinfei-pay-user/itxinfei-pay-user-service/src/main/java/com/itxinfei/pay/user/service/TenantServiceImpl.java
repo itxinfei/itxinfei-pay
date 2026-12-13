@@ -1,7 +1,7 @@
 package com.itxinfei.pay.user.service;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
@@ -297,7 +297,7 @@ public class TenantServiceImpl implements TenantService {
                {"name": "商户门店收银员","code": "r_002","privilegeCodes": ["p_m_014"]}
              ]*/
             //处理角色权限json（角色和权限的code），为租户绑定角色和权限
-            List<RoleDTO> roleDTOList = JSONObject.parseArray(ability, RoleDTO.class);
+            List<RoleDTO> roleDTOList = JSON.parseArray(ability, RoleDTO.class);
             List<AuthorizationRole> roles = AuthorizationRoleConvert.INSTANCE.dtolist2entity(roleDTOList);
             List<String> rCodes = new ArrayList<>();//构建该套餐中的角色集合
             roles.forEach(role -> rCodes.add(role.getCode()));
@@ -866,3 +866,4 @@ public class TenantServiceImpl implements TenantService {
 
 
 }
+

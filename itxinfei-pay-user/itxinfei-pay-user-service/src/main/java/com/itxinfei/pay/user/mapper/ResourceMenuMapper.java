@@ -7,7 +7,6 @@ import com.itxinfei.pay.user.api.dto.resource.ResourceAPPDTO;
 import com.itxinfei.pay.user.api.dto.resource.ResourceDTO;
 import com.itxinfei.pay.user.entity.ResourceMenu;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import javafx.scene.control.Pagination;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
@@ -64,3 +63,4 @@ public interface ResourceMenuMapper extends BaseMapper<ResourceMenu> {
 
     //只查应用
 }
+

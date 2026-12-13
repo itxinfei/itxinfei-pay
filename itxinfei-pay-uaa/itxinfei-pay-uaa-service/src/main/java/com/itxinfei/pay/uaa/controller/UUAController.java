@@ -1,43 +1,38 @@
 package com.itxinfei.pay.uaa.controller;
 
+import com.itxinfei.pay.uaa.config.JwtTokenService;
+import io.jsonwebtoken.Claims;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.oauth2.common.OAuth2AccessToken;
-import org.springframework.security.oauth2.common.exceptions.InvalidTokenException;
-import org.springframework.security.oauth2.provider.OAuth2Authentication;
-import org.springframework.security.oauth2.provider.token.AccessTokenConverter;
-import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
-import org.springframework.security.oauth2.provider.token.DefaultTokenServices;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
-@Controller
+@RestController
 public class UUAController {
 
     @Autowired
-    private AuthorizationServerTokenServices tokenService;
+    private JwtTokenService jwtTokenService;
 
-    @Autowired
-    private AccessTokenConverter accessTokenConverter;
-
-    @RequestMapping(value = "/oauth/check_token", method = RequestMethod.POST)
+    /**
+     * 令牌校验端点，返回令牌声明；无效或过期返回 invalid_token。
+     */
+    @PostMapping("/oauth/check_token")
     @ResponseBody
-    public Map<String, ?> checkToken(@RequestParam("token") String value) {
-        DefaultTokenServices tokenServices = (DefaultTokenServices) tokenService;
-
-        OAuth2AccessToken token = tokenServices.readAccessToken(value);
-        if (token == null) {
-            throw new InvalidTokenException("Token was not recognised");
+    public ResponseEntity<Map<String, Object>> checkToken(@RequestParam("token") String value) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        try {
+            Claims claims = jwtTokenService.parse(value);
+            body.putAll(claims);
+            return ResponseEntity.ok(body);
+        } catch (Exception e) {
+            body.put("error", "invalid_token");
+            body.put("error_description", "Token 无效或已过期");
+            return ResponseEntity.badRequest().body(body);
         }
-
-        if (token.isExpired()) {
-            throw new InvalidTokenException("Token has expired");
-        }
-        OAuth2Authentication authentication = tokenServices.loadAuthentication(token.getValue());
-        Map<String, ?> rst = accessTokenConverter.convertAccessToken(token, authentication);
-        return rst;
     }
-
-
 }

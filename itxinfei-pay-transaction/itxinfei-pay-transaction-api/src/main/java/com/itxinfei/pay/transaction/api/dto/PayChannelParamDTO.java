@@ -1,37 +1,36 @@
 package com.itxinfei.pay.transaction.api.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.io.Serializable;
 
-@ApiModel(value = "PayChannelParamDTO", description = "商户原始支付渠道参数配置")
+@Schema(name = "PayChannelParamDTO", description = "商户原始支付渠道参数配置")
 @Data
 public class PayChannelParamDTO implements Serializable {
 
-    @ApiModelProperty("参数配置id,新增时无需")
+    @Schema(description = "参数配置id,新增时无需")
     private Long id;
 
-	@ApiModelProperty("应用的appId,是业务id")
+	@Schema(description = "应用的appId,是业务id")
 	private String appId;
 
-	@ApiModelProperty("应用绑定的服务类型对应的code")
+	@Schema(description = "应用绑定的服务类型对应的code")
 	private String platformChannelCode;
 
-    @ApiModelProperty("参数配置名称")
+    @Schema(description = "参数配置名称")
     private String channelName;
 
-    @ApiModelProperty("商户id")
+    @Schema(description = "商户id")
     private Long merchantId;
 
-    @ApiModelProperty("原始支付渠道编码")
+    @Schema(description = "原始支付渠道编码")
     private String payChannel;
 
-    @ApiModelProperty("原始支付渠道参数配置内容，json格式")
+    @Schema(description = "原始支付渠道参数配置内容，json格式")
     private String param;
 
-    @ApiModelProperty("应用绑定的服务类型Id")
+    @Schema(description = "应用绑定的服务类型Id")
     private Long appPlatformChannelId;
 
 }

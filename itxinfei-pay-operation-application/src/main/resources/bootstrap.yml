@@ -22,7 +22,7 @@ spring:
         file-extension: yaml
         namespace: a1f8e863-3117-48c4-9dd3-e9ddc2af90a8 # 命令行注入
         group: ITXINFEI_PAY_GROUP # 聚合支付业务组
-        ext-config:
+        extension-configs:
           -
             refresh: true
             data-id: spring-boot-http.yaml # spring boot http配置

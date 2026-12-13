@@ -1,6 +1,6 @@
 package com.itxinfei.pay.paymentagent.api.dto;
 
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,7 +10,7 @@ import java.io.Serializable;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@ApiModel(value = "PaymentResponseDTO", description = "支付响应信息")
+@Schema(name = "PaymentResponseDTO", description = "支付响应信息")
 public class PaymentResponseDTO<T> implements Serializable {
 
     private String code = "0"; //系统状态 "0"代表请求成功

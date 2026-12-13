@@ -1,8 +1,8 @@
 package com.itxinfei.pay.user;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -42,8 +42,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import javax.annotation.Resource;
-import javax.annotation.Resources;
+import jakarta.annotation.Resource;
+import jakarta.annotation.Resources;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -135,7 +135,7 @@ public class MapperTest {
     @Test
     public void test17(){
         String aa="[{\"name\":\"角色二\",\"code\": \"r_012\",\"privilegeCodes\": [{\"privilegeCode\": \"p_002\"},{\"privilegeCode\":\"p_003\"}]},{\"name\": \"角色十三\",\"code\": \"r_013\",\"privilegeCodes\": [{\"privilegeCode\": \"p_005\"},{\"privilegeCode\": \"p_006\"}]}]";
-        List<RoleDTO> objects = JSONObject.parseArray(aa,RoleDTO.class);
+        List<RoleDTO> objects = JSON.parseArray(aa,RoleDTO.class);
 
         List<AuthorizationRole> roles = AuthorizationRoleConvert.INSTANCE.dtolist2entity(objects);
         //1.租户下新增角色
@@ -148,8 +148,8 @@ public class MapperTest {
     @Test
     public void test16(){
       String aa="[{\"roleName\":\"角色二\",\"roleCode\": \"r_012\",\"privileges\": [{\"privilegeCode\": \"p_002\",\"privilegeGroupId\": \"1221761810982985001\"},{\"privilegeCode\":\"p_003\",\"privilegeGroupId\":\"1221761810982985001\"}]},{\"roleName\": \"角色三\",\"roleCode\": \"r_003\",\"privileges\": [{\"privilegeCode\": \"p_005\",\"privilegeGroupId\": \"1221761810982985002\"},{\"privilegeCode\": \"p_006\",\"privilegeGroupId\": \"1221761810982985002\"}]}]";
-        //JSONArray jsonArray = JSONObject.parseArray(aa);
-        List<AbilityDTO> objects = JSONObject.parseArray(aa,AbilityDTO.class);
+        //JSONArray jsonArray = JSON.parseArray(aa);
+        List<AbilityDTO> objects = JSON.parseArray(aa,AbilityDTO.class);
 
         System.out.println(objects);
         //2、循环遍历这个数组
@@ -713,3 +713,4 @@ public class MapperTest {
 
 
     }
+

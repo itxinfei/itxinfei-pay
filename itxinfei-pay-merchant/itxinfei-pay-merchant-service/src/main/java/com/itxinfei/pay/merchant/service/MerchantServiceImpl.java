@@ -1,6 +1,6 @@
 package com.itxinfei.pay.merchant.service;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
@@ -107,7 +107,7 @@ public class MerchantServiceImpl implements MerchantService {
         }
         //校验手机号的唯一性
         //根据手机号查询商户表，如果存在记录则说明手机号已存在
-        Integer count = merchantMapper.selectCount(new LambdaQueryWrapper<Merchant>().eq(Merchant::getMobile, merchantDTO.getMobile()));
+        Long count = merchantMapper.selectCount(new LambdaQueryWrapper<Merchant>().eq(Merchant::getMobile, merchantDTO.getMobile()));
         if(count>0){
             throw new BusinessException(CommonErrorCode.E_100113);
         }
@@ -147,7 +147,7 @@ public class MerchantServiceImpl implements MerchantService {
 
         //租户id在商户表唯一
         //根据租户id从商户表查询，如果存在记录则不允许添加商户
-        Integer count1 = merchantMapper.selectCount(new LambdaQueryWrapper<Merchant>().eq(Merchant::getTenantId, tenantId));
+        Long count1 = merchantMapper.selectCount(new LambdaQueryWrapper<Merchant>().eq(Merchant::getTenantId, tenantId));
         if(count1>0){
             throw new BusinessException(CommonErrorCode.E_200017);
         }
@@ -327,7 +327,7 @@ public class MerchantServiceImpl implements MerchantService {
     @Override
     public Boolean queryStoreInMerchant(Long storeId, Long merchantId) {
 
-        Integer count = storeMapper.selectCount(new LambdaQueryWrapper<Store>().eq(Store::getId, storeId)
+        Long count = storeMapper.selectCount(new LambdaQueryWrapper<Store>().eq(Store::getId, storeId)
                 .eq(Store::getMerchantId, merchantId));
         return count>0;
     }
@@ -605,7 +605,7 @@ public class MerchantServiceImpl implements MerchantService {
      * @return
      */
     Boolean isExistStaffByMobile(String mobile,Long merchantId){
-        Integer count = staffMapper.selectCount(new LambdaQueryWrapper<Staff>().eq(Staff::getMobile, mobile)
+        Long count = staffMapper.selectCount(new LambdaQueryWrapper<Staff>().eq(Staff::getMobile, mobile)
                 .eq(Staff::getMerchantId, merchantId));
         return count>0;
     }
@@ -616,8 +616,9 @@ public class MerchantServiceImpl implements MerchantService {
      * @return
      */
     Boolean isExistStaffByUserName(String username,Long merchantId){
-        Integer count = staffMapper.selectCount(new LambdaQueryWrapper<Staff>().eq(Staff::getUsername,username)
+        Long count = staffMapper.selectCount(new LambdaQueryWrapper<Staff>().eq(Staff::getUsername,username)
                 .eq(Staff::getMerchantId, merchantId));
         return count>0;
     }
 }
+

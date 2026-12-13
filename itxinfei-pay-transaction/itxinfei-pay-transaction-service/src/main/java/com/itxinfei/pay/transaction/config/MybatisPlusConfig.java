@@ -1,7 +1,8 @@
 package com.itxinfei.pay.transaction.config;
 
-import com.baomidou.mybatisplus.extension.plugins.PaginationInterceptor;
-import com.baomidou.mybatisplus.extension.plugins.PerformanceInterceptor;
+import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,27 +11,18 @@ import org.springframework.context.annotation.Configuration;
  * <P>
  * Mybatis-Plus 配置
  * </p>
- *
- * @author
- * @since 2019-07-15
  */
 @Configuration
 @MapperScan("com.itxinfei.pay.**.mapper")
 public class MybatisPlusConfig {
 
-	/**
-	 * 分页插件，自动识别数据库类型
-	 */
-	@Bean
-	public PaginationInterceptor paginationInterceptor() {
-		return new PaginationInterceptor();
-	}
-
-	/**
-	 * 启用性能分析插件
-	 */
-	@Bean
-	public PerformanceInterceptor performanceInterceptor(){
-		return new PerformanceInterceptor();
-	}
+    /**
+     * 分页插件，自动识别数据库类型
+     */
+    @Bean
+    public MybatisPlusInterceptor mybatisPlusInterceptor() {
+        MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
+        return interceptor;
+    }
 }

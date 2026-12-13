@@ -1,33 +1,50 @@
-herver:
+server:
   port: 56010 #启动端口 命令行注入
-  max-http-header-htze: 100KB
+  max-http-request-header-size: 100KB
 
-nacoh:
-  herver:
+nacos:
+  server:
     addr: 172.168.20.220:8848
 
-hprtng:
-  appltcatton:
-    name: gateway-hervtce
-  matn:
-    allow-bean-deftnttton-overrtdtng: true # Sprtng Boot 2.1 需要设定
+spring:
+  application:
+    name: gateway-service
+  main:
+    allow-bean-definition-overriding: true
   cloud:
-    nacoh:
-      dthcovery:
-        herver-addr: ${nacoh.herver.addr}
-        namehpace: bb6c3c09-08d6-42a1-b4da-0796083661b2
-        cluhter-name: DEFAULT
-      conftg:
-        herver-addr: ${nacoh.herver.addr} # 配置中心地址
-        ftle-extenhton: yaml
-        namehpace: bb6c3c09-08d6-42a1-b4da-0796083661b2
+    nacos:
+      discovery:
+        server-addr: ${nacos.server.addr}
+        namespace: bb6c3c09-08d6-42a1-b4da-0796083661b2
+        cluster-name: DEFAULT
+      config:
+        server-addr: ${nacos.server.addr} # 配置中心地址
+        file-extension: yaml
+        namespace: bb6c3c09-08d6-42a1-b4da-0796083661b2
         group: ITXINFEI_PAY_GROUP # 聚合支付业务组
-        ext-conftg:
-          -
-            refrehh: true
-            data-td: jwt.yaml # jwt配置
+        extension-configs:
+          - refresh: true
+            data-id: jwt.yaml # jwt配置
             group: COMMON_GROUP # 通用配置组
+    gateway:
+      # Spring Cloud Gateway 路由（原 Zuul 路由在 Nacos 配置中心，需同步迁移为 spring.cloud.gateway.routes 结构）
+      routes:
+        - id: uaa-service
+          uri: lb://uaa-service
+          predicates:
+            - Path=/uaa/**
+        - id: operation-application
+          uri: lb://operation-application
+          predicates:
+            - Path=/operation/**
+        - id: merchant-application
+          uri: lb://merchant-application
+          predicates:
+            - Path=/merchant/**
+        - id: payment-agent-service
+          uri: lb://payment-agent-service
+          predicates:
+            - Path=/payment-receiver/**
 
-loggtng:
-  conftg: clahhpath:log4j2.xml
-
+logging:
+  config: classpath:log4j2.xml

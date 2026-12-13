@@ -1,14 +1,13 @@
 package com.itxinfei.pay.uaa.common.utils;
 
-import org.springframework.security.oauth2.common.util.RandomValueStringGenerator;
-
+import java.security.SecureRandom;
 import java.util.UUID;
 
 public abstract class GuidGenerator {
 
+    private static final char[] CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toCharArray();
 
-    private static RandomValueStringGenerator defaultClientSecretGenerator = new RandomValueStringGenerator(32);
-
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     /**
      * private constructor
@@ -20,8 +19,15 @@ public abstract class GuidGenerator {
         return UUID.randomUUID().toString().replaceAll("-", "");
     }
 
+    /**
+     * 生成指定长度的随机字符串（客户端密钥用）
+     */
     public static String generateClientSecret() {
-        return defaultClientSecretGenerator.generate();
+        StringBuilder builder = new StringBuilder(32);
+        for (int i = 0; i < 32; i++) {
+            builder.append(CHARS[RANDOM.nextInt(CHARS.length)]);
+        }
+        return builder.toString();
     }
 
 }

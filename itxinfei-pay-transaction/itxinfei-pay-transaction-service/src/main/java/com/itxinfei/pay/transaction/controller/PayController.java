@@ -1,6 +1,7 @@
 package com.itxinfei.pay.transaction.controller;
 
-import com.alibaba.fastjson.JSON;
+import io.swagger.v3.oas.annotations.Operation;
+import com.alibaba.fastjson2.JSON;
 import com.itxinfei.pay.common.domain.BusinessException;
 import com.itxinfei.pay.common.util.AmountUtil;
 import com.itxinfei.pay.common.util.EncryptUtil;
@@ -13,7 +14,6 @@ import com.itxinfei.pay.transaction.api.TransactionService;
 import com.itxinfei.pay.transaction.api.dto.PayOrderDTO;
 import com.itxinfei.pay.transaction.convert.PayOrderConvert;
 import com.itxinfei.pay.transaction.vo.OrderConfirmVO;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.Reference;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,8 +21,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Map;
 
@@ -78,7 +78,7 @@ public class PayController {
      * @param state 订单信息
      * @return
      */
-    @ApiOperation("微信授权码回调")
+    @Operation(summary = "微信授权码回调")
     @GetMapping("/wx-oauth-code-return")
     public String wxOAuth2CodeReturn(@RequestParam String code,@RequestParam String state)  {
 
@@ -110,7 +110,7 @@ public class PayController {
      * @param request
      * @param response
      */
-    @ApiOperation("支付宝门店下单付款")
+    @Operation(summary = "支付宝门店下单付款")
     @PostMapping("/createAliPayOrder")
     public void createAlipayOrderForStore(OrderConfirmVO orderConfirmVO, HttpServletRequest request, HttpServletResponse response) throws BusinessException, IOException {
 
@@ -134,7 +134,7 @@ public class PayController {
     }
 
     //微信下单 /wxjspay
-    @ApiOperation("微信门店下单付款")
+    @Operation(summary = "微信门店下单付款")
     @PostMapping("/wxjspay")
     public ModelAndView createWXOrderForStore(OrderConfirmVO orderConfirmVO,HttpServletRequest request){
         PayOrderDTO payOrderDTO = PayOrderConvert.INSTANCE.vo2dto(orderConfirmVO);
