@@ -127,6 +127,10 @@ mysql -u root -p itxinfei-pay_merchant < sql/init_merchant.sql
 mvn clean install && java -jar itxinfei-pay-gateway.jar
 ```
 
+## License
+
+本项目基于 Apache-2.0 开源协议发布，详见 [LICENSE](LICENSE)。
+
 ## 联系
 
 心飞系列项目之一，持续维护与迭代；有问题欢迎直接交流：
