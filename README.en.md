@@ -1,5 +1,7 @@
 # ItxinfeiPay (itxinfei-pay)
 
+> Website: <https://itxinfei-pay.pages.dev/> | Repository: <https://github.com/itxinfei/itxinfei-pay>
+
 [中文](README.md) · English
 
 An aggregated payment platform on Spring Cloud Alibaba, offering merchants one entry point for collection:
