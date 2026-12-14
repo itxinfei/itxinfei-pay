@@ -40,3 +40,6 @@ target/
 
 !/docs/demo/
 !/docs/.nojekyll
+
+# 本地环境变量（模板见 .env.example）
+.env
