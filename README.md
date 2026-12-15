@@ -4,32 +4,29 @@
   <h1 style="font-size: 36px;">🚀 心飞聚付</h1>  
   <p><strong>聚合支付平台 | 提供线上收银台、线下扫码支付、SaaS服务及全生态金融解决方案</strong></p>  
 
-  <!-- 技术栈分组徽章 -->  
+  <!-- 技术栈分组徽章（版本取自根 pom 与各模块 pom，2026-12-15 核对） -->  
   <p align="center">  
-  <img alt="JDK" src="https://img.shields.io/badge/JDK-1.8%2B-brightgreen">
-  <img alt="Maven" src="https://img.shields.io/badge/Maven-3.x%2B-yellowgreen">
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-2.1.3.RELEASE-blueviolet">
-  <img alt="Spring Cloud" src="https://img.shields.io/badge/Spring%20Cloud-Greenwich.RELEASE-orange">
-  <img alt="MyBatis Plus" src="https://img.shields.io/badge/MyBatis%20Plus-3.1.0-green">
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.0.11-red">
-  <img alt="Druid" src="https://img.shields.io/badge/Druid-1.1.16-lightgrey">
-  <img alt="Lombok" src="https://img.shields.io/badge/Lombok-1.18.0-yellow">
-  <img alt="Swagger" src="https://img.shields.io/badge/Swagger-2.9.2-blue">
-  <img alt="JWT" src="https://img.shields.io/badge/JWT-1.0.9.RELEASE-purple">
-  <img alt="OAuth2" src="https://img.shields.io/badge/OAuth2-2.1.3.RELEASE-teal">
-  <img alt="MapStruct" src="https://img.shields.io/badge/MapStruct-1.3.0.Final-yellowgreen">
-  <img alt="Fastjson" src="https://img.shields.io/badge/Fastjson-1.2.47-orange">
-  <img alt="Gson" src="https://img.shields.io/badge/Gson-2.8.2-blue">
-  <img alt="Guava" src="https://img.shields.io/badge/Guava-25.0--jre-lightblue">
-  <img alt="Commons Lang" src="https://img.shields.io/badge/Commons%20Lang-2.6-brown">
-  <img alt="ShardingSphere" src="https://img.shields.io/badge/ShardingSphere-4.0.0--RC1-blue">
-  <img alt="Alipay SDK" src="https://img.shields.io/badge/Alipay%20SDK-3.7.73.ALL-green">
-  <img alt="WeChat Pay SDK" src="https://img.shields.io/badge/WeChat%20Pay%20SDK-3.4.0-purple">
-  <img alt="Qiniu SDK" src="https://img.shields.io/badge/Qiniu%20SDK-7.2.25-yellow">
-  <img alt="RocketMQ" src="https://img.shields.io/badge/RocketMQ-2.0.2-orange">
-  <img alt="OkHttp" src="https://img.shields.io/badge/OkHttp-3.9.1-red">
-  <img alt="Redis" src="https://img.shields.io/badge/Redis-2.1.3.RELEASE-green">
-  <img alt="前端" src="https://img.shields.io/badge/前端-Vue%20+%20React%20+%20Weex-blueviolet">  
+  <img alt="JDK" src="https://img.shields.io/badge/JDK-25-brightgreen">
+  <img alt="Maven" src="https://img.shields.io/badge/Maven-3.9%2B-yellowgreen">
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-blueviolet">
+  <img alt="Spring Cloud" src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-orange">
+  <img alt="Spring Cloud Alibaba" src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.0.0-red">
+  <img alt="Dubbo" src="https://img.shields.io/badge/Dubbo-3.3.7-green">
+  <img alt="MyBatis Plus" src="https://img.shields.io/badge/MyBatis%20Plus-3.5.18.1-green">
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.4-blue">
+  <img alt="Druid" src="https://img.shields.io/badge/Druid-1.2.28-lightgrey">
+  <img alt="springdoc" src="https://img.shields.io/badge/springdoc-3.2.1-informational">
+  <img alt="JJWT" src="https://img.shields.io/badge/JJWT-0.12.6-purple">
+  <img alt="MapStruct" src="https://img.shields.io/badge/MapStruct-1.6.3-yellowgreen">
+  <img alt="Fastjson2" src="https://img.shields.io/badge/Fastjson2-2.0.66-orange">
+  <img alt="Gson" src="https://img.shields.io/badge/Gson-2.13.2-blue">
+  <img alt="Guava" src="https://img.shields.io/badge/Guava-33.4.8--jre-lightblue">
+  <img alt="Alipay SDK" src="https://img.shields.io/badge/Alipay%20SDK-4.40.1097.ALL-green">
+  <img alt="WxJava" src="https://img.shields.io/badge/WxJava-4.8.0-purple">
+  <img alt="Qiniu SDK" src="https://img.shields.io/badge/Qiniu%20SDK-7.19.0-yellow">
+  <img alt="RocketMQ" src="https://img.shields.io/badge/RocketMQ%20Starter-2.3.6-orange">
+  <img alt="前端" src="https://img.shields.io/badge/前端-Vue%202.6%20%2B%20Element%20UI-blueviolet">  
+  </p>
 </div>  
 
 <a href="https://gitee.com/itxinfei/itxinfei-pay/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-pay/badge/star.svg?theme=gvp" alt="star"></a>
@@ -76,13 +73,13 @@
 ### 技术栈全景  
 | 层级         | 技术选型                                                                 |  
 |--------------|--------------------------------------------------------------------------|  
-| **前端**     | Vue + React + Weex + ECharts                                           |  
-| **网关层**   | Spring Cloud Gateway + Sentinel                                         |  
-| **服务层**   | Spring Boot 2.7 + Dubbo 3.0 + MyBatis Plus                              |  
-| **消息队列** | RocketMQ 4.9                                                            |  
-| **数据层**   | MySQL 8.0 + Redis 6.2 + Sharding-JDBC                                  |  
-| **中间件**   | Nacos 2.1 + XXL-JOB                                                     |  
-| **监控**     | Prometheus + Grafana + SkyWalking                                       |  
+| **前端**     | Vue 2.6 + Element UI（`itxinfei-pay-web`）                              |
+| **网关层**   | Spring Cloud Gateway（`spring-cloud-starter-gateway-server-webflux`）    |
+| **服务层**   | Spring Boot 4.0.10 + Dubbo 3.3.7 + MyBatis-Plus 3.5.18.1                |
+| **消息队列** | RocketMQ（`rocketmq-spring-boot-starter` 2.3.6）                        |
+| **数据层**   | MySQL 8.4 + Redis（中间件版本以部署手册 §2 为准）+ Druid 1.2.28          |
+| **中间件**   | Nacos 3.3.1（注册发现 + 配置中心）                                       |
+| **接口文档** | springdoc-openapi 3.2.1 + swagger-annotations 2.2.38                     |
 
 ### 微服务架构详解  
 **服务划分**：  
@@ -143,8 +140,9 @@ mvn clean install && java -jar itxinfei-pay-gateway.jar
 
 以下版本数字来自仓库 README 的技术栈徽章，可核对（非压测数据）：
 
-- 技术栈：**Spring Boot 2.1.3 / Spring Cloud Greenwich.RELEASE / JDK 1.8+**
-- 存储与 ORM：**MySQL 8.0.11 / MyBatis Plus 3.1.0**
+- 技术栈：**Spring Boot 4.0.10 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0 / JDK 25**（以根 `pom.xml` 为准）
+- 存储与 ORM：**MySQL 8.4 / MyBatis-Plus 3.5.18.1 / Druid 1.2.28**
+- 前端：**Vue 2.6 + Element UI**（`itxinfei-pay-web`，包名 `itxinfei-pay-admin`）
 - 业务端口：线上收银台、**线下 C2B/B2C**、SaaS 服务三类能力
 
 ## 界面截图
