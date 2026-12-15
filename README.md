@@ -147,6 +147,34 @@ mvn clean install && java -jar itxinfei-pay-gateway.jar
 - 存储与 ORM：**MySQL 8.0.11 / MyBatis Plus 3.1.0**
 - 业务端口：线上收银台、**线下 C2B/B2C**、SaaS 服务三类能力
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-01.png" alt="运营后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-02.png" alt="运营后台 · 交易流水" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 交易流水</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-merchant-01.png" alt="商户门户 · 经营概览" width="100%">
+</div>
+
+<p align="center"><sub>商户门户 · 经营概览</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-merchant-02.png" alt="商户门户 · 交易与退款" width="100%">
+</div>
+
+<p align="center"><sub>商户门户 · 交易与退款</sub></p>
+
 ## 边界与限制
 
 - 在线演示为 mock 数据，支付渠道对接需真实商户资质与密钥，仓库不含任何真实支付凭据。
