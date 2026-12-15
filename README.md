@@ -32,6 +32,17 @@
   <img alt="前端" src="https://img.shields.io/badge/前端-Vue%20+%20React%20+%20Weex-blueviolet">  
 </div>  
 
+<a href="https://gitee.com/itxinfei/itxinfei-pay/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-pay/badge/star.svg?theme=gvp" alt="star"></a>
+
+## 60 秒看懂：痛点 → 系统怎么解
+
+| 你关心的 | 心飞聚付怎么处理 |
+| --- | --- |
+| 商户要同时接支付宝、微信等多渠道，接口各异 | 聚合收银台统一 API 接入，一套对接覆盖多渠道 |
+| 线上收银台与线下扫码是两套系统 | 线上 C2B/B2C 与一码多付、商家扫码共用后端 |
+| 订单、门店、财务数据分散 | SaaS 服务统一提供订单/门店/财务统计 |
+| 支付链路要能水平扩展、故障隔离 | Spring Cloud 微服务 + 熔断容错 |
+
 ## 📌 项目简介  
 **心飞聚付** 是基于 **Spring Cloud Alibaba** 技术栈开发的聚合支付平台，为商户提供一站式支付解决方案。  
 **核心功能**：  
@@ -42,7 +53,7 @@
 
 ## 🌐 演示地址
 
-- 在线演示：<https://itxinfei-pay.pages.dev/itxinfei-pay/>
+- 在线演示：<https://itxinfei-pay.pages.dev/demo/>（访问码 itxinfei）
 
 
 ### 🎯 核心价值  
@@ -127,6 +138,20 @@ mysql -u root -p itxinfei-pay_merchant < sql/init_merchant.sql
 # 3. 启动微服务
 mvn clean install && java -jar itxinfei-pay-gateway.jar
 ```
+
+## 关键数字
+
+以下版本数字来自仓库 README 的技术栈徽章，可核对（非压测数据）：
+
+- 技术栈：**Spring Boot 2.1.3 / Spring Cloud Greenwich.RELEASE / JDK 1.8+**
+- 存储与 ORM：**MySQL 8.0.11 / MyBatis Plus 3.1.0**
+- 业务端口：线上收银台、**线下 C2B/B2C**、SaaS 服务三类能力
+
+## 边界与限制
+
+- 在线演示为 mock 数据，支付渠道对接需真实商户资质与密钥，仓库不含任何真实支付凭据。
+- 未附压测报告与性能数字；上文数字是技术栈与能力统计，不是性能数据。
+- 项目用于学习与二次开发参考，未做生产级安全审计；真实资金链路需自行完成合规与安全评估。
 
 ## License
 
