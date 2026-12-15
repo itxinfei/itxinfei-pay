@@ -26,7 +26,7 @@ import java.util.UUID;
 @Controller
 public class WxPayController {
 
-    String appID = "wxd2bf2dba2e86a8c7";
+    String appID = "YOUR_WX_APPID";
     String mchID = "1502570431";
     String appSecret = "cec1a9185ad435abe1bced4b93f7ef2e";
     String key = "95fe355daca50f1ae82f0865c2ce87c8";
