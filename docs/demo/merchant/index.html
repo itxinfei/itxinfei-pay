@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心飞聚付 · 商户门户 演示</title>
+<meta name="description" content="心飞聚付 商户门户 演示环境，数据为本地虚构。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/demo.css">
+<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-pay" data-demo-title="心飞聚付 · 商户门户" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>
+</head>
+<body>
+<div id="app"></div>
+<script id="demo-data" type="application/json">{"brand":"#7C3AED","subtitle":"商户自助平台 · 演示","menu":["经营概览","交易与退款"],"project":"itxinfei-pay","name":"心飞聚付","mode":"admin","module":"商户后台","glyph":"MER","updated":"数据截至 12-15 10:20","views":[{"title":"经营概览","chart":{"title":"近 7 日收款","note":"单位：万元","bars":[{"l":"周三","v":3.1},{"l":"周四","v":3.4},{"l":"周五","v":3.2},{"l":"周六","v":5.6},{"l":"周日","v":5.2},{"l":"周一","v":3.8},{"l":"今日","v":4.28}]},"sub":"商户视角 · 今日经营情况","lines":{"title":"商户通知","items":[{"title":"T+1 结算已发起","time":"09:30","meta":"4.10 万元将到账 招商银行 6225"},{"title":"一笔退款成功","time":"09:12","meta":"PAY001284 · 424.90 元 · 银联云闪付"},{"title":"渠道费率调整生效","time":"昨天","meta":"支付宝 · 0.6% → 0.55%"},{"title":"对账单已生成","time":"昨天","meta":"12-14 日对账单可下载"},{"title":"新接口密钥已启用","time":"12-13","meta":"旧密钥 7 天后失效"}],"note":"与交易相关的 5 条"},"kpis":[{"tone":"up","delta":"较昨日 +12.4%","value":"4.28","label":"今日收款","unit":"万"},{"value":"186","label":"交易笔数","unit":"笔"},{"tone":"warn","delta":"合计 621.40 元","value":"3","label":"今日退款","unit":"笔"},{"delta":"T+1 到账","value":"4.10","label":"待结算","unit":"万"}]},{"title":"交易与退款","table":{"title":"交易明细","rows":[["PAY001292","微信支付","368.00 元","刚刚",{"t":"待处理","tone":"warn"}],["PAY001291","支付宝","128.50 元","3 分钟前",{"t":"已支付","tone":"ok"}],["PAY001290","银联云闪付","96.00 元","18 分钟前",{"t":"已退款","tone":"mute"}],["PAY001289","微信支付","512.40 元","1 小时前",{"t":"已支付","tone":"ok"}],["PAY001288","支付宝","240.00 元","2 小时前",{"t":"已支付","tone":"ok"}],["PAY001287","微信支付","88.80 元","3 小时前",{"t":"已支付","tone":"ok"}],["PAY001286","银联云闪付","1,024.00 元","5 小时前",{"t":"已支付","tone":"ok"}],["PAY001285","支付宝","46.60 元","昨天",{"t":"待处理","tone":"warn"}]],"cols":["交易号","支付渠道","金额","时间","状态"],"note":"商户视角"},"sub":"异常与退款优先，点侧栏可切回概览","kpis":[{"value":"2,846","label":"本月交易","unit":"笔"},{"tone":"up","delta":"低于行业均值","value":"0.42","label":"退款率","unit":"%"},{"tone":"warn","delta":"待处理","value":"2","label":"当前异常","unit":"笔"}]}]}</script>
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
+</body></html>
