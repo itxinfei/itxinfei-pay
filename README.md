@@ -1,8 +1,10 @@
-<div align="center">  
+<p align="center"><img src="docs/brand/banner.png" alt="心飞聚付 · ITXINFEI PAY" width="100%"/></p>
+
+<div align="center">
 
 > 官网：<https://itxinfei-pay.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-pay> · <https://github.com/itxinfei/itxinfei-pay>
-  <h1 style="font-size: 36px;">🚀 心飞聚付</h1>  
-  <p><strong>聚合支付平台 | 提供线上收银台、线下扫码支付、SaaS服务及全生态金融解决方案</strong></p>  
+  <h1 style="font-size: 36px;">🚀 心飞聚付</h1>
+  <p><strong>聚合支付平台 | 提供线上收银台、线下扫码支付、SaaS服务及全生态金融解决方案</strong></p>
 
   <!-- 技术栈分组徽章（版本取自根 pom 与各模块 pom，2026-12-15 核对） -->  
   <p align="center">  
@@ -25,9 +27,20 @@
   <img alt="WxJava" src="https://img.shields.io/badge/WxJava-4.8.0-purple">
   <img alt="Qiniu SDK" src="https://img.shields.io/badge/Qiniu%20SDK-7.19.0-yellow">
   <img alt="RocketMQ" src="https://img.shields.io/badge/RocketMQ%20Starter-2.3.6-orange">
-  <img alt="前端" src="https://img.shields.io/badge/前端-Vue%202.6%20%2B%20Element%20UI-blueviolet">  
+  <img alt="前端" src="https://img.shields.io/badge/前端-Vue%202.6%20%2B%20Element%20UI-blueviolet">
   </p>
-</div>  
+
+  <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+  <p align="center"><sub>演示站为静态 mock 数据，不对接真实支付渠道；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），运营后台 / 收银台 / 商户门户三端演示账号均为 <code>admin / 123456</code> 已预填，登录页直接点「登录」即可。完整后端需按「部署与依赖」本地启动。GitHub Pages 为备用镜像。</sub></p>
+</div>
+
+<p align="center">
+  <a href="https://itxinfei.github.io/itxinfei-pay/"><b>🌐 GitHub Pages 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-pay/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-pay/demo/cashier/"><b>💳 收银台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-pay/demo/merchant/"><b>🏪 商户门户演示</b></a>
+</p>
 
 <a href="https://gitee.com/itxinfei/itxinfei-pay/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-pay/badge/star.svg?theme=gvp" alt="star"></a>
 
@@ -60,12 +73,14 @@
 
 ---
 
-## 🧩 用户端口  
-| 端口类型       | 功能描述                                                                 | 技术实现                  |  
-|----------------|--------------------------------------------------------------------------|---------------------------|  
-| **运营平台**   | 商户审核、权限配置、数据监控                                              | Vue + Spring Boot Admin   |  
-| **商户平台**   | 订单管理、门店设置、支付配置                                                | React + Ant Design        |  
-| **用户端App**  | 支付、账单查询、优惠券使用                                                  | Weex + WebSocket实时通知  |  
+## 🧩 用户端口
+| 端口类型       | 功能描述                                                                 | 技术实现                  |
+|----------------|--------------------------------------------------------------------------|---------------------------|
+| **运营平台**   | 商户审核、权限配置、数据监控                                              | `itxinfei-pay-web`（Vue 2.6 + Element UI） |
+| **商户平台**   | 订单管理、门店设置、支付配置                                                | 课件规划端（本仓当前未含独立 React 工程，商户服务 API 见 `itxinfei-pay-merchant`） |
+| **用户端 App**  | 支付、账单查询、优惠券使用                                                  | 课件规划端（本仓当前未含独立 Weex/原生 App 工程） |
+
+> 说明：本仓当前实际落地的前端为运营后台 `itxinfei-pay-web`（Vue 2.6 + Element UI，包名 `itxinfei-pay-admin`）；商户平台与用户端 App 在教学课件中规划为 React / Weex 端，仓库内未包含对应独立前端工程，请勿按已实现功能理解。
 
 ---
 
@@ -91,11 +106,14 @@
 
 ---
 
-## 🧱 数据库设计  
-| 数据库名              | 数据量级     | 核心表设计                                                                 |  
-|-----------------------|--------------|----------------------------------------------------------------------------|  
-| `itxinfei-pay_merchant_service` | 500万+       | 商户表（含资质审核、结算周期、费率配置）                                    |  
-| `itxinfei-pay_transaction`      | 1亿+         | 订单表（按时间分表，Sharding-JDBC实现）                                     |  
+## 🧱 数据库设计
+
+> 以下库表与容量为教学课件中的**规划设计**：本仓当前未内置 SQL 建表脚本，`pom.xml` 也未引入 Sharding-JDBC 等分表中间件；「500 万 / 1 亿」是课件给出的容量目标，并非本仓已实现或已压测的真实数据量。落地时需自行补建表脚本、按实际规模选型分库分表。
+
+| 规划数据库名 | 课件容量目标 | 核心表设计 |
+|-----------------------|--------------|----------------------------------------------------------------------------|
+| `itxinfei-pay_merchant_service` | 500 万+（规划） | 商户表（含资质审核、结算周期、费率配置） |
+| `itxinfei-pay_transaction` | 1 亿+（规划） | 订单表（课件规划按时间分表，需自行引入分表组件实现） |
 
 ---
 
@@ -124,17 +142,16 @@
 ---
 
 ## 📦 部署与依赖  
-### 快速部署指南  
+### 快速部署指南
 ```bash
-# 1. 安装依赖中间件
-docker-compose up -d
-
-# 2. 初始化数据库
-mysql -u root -p itxinfei-pay_merchant < sql/init_merchant.sql
-
-# 3. 启动微服务
-mvn clean install && java -jar itxinfei-pay-gateway.jar
+# 1. 准备依赖中间件：MySQL 8.4、Redis、Nacos 3.3.1、RocketMQ（版本以部署手册 §2 为准）
+# 2. 建库建表：本仓未内置 SQL 脚本，需按「数据库设计」自行准备商户库与交易库
+# 3. 构建并启动微服务（先注册中心 Nacos，再各业务服务，最后网关 itxinfei-pay-gateway）
+mvn clean install
+# 各服务在对应模块 target/ 下生成可执行 jar，或用 IDE 运行 *Application / GatewayBootstrap
 ```
+
+> 网关启动类为 `itxinfei-pay-gateway` 模块的 `GatewayBootstrap`；`itxinfei-pay-user` 等模块为多子模块结构，启动类位于对应 `*-service` 子模块。具体 Nacos dataId、端口与启动顺序以各模块 `application.yml` / `bootstrap.yml` 为准。
 
 ## 关键数字
 
