@@ -53,7 +53,7 @@ public class IntegrationUserDetailsAuthenticationHandler {
             loginInfoDTO = tenantService.login(loginRequestDTO);
             log.info("loginInfoDTO:{}",JSON.toJSONString(loginInfoDTO));
         } catch (Exception ex) {
-            ex.printStackTrace();
+            log.error("统一登录认证失败",ex);
             if(ex instanceof BusinessException){
                 BusinessException be = (BusinessException) ex;
                 log.info(JSON.toJSONString(be));

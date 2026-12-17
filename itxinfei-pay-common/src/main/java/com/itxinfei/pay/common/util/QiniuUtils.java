@@ -55,11 +55,11 @@ public class QiniuUtils {
                 Response response = uploadManager.put(bytes, key, upToken);
                 //解析上传成功的结果
                 DefaultPutRet putRet = new Gson().fromJson(response.bodyString(), DefaultPutRet.class);
-                System.out.println(putRet.key);
-                System.out.println(putRet.hash);
+                LOGGER.info(putRet.key);
+                LOGGER.info(putRet.hash);
             } catch (QiniuException ex) {
                 Response r = ex.response;
-                System.err.println(r.toString());
+                LOGGER.error(r.toString());
                 LOGGER.error("上传文件到七牛：{}",ex.getMessage());
                 try {
                     LOGGER.error(r.bodyString());
@@ -103,13 +103,13 @@ public class QiniuUtils {
                 Response response = uploadManager.put(bytes, key, upToken);
                 //解析上传成功的结果
                 DefaultPutRet putRet = new Gson().fromJson(response.bodyString(), DefaultPutRet.class);
-                System.out.println(putRet.key);
-                System.out.println(putRet.hash);
+                LOGGER.info(putRet.key);
+                LOGGER.info(putRet.hash);
             } catch (QiniuException ex) {
                 Response r = ex.response;
-                System.err.println(r.toString());
+                LOGGER.error(r.toString());
                 try {
-                    System.err.println(r.bodyString());
+                    LOGGER.error(r.bodyString());
                 } catch (QiniuException ex2) {
                     //ignore
                 }
@@ -130,7 +130,7 @@ public class QiniuUtils {
         Auth auth = Auth.create(accessKey, secretKey);
         long expireInSeconds = 3600;//1小时，可以自定义链接过期时间
         String finalUrl = auth.privateDownloadUrl(publicUrl, expireInSeconds);
-        System.out.println(finalUrl);
+        LOGGER.info(finalUrl);
     }
 
     public static void main(String[] args) throws UnsupportedEncodingException {

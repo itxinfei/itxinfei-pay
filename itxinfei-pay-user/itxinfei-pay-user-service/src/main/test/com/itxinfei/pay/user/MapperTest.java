@@ -51,6 +51,8 @@ import java.util.stream.Collectors;
 @SpringBootTest
 public class MapperTest {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MapperTest.class);
+
     @Resource
     private AuthorizationRoleMapper authorizationRoleMapper;
     @Resource
@@ -84,7 +86,7 @@ public class MapperTest {
         String username = "员工A";
         Long[] tenantIds = {1151761810982985002L, 1151761810982985003L};
         Map<Long, AuthorizationInfoDTO> authorize = authService.authorize(username,tenantIds);
-        System.out.println("===============map==============="+authorize);
+        log.info("===============map==============="+authorize);
 
      /*打印结果：{1151761810982985002=AuthorizationInfoDTO(rolePrivilegeMap={r_002=[p_002, p_003]}),
                  1151761810982985003=AuthorizationInfoDTO(rolePrivilegeMap={r_005=[p_005, p_004, p_007, p_006]})}*/
@@ -97,7 +99,7 @@ public class MapperTest {
         String username = "员工A";
         Long[] tenantIds = {1151761810982985002L, 1151761810982985003L};
         Map<Long, AuthorizationInfoDTO> authorize = authService.authorize(username,tenantIds);
-        System.out.println(authorize);
+        log.info("{}",authorize);
         Map<Long, List<ResourceDTO>> longListMap = resourceService.loadResources(authorize);
     }
 
@@ -110,7 +112,7 @@ public class MapperTest {
         p.add(1,"p_003");
         String appCode = "a_001";
         List<ResourceDTO> resources = resourceService.loadResources(p, appCode);
-        System.out.println(resources);
+        log.info("{}",resources);
 
     }
 
@@ -151,7 +153,7 @@ public class MapperTest {
         //JSONArray jsonArray = JSON.parseArray(aa);
         List<AbilityDTO> objects = JSON.parseArray(aa,AbilityDTO.class);
 
-        System.out.println(objects);
+        log.info("{}",objects);
         //2、循环遍历这个数组
         //for(int i=0;i<jsonArray.size();i++){
         //    //3、把里面的对象转化为JSONObject
@@ -179,7 +181,7 @@ public class MapperTest {
         a.setId(1177111672632168450L);
         a.setUsername("sh-1");
         Account account = accountMapper.selectById(a.getId());
-        System.out.println("=================="+account);
+        log.info("=================="+account);
 
     }
 
@@ -200,12 +202,12 @@ public class MapperTest {
             privileges = authorizationPrivilegeMapper.selectPrivilegeByRole(roleIds);
         }
         List<PrivilegeDTO> pList = AuthorizationPrivilegeConvert.INSTANCE.entitylist2dto(privileges);
-        System.out.println("################111111#############"+pList);
+        log.info("################111111#############"+pList);
         HashSet<PrivilegeDTO> h = new HashSet<PrivilegeDTO>(pList);
         pList.clear();
         pList.addAll(h);
 
-        System.out.println("################112222221#############"+pList);
+        log.info("################112222221#############"+pList);
 
         //pList = new ArrayList<>(h);
         //System.out.println("################22222#############"+pList);
@@ -214,7 +216,7 @@ public class MapperTest {
         //List<PrivilegeDTO> pList = queryPrivilege(tenantId, roleCodes);
         //2.获取所有权限组
         List<AuthorizationPrivilegeGroup> groupList = groupMapper.selectList(null);
-        System.out.println("55555555555555555"+groupList);
+        log.info("55555555555555555"+groupList);
         Map<String, PrivilegeTreeDTO> groupsMap = new HashMap<>();
         String topId = "top_01";
         PrivilegeTreeDTO topTree = new PrivilegeTreeDTO();
@@ -253,8 +255,8 @@ public class MapperTest {
         }
         //return topTree;
         JSON.toJSON(topTree);
-        System.out.println(JSON.toJSON(topTree));
-        System.out.println(topTree);
+        log.info("{}",JSON.toJSON(topTree));
+        log.info("{}",topTree);
     }
 
     //参数：
@@ -307,7 +309,7 @@ public class MapperTest {
         Map<Long, AuthorizationInfoDTO> map = new HashMap<>();
         map.put(1151761810982985002L,dto1);
         map.put(1151761810982985003L,dto2);
-        System.out.println(map);
+        log.info("{}",map);
         if(map.isEmpty()) {
             throw new BusinessException(CommonErrorCode.E_200202);
         }
@@ -366,7 +368,7 @@ public class MapperTest {
                 .in(ResourceMenu::getPrivilegeCode, pcodes).groupBy(ResourceMenu::getApplicationCode));
         if(!resourceMenus.isEmpty()){
                 for(ResourceMenu m:resourceMenus){
-                    System.out.println(m);
+                    log.info("{}",m);
                 }
         }
     }
@@ -404,7 +406,7 @@ public class MapperTest {
         Page<MenuDTO> page = new Page<>(pageNo,pageSize);// 当前页，总条数 构造 page 对象
         List<MenuDTO> menus = menuMapper.selectByPage(page, params);
         page.setRecords(menus);
-        System.out.println(page);
+        log.info("{}",page);
         //参数 applicationCode（app表） title status（菜单表）
         //System.out.println(page);
         //System.out.println("SIZE"+page.getSize()+"\n总条数"+page.getTotal()+"\n分页数"+page.getPages()+"\n当前页"+page.getCurrent()+"\n每页条数"+page.getSize()+"\n记录"+page.getRecords());
@@ -500,11 +502,11 @@ public class MapperTest {
     public void test05() {
         Long[] tenantIds = {1151761810982985002L, 1151761810982985003L};
         List<Long> ids = Arrays.asList(tenantIds);
-        System.out.println(ids);
+        log.info("{}",ids);
         //String[] aaa = {"1151761810982985002","1151761810982985003"};
         //System.out.println(aaa);
         List<Long> roleIds = accountRoleMapper.selectRoleByUsernameInTenants("员工A", ids);
-        System.out.println("------------" + roleIds);
+        log.info("------------" + roleIds);
 
         List<TenRolePrivilegeDTO> list = authorizationPrivilegeMapper.selectPrivilegeRoleInTenant(roleIds);
 /*        Map<String, String[]> temp = new HashMap<>();
@@ -551,7 +553,7 @@ public class MapperTest {
         }
 
         //System.out.println(temp);
-         System.out.println(map);
+         log.info("{}",map);
     }
 
     //temp.forEach((key, value) -> {
@@ -588,7 +590,7 @@ public class MapperTest {
         //System.out.println(JSON.toJSON(jsonMap));
         //
         //AuthorizationInfoDTO a = new AuthorizationInfoDTO();
-        System.out.println(list);
+        log.info("{}",list);
     }
 
 
@@ -633,7 +635,7 @@ public class MapperTest {
     public void test06(){
         IPage<ResourceApplication> app = applicationMapper.selectPage(new Page<>(0, 5),
                 new QueryWrapper<ResourceApplication>().lambda().like(ResourceApplication::getName, "app01"));
-        System.out.println(app.toString());
+        log.info("{}",app.toString());
     }*/
 
     //public static void main(String[] args) {
@@ -673,7 +675,7 @@ public class MapperTest {
         //}
         //System.out.println(value3);
 
-        System.out.println(map);
+        log.info("{}",map);
         if(map.isEmpty()) {
             throw new BusinessException(CommonErrorCode.E_200202);
         }

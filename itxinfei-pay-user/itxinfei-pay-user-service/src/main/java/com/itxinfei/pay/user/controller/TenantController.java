@@ -197,7 +197,7 @@ public class TenantController {
     @GetMapping("/login")
     public LoginInfoDTO login(@RequestBody LoginRequestDTO loginRequest) {
         //输出登录请求数据
-        System.out.println(loginRequest.toString());
+        log.info(loginRequest.toString());
         return tenantService.login(loginRequest);
     }
 

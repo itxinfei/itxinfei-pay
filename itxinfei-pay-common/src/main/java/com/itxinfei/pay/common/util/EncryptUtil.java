@@ -73,9 +73,9 @@ public class EncryptUtil {
         String str = "www.baidu.com?a=1&b=2+1&c=dfdasaf+%&&d=1";
         String encoded = EncryptUtil.encodeUTF8StringBase64(str);
         String decoded = EncryptUtil.decodeUTF8StringBase64(encoded);
-        System.out.println(str);
-        System.out.println(encoded);
-        System.out.println(decoded);
+        logger.info(str);
+        logger.info(encoded);
+        logger.info(decoded);
 
     }
 

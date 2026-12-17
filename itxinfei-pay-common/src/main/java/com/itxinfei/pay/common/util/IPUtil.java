@@ -6,6 +6,8 @@ import java.net.UnknownHostException;
 
 public class IPUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(IPUtil.class);
+
     public static String getIpAddr(HttpServletRequest request) {
 
         String ip = request.getHeader("x-forwarded-for");
@@ -38,7 +40,7 @@ public class IPUtil {
                 try {
                     inet = InetAddress.getLocalHost();
                 } catch (UnknownHostException e) {
-                    e.printStackTrace();
+                    log.error("获取本机IP失败",e);
                 }
                 ip = inet.getHostAddress();
             }

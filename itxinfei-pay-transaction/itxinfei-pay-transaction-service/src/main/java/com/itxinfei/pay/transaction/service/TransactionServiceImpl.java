@@ -132,7 +132,7 @@ public class TransactionServiceImpl implements TransactionService {
         try {
             alipayBean.setTotalAmount(AmountUtil.changeF2Y(payOrderDTO.getTotalAmount().toString()));
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("金额元转分失败",e);
             throw new BusinessException(CommonErrorCode.E_300006);
         }
         alipayBean.setSubject(payOrderDTO.getSubject());
@@ -208,7 +208,7 @@ public class TransactionServiceImpl implements TransactionService {
             );
             return "redirect:"+url;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("构造微信授权码跳转地址失败",e);
         }
         return "forward:/pay-page-error";
     }

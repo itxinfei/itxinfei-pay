@@ -93,7 +93,7 @@ public class PayChannelAgentServiceImpl implements PayChannelAgentService {
 
             return paymentResponseDTO;
         } catch (AlipayApiException e) {
-            e.printStackTrace();
+            log.error("调用支付宝下单接口失败",e);
             throw new BusinessException(CommonErrorCode.E_400002);
         }
 
@@ -141,7 +141,7 @@ public class PayChannelAgentServiceImpl implements PayChannelAgentService {
 
 
         } catch (AlipayApiException e) {
-            e.printStackTrace();
+            log.error("查询支付宝订单状态失败",e);
         }
        //String msg, String outTradeNo, TradeStatus tradeState
         return PaymentResponseDTO.fail("支付宝订单状态查询失败",outTradeNo,TradeStatus.UNKNOWN);
@@ -169,7 +169,7 @@ public class PayChannelAgentServiceImpl implements PayChannelAgentService {
             //调用微信的订单查询接口
             result = wxPay.orderQuery(map);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("调用微信订单查询接口失败",e);
             return PaymentResponseDTO.fail("调用微信订单查询接口失败",outTradeNo,TradeStatus.UNKNOWN);
         }
 
@@ -246,7 +246,7 @@ public class PayChannelAgentServiceImpl implements PayChannelAgentService {
             jsapiPayParam.put("paySign", WXPayUtil.generateSignature(jsapiPayParam,wxConfigParam.getKey(), WXPayConstants.SignType.HMACSHA256));
             return jsapiPayParam;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("调用微信下单接口失败",e);
             throw new BusinessException(CommonErrorCode.E_400001);
         }
     }

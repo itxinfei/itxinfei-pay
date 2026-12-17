@@ -60,7 +60,7 @@ public class SmsServiceImpl implements SmsService{
             log.info("请求验证码服务，得到响应:{}", JSON.toJSONString(exchange));
             bodyMap = exchange.getBody();
         } catch (RestClientException e) {
-            e.printStackTrace();
+            log.error("发送验证码失败",e);
             throw new RuntimeException("发送验证码失败");
         }
         if(bodyMap == null || bodyMap.get("result") == null){
@@ -91,7 +91,7 @@ public class SmsServiceImpl implements SmsService{
             log.info("请求验证码服务，得到响应:{}", JSON.toJSONString(exchange));
             bodyMap = exchange.getBody();
         }catch (Exception e){
-            e.printStackTrace();
+            log.error("校验验证码失败",e);
             throw new BusinessException(CommonErrorCode.E_100102);
 //            throw new RuntimeException("校验验证码失败");
 

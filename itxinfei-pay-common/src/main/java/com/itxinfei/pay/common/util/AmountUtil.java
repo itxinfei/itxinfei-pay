@@ -8,6 +8,8 @@ import java.math.BigDecimal;
  */
 public class AmountUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AmountUtil.class);
+
     /**金额为分的格式 */
     public static final String CURRENCY_FEN_REGEX = "\\-?[0-9]+";
 
@@ -100,7 +102,7 @@ public class AmountUtil {
 
     public static void main(String[] args) {
         String s = changeY2F("0.01");
-        System.out.println(s);
+        log.info(s);
     }
 
 

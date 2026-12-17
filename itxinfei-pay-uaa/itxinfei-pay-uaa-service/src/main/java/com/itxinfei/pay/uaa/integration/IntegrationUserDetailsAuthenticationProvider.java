@@ -17,6 +17,8 @@ import java.util.Map;
  */
 public class IntegrationUserDetailsAuthenticationProvider extends AbstractUserDetailsAuthenticationProvider {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(IntegrationUserDetailsAuthenticationProvider.class);
+
     private IntegrationUserDetailsAuthenticationHandler authenticationHandler  = null;
 
     public IntegrationUserDetailsAuthenticationProvider(IntegrationUserDetailsAuthenticationHandler authenticationHandler) {
@@ -70,7 +72,7 @@ public class IntegrationUserDetailsAuthenticationProvider extends AbstractUserDe
         try {
             authPrincipal = JSON.parseObject(username, AuthPrincipal.class);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("解析AuthPrincipal失败",e);
             throw new BadCredentialsException("username parseObject error");
         }
 

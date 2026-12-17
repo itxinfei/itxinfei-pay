@@ -12,6 +12,8 @@ import java.security.spec.X509EncodedKeySpec;
 
 public class RSAUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RSAUtil.class);
+
     public static final String  SIGN_ALGORITHMS = "SHA1WithRSA";
 
     /**
@@ -41,7 +43,7 @@ public class RSAUtil {
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            log.error("RSA签名失败",e);
         }
 
         return null;
@@ -76,7 +78,7 @@ public class RSAUtil {
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            log.error("RSA验签失败",e);
         }
 
         return false;
@@ -165,34 +167,34 @@ public class RSAUtil {
         PublicKey publicKey =  keyPair.getPublic();
         PrivateKey privateKey = keyPair.getPrivate();
 
-        System.out.println("-----------------publicKey--------------------- ");
-        System.out.println(Base64.getEncoder().encodeToString(publicKey.getEncoded()));
+        log.info("-----------------publicKey--------------------- ");
+        log.info(Base64.getEncoder().encodeToString(publicKey.getEncoded()));
 
-        System.out.println("-----------------privateKey--------------------- ");
-        System.out.println(Base64.getEncoder().encodeToString(privateKey.getEncoded()));*/
+        log.info("-----------------privateKey--------------------- ");
+        log.info(Base64.getEncoder().encodeToString(privateKey.getEncoded()));*/
 
 
        String content = "加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890加密原文1234567890";
 
 
-       System.out.println("-----------------p2p向存管发送数据--------------------- ");
+       log.info("-----------------p2p向存管发送数据--------------------- ");
        String signature = RSAUtil.sign(content, p2p_privateKey, "utf-8");
-        System.out.println("生成签名,原文为：" + content);
+        log.info("生成签名,原文为：" + content);
        if(RSAUtil.verify(content,signature,p2p_publicKey,"utf-8")){
-               System.out.println("验证签名成功：" + signature);
+               log.info("验证签名成功：" + signature);
        }else{
-           System.out.println("验证签名失败！");
+           log.info("验证签名失败！");
        }
 
 
 
-        System.out.println("-----------------存管向p2p返回数据--------------------- ");
+        log.info("-----------------存管向p2p返回数据--------------------- ");
         String signature1 = RSAUtil.sign(content, depository_privateKey, "utf-8");
-        System.out.println("生成签名,原文为：" + content);
+        log.info("生成签名,原文为：" + content);
         if(RSAUtil.verify(content,signature1,depository_publicKey,"utf-8")){
-            System.out.println("验证签名成功：" + signature1);
+            log.info("验证签名成功：" + signature1);
         }else{
-            System.out.println("验证签名失败！");
+            log.info("验证签名失败！");
         }
 
 

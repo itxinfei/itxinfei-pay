@@ -97,7 +97,7 @@ public class PayController {
             String url = String.format("forward:/pay-page?openId=%s&%s", openId, params);
             return url;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("构造支付确认页参数失败",e);
             return "forward:/pay-page-error";
         }
 

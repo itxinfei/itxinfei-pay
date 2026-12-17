@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class FileServiceImpl implements FileService{
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FileServiceImpl.class);
+
     @Value("${oss.qiniu.url}")
     private String qiniuUrl;
     @Value("${oss.qiniu.accessKey}")
@@ -37,7 +39,7 @@ public class FileServiceImpl implements FileService{
         try {
             QiniuUtils.upload2qiniu(accessKey,secretKey,bucket,bytes,fileName);
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            log.error("上传文件到七牛云失败",e);
             throw new BusinessException(CommonErrorCode.E_100106);
         }
         //上传成功返回文件的访问地址（绝对路径）

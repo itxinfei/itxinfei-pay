@@ -17,6 +17,8 @@ import java.util.*;
  */
 public class DateUtil {
 
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DateUtil.class);
+
 	public static final String YYYY_MM_DD_HH_MM_SS = "yyyy-MM-dd HH:mm:ss";
 
 	public static final String YYYYMMDD = "yyyyMMdd";
@@ -262,7 +264,7 @@ public class DateUtil {
 		try {
 			date = new SimpleDateFormat(YYYY_MM_DD_HH_MM_SS).parse(specifiedDay);
 		} catch (ParseException e) {
-			e.printStackTrace();
+			log.error("解析指定日期的前一天失败",e);
 		}
 		c.setTime(date);
 		int day = c.get(Calendar.DATE);
@@ -287,7 +289,7 @@ public class DateUtil {
 		try {
 			date = new SimpleDateFormat(YYYY_MM_DD_HH_MM_SS).parse(specifiedDay);
 		} catch (ParseException e) {
-			e.printStackTrace();
+			log.error("解析指定日期的后一天失败",e);
 		}
 		c.setTime(date);
 		int day = c.get(Calendar.DATE);
@@ -418,7 +420,7 @@ public class DateUtil {
 			int u = (int) ((toDate.getTime() - dateFormat.parse(DateUtil.getCurrDateTimeStr()).getTime()) / 1000);
 			return u;
 		} catch (ParseException e) {
-			e.printStackTrace();
+			log.error("解析指定时间失败",e);
 		}
 		return 0;
 	}

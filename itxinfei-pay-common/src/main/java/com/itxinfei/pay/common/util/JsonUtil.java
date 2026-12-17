@@ -14,7 +14,9 @@ import java.util.Map;
 
 
 public class JsonUtil {
-    
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JsonUtil.class);
+
     public static String objectTojson(Object object){
         return JSON.toJSONString(object);
     }
@@ -34,7 +36,7 @@ public class JsonUtil {
         try {
             jsoMap = JSONObject.parseObject(strJson,Map.class);
         } catch (JSONException e) {
-            System.out.println("json转换Map出错："+e.getMessage());
+            log.error("json转换Map出错",e);
         }
         
         return jsoMap;
@@ -51,7 +53,7 @@ public class JsonUtil {
         try {
             list = JSONObject.parseObject(strJson, List.class);
         } catch (JSONException e) {
-            System.out.println("json转换List出错："+e.getMessage());
+            log.error("json转换List出错",e);
         }
         return list;
     }

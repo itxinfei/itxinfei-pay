@@ -5,6 +5,8 @@ import java.security.NoSuchAlgorithmException;
 
 
 public class MD5Util {
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MD5Util.class);
+
 	/**
 	 * 获取字符串的MD5摘要计算结果
 	 * @param plainText
@@ -31,10 +33,10 @@ public class MD5Util {
             return buf.toString();  
             // 16位的加密  
             //return buf.toString().substring(8, 24);  
-        } catch (NoSuchAlgorithmException e) {  
-            e.printStackTrace();  
-            return null;  
-        }  
+        } catch (NoSuchAlgorithmException e) {
+            log.error("获取MD5摘要计算结果失败",e);
+            return null;
+        }
   
     }
 

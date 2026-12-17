@@ -55,7 +55,7 @@ public class PayTestController {
             //请求支付宝下单接口,发起http请求
             form = alipayClient.pageExecute(alipayRequest).getBody(); //调用SDK生成表单
         } catch (AlipayApiException e) {
-            e.printStackTrace();
+            log.error("调用支付宝下单接口失败",e);
         }
         httpResponse.setContentType("text/html;charset=" + CHARSET);
         httpResponse.getWriter().write(form);//直接将完整的表单html输出到页面

@@ -8,6 +8,8 @@ import java.util.Random;
  */
 public final class IdWorkerUtils {
 
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(IdWorkerUtils.class);
+
 	private static final Random RANDOM = new Random();
 
 	private static final long WORKER_ID_BITS = 5L;
@@ -117,6 +119,6 @@ public final class IdWorkerUtils {
 	}
 
 	public static void main(String[] args) {
-		System.out.println(IdWorkerUtils.getInstance().nextId());
+		log.info(String.valueOf(IdWorkerUtils.getInstance().nextId()));
 	}
 }

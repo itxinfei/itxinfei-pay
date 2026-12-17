@@ -23,6 +23,8 @@ import java.util.HashMap;
  * </p>
  */
 public class QRCodeUtil {
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(QRCodeUtil.class);
+
 	/**
 	 * 生成二维码
 	 * @param content 二维码对应的URL
@@ -62,7 +64,7 @@ public class QRCodeUtil {
 				resultImage = new String("data:image/png;base64," + EncryptUtil.encodeBase64(os.toByteArray()));
 				return resultImage;
 			} catch (Exception e) {
-				e.printStackTrace();
+				log.error("生成二维码失败",e);
 				throw new BusinessException(CommonErrorCode.E_200007);
 			} finally {
 				if (stream != null) {
@@ -78,7 +80,7 @@ public class QRCodeUtil {
 		QRCodeUtil qrCodeUtil = new QRCodeUtil();
 //		String qrCode = qrCodeUtil.createQRCode("http://192.168.159.1:56050/transaction/alipaytest", 200, 200);
 		String qrCode = qrCodeUtil.createQRCode("http://192.168.159.1:56010/transaction/getWXOAuth2Code", 200, 200);
-		System.out.println(qrCode);
+		log.info(qrCode);
 	}
 
 }

@@ -19,6 +19,8 @@ import java.util.Map;
  */
 public class SecurityUtil {
 
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SecurityUtil.class);
+
 	public static LoginUser getUser() {
 
 		/**
@@ -81,7 +83,7 @@ public class SecurityUtil {
 		}
 		jsonToken = jsonToken.substring(7);
 		LoginUser user = convertTokenToLoginUser(jsonToken);
-		System.out.println(user);
+		log.info("{}",user);
 	}
 
 //	public static String getMerchantId(Long tenantId) {
