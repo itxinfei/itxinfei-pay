@@ -1,218 +1,244 @@
 <p align="center"><img src="docs/brand/banner.png" alt="心飞聚付 · ITXINFEI PAY" width="100%"/></p>
 
-<div align="center">
-
-> 官网：<https://itxinfei-pay.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-pay> · <https://github.com/itxinfei/itxinfei-pay>
-  <h1 style="font-size: 36px;">🚀 心飞聚付</h1>
-  <p><strong>聚合支付平台 | 提供线上收银台、线下扫码支付、SaaS服务及全生态金融解决方案</strong></p>
-
-  <!-- 技术栈分组徽章（版本取自根 pom 与各模块 pom，2026-12-15 核对） -->  
-  <p align="center">  
-  <img alt="JDK" src="https://img.shields.io/badge/JDK-25-brightgreen">
-  <img alt="Maven" src="https://img.shields.io/badge/Maven-3.9%2B-yellowgreen">
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-blueviolet">
-  <img alt="Spring Cloud" src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-orange">
-  <img alt="Spring Cloud Alibaba" src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.0.0-red">
-  <img alt="Dubbo" src="https://img.shields.io/badge/Dubbo-3.3.7-green">
-  <img alt="MyBatis Plus" src="https://img.shields.io/badge/MyBatis%20Plus-3.5.18.1-green">
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.4-blue">
-  <img alt="Druid" src="https://img.shields.io/badge/Druid-1.2.28-lightgrey">
-  <img alt="springdoc" src="https://img.shields.io/badge/springdoc-3.2.1-informational">
-  <img alt="JJWT" src="https://img.shields.io/badge/JJWT-0.12.6-purple">
-  <img alt="MapStruct" src="https://img.shields.io/badge/MapStruct-1.6.3-yellowgreen">
-  <img alt="Fastjson2" src="https://img.shields.io/badge/Fastjson2-2.0.66-orange">
-  <img alt="Gson" src="https://img.shields.io/badge/Gson-2.13.2-blue">
-  <img alt="Guava" src="https://img.shields.io/badge/Guava-33.4.8--jre-lightblue">
-  <img alt="Alipay SDK" src="https://img.shields.io/badge/Alipay%20SDK-4.40.1097.ALL-green">
-  <img alt="WxJava" src="https://img.shields.io/badge/WxJava-4.8.0-purple">
-  <img alt="Qiniu SDK" src="https://img.shields.io/badge/Qiniu%20SDK-7.19.0-yellow">
-  <img alt="RocketMQ" src="https://img.shields.io/badge/RocketMQ%20Starter-2.3.6-orange">
-  <img alt="前端" src="https://img.shields.io/badge/前端-Vue%202.6%20%2B%20Element%20UI-blueviolet">
-  </p>
-
-  <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
-
-  <p align="center"><sub>演示站为静态 mock 数据，不对接真实支付渠道；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），运营后台 / 收银台 / 商户门户三端演示账号均为 <code>admin / 123456</code> 已预填，登录页直接点「登录」即可。完整后端需按「部署与依赖」本地启动。GitHub Pages 为备用镜像。</sub></p>
-</div>
+<h1 align="center">心飞聚付 · itxinfei-pay</h1>
 
 <p align="center">
-  <a href="https://itxinfei.github.io/itxinfei-pay/"><b>🌐 GitHub Pages 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-pay/demo/admin/"><b>🖥 运营后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-pay/demo/cashier/"><b>💳 收银台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-pay/demo/merchant/"><b>🏪 商户门户演示</b></a>
+  <b>聚合支付平台教学骨架：线上收银台 · 线下扫码 · 商户 SaaS · 支付渠道代理</b><br/>
+  Spring Boot 4.0.10 · JDK 25 · Spring Cloud 2025.1.5 · Dubbo 3.3.7 · MyBatis-Plus · Vue 2 + Element UI · Apache-2.0
 </p>
 
-<a href="https://gitee.com/itxinfei/itxinfei-pay/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-pay/badge/star.svg?theme=gvp" alt="star"></a>
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-pay/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-pay/demo/admin/"><b>🖥️ 运营后台</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-pay/demo/cashier/"><b>💳 收银台</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-pay/demo/merchant/"><b>🏪 商户门户</b></a>
+</p>
 
-## 60 秒看懂：痛点 → 系统怎么解
+<p align="center">
+  <b>Cloudflare Pages</b>　
+  <a href="https://itxinfei-pay.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-pay.pages.dev/demo/admin/"><b>🖥️ 运营后台</b></a> ·
+  <a href="https://itxinfei-pay.pages.dev/demo/cashier/"><b>💳 收银台</b></a> ·
+  <a href="https://itxinfei-pay.pages.dev/demo/merchant/"><b>🏪 商户门户</b></a>
+</p>
 
-| 你关心的 | 心飞聚付怎么处理 |
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-pay" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-pay" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-pay/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-pay/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-pay/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-pay/members"><img src="https://gitee.com/itxinfei/itxinfei-pay/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F.svg?logo=springboot&logoColor=white" alt="Spring Boot 4.0.10"/>
+  <img src="https://img.shields.io/badge/JDK-25-orange.svg?logo=openjdk&logoColor=white" alt="JDK 25"/>
+  <img src="https://img.shields.io/badge/Dubbo-3.3.7-green.svg" alt="Dubbo 3.3.7"/>
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>在线演示为静态页面 mock，仅展示界面与交互，不连接真实支付渠道、不产生真实交易；入口访问码 <code>itxinfei</code>，运营后台 / 收银台 / 商户门户演示账号均为 <code>admin / 123456</code> 已预填，登录页直接点「登录」即可。完整后端需按「快速启动」本地部署。GitHub Pages 为备用镜像。</sub></p>
+
+---
+
+## 60 秒看懂
+
+心飞聚付（itxinfei-pay）是一个**聚合支付方向的教学型微服务骨架**，围绕线上收银台、线下扫码、商户 SaaS 与支付渠道代理组织模块：网关统一入口，UAA 负责认证授权，user / merchant / transaction / payment-agent / cms 等服务拆分业务，服务间使用 Dubbo RPC 与 Nacos 注册配置，前端为 Vue 2 + Element UI 的运营 / 收银 / 商户工程。
+
+| 维度 | 说明 |
 | --- | --- |
-| 商户要同时接支付宝、微信等多渠道，接口各异 | 聚合收银台统一 API 接入，一套对接覆盖多渠道 |
-| 线上收银台与线下扫码是两套系统 | 线上 C2B/B2C 与一码多付、商家扫码共用后端 |
-| 订单、门店、财务数据分散 | SaaS 服务统一提供订单/门店/财务统计 |
-| 支付链路要能水平扩展、故障隔离 | Spring Cloud 微服务 + 熔断容错 |
+| 定位 | 聚合支付教学骨架（收银台、扫码、商户、渠道代理、交易、运营后台），用于学习支付系统架构与二次开发 |
+| 后端 | Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 + Dubbo 3.3.7 + Nacos，10 个 Maven 模块、9 个可启动服务 |
+| 数据与中间件 | MySQL、Redis、RocketMQ、Nacos、Druid、MyBatis-Plus；支付 SDK 含 WxJava 与 Alipay（教学接入） |
+| 前端 | `itxinfei-pay-web`（包名 `itxinfei-pay-admin`）Vue 2.6 + Element UI + Vue CLI，`npm run serve` 启动 |
+| 开源 | Apache-2.0，可自由使用、修改与商用 |
 
-## 📌 项目简介  
-**心飞聚付** 是基于 **Spring Cloud Alibaba** 技术栈开发的聚合支付平台，为商户提供一站式支付解决方案。  
-**核心功能**：  
-✅ **线上聚合收银台**：整合支付宝、微信等第三方支付渠道，提供统一API接入  
-✅ **线下C2B/B2C支付**：支持一码多付、商家扫码等场景  
-✅ **SaaS服务**：订单管理、门店管理、财务统计等基础服务  
-✅ **生态扩展**：集成广告、营销、金融服务，构建移动支付全生态  
+> **重要合规提示**：本仓是教学 / 演示骨架，**不接真实资金、不提供支付清算或资金池能力，也不构成支付牌照或金融服务**。真实收款必须通过持牌支付机构或合规收单通道，并完成商户资质、回调验签、幂等、对账、退款与风控等能力，详见「边界与限制」。
 
-## 🌐 演示地址
+## 三条主线
 
-- 在线演示：<https://itxinfei-pay.pages.dev/demo/>（访问码 itxinfei）
-
-
-### 🎯 核心价值  
-- **高可用性**：微服务架构支持水平扩展与熔断容错  
-- **灵活集成**：开放API适配不同行业商户需求  
-- **数据驱动**：实时交易监控与多维度报表分析  
-
----
-
-## 🧩 用户端口
-| 端口类型       | 功能描述                                                                 | 技术实现                  |
-|----------------|--------------------------------------------------------------------------|---------------------------|
-| **运营平台**   | 商户审核、权限配置、数据监控                                              | `itxinfei-pay-web`（Vue 2.6 + Element UI） |
-| **商户平台**   | 订单管理、门店设置、支付配置                                                | 课件规划端（本仓当前未含独立 React 工程，商户服务 API 见 `itxinfei-pay-merchant`） |
-| **用户端 App**  | 支付、账单查询、优惠券使用                                                  | 课件规划端（本仓当前未含独立 Weex/原生 App 工程） |
-
-> 说明：本仓当前实际落地的前端为运营后台 `itxinfei-pay-web`（Vue 2.6 + Element UI，包名 `itxinfei-pay-admin`）；商户平台与用户端 App 在教学课件中规划为 React / Weex 端，仓库内未包含对应独立前端工程，请勿按已实现功能理解。
-
----
-
-## 📐 软件架构  
-### 技术栈全景  
-| 层级         | 技术选型                                                                 |  
-|--------------|--------------------------------------------------------------------------|  
-| **前端**     | Vue 2.6 + Element UI（`itxinfei-pay-web`）                              |
-| **网关层**   | Spring Cloud Gateway（`spring-cloud-starter-gateway-server-webflux`）    |
-| **服务层**   | Spring Boot 4.0.10 + Dubbo 3.3.7 + MyBatis-Plus 3.5.18.1                |
-| **消息队列** | RocketMQ（`rocketmq-spring-boot-starter` 2.3.6）                        |
-| **数据层**   | MySQL 8.4 + Redis（中间件版本以部署手册 §2 为准）+ Druid 1.2.28          |
-| **中间件**   | Nacos 3.3.1（注册发现 + 配置中心）                                       |
-| **接口文档** | springdoc-openapi 3.2.1 + swagger-annotations 2.2.38                     |
-
-### 微服务架构详解  
-**服务划分**：  
-1. **用户中心**：商户注册、权限管理（RBAC模型）  
-2. **交易服务**：支付订单生成、状态同步、对账处理  
-3. **网关服务**：API路由、限流熔断、安全校验  
-4. **配置中心**：Nacos动态配置管理  
-5. **日志服务**：统一日志采集与异常监控  
-
----
-
-## 🧱 数据库设计
-
-> 以下库表与容量为教学课件中的**规划设计**：本仓当前未内置 SQL 建表脚本，`pom.xml` 也未引入 Sharding-JDBC 等分表中间件；「500 万 / 1 亿」是课件给出的容量目标，并非本仓已实现或已压测的真实数据量。落地时需自行补建表脚本、按实际规模选型分库分表。
-
-| 规划数据库名 | 课件容量目标 | 核心表设计 |
-|-----------------------|--------------|----------------------------------------------------------------------------|
-| `itxinfei-pay_merchant_service` | 500 万+（规划） | 商户表（含资质审核、结算周期、费率配置） |
-| `itxinfei-pay_transaction` | 1 亿+（规划） | 订单表（课件规划按时间分表，需自行引入分表组件实现） |
-
----
-
-## 📁 项目结构  
-### 核心模块说明  
-#### 1. **商户平台应用** (`itxinfei-pay-merchant-application`)  
-- 前端界面：React实现商户后台管理  
-- 接口调用：通过OpenFeign消费商户服务API  
-
-#### 2. **商户服务API** (`itxinfei-pay-merchant-api`)  
-- 定义接口：`MerchantService`、`StoreService`  
-- 依赖项：Swagger生成API文档，MyBatis Plus简化DAO操作  
-
-#### 3. **商户服务实现** (`itxinfei-pay-merchant-service`)  
-- 核心逻辑：商户注册审核、门店管理、权限分配  
-- 数据缓存：Redis存储商户配置（如支付渠道、费率）  
-
----
-
-## 📊 整体业务流程  
-1. **商户入驻**：提交资质 → 审核通过 → 分配API密钥  
-2. **支付流程**：调用聚合收银台 → 选择支付方式 → 异步回调通知  
-3. **对账机制**：每日定时任务对比三方支付与本地订单数据  
-4. **分润计算**：基于交易金额与费率自动结算佣金  
-
----
-
-## 📦 部署与依赖  
-### 快速部署指南
-```bash
-# 1. 准备依赖中间件：MySQL 8.4、Redis、Nacos 3.3.1、RocketMQ（版本以部署手册 §2 为准）
-# 2. 建库建表：本仓未内置 SQL 脚本，需按「数据库设计」自行准备商户库与交易库
-# 3. 构建并启动微服务（先注册中心 Nacos，再各业务服务，最后网关 itxinfei-pay-gateway）
-mvn clean install
-# 各服务在对应模块 target/ 下生成可执行 jar，或用 IDE 运行 *Application / GatewayBootstrap
-```
-
-> 网关启动类为 `itxinfei-pay-gateway` 模块的 `GatewayBootstrap`；`itxinfei-pay-user` 等模块为多子模块结构，启动类位于对应 `*-service` 子模块。具体 Nacos dataId、端口与启动顺序以各模块 `application.yml` / `bootstrap.yml` 为准。
+1. **支付交易主线**：收银台（cashier 演示）→ 交易服务 transaction（56050）→ 支付渠道代理 payment-agent（56070，对接 WxJava / Alipay 等渠道）→ 回调与状态流转，配合 RocketMQ 异步通知与对账。
+2. **商户与 SaaS 主线**：商户服务 merchant（56040）与商户应用 merchant-application（57010）管理商户、门店与应用，运营应用 operation-application（57021）与运营后台 cms（56085）提供平台运营能力。
+3. **平台支撑主线**：网关 gateway（56010）统一入口，UAA（56020）认证授权，user（56030）用户体系，common 公共模块，Nacos 注册配置，Dubbo 服务调用，Redis 缓存与 MySQL 持久化。
 
 ## 关键数字
 
-以下版本数字来自仓库 README 的技术栈徽章，可核对（非压测数据）：
+以下为 2026-12-19 对当前工作区的结构统计（非压测数据）：
 
-- 技术栈：**Spring Boot 4.0.10 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0 / JDK 25**（以根 `pom.xml` 为准）
-- 存储与 ORM：**MySQL 8.4 / MyBatis-Plus 3.5.18.1 / Druid 1.2.28**
-- 前端：**Vue 2.6 + Element UI**（`itxinfei-pay-web`，包名 `itxinfei-pay-admin`）
-- 业务端口：线上收银台、**线下 C2B/B2C**、SaaS 服务三类能力
+- **后端结构**：根 POM 聚合 **10 个 Maven 模块**（common、cms、gateway、merchant、merchant-application、operation-application、payment-agent、transaction、uaa、user）；约 **278 个 Java 文件**、**9 个 Spring 启动类**（多为 `*Bootstrap`，cms 为 `ItxinfeiPayCmsApplication`）、约 **17 个 Controller**、**26 个 Mapper**。
+- **服务端口（配置文件实测）**：gateway **56010**、uaa **56020**、user **56030**、merchant **56040**、transaction **56050**、payment-agent **56070**、cms **56085**、merchant-application **57010**、operation-application **57021**；其余配置以 Nacos 下发与启动日志为准。
+- **前端工程**：`itxinfei-pay-web`（package 名 `itxinfei-pay-admin`）Vue **2.6.10** + Element UI **2.9.2** + vue-router 3 + Vuex 3 + axios 0.19 + vue-class-component / vue-property-decorator，使用 Vue CLI（`serve` / `build` / `lint` / `test:unit` / `test:e2e`）；仓库未随附 `.nvmrc`，Node 版本按 Vue CLI 与依赖要求选择。
+- **数据脚本**：仓库**未随附 SQL 文件**（0 个 `.sql`），建库脚本需按实体与部署文档自行准备。
+- **演示与素材**：`docs/demo/` 含 **admin / cashier / merchant** 三端静态演示（另有 assets 资源目录），`docs/screenshots/` 附 **4 张**截图，`docs/paid/` 附商业交付方案，`docs/brand/banner.png` 为项目 Banner。
+- **编译验证**：2026-12-19 在本机 JDK 25 环境执行 `mvn -DskipTests compile` **EXIT=0**（10 个模块全量编译通过）。
+- **许可**：Apache-2.0（见 [LICENSE](LICENSE)）。
 
-## 界面截图
+## 为什么选它
 
-> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+- **支付业务域完整**：覆盖网关、认证、用户、商户、商户应用、交易、渠道代理、运营后台与运营应用，模块划分贴近聚合支付系统的常见拆分，适合学习与二次开发。
+- **微服务 + RPC 组合**：Spring Cloud 2025.1.5 体系下使用 Dubbo 3.3.7 做服务间调用、Nacos 做注册配置，配合 RocketMQ、Redis、Druid、MyBatis-Plus 等主流组件。
+- **多渠道接入参考**：依赖中包含 WxJava 与 Alipay SDK（项目文档标注版本 WxJava 4.8.0 / Alipay SDK 4.40.1097.ALL），可作为微信 / 支付宝渠道接入的代码参考。
+- **三端演示便于沟通**：运营后台、收银台、商户门户均有静态演示站，访问码 + 演示账号即可快速理解产品形态。
+- **可商用开源**：Apache-2.0 协议允许自由使用、修改与商用；支付系统定制、渠道对接与部署交付见「开源版与商业交付」。
 
-<div align="center">
-<img src="docs/screenshots/demo-admin-01.png" alt="运营后台 · 工作台" width="100%">
-</div>
+## 界面预览
 
-<p align="center"><sub>运营后台 · 工作台</sub></p>
+仓库自带截图位于 [docs/screenshots/](docs/screenshots/)（共 4 张，文件名以仓库实际文件为准），覆盖运营后台、收银台与商户门户等界面。
 
-<div align="center">
-<img src="docs/screenshots/demo-admin-02.png" alt="运营后台 · 交易流水" width="100%">
-</div>
+在线静态演示（访问码 `itxinfei`，`admin / 123456`）：
 
-<p align="center"><sub>运营后台 · 交易流水</sub></p>
+- [运营后台（GitHub Pages）](https://itxinfei.github.io/itxinfei-pay/demo/admin/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/admin/)
+- [收银台（GitHub Pages）](https://itxinfei.github.io/itxinfei-pay/demo/cashier/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/cashier/)
+- [商户门户（GitHub Pages）](https://itxinfei.github.io/itxinfei-pay/demo/merchant/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/merchant/)
 
-<div align="center">
-<img src="docs/screenshots/demo-merchant-01.png" alt="商户门户 · 经营概览" width="100%">
-</div>
+> 在线演示为静态 mock，不连接真实支付渠道、不产生真实交易；完整功能以本地启动的前后端为准。
 
-<p align="center"><sub>商户门户 · 经营概览</sub></p>
+## 系统架构
 
-<div align="center">
-<img src="docs/screenshots/demo-merchant-02.png" alt="商户门户 · 交易与退款" width="100%">
-</div>
+后端按领域拆分为 10 个 Maven 模块，前端为独立 Vue 2 工程，演示站为纯静态页面。
 
-<p align="center"><sub>商户门户 · 交易与退款</sub></p>
+```text
+itxinfei-pay/
+├── pom.xml                                  根 POM（Boot 4.0.10 / JDK 25 / SC 2025.1.5 / Dubbo 3.3.7）
+├── itxinfei-pay-common/                     公共模块
+├── itxinfei-pay-gateway/                    API 网关（56010，GatewayBootstrap）
+├── itxinfei-pay-uaa/                        认证授权（56020，UAABootstrap）
+├── itxinfei-pay-user/                       用户服务（56030，UserBootstrap）
+├── itxinfei-pay-merchant/                   商户服务（56040，MerchantBootstrap）
+├── itxinfei-pay-merchant-application/       商户应用（57010，MerchantApplicationBootstrap）
+├── itxinfei-pay-transaction/                交易服务（56050，TransactionBootstrap）
+├── itxinfei-pay-payment-agent/              支付渠道代理（56070，PaymentAgentBootstrap）
+├── itxinfei-pay-cms/                        运营后台后端（56085，ItxinfeiPayCmsApplication）
+├── itxinfei-pay-operation-application/      运营应用（57021，OperationAppBootstrap）
+├── itxinfei-pay-web/                        Vue2 + Element UI 前端（包名 itxinfei-pay-admin）
+├── docs/                                    demo / screenshots / paid / brand
+└── .github/workflows/                      deploy-cf-pages.yml（演示站部署）
+```
+
+- **请求链路**：前端 / 收银台请求经 `gateway`（56010）统一入口，由 `uaa` 完成认证授权，再通过 Dubbo 调用 user、merchant、transaction、payment-agent 等服务；Nacos 负责注册与配置。
+- **支付链路**：交易服务创建订单后由 payment-agent 适配微信 / 支付宝等渠道，支付结果经异步通知与 RocketMQ 消息驱动后续状态、对账与通知；具体渠道实现与证书配置以各模块代码和配置为准。
+- **数据存储**：MySQL 持久化商户、订单、交易与渠道配置，Redis 承担缓存 / 会话等，Druid 提供连接池与监控。
+- **配置安全提示**：各服务 `bootstrap.yml` / `application.yml` 中的数据库、Nacos、支付渠道密钥与证书等均为示例配置，生产部署必须替换为自有凭据、使用配置加密与最小权限，且不得将真实支付密钥 / 证书提交到仓库。
+- **演示部署**：`docs/demo/` 为纯静态站，由 `.github/workflows/deploy-cf-pages.yml` 部署到 GitHub Pages / Cloudflare Pages。
+
+## 技术栈
+
+| 类别 | 选型（以根 POM 与各模块 pom.xml 实际声明为准） |
+| --- | --- |
+| 后端框架 | Spring Boot **4.0.10**、JDK **25**、Spring Cloud **2025.1.5** |
+| 微服务 / RPC | Dubbo **3.3.7**、Nacos（注册与配置） |
+| 持久层 | MyBatis-Plus **3.5.18.1**、MySQL **8.4**、Druid **1.2.28** |
+| 消息 / 缓存 | RocketMQ Starter **2.3.6**、Redis |
+| 支付 SDK（教学） | WxJava **4.8.0**、Alipay SDK **4.40.1097.ALL**（版本以 pom 为准） |
+| 工具 / 文档 | MapStruct **1.6.3**、Fastjson2 **2.0.66**、Gson **2.13.2**、Guava **33.4.8**、springdoc **3.2.1**、JJWT **0.12.6**、七牛云 SDK **7.19.0** |
+| 前端 | Vue **2.6.10**、Element UI **2.9.2**、vue-router 3、Vuex 3、axios 0.19、Vue CLI |
+| 演示与部署 | 静态 mock 演示站、GitHub Pages + Cloudflare Pages |
+
+> 说明：本仓前端为 Vue 2 旧技术栈（Vue CLI），与全仓 Vue 3 新主线不同；后端依赖版本以根 POM 与各模块 pom 实际声明为准，本 README 的结构数字为 2026-12-19 工作区实测。
+
+## 快速启动
+
+### 1. 准备中间件与数据库
+
+按各服务配置准备 MySQL、Redis、Nacos、RocketMQ 以及 Dubbo 注册中心（以 Nacos 或配置指定的注册中心为准）。仓库**未随附 SQL 脚本**，需依据实体、Mapper 与部署文档自行创建库表并初始化基础数据。
+
+### 2. 编译后端（JDK 25、Maven 3.9+）
+
+```bash
+mvn -f pom.xml -DskipTests compile
+```
+
+2026-12-19 本机 JDK 25 环境全量编译 **EXIT=0**。随后按「基础设施 → Nacos → gateway / uaa → user / merchant / transaction / payment-agent / cms 等业务服务」的顺序启动各 `*Bootstrap` / `*Application` 启动类；端口参考「关键数字」实测表。
+
+### 3. 启动前端（Vue CLI）
+
+```bash
+cd itxinfei-pay-web
+npm install
+npm run serve      # 开发服务器（Vue CLI）
+npm run build      # 生产构建
+npm run lint       # 代码检查
+```
+
+前端开发服务器的代理目标与端口以 `vue.config.js` 等配置为准；生产构建产物部署到静态服务器或 Nginx，由网关统一转发后端接口。
+
+### 4. 访问在线演示（无需本地环境）
+
+打开 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-pay/) 或 [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看运营后台、收银台与商户门户的静态演示；在线页面不连接真实支付渠道。
+
+## 文档与资源
+
+- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-pay/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)
+- [docs/demo/](docs/demo/)：admin / cashier / merchant 三端静态演示站源码。
+- [docs/screenshots/](docs/screenshots/)：界面截图；[docs/paid/](docs/paid/)：商业交付说明。
+- [README.en.md](README.en.md)：English README；[CHANGELOG.md](CHANGELOG.md)：版本变更。
+- 仓库：[Gitee](https://gitee.com/itxinfei/itxinfei-pay) · [GitHub](https://github.com/itxinfei/itxinfei-pay) · [Releases](https://gitee.com/itxinfei/itxinfei-pay/releases)。
 
 ## 边界与限制
 
-- 在线演示为 mock 数据，支付渠道对接需真实商户资质与密钥，仓库不含任何真实支付凭据。
-- 未附压测报告与性能数字；上文数字是技术栈与能力统计，不是性能数据。
-- 项目用于学习与二次开发参考，未做生产级安全审计；真实资金链路需自行完成合规与安全评估。
+- **教学 / 演示定位，不接真实资金**：本仓是聚合支付系统的学习与二次开发骨架，**不提供支付清算、资金池、「二清」或任何金融牌照能力**，也不构成支付、收单或金融服务；不得直接用于真实资金清结算。
+- **生产支付必须合规**：真实收款应接入持牌支付机构或合规收单通道，完成商户资质审核、支付回调验签、订单幂等、对账与差错处理、退款与风控、敏感信息加密、证书与密钥管理，并遵守支付、反洗钱与数据安全相关法律法规。
+- **支付 SDK 为教学接入**：WxJava / Alipay SDK 的渠道配置、证书、回调地址与签名密钥均需在生产环境替换为真实且受控的配置；示例配置中的密钥、证书与账号不得用于生产。
+- **仓库未随附 SQL**：当前 0 个 `.sql` 文件，库表结构与初始化数据需自行准备，请勿假设可直接导入即获得完整支付数据。
+- **前端为 Vue 2 旧栈**：`itxinfei-pay-web` 使用 Vue 2.6 + Element UI + Vue CLI，与全仓 Vue 3 主线不同，Node 版本与依赖兼容性需按 Vue CLI 要求自行匹配；新功能建议评估迁移到 Vue 3 或在新工程中实现。
+- **演示站为静态 mock**：`docs/demo/` 三端仅展示界面与交互，不连接真实支付渠道、不产生订单与资金变动；完整功能以本地启动的前后端为准。
+- **无 SLA 承诺**：项目按 Apache-2.0 协议「原样」提供，不附带可用性、性能、资金安全或合规保证；正式商用与支付交付请通过具备资质的商业支持渠道确认。
 
-## License
+## 开源版与商业交付
 
-本项目基于 Apache-2.0 开源协议发布，详见 [LICENSE](LICENSE)。
+- 本仓源码以 **Apache-2.0** 协议开源（见 [LICENSE](LICENSE)），可自由使用、修改与商用。
+- 若需要在开源版基础上提供**支付渠道对接、收银台与商户系统定制、部署实施、对账风控或整体交付**，可参考商业交付方案：
+  - [在线查看方案](docs/paid/商业交付方案-pay.md)　·　[下载 Word 版](docs/paid/商业交付方案-pay.docx)
+  - 咨询与报价：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)（支付类项目请先确认合规资质与接入渠道）
 
-## 联系
+## 授权与联系
 
-心飞系列项目之一，持续维护与迭代；有问题欢迎直接交流：
-
+- 开源协议：[Apache-2.0](LICENSE)。
+- 作者：心飞为你飞（itxinfei）。
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
-- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
-- 微信公众号：心飞为你飞 · 扫码关注
-  <img src="wechat-qr.jpg" alt="心飞为你飞 公众号二维码" width="160">
 - Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+- 微信公众号「心飞为你飞」可在官网与演示站中扫码关注（本仓 `docs/` 未随附公众号二维码图片）。
 
-## 商业交付方案
+## 常见问题（FAQ）
 
-本仓源码以 Apache-2.0 协议开源，可自由修改与商用，不收授权费。若需要在此基础上部署上线、按你的业务改造，或由我方承担交付，请先看方案：
+**1. 九个服务分别是什么、端口多少？**
+gateway 56010、uaa 56020、user 56030、merchant 56040、transaction 56050、payment-agent 56070、cms 56085、merchant-application 57010、operation-application 57021；启动类多为 `*Bootstrap`，cms 为 `ItxinfeiPayCmsApplication`。建议先起基础设施与 Nacos，再起 gateway / uaa，最后起业务服务。
 
-- [在线查看方案](docs/paid/商业交付方案-pay.md)　|　[下载 Word 版](docs/paid/商业交付方案-pay.docx)
-- 咨询与报价：itxinfei@gmail.com
+**2. 为什么仓库里没有 SQL 脚本？**
+当前仓库未随附 `.sql` 文件，库表需依据实体、Mapper 与部署文档自行创建并初始化；请勿在未核对表结构的情况下直接对接生产数据库。
+
+**3. 前端为什么是 Vue 2？怎么启动？**
+`itxinfei-pay-web` 沿用 Vue 2.6 + Element UI + Vue CLI 旧栈，进入目录执行 `npm install` 后 `npm run serve` 启动、`npm run build` 构建；Node 版本需与 Vue CLI 及依赖匹配，仓库未锁定 `.nvmrc`。
+
+**4. 可以直接用它接真实收款吗？**
+不建议，也不应直接用于真实资金清结算。本仓为教学骨架，缺少持牌收单、资金清算、合规风控与完整对账退款闭环；真实支付须通过持牌机构 / 合规通道，并完成验签、幂等、对账、加密与合规审计。
+
+**5. Dubbo 和 Spring Cloud 是什么关系？**
+后端基于 Spring Cloud 2025.1.5 体系，服务间 RPC 使用 Dubbo 3.3.7，注册与配置使用 Nacos；具体注册中心与调用方式以各模块配置为准。
+
+**6. 在线演示怎么进？**
+访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-pay/) 或 [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看运营后台、收银台与商户门户的静态演示；在线页面不连接真实支付渠道。
+
+**7. 如何编译验证后端？**
+在仓库根目录执行 `mvn -DskipTests compile`，2026-12-19 本机 JDK 25 环境验证 EXIT=0；该结果仅代表本地编译通过。
+
+**8. 支付密钥和证书应该怎么管理？**
+生产环境不得把真实密钥、证书或商户私钥提交到仓库；应使用环境变量、配置中心加密或密钥管理服务，并按最小权限授权、定期轮换，同时确保回调地址与签名校验正确。
+
+## 参与贡献
+
+欢迎提交 Issue 与 Pull Request。提交前请阅读：
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)：贡献流程与提交规范；
+- [SECURITY.md](SECURITY.md)：安全问题披露方式；
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)：社区行为约定；
+- [CHANGELOG.md](CHANGELOG.md)：版本变更记录；
+- [AGENTS.md](AGENTS.md)：仓库结构与协作约定。
+
+所有仓库主分支统一为 `master`；提交邮箱使用 `itxinfei@gmail.com`。提交前请确保后端 `mvn -DskipTests compile` 通过、前端 `npm run build` 成功，并避免提交 `target/`、`node_modules/`、`dist/` 等构建产物，尤其不得提交真实支付密钥与证书。
