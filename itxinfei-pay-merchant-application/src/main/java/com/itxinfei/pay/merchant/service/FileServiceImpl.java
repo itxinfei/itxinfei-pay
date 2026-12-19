@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @Service

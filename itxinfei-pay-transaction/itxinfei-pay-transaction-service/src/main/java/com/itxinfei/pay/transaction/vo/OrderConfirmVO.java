@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @Schema(name = "OrderConfirmVO", description = "订单确认信息")

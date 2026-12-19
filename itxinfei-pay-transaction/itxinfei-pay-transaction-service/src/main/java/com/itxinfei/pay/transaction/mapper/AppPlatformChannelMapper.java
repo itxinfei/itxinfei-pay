@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
  * 说明了应用选择了平台中的哪些支付渠道 Mapper 接口
  * </p>
  *
- * @author author
+ * @author itxinfei
  * @since 2019-11-15
  */
 @Repository

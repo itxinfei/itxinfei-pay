@@ -15,7 +15,7 @@ import java.io.IOException;
 
 /**
  * 支付宝接口对接测试类
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 

@@ -10,7 +10,7 @@ import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Component;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @Component

@@ -24,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @org.apache.dubbo.config.annotation.Service

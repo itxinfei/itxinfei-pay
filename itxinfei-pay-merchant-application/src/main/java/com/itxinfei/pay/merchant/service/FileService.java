@@ -3,7 +3,7 @@ package com.itxinfei.pay.merchant.service;
 import com.itxinfei.pay.common.domain.BusinessException;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 public interface FileService {

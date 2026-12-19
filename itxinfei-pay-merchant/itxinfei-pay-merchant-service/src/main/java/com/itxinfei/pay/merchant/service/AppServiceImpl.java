@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @org.apache.dubbo.config.annotation.Service

@@ -17,7 +17,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * 全局异常处理器
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @ControllerAdvice//与@Exceptionhandler配合使用实现全局异常处理

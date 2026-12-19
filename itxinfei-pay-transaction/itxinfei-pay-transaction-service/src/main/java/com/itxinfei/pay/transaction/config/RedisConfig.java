@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.core.StringRedisTemplate;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @Configuration

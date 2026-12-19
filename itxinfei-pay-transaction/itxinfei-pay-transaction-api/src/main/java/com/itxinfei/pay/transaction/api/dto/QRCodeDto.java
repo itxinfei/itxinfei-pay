@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @Data

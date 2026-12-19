@@ -1,7 +1,7 @@
 package com.itxinfei.pay.paymentagent.common.constant;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 /**

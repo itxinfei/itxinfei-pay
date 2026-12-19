@@ -7,7 +7,7 @@ import java.io.Serializable;
 
 /**
  * 用于接收前端提交的数据
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @Schema(name = "MerchantRegisterVO", description = "商户注册信息")

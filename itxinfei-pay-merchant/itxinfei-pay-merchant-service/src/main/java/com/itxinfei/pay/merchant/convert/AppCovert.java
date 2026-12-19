@@ -8,7 +8,7 @@ import org.mapstruct.factory.Mappers;
 import java.util.List;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @Mapper

@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @org.springframework.stereotype.Service  //实例为一个bean

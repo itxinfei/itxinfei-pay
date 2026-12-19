@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * 平台支付参数配置相关的controller
- * @author Administrator
+ * @author itxinfei
  * @version 1.0
  **/
 @Tag(name = "商户平台-渠道和支付参数相关", description = "商户平台-渠道和支付参数相关")

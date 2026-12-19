@@ -12,7 +12,7 @@ import java.util.*;
 /**
  * 日期处理
  * 
- * @author alexgaoyh
+ * @author itxinfei
  *
  */
 public class DateUtil {
