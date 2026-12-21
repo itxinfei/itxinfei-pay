@@ -29,3 +29,6 @@ yarn-error.log*
 *.njhproj
 *.hln
 *.hw*
+
+# 构建产物
+/dist
