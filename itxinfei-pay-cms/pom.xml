@@ -6,10 +6,10 @@
 
  <groupId>com.itxinfei.pay</groupId>
     <artifactId>itxinfei-pay-cms</artifactId>
-	<version>1.0-SNAPSHOT</version>
+	<version>1.0</version>
     <!--	 <groupId>com.itxinfei</groupId>
         <artifactId>itxinfei-pay</artifactId>
-        <version>1.0-SNAPSHOT</version>-->
+        <version>1.0</version>-->
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -20,7 +20,7 @@
     <parent>
         <groupId>com.itxinfei.pay</groupId>
         <artifactId>itxinfei-pay</artifactId>
-        <version>1.0-SNAPSHOT</version>
+        <version>1.0</version>
     </parent>
 
     <dependencies>
