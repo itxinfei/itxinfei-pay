@@ -1,92 +1,78 @@
-import axios from 'axios'
-import { Message, MessageBox } from 'element-ui'
-import { UserModule } from '@/store/modules/user'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：Axios 请求封装，统一注入 token / tenantId，处理 401
+ */
+import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { getToken, removeToken } from '@/utils/cookies'
+import { useUserStore } from '@/store/modules/user'
 
 const service = axios.create({
-  baseURL: process.env.VUE_APP_BASE_API,
+  baseURL: import.meta.env.VITE_BASE_API || '/',
   timeout: 120000
 })
+
 service.defaults.headers.post['Content-Type'] = 'application/json'
 
 // Request interceptors
 service.interceptors.request.use(
-  config => {
-    // Add X-Access-Token header to every request, you can add other custom headers here
-    if (UserModule.token) {
-      config.headers['Authorization'] = 'Bearer ' + UserModule.token
-      config.headers['tenantId'] = UserModule.tenantId
+  (config) => {
+    const userStore = useUserStore()
+    if (userStore.token) {
+      config.headers['Authorization'] = 'Bearer ' + userStore.token
+      config.headers['tenantId'] = userStore.tenantId
     }
     return config
   },
-  error => {
-    Promise.reject(error)
+  (error) => {
+    return Promise.reject(error)
   }
 )
 
 // Response interceptors
 service.interceptors.response.use(
-  response => {
-    // console.log(response.status)
-    // return response.data
-
+  (response) => {
     let status = response.status
     if (status !== 200) {
-      // Message({
-      //   message: response.err,
-      //   type: 'error',
-      //   duration: 5 * 1000
-      // })
-      // 5001: token过期
-      // 5002: 无效token
-      // 5003: token校验异常
+      // 401: token 过期，弹出确认框后重置登录态
       if (status === 401) {
-        MessageBox.confirm(response.data.errMessage, '退出', {
+        ElMessageBox.confirm(response.data.errMessage || '登录已过期', '退出', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          UserModule.ResetToken()
-          location.reload() // To prevent bugs from vue-router
+          const userStore = useUserStore()
+          userStore.resetToken()
+          location.reload()
         })
       }
       return Promise.reject(new Error('Error'))
-    } else {
-      return response.data
     }
+    // 业务层直接返回 data，与原 Vue2 调用方保持一致
+    return response.data
   },
-  error => {
-    let status = error.response.status
+  (error) => {
+    const status = error.response?.status
     if (status === 401 || status === 500) {
-      Message({
-        message: error.response.data.errMessage,
+      ElMessage({
+        message: error.response.data.errMessage || error.message,
         type: 'error',
         duration: 5 * 1000
       })
-
-      // UserModule.ResetToken()
-      // location.reload()
-      // MessageBox.confirm(
-      //   error.response.data.errMessage,
-      //   '退出',
-      //   {
-      //     confirmButtonText: '确定',
-      //     cancelButtonText: '取消',
-      //     type: 'warning'
-      //   }
-      // ).then(() => {
-      //   UserModule.ResetToken()
-      //   location.reload() // To prevent bugs from vue-router
-      // })
     } else {
-      Message({
+      ElMessage({
         message: error.message,
         type: 'error',
         duration: 5 * 1000
       })
     }
-
     return Promise.reject(error)
   }
 )
 
-export default service
+// 统一请求方法，与原 request({ url, method, data }) 签名兼容
+export default function request<T = unknown>(config: AxiosRequestConfig): Promise<T> {
+  return service(config) as unknown as Promise<T>
+}

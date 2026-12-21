@@ -1,7 +1,13 @@
-import { RouteConfig } from 'vue-router'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：支付应用管理路由模块
+ */
+import type { RouteRecordRaw } from 'vue-router'
 import Layout from '@/layout/index.vue'
 
-const payRoutes: RouteConfig = {
+const payRoutes: RouteRecordRaw = {
   path: '/pay',
   component: Layout,
   redirect: '/pay/index',
@@ -25,7 +31,7 @@ const payRoutes: RouteConfig = {
       component: () => import('@/views/pay/set.vue'),
       meta: {
         title: '配置参数',
-        hidden:true
+        hidden: true
       }
     },
     {
@@ -45,16 +51,7 @@ const payRoutes: RouteConfig = {
         title: '应用财务对账',
         icon: 'table'
       }
-    },
-    // {
-    //   path: 'deal',
-    //   component: () => import('@/views/pay/deal.vue'),
-    //   meta: {
-    //     code: 'sj_m_transaction_list',
-    //     title: '应用交易总览',
-    //     icon: 'table'
-    //   }
-    // }
+    }
   ]
 }
 

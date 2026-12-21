@@ -1,19 +1,29 @@
-import Vue from 'vue'
-import { UserModule } from '@/store/modules/user'
-import { DirectiveBinding } from 'vue/types/options'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：权限指令 v-has，按钮级权限控制
+ */
+import type { App, DirectiveBinding } from 'vue'
+import { useUserStore } from '@/store/modules/user'
+
+// 权限检查方法
+const hasPermission = (value: string): boolean => {
+  const userStore = useUserStore()
+  return userStore.buttons.includes(value)
+}
 
 // 权限指令
-Vue.directive('has', {
-  inserted: (el: HTMLElement, binding: DirectiveBinding) => {
-    if (!Vue.prototype.$_has(binding.value)) {
+const hasDirective: Record<string, (el: HTMLElement, binding: DirectiveBinding<string>) => void> = {
+  inserted(el: HTMLElement, binding: DirectiveBinding<string>) {
+    if (!hasPermission(binding.value)) {
       if (el && el.parentNode) {
         el.parentNode.removeChild(el)
       }
     }
   }
-})
+}
 
-// 权限检查方法
-Vue.prototype.$_has = (value: string) => {
-  return UserModule.buttons.includes(value)
+export function setupDirectives(app: App) {
+  app.directive('has', hasDirective)
 }

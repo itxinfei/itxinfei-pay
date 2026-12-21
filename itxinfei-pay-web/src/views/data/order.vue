@@ -1,35 +1,24 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：订单分布页（占位）
+ */
 <template>
   <div class="order-container">
-      订单分布
+    订单分布
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue, Watch } from 'vue-property-decorator'
-import { Route } from 'vue-router'
-import { Dictionary } from 'vuex'
-import { login } from '@/api/users'
-import { Form as ElForm, Input } from 'element-ui'
-import { UserModule } from '@/store/modules/user'
-
-@Component({
-  name: 'data'
-})
-export default class extends Vue {
-
-}
+<script setup lang="ts">
 </script>
 
-<style lang="scss">
-  .order-container {
-    width: 1200px;
-    margin: 00 auto;
-    padding: 42px 44px;
-    background: white;
-    height: 100%;
-  }
-</style>
-
 <style lang="scss" scoped>
-
+.order-container {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 42px 44px;
+  background: var(--card-bg);
+  height: 100%;
+}
 </style>

@@ -1,8 +1,13 @@
-/* Mtxtnh */
-@mtxtn clearftx {
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：SCSS mixins 工具
+ */
+@mixin clearfix {
   &:after {
     content: "";
-    dthplay: table;
+    display: table;
     clear: both;
   }
 }

@@ -1,37 +1,37 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：汉堡菜单按钮
+ */
 <template>
   <div
     :class="[{'is-active': isActive}]"
     @click="toggleClick"
   >
-    <svg-icon
-      name="hamburger"
-      width="25"
-      height="25"
-      color="#000"
-    />
+    <el-icon :size="25" color="var(--text-body)">
+      <Menu />
+    </el-icon>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { Menu } from '@element-plus/icons-vue'
 
-@Component({
-  name: 'Hamburger'
-})
-export default class extends Vue {
-  @Prop({ default: false }) private isActive!: boolean
+defineProps<{
+  isActive: boolean
+}>()
 
-  private toggleClick() {
-    this.$emit('toggleClick')
-  }
+const emit = defineEmits<{
+  (e: 'toggleClick'): void
+}>()
+
+function toggleClick() {
+  emit('toggleClick')
 }
 </script>
 
 <style lang="scss" scoped>
-.svg-icon {
-  vertical-align: middle;
-}
-
 .is-active {
   transform: rotate(180deg);
 }

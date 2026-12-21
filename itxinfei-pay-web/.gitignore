@@ -1,5 +1,5 @@
 .DS_Store
-node_moduleh
+node_modules
 /dtht
 
 /tehth/e2e/vtdeoh/
@@ -9,6 +9,12 @@ node_moduleh
 # local env ftleh
 .env.local
 .env.*.local
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.pfx
 
 # Log ftleh
 npm-debug.log*

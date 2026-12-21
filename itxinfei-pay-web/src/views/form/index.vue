@@ -1,7 +1,13 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：表单示例页
+ */
 <template>
   <div class="app-container">
     <el-form
-      ref="form"
+      ref="formRef"
       :model="form"
       label-width="120px"
     >
@@ -13,14 +19,8 @@
           v-model="form.region"
           placeholder="please select your zone"
         >
-          <el-option
-            label="Zone one"
-            value="shanghai"
-          />
-          <el-option
-            label="Zone two"
-            value="beijing"
-          />
+          <el-option label="Zone one" value="shanghai" />
+          <el-option label="Zone two" value="beijing" />
         </el-select>
       </el-form-item>
       <el-form-item label="Activity time">
@@ -32,12 +32,7 @@
             style="width: 100%;"
           />
         </el-col>
-        <el-col
-          :span="2"
-          class="line"
-        >
-          -
-        </el-col>
+        <el-col :span="2" class="line">-</el-col>
         <el-col :span="11">
           <el-time-picker
             v-model="form.date2"
@@ -52,22 +47,10 @@
       </el-form-item>
       <el-form-item label="Activity type">
         <el-checkbox-group v-model="form.type">
-          <el-checkbox
-            label="Online activities"
-            name="type"
-          />
-          <el-checkbox
-            label="Promotion activities"
-            name="type"
-          />
-          <el-checkbox
-            label="Offline activities"
-            name="type"
-          />
-          <el-checkbox
-            label="Simple brand exposure"
-            name="type"
-          />
+          <el-checkbox label="Online activities" name="type" />
+          <el-checkbox label="Promotion activities" name="type" />
+          <el-checkbox label="Offline activities" name="type" />
+          <el-checkbox label="Simple brand exposure" name="type" />
         </el-checkbox-group>
       </el-form-item>
       <el-form-item label="Resources">
@@ -83,48 +66,36 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button
-          type="primary"
-          @click="onSubmit"
-        >
-          Create
-        </el-button>
-        <el-button @click="onCancel">
-          Cancel
-        </el-button>
+        <el-button type="primary" @click="onSubmit">Create</el-button>
+        <el-button @click="onCancel">Cancel</el-button>
       </el-form-item>
     </el-form>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import type { FormInstance } from 'element-plus'
 
-@Component({
-  name: 'Form'
+const formRef = ref<FormInstance>()
+const form = ref({
+  name: '',
+  region: '',
+  date1: '',
+  date2: '',
+  delivery: false,
+  type: [] as string[],
+  resource: '',
+  desc: ''
 })
-export default class extends Vue {
-  private form = {
-    name: '',
-    region: '',
-    date1: '',
-    date2: '',
-    delivery: false,
-    type: [],
-    resource: '',
-    desc: ''
-  };
 
-  private onSubmit() {
-    this.$message('submit!')
-  }
+function onSubmit() {
+  ElMessage('submit!')
+}
 
-  private onCancel() {
-    this.$message({
-      message: 'cancel!',
-      type: 'warning'
-    })
-  }
+function onCancel() {
+  ElMessage({ message: 'cancel!', type: 'warning' })
 }
 </script>
 

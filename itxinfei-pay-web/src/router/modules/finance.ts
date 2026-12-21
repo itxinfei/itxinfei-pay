@@ -1,7 +1,13 @@
-import { RouteConfig } from 'vue-router'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：账户管理路由模块
+ */
+import type { RouteRecordRaw } from 'vue-router'
 import Layout from '@/layout/index.vue'
 
-const financeRoutes: RouteConfig = {
+const financeRoutes: RouteRecordRaw = {
   path: '/finance',
   component: Layout,
   redirect: '/finance/index',
@@ -29,14 +35,6 @@ const financeRoutes: RouteConfig = {
         icon: 'table'
       }
     }
-    // {
-    //   path: 'list',
-    //   component: () => import('@/views/house/list.vue'),
-    //   meta: {
-    //     title: '房源列表',
-    //     icon: 'table'
-    //   }
-    // }
   ]
 }
 

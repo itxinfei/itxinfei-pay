@@ -1,19 +1,14 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：根组件
+ */
 <template>
   <div id="app">
     <router-view />
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-
-@Component({
-  name: 'App'
-})
-export default class extends Vue {}
+<script setup lang="ts">
 </script>
-
-<style lang="scss" scoped>
-
-</style>
-

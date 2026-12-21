@@ -1,3 +1,9 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：主内容区，路由出口
+ */
 <template>
   <section class="app-main">
     <transition
@@ -9,13 +15,7 @@
   </section>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-
-@Component({
-  name: 'AppMain'
-})
-export default class extends Vue {}
+<script setup lang="ts">
 </script>
 
 <style lang="scss" scoped>

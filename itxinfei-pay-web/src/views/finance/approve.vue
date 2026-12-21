@@ -1,287 +1,279 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：资质申请页（企业认证 + 证件上传）
+ */
 <template>
   <div class="approve-container">
-      <h2>资质申请</h2>
-      <el-form ref="form" :model="form" label-width="140px" class="froms">
-        <h3>基础信息</h3>
-        <el-form-item label="企业名称">
-            <el-input  v-model="form.merchantName" placeholder="请输入企业名称"></el-input>
-        </el-form-item>
-        <el-form-item label="企业营业执行编号">
-            <el-input v-model="form.merchantNo"  placeholder="请输入执行编号"></el-input>
-        </el-form-item>
-        <el-form-item label="企业地址">
-            <el-input  v-model="form.merchantAddress" type="textarea" rows="5" placeholder="请输入企业地址"></el-input>
-        </el-form-item>
-        <hr>
-        <h3>行业类型</h3>
-        <el-form-item label="行业类型">
-            <el-select placeholder="请选择行业类型" v-model="form.merchantType">
-            <el-option label="教育" value="教育"></el-option>
-            <el-option label="科学研究" value="科学研究"></el-option>
-            <el-option label="零售" value="零售"></el-option>
-            </el-select>
-        </el-form-item>
-        <hr>
-        <h3>证件上传</h3>
-        <el-form-item label="上传企业证明" class="files">
-            <el-upload
-                class="avatar-uploader"
-                action="#"
-                :show-file-list="false"
-                :on-success="handleAvatarSuccess"
-                :http-request="uploadImg">
-                <img v-if="imageUrl" :src="imageUrl" class="avatar">
-                <i v-else class="el-icon-plus avatar-uploader-icon"></i>
-            </el-upload>
-        </el-form-item>
-        <el-form-item label="上传法人身份证" class="idCard">
-            <el-upload
-                class="avatar-uploader1"
-                action="#"
-                :show-file-list="false"
-                :on-success="handleAvatarSuccess1"
-                :http-request="uploadImg1">
-                <img v-if="imageUrl1" :src="imageUrl1" class="avatar1">
-                <i v-else class="el-icon-plus avatar-uploader-icon"></i>
-            </el-upload>
-            <el-upload
-                class="avatar-uploader2"
-                action="#"
-                :show-file-list="false"
-                :on-success="handleAvatarSuccess2"
-                :http-request="uploadImg2">
-                <img v-if="imageUrl2" :src="imageUrl2" class="avatar2">
-                <i v-else class="el-icon-plus avatar-uploader-icon"></i>
-            </el-upload>
-        </el-form-item>
-        <hr class="clear">
-        <h3>联系人信息</h3>
-         <el-form-item label="联系人">
-            <el-input  v-model="form.username"  placeholder="请输入联系人"></el-input>
-        </el-form-item>
-        <el-form-item label="联系人地址">
-            <el-input type="textarea"  rows="5" placeholder="请输入联系人地址" v-model="form.contactsAddress" ></el-input>
-        </el-form-item>
-        <el-form-item>
-            <el-button>取消</el-button>
-            <el-button @click="submit"  type="primary">提交</el-button>
-        </el-form-item>
-        </el-form>
+    <h2>资质申请</h2>
+    <el-form ref="formRef" :model="form" label-width="140px" class="froms">
+      <h3>基础信息</h3>
+      <el-form-item label="企业名称">
+        <el-input v-model="form.merchantName" placeholder="请输入企业名称" />
+      </el-form-item>
+      <el-form-item label="企业营业执行编号">
+        <el-input v-model="form.merchantNo" placeholder="请输入执行编号" />
+      </el-form-item>
+      <el-form-item label="企业地址">
+        <el-input v-model="form.merchantAddress" type="textarea" :rows="5" placeholder="请输入企业地址" />
+      </el-form-item>
+      <hr>
+      <h3>行业类型</h3>
+      <el-form-item label="行业类型">
+        <el-select placeholder="请选择行业类型" v-model="form.merchantType">
+          <el-option label="教育" value="教育" />
+          <el-option label="科学研究" value="科学研究" />
+          <el-option label="零售" value="零售" />
+        </el-select>
+      </el-form-item>
+      <hr>
+      <h3>证件上传</h3>
+      <el-form-item label="上传企业证明" class="files">
+        <el-upload
+          class="avatar-uploader"
+          action="#"
+          :show-file-list="false"
+          :on-success="handleAvatarSuccess"
+          :http-request="uploadImg"
+        >
+          <img v-if="imageUrl" :src="imageUrl" class="avatar">
+          <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
+        </el-upload>
+      </el-form-item>
+      <el-form-item label="上传法人身份证" class="idCard">
+        <el-upload
+          class="avatar-uploader1"
+          action="#"
+          :show-file-list="false"
+          :on-success="handleAvatarSuccess1"
+          :http-request="uploadImg1"
+        >
+          <img v-if="imageUrl1" :src="imageUrl1" class="avatar1">
+          <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
+        </el-upload>
+        <el-upload
+          class="avatar-uploader2"
+          action="#"
+          :show-file-list="false"
+          :on-success="handleAvatarSuccess2"
+          :http-request="uploadImg2"
+        >
+          <img v-if="imageUrl2" :src="imageUrl2" class="avatar2">
+          <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
+        </el-upload>
+      </el-form-item>
+      <hr class="clear">
+      <h3>联系人信息</h3>
+      <el-form-item label="联系人">
+        <el-input v-model="form.username" placeholder="请输入联系人" />
+      </el-form-item>
+      <el-form-item label="联系人地址">
+        <el-input type="textarea" :rows="5" placeholder="请输入联系人地址" v-model="form.contactsAddress" />
+      </el-form-item>
+      <el-form-item>
+        <el-button @click="cancel">取消</el-button>
+        <el-button @click="submit" type="primary">提交</el-button>
+      </el-form-item>
+    </el-form>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue, Watch } from 'vue-property-decorator'
-import { Route } from 'vue-router'
-import { Dictionary } from 'vuex'
-import { login } from '@/api/users'
-import { Form as ElForm, Input } from 'element-ui'
-import { UserModule } from '@/store/modules/user'
-import { setApprove, upload } from '@/api/finance.ts'
-import { getList } from '@/api/finance.ts'
-@Component({
-  name: 'Login'
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage, type FormInstance, type UploadRequestOptions } from 'element-plus'
+import { Plus } from '@element-plus/icons-vue'
+import { setApprove, upload } from '@/api/finance'
+import { getList } from '@/api/finance'
+
+const router = useRouter()
+const formRef = ref<FormInstance>()
+
+interface ApproveForm {
+  contactsAddress: string
+  merchantAddress: string
+  merchantName: string
+  merchantNo: number
+  merchantType: string
+  password: string
+  tenantId: number | null
+  idCardAfterImg: string
+  idCardFrontImg: string
+  businessLicensesImg: string
+  auditStatus: string
+  username: string
+  id: number
+}
+
+const form = ref<ApproveForm>({
+  contactsAddress: '',
+  merchantAddress: '',
+  merchantName: '',
+  merchantNo: 0,
+  merchantType: '',
+  password: '',
+  tenantId: null,
+  idCardAfterImg: '',
+  idCardFrontImg: '',
+  businessLicensesImg: '',
+  auditStatus: '',
+  username: '',
+  id: 0
 })
-export default class extends Vue {
+const imageUrl = ref('')
+const imageUrl1 = ref('')
+const imageUrl2 = ref('')
 
-    private form = {
-        contactsAddress:'',
-        merchantAddress:'',
-        merchantName:'',
-        merchantNo:0,   
-        merchantType:'',
-        password:'',
-        tenantId:null,
-        idCardAfterImg:'',
-        idCardFrontImg:'',
-        businessLicensesImg:'',
-        auditStatus:'',
-        username:'',
-        id:0
-    }
-    private imageUrl:string = ''
-    private imageUrl1:string = ''
-    private imageUrl2:string = ''
-    private id = 0
+onMounted(() => {
+  getLists()
+})
 
-    created () {
-        this.getLists()
-    }
+async function getLists() {
+  const res = (await getList()) as unknown as Partial<ApproveForm>
+  if (res) {
+    form.value.contactsAddress = res.contactsAddress || ''
+    form.value.merchantAddress = res.merchantAddress || ''
+    form.value.merchantName = res.merchantName || ''
+    form.value.merchantNo = res.merchantNo || 0
+    form.value.merchantType = res.merchantType || ''
+    imageUrl1.value = res.idCardFrontImg || ''
+    imageUrl.value = res.businessLicensesImg || ''
+    imageUrl2.value = res.idCardAfterImg || ''
+    form.value.username = res.username || ''
+  }
+}
 
-    private async approve () {
+function handleAvatarSuccess(_res: unknown, file: { raw: Blob }) {
+  imageUrl.value = URL.createObjectURL(file.raw)
+}
 
-    }
-    private async getLists () {
-        let res = await getList()
-        if (res) {
-            this.form.contactsAddress = res.contactsAddress
-            this.form.merchantAddress = res.merchantAddress
-            this.form.merchantName = res.merchantName
-            this.form.merchantNo = res.merchantNo
-            this.form.merchantType = res.merchantType
-            this.imageUrl1= res.idCardFrontImg
-            this.imageUrl = res.businessLicensesImg
-            this.imageUrl2 = res.idCardAfterImg
-            this.form.username = res.username
-        }
-        console.log(res)
-    }
-    private handleAvatarSuccess(res:any, file:any) {
-        this.imageUrl = URL.createObjectURL(file.raw);
-    }
+function handleAvatarSuccess1(_res: unknown, file: { raw: Blob }) {
+  imageUrl1.value = URL.createObjectURL(file.raw)
+}
 
-    private handleAvatarSuccess1(res:any, file:any) {
-        this.imageUrl1 = URL.createObjectURL(file.raw);
-    }
+function handleAvatarSuccess2(_res: unknown, file: { raw: Blob }) {
+  imageUrl2.value = URL.createObjectURL(file.raw)
+}
 
-    private handleAvatarSuccess2(res:any, file:any) {
-        this.imageUrl2 = URL.createObjectURL(file.raw);
-    }
+async function uploadImg(params: UploadRequestOptions) {
+  const formData = new FormData()
+  formData.append('file', params.file)
+  const res = (await upload(formData)) as unknown as string
+  form.value.businessLicensesImg = res
+}
 
-    private async uploadImg (params:any) {
-         var formData = new FormData();
-        formData.append("file", params.file);
-        let res:any = await upload(formData);
-        this.form.businessLicensesImg = res
-    }
+async function uploadImg1(params: UploadRequestOptions) {
+  const formData = new FormData()
+  formData.append('file', params.file)
+  const res = (await upload(formData)) as unknown as string
+  form.value.idCardFrontImg = res
+}
 
-    private async uploadImg1 (params:any) {
-         var formData = new FormData();
-        formData.append("file", params.file);
-        let res:any = await upload(formData);
-        this.form.idCardFrontImg = res
-    }
+async function uploadImg2(params: UploadRequestOptions) {
+  const formData = new FormData()
+  formData.append('file', params.file)
+  const res = (await upload(formData)) as unknown as string
+  form.value.idCardAfterImg = res
+}
 
-    private async uploadImg2 (params:any) {
-         var formData = new FormData();
-        formData.append("file", params.file);
-        let res:any = await upload(formData);
-        this.form.idCardAfterImg = res
-    }
+async function submit() {
+  await setApprove(form.value)
+  router.push('/finance/index')
+}
 
-    private  async submit () {
-        let res = await setApprove(this.form)
-        
-        this.$router.push('/finance/index')
-    } 
+function cancel() {
+  router.back()
 }
 </script>
 
-<style lang="scss">
-    .approve-container {
-        width: 1200px;
-        margin: 0 auto;
-        background: white;
-        padding: 42px 44px;
-
-        .clear {
-            clear: both;
-        }
-        .froms {
-            padding: 40px 40px;
-            input {
-                width: 250px;
-            }
-
-            .el-textarea {
-                width: 400px;
-            }
-        }
-
-          .avatar-uploader .el-upload {
-                border: 1px dashed #d9d9d9;
-                border-radius: 6px;
-                cursor: pointer;
-                position: relative;
-                overflow: hidden;
-            }
-            .avatar-uploader .el-upload:hover {
-                border-color: #409EFF;
-            }
-
-            .avatar-uploader {
-                width: 350px;
-                 .avatar-uploader-icon {
-                    font-size: 28px;
-                    color: #8c939d;
-                    width: 178px;
-                    height: 370px;
-                    line-height: 370px;
-                    text-align: center;
-                }
-            }
-           
-            .avatar {
-                width: 178px;
-                height: 370px;
-                display: block;
-            }
-             .avatar-uploader1 .el-upload {
-                border: 1px dashed #d9d9d9;
-                border-radius: 6px;
-                cursor: pointer;
-                position: relative;
-                overflow: hidden;
-            }
-            .avatar-uploader1 .el-upload:hover {
-                border-color: #409EFF;
-            }
-            .avatar-uploader-icon {
-                font-size: 28px;
-                color: #8c939d;
-                width: 178px;
-                height: 178px;
-                line-height: 178px;
-                text-align: center;
-            }
-            .avatar1 {
-                width: 178px;
-                height: 178px;
-                display: block;
-            }
-             .avatar-uploader2 .el-upload {
-                border: 1px dashed #d9d9d9;
-                border-radius: 6px;
-                cursor: pointer;
-                position: relative;
-                overflow: hidden;
-            }
-            .avatar-uploader2 .el-upload:hover {
-                border-color: #409EFF;
-            }
-            .avatar-uploader-icon {
-                font-size: 28px;
-                color: #8c939d;
-                width: 178px;
-                height: 178px;
-                line-height: 178px;
-                text-align: center;
-            }
-            .avatar2 {
-                width: 178px;
-                height: 178px;
-                display: block;
-            }
-        .files {
-            float: left;
-        }
-        .idCard {
-            float: left;
-            margin-left: 10px;
-            .upload-demo .el-upload-dragger {
-                width: 326px;
-                height: 222px;
-            }
-        }
-
-        hr {
-            display: block;
-            margin: 50px 0 50px 0;
-            color: rgb(248, 242, 242);
-        }
-    }
-</style>
-
 <style lang="scss" scoped>
+.approve-container {
+  width: 1200px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  padding: 42px 44px;
 
+  .clear {
+    clear: both;
+  }
+
+  .froms {
+    padding: 40px 40px;
+
+    input {
+      width: 250px;
+    }
+
+    .el-textarea {
+      width: 400px;
+    }
+  }
+
+  .avatar-uploader .el-upload,
+  .avatar-uploader1 .el-upload,
+  .avatar-uploader2 .el-upload {
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar-uploader .el-upload:hover,
+  .avatar-uploader1 .el-upload:hover,
+  .avatar-uploader2 .el-upload:hover {
+    border-color: var(--brand);
+  }
+
+  .avatar-uploader {
+    width: 350px;
+
+    .avatar-uploader-icon {
+      font-size: 28px;
+      color: var(--text-secondary);
+      width: 178px;
+      height: 370px;
+      line-height: 370px;
+      text-align: center;
+    }
+  }
+
+  .avatar {
+    width: 178px;
+    height: 370px;
+    display: block;
+  }
+
+  .avatar-uploader-icon {
+    font-size: 28px;
+    color: var(--text-secondary);
+    width: 178px;
+    height: 178px;
+    line-height: 178px;
+    text-align: center;
+  }
+
+  .avatar1,
+  .avatar2 {
+    width: 178px;
+    height: 178px;
+    display: block;
+  }
+
+  .files {
+    float: left;
+  }
+
+  .idCard {
+    float: left;
+    margin-left: 10px;
+  }
+
+  hr {
+    display: block;
+    margin: 50px 0 50px 0;
+    color: rgb(248, 242, 242);
+  }
+}
 </style>

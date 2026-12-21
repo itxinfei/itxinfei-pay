@@ -1,19 +1,24 @@
-import { VuexModule, Module, Mutation, Action, getModule } from 'vuex-module-decorators'
-import { RouteConfig } from 'vue-router'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：Permission store，根据菜单权限动态生成路由
+ */
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+import type { RouteRecordRaw } from 'vue-router'
 import { asyncRoutes, constantRoutes } from '@/router'
-import store from '@/store'
 
-const hasPermission = (menus: string[], route: RouteConfig) => {
+const hasPermission = (menus: string[], route: RouteRecordRaw): boolean => {
   if (route.meta && route.meta.code) {
-    return menus.includes(route.meta.code)
-  } else {
-    return true
+    return menus.includes(route.meta.code as string)
   }
+  return true
 }
 
-export const filterAsyncRoutes = (routes: RouteConfig[], menus: string[]) => {
-  const res: RouteConfig[] = []
-  routes.forEach(route => {
+export const filterAsyncRoutes = (routes: RouteRecordRaw[], menus: string[]): RouteRecordRaw[] => {
+  const res: RouteRecordRaw[] = []
+  routes.forEach((route) => {
     const r = { ...route }
     if (hasPermission(menus, r)) {
       if (r.children) {
@@ -25,27 +30,16 @@ export const filterAsyncRoutes = (routes: RouteConfig[], menus: string[]) => {
   return res
 }
 
-export interface IPermissionState {
-  routes: RouteConfig[]
-  dynamicRoutes: RouteConfig[]
-}
+export const usePermissionStore = defineStore('permission', () => {
+  const routes = ref<RouteRecordRaw[]>([])
+  const dynamicRoutes = ref<RouteRecordRaw[]>([])
 
-@Module({ dynamic: true, store, name: 'permission' })
-class Permission extends VuexModule implements IPermissionState {
-  public routes: RouteConfig[] = []
-  public dynamicRoutes: RouteConfig[] = []
-
-  @Mutation
-  private SET_ROUTES(routes: RouteConfig[]) {
-    this.routes = constantRoutes.concat(routes)
-    this.dynamicRoutes = routes
+  function generateRoutes(menus: string[]) {
+    const accessedRoutes = filterAsyncRoutes(asyncRoutes, menus)
+    routes.value = constantRoutes.concat(accessedRoutes)
+    dynamicRoutes.value = accessedRoutes
+    return accessedRoutes
   }
 
-  @Action
-  public GenerateRoutes(menus: string[]) {
-    let accessedRoutes = filterAsyncRoutes(asyncRoutes, menus)
-    this.SET_ROUTES(accessedRoutes)
-  }
-}
-
-export const PermissionModule = getModule(Permission)
+  return { routes, dynamicRoutes, generateRoutes }
+})

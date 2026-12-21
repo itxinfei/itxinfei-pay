@@ -1,3 +1,9 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：分页组件
+ */
 <template>
   <div
     :class="{'hidden': hidden}"
@@ -5,8 +11,8 @@
   >
     <el-pagination
       :background="background"
-      :current-page.sync="currentPage"
-      :page-size.sync="pageSize"
+      :current-page="currentPage"
+      :page-size="pageSize"
       :layout="layout"
       :page-sizes="pageSizes"
       :total="total"
@@ -17,59 +23,60 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { computed } from 'vue'
 import { scrollTo } from '@/utils/scroll-to'
 
-@Component({
-  name: 'Pagination'
+const props = withDefaults(defineProps<{
+  total: number
+  page?: number
+  limit?: number
+  pageSizes?: number[]
+  layout?: string
+  background?: boolean
+  autoScroll?: boolean
+  hidden?: boolean
+}>(), {
+  page: 1,
+  limit: 20,
+  pageSizes: () => [10, 20, 30, 50],
+  layout: 'total, sizes, prev, pager, next, jumper',
+  background: true,
+  autoScroll: true,
+  hidden: false
 })
-export default class extends Vue {
-  @Prop({ required: true }) private total!: number
-  @Prop({ default: 1 }) private page!: number
-  @Prop({ default: 20 }) private limit!: number
-  @Prop({ default: () => [10, 20, 30, 50] }) private pageSizes!: number[]
-  @Prop({ default: 'total, sizes, prev, pager, next, jumper' }) private layout!: string
-  @Prop({ default: true }) private background!: boolean
-  @Prop({ default: true }) private autoScroll!: boolean
-  @Prop({ default: false }) private hidden!: boolean
 
-  get currentPage() {
-    return this.page
+const emit = defineEmits<{
+  (e: 'update:page', value: number): void
+  (e: 'update:limit', value: number): void
+  (e: 'pagination', payload: { page: number; limit: number }): void
+}>()
+
+const currentPage = computed(() => props.page)
+const pageSize = computed(() => props.limit)
+
+function handleSizeChange(value: number) {
+  emit('update:page', currentPage.value)
+  emit('update:limit', value)
+  emit('pagination', { page: currentPage.value, limit: value })
+  if (props.autoScroll) {
+    scrollTo(0, 800)
   }
+}
 
-  set currentPage(value) {
-    this.$emit('update:page', value)
-  }
-
-  get pageSize() {
-    return this.limit
-  }
-
-  set pageSize(value) {
-    this.$emit('update:limit', value)
-  }
-
-  handleSizeChange(value: number) {
-    this.$emit('pagination', { page: this.currentPage, limit: value })
-    if (this.autoScroll) {
-      scrollTo(0, 800)
-    }
-  }
-
-  handleCurrentChange(value: number) {
-    this.$emit('pagination', { page: value, limit: this.pageSize })
-    if (this.autoScroll) {
-      scrollTo(0, 800)
-    }
+function handleCurrentChange(value: number) {
+  emit('update:page', value)
+  emit('pagination', { page: value, limit: pageSize.value })
+  if (props.autoScroll) {
+    scrollTo(0, 800)
   }
 }
 </script>
 
 <style lang="scss" scoped>
 .pagination-container {
-  background: #fff;
-  padding: 32px 16px;
+  background: var(--card-bg);
+  padding: var(--space-6) var(--space-4);
 }
 
 .pagination-container.hidden {

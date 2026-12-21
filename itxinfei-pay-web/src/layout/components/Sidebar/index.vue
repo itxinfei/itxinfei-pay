@@ -1,9 +1,15 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：侧边栏，水平菜单渲染路由
+ */
 <template>
   <el-menu
     :collapse="false"
-    :background-color="variables.menuBg"
-    :text-color="variables.menuText"
-    :active-text-color="variables.menuActiveText"
+    :background-color="menuBg"
+    :text-color="menuText"
+    :active-text-color="menuActiveText"
     :unique-opened="false"
     :collapse-transition="false"
     mode="horizontal"
@@ -18,70 +24,37 @@
   </el-menu>
 </template>
 
-<script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator'
-import { AppModule } from '@/store/modules/app'
-import { PermissionModule } from '@/store/modules/permission'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppStore } from '@/store/modules/app'
+import { usePermissionStore } from '@/store/modules/permission'
 import SidebarItem from './SidebarItem.vue'
-import variables from '@/styles/_variables.scss'
 
-@Component({
-  name: 'SideBar',
-  components: {
-    SidebarItem
-  }
-})
-export default class extends Vue {
-  created() {
+const appStore = useAppStore()
+const permissionStore = usePermissionStore()
 
-  }
-  get sidebar() {
-    return AppModule.sidebar
-  }
+const sidebar = appStore.sidebar
+const routes = computed(() => permissionStore.routes)
+const isCollapse = computed(() => !sidebar.opened)
 
-  get routes() {
-    return PermissionModule.routes
-  }
-
-  get variables() {
-    return variables
-  }
-
-  get isCollapse() {
-    return !this.sidebar.opened
-  }
-}
+const menuBg = 'var(--sidebar-bg)'
+const menuText = 'var(--text-light)'
+const menuActiveText = 'var(--sidebar-active)'
 </script>
 
 <style lang="scss">
 .sidebar-container {
-  // reset element-ui css
   .horizontal-collapse-transition {
     transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
   }
 
-  .scrollbar-wrapper {
-    overflow-x: hidden !important;
-  }
-
   .el-scrollbar__view {
-    height: 100%
-  }
-
-  .el-scrollbar__bar {
-    &.is-vertical {
-      right: 0px;
-    }
-
-    &.is-horizontal {
-      display: none;
-    }
+    height: 100%;
   }
 }
 </style>
 
 <style lang="scss" scoped>
-
 .el-menu {
   border: none;
   height: 100%;

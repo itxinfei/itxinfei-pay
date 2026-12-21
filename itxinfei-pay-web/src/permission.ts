@@ -1,54 +1,48 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：路由守卫，处理登录态、动态路由生成
+ */
 import router from './router'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
-import { Message } from 'element-ui'
-import { Route } from 'vue-router'
-import { UserModule } from '@/store/modules/user'
-import { PermissionModule } from './store/modules/permission'
+import { ElMessage } from 'element-plus'
+import { useUserStore } from '@/store/modules/user'
+import { usePermissionStore } from './store/modules/permission'
 
 NProgress.configure({ showSpinner: false })
 
 const whiteList = ['/login', '/operationLogin']
 
-router.beforeEach(async (to: Route, _: Route, next: any) => {
-  // Start progress bar
+router.beforeEach(async (to, _from, next) => {
   NProgress.start()
 
-  // Determine whether the user has logged in
-  if (UserModule.token) {
-    if (_.path === '/login') {
-      // If is logged in, redirect to the home page
+  const userStore = useUserStore()
+  if (userStore.token) {
+    if (to.path === '/login') {
       next()
-
       NProgress.done()
-    } else if (_.path === '/operationLogin') {
+    } else if (to.path === '/operationLogin') {
       next()
-      if (to.path === '/') {
-        next({ path: '/firm/index'})
-        location.reload()
-      }
-      
       NProgress.done()
     } else {
-      // Check whether the user has obtained his permission roles
-      if (!UserModule.hasLoaded) {
+      if (!userStore.hasLoaded) {
         try {
-          await UserModule.GetUserInfo()
-          const menus = UserModule.menus
+          await userStore.getUserInfo()
+          const menus = userStore.menus
           if (menus !== undefined) {
-            // Generate accessible routes map based on role
-            PermissionModule.GenerateRoutes(menus)
-            // Dynamically add accessible routes
-            router.addRoutes(PermissionModule.dynamicRoutes)
+            const permissionStore = usePermissionStore()
+            const dynamicRoutes = permissionStore.generateRoutes(menus)
+            dynamicRoutes.forEach((route) => {
+              router.addRoute(route)
+            })
           }
-
-          // Hack: ensure addRoutes is complete
-          // Set the replace: true, so the navigation will not leave a history record
+          // Hack: 确保 addRoute 完成后重新导航
           next({ ...to, replace: true })
         } catch (err) {
-          // Remove token and redirect to login page
-          UserModule.ResetToken()
-          Message.error(err || 'Has Error')
+          userStore.resetToken()
+          ElMessage.error(err instanceof Error ? err.message : 'Has Error')
           next(`/login?redirect=${to.path}`)
           NProgress.done()
         }
@@ -57,22 +51,16 @@ router.beforeEach(async (to: Route, _: Route, next: any) => {
       }
     }
   } else {
-    // Has no token
     if (whiteList.indexOf(to.path) !== -1) {
-      // In the free login whitelist, go directly
       next()
     } else {
-      // Other pages that do not have permission to access are redirected to the login page.
       next(`/login?redirect=${to.path}`)
       NProgress.done()
     }
   }
 })
 
-router.afterEach((to: Route) => {
-  // Finish progress bar
+router.afterEach((to) => {
   NProgress.done()
-
-  // set page title
-  document.title = to.meta.title
+  document.title = to.meta.title as string
 })

@@ -1,83 +1,93 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：设置默认支付方式弹窗（应用 + 门店）
+ */
 <template>
-  <el-dialog title="支付设置" :visible.sync="syncDialogVisible" @open="opend">
+  <el-dialog title="支付设置" :model-value="dialogVisible" @update:model-value="handleVisibleChange" @open="opend">
     <el-form :inline="false">
       <el-form-item label="默认应用：">
-          <el-select v-model="appId" placeholder="请选择">
-            <el-option
-                v-for="item in list"
-                :key="item.appId"
-                :label="item.appName"
-                :value="item.appId">
-                </el-option>
-            </el-select>
-      </el-form-item >
+        <el-select v-model="appId" placeholder="请选择">
+          <el-option
+            v-for="item in list"
+            :key="item.appId"
+            :label="item.appName"
+            :value="item.appId"
+          />
+        </el-select>
+      </el-form-item>
 
-    <el-form-item label="默认门店：" >
-          <el-select v-model="storeId" placeholder="请选择">
-                <el-option
-                v-for="item in storeList"
-                :key="item.id"
-                :label="item.storeName"
-                :value="item.id">
-                </el-option>
-            </el-select>
-      </el-form-item >
-
-
+      <el-form-item label="默认门店：">
+        <el-select v-model="storeId" placeholder="请选择">
+          <el-option
+            v-for="item in storeList"
+            :key="item.id"
+            :label="item.storeName"
+            :value="item.id"
+          />
+        </el-select>
+      </el-form-item>
     </el-form>
-    <div slot="footer" class="dialog-footer">
-      <el-button @click="syncDialogVisible = false">取 消</el-button>
+    <template #footer class="dialog-footer">
+      <el-button @click="handleVisibleChange(false)">取 消</el-button>
       <el-button type="primary" @click="ensureDialog">确 定</el-button>
-    </div>
-    
+    </template>
   </el-dialog>
 </template>
 
-<script lang="ts">
-import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
-import { Message } from 'element-ui'
-import { constants } from 'fs';
-import { getAppList } from '@/api/pay.ts'
-import { getStoresData} from '@/api/organization.ts'
-@Component({
-  components:{ 
-  }
-})
-export default class  extends Vue {
-  @PropSync('dialogVisible', { type: Boolean, default: false })
-  syncDialogVisible!: boolean
-  private pageNo:number = 1;
-  private pageSize:number = 10;
-  private appId:string = ''
-  private storeId: string = ''
-  private list = []
-  private storeList = []
-  private storeForm = {
-    storeName:'',
-    storeNumber:''
-  }
-  created () {
-      
-      
-  }
+<script setup lang="ts">
+import { ref } from 'vue'
+import { getAppList } from '@/api/pay'
+import { getStoresData } from '@/api/organization'
 
-  opend () {
-      this.getList()
-  }
-  private async getList () {
-      this.list = await getAppList()
-      let data = await getStoresData(this.pageNo,this.pageSize,this.storeForm)
-      this.storeList = data.items
- 
-      
-  }
-  private ensureDialog () {
-      localStorage.setItem('appId',this.appId)
-      localStorage.setItem('storeId',this.storeId)
-      this.syncDialogVisible = false;
-      this.$emit('getAppId',this.appId)
-      this.$emit('getStoreId',this.storeId)
-   
-  }
+const props = defineProps<{
+  dialogVisible: boolean
+}>()
+
+const emit = defineEmits<{
+  (e: 'update:dialogVisible', value: boolean): void
+  (e: 'getAppId', value: string): void
+  (e: 'getStoreId', value: string): void
+}>()
+
+interface AppItem {
+  appId: string
+  appName: string
+}
+
+interface StoreItem {
+  id: string
+  storeName: string
+}
+
+const pageNo = ref(1)
+const pageSize = ref(10)
+const appId = ref('')
+const storeId = ref('')
+const list = ref<AppItem[]>([])
+const storeList = ref<StoreItem[]>([])
+const storeForm = ref({ storeName: '', storeNumber: '' })
+
+function handleVisibleChange(val: boolean) {
+  emit('update:dialogVisible', val)
+}
+
+function opend() {
+  getList()
+}
+
+async function getList() {
+  list.value = (await getAppList()) as unknown as AppItem[]
+  const data = (await getStoresData(pageNo.value, pageSize.value, storeForm.value)) as unknown as { items: StoreItem[] }
+  storeList.value = data.items
+}
+
+function ensureDialog() {
+  localStorage.setItem('appId', appId.value)
+  localStorage.setItem('storeId', storeId.value)
+  emit('update:dialogVisible', false)
+  emit('getAppId', appId.value)
+  emit('getStoreId', storeId.value)
 }
 </script>

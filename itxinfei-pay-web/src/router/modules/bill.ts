@@ -1,7 +1,13 @@
-import { RouteConfig } from 'vue-router'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：账户管理路由模块
+ */
+import type { RouteRecordRaw } from 'vue-router'
 import Layout from '@/layout/index.vue'
 
-const billRoutes: RouteConfig = {
+const billRoutes: RouteRecordRaw = {
   path: '/bill',
   component: Layout,
   redirect: '/bill/index',

@@ -1,6 +1,10 @@
-import Vue from 'vue'
-import Router, { RouteConfig } from 'vue-router'
-
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：路由配置，静态路由 + 动态路由模块
+ */
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import Layout from '@/layout/index.vue'
 import financeRouter from './modules/finance'
 import payRouter from './modules/pay'
@@ -10,51 +14,36 @@ import serveRouter from './modules/serve'
 import systemRouter from './modules/system'
 import billRouter from './modules/bill'
 
-Vue.use(Router)
-
 /**
  * 静态路由
  */
-export const constantRoutes: RouteConfig[] = [
+export const constantRoutes: RouteRecordRaw[] = [
   {
     path: '/login',
-    component: () =>
-             import(/* webpackChunkName: "login" */ '@/views/login/index.vue'),
+    component: () => import('@/views/login/index.vue'),
     meta: { hidden: true, title: '心飞聚付' }
   },
   {
     path: '/operationLogin',
-    component: () =>
-             import(/* webpackChunkName: "login" */ '@/views/backlogin/index.vue'),
+    component: () => import('@/views/backlogin/index.vue'),
     meta: { hidden: true, title: '心飞聚付' }
   },
   {
     path: '/404',
-    component: () =>
-             import(/* webpackChunkName: "404" */ '@/views/404.vue'),
+    component: () => import('@/views/404.vue'),
     meta: { hidden: true }
   },
-  // {
-  //   path: '/',
-  //   component: () =>
-  //            import(
-  //              /* webpackChunkName: "404" */ '@/views/workbench/index.vue'
-  //            ),
-  //   meta: { hidden: true }
-  // }, 
   {
     path: '/',
     component: () => import('@/views/workbench/index.vue'),
     meta: { hidden: true, title: '工作台' }
-      
-    
   }
 ]
 
 /**
  * 动态路由
  */
-export const asyncRoutes: RouteConfig[] = [
+export const asyncRoutes: RouteRecordRaw[] = [
   financeRouter,
   payRouter,
   organizationRouter,
@@ -63,40 +52,32 @@ export const asyncRoutes: RouteConfig[] = [
   systemRouter,
   billRouter,
   {
-    path: '*',
+    path: '/:pathMatch(.*)*',
     redirect: '/404',
     meta: { hidden: true }
   }
 ]
 
-/**
- * 生成路由
- */
-const createRouter = () =>
-  new Router({
-    // mode: 'history',  // Disabled due to Github Pages doesn't support this, enable this if you need.
-    scrollBehavior: (to, from, savedPosition) => {
-      if (savedPosition) {
-        return savedPosition
-      } else {
-        return { x: 0, y: 0 }
-      }
-    },
-    base: process.env.BASE_URL,
-    routes: constantRoutes
-  })
-
-const router = createRouter()
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior: (to, from, savedPosition) => {
+    if (savedPosition) {
+      return savedPosition
+    }
+    return { top: 0, left: 0 }
+  },
+  routes: constantRoutes
+})
 
 /**
  * 重置路由
  */
 export function resetRouter() {
-  const newRouter = createRouter();
-  (router as any).matcher = (newRouter as any).matcher // reset router
+  const newRouter = createRouter({
+    history: createWebHistory(import.meta.env.BASE_URL),
+    routes: constantRoutes
+  })
+  ;(router as unknown as { matcher: unknown }).matcher = (newRouter as unknown as { matcher: unknown }).matcher
 }
 
-/**
- * 导出路由
- */
 export default router

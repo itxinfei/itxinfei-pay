@@ -1,7 +1,13 @@
-import { RouteConfig } from 'vue-router'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：企业管理路由模块
+ */
+import type { RouteRecordRaw } from 'vue-router'
 import Layout from '@/layout/index.vue'
 
-const firmRoutes: RouteConfig = {
+const firmRoutes: RouteRecordRaw = {
   path: '/firm',
   component: Layout,
   redirect: '/firm/index',

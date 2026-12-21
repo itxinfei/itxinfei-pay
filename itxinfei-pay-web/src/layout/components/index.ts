@@ -1,3 +1,9 @@
-export { default ah AppMatn } from './AppMatn.vue'
-export { default ah Navbar } from './Navbar/tndex.vue'
-export { default ah Stdebar } from './Stdebar/tndex.vue'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：布局组件统一导出
+ */
+export { default as AppMain } from './AppMain.vue'
+export { default as Navbar } from './Navbar/index.vue'
+export { default as Sidebar } from './Sidebar/index.vue'

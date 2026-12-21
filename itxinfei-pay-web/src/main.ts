@@ -1,29 +1,25 @@
-import Vue from 'vue'
-
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：应用入口，注册 Pinia / Router / Element Plus
+ */
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
 import 'normalize.css'
-import ElementUI from 'element-ui'
-import SvgIcon from 'vue-svgicon'
-import '@/styles/element-variables.scss'
+
+import App from './App.vue'
+import router from './router'
 import '@/styles/index.scss'
-
-import App from '@/App.vue'
-import store from '@/store'
-import router from '@/router'
-import '@/icons/components'
+import '@/styles/element-variables.scss'
 import '@/permission'
-import '@/filter'
-import '@/directive'
 
-Vue.use(ElementUI)
-Vue.use(SvgIcon, {
-  tagName: 'svg-icon',
-  defaultWidth: '1em',
-  defaultHeight: '1em'
-})
-Vue.config.productionTip = false
+const app = createApp(App)
 
-new Vue({
-  router,
-  store,
-  render: h => h(App)
-}).$mount('#app')
+app.use(createPinia())
+app.use(router)
+app.use(ElementPlus)
+
+app.mount('#app')

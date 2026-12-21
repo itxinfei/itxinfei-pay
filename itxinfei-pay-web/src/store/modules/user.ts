@@ -1,317 +1,191 @@
-import {
-  VuexModule,
-  Module,
-  Action,
-  Mutation,
-  getModule
-} from 'vuex-module-decorators'
-import { login, checkToken } from '@/api/users'
-import {
-  getToken,
-  setToken,
-  removeToken,
-  setTenantId,
-  getTenantId
-} from '@/utils/cookies'
-import store from '@/store'
-import { format } from 'path'
-import Cookies from 'js-cookie'
-export interface IUserState {
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：User store，管理登录态、租户、菜单权限
+ */
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+import { login as loginApi, checkToken as checkTokenApi } from '@/api/users'
+import { getToken, setToken, removeToken, setTenantId, getTenantId } from '@/utils/cookies'
+
+export interface UserState {
   token: string
   name: string
   avatar: string
   introduction: string
   roles: string[]
   userId: number
+  tenantId: number
+  userName: string
+  mobile: string
+  menus: string[]
+  buttons: string[]
+  hasLoaded: boolean
+  codes: string[]
 }
 
-@Module({ dynamic: true, store, name: 'user' })
-class User extends VuexModule implements IUserState {
-  public token = getToken() || ''
-  public name = ''
-  public avatar = ''
-  public introduction = ''
-  public roles: string[] = []
-  public userId = 0
-  public tenantId = getTenantId() || 0
-
-  public userName = ''
-  public mobile = ''
-  public menus: string[] = []
-  public buttons: string[] = []
-  public hasLoaded = false
-  public codes: string[] = []
-
-  @Mutation
-  private SET_TOKEN(token: string) {
-    this.token = token
+// check_token 返回的 payload 结构
+interface CheckTokenPayload {
+  [tenantId: string]: {
+    user_authorities: Record<string, string[]>
   }
+}
 
-  @Mutation
-  private SET_NAME(name: string) {
-    this.name = name
-  }
+interface CheckTokenResponse {
+  access_token?: string
+  user_name?: string
+  mobile?: string
+  client_id?: string
+  payload?: CheckTokenPayload
+}
 
-  @Mutation
-  private SET_AVATAR(avatar: string) {
-    this.avatar = avatar
-  }
+interface LoginResponse {
+  access_token: string
+}
 
-  @Mutation
-  private SET_INTRODUCTION(introduction: string) {
-    this.introduction = introduction
-  }
+export const useUserStore = defineStore('user', () => {
+  const token = ref(getToken() || '')
+  const name = ref('')
+  const avatar = ref('')
+  const introduction = ref('')
+  const roles = ref<string[]>([])
+  const userId = ref(0)
+  const tenantId = ref(getTenantId())
+  const userName = ref('')
+  const mobile = ref('')
+  const menus = ref<string[]>([])
+  const buttons = ref<string[]>([])
+  const hasLoaded = ref(false)
+  const codes = ref<string[]>([])
 
-  @Mutation
-  private SET_TENANTID(tenantId: number) {
-    this.tenantId = tenantId
-  }
-
-  @Mutation
-  private SET_ROLES(roles: string[]) {
-    this.roles = roles
-  }
-
-  @Mutation
-  private SET_USER_ID(userId: number) {
-    this.userId = userId
-  }
-
-  @Mutation
-  private SET_USERNAME(userName: string) {
-    this.userName = userName
-  }
-
-  @Mutation
-  private SET_MOBILE(mobile: string) {
-    this.mobile = mobile
-  }
-
-  @Mutation
-  private SET_MENUS(menus: string[]) {
-    this.menus = menus
-  }
-
-  @Mutation
-  private SET_BUTTONS(buttons: string[]) {
-    this.buttons = buttons
-  }
-
-  @Mutation
-  private SET_HAS_LOADED(hasLoaded: boolean) {
-    this.hasLoaded = hasLoaded
-  }
-
-  @Mutation
-  private SET_CODES(codes: string[]) {
-    this.codes = codes
-  }
-
-  @Action
-  public async Login(userInfo: { usernames: string; password: string }) {
-    let { usernames, password } = userInfo
-    usernames = usernames.trim()
-    let client_id = 'merchant-platform'
-    let client_secret = '123456'
-    let grant_type = 'password'
-    let username = {
-      username: usernames,
-      authenticationType: 'password'
-    }
-
+  // 组装 OAuth 登录参数
+  function buildLoginParams(clientId: string, clientSecret: string, usernames: string, password: string, authType: string, payload?: Record<string, unknown>) {
     const params = new URLSearchParams()
-
-    params.append('client_id', client_id)
-    params.append('client_secret', client_secret)
-    params.append('grant_type', grant_type)
+    params.append('client_id', clientId)
+    params.append('client_secret', clientSecret)
+    params.append('grant_type', 'password')
     params.append('password', password)
+    const username = payload
+      ? { username: usernames, authenticationType: authType, payload }
+      : { username: usernames, authenticationType: authType }
     params.append('username', JSON.stringify(username))
-    let arr = []
-
-    const res = await login(params)
-    const param = new URLSearchParams()
-    param.append('token', res.access_token)
-    const responses = await checkToken(param)
-    for (var item in responses.payload) {
-      arr.push(item)
-    }
-    console.log(responses)
-    setToken(res.access_token)
-    setTenantId(arr[0])
-    // let a =
-    // let a = responses.payload[arr[0]]
-
-    // let as = a.user_authorities.r_001
-
-    // console.log(responses.payload[a].user_authorities.r_001)
-    localStorage.setItem('username', responses.user_name)
-    localStorage.setItem('mobile', responses.mobile)
-    this.SET_TOKEN(res.access_token)
-    this.SET_TENANTID(arr[0])
+    return params
   }
-  @Action
-  public async operationLogin(userInfo: {
-    usernames: string
-    password: string
-  }) {
-    let { usernames, password } = userInfo
-    usernames = usernames.trim()
-    let client_id = 'operation-platform'
-    let client_secret = '123456'
-    let grant_type = 'password'
-    let username = {
-      username: usernames,
-      authenticationType: 'password'
-    }
 
-    const params = new URLSearchParams()
-
-    params.append('client_id', client_id)
-    params.append('client_secret', client_secret)
-    params.append('grant_type', grant_type)
-    params.append('password', password)
-    params.append('username', JSON.stringify(username))
-    let arr = []
-
-    const res = await login(params)
-    const param = new URLSearchParams()
-    param.append('token', res.access_token)
-    const responses = await checkToken(param)
-    for (var item in responses.payload) {
-      arr.push(item)
-    }
-
-    setToken(res.access_token)
-    setTenantId(arr[0])
-    localStorage.setItem('username', responses.user_name)
-    localStorage.setItem('mobile', responses.mobile)
-    this.SET_TOKEN(res.access_token)
-    this.SET_TENANTID(arr[0])
-  }
-  @Action
-  public async Logins(userInfo: {
-    phone: string
-    code: string
-    smsKey: string
-  }) {
-    let { phone, code, smsKey } = userInfo
-    phone = phone.trim()
-    let client_id = 'merchant-platform'
-    let client_secret = '123456'
-    let grant_type = 'password'
-    let username = {
-      username: phone,
-      authenticationType: 'sms',
-      payload: {
-        smsKey: smsKey
+  // 从 check_token 响应中提取首个租户 ID
+  function extractTenantIds(responses: CheckTokenResponse): string[] {
+    const arr: string[] = []
+    if (responses.payload) {
+      for (const item in responses.payload) {
+        arr.push(item)
       }
     }
+    return arr
+  }
 
-    const params = new URLSearchParams()
-
-    params.append('client_id', client_id)
-    params.append('client_secret', client_secret)
-    params.append('grant_type', grant_type)
-    params.append('password', code)
-    params.append('username', JSON.stringify(username))
-    let arr = []
-
-    const res = await login(params)
+  async function login(userInfo: { usernames: string; password: string }) {
+    const usernames = userInfo.usernames.trim()
+    const params = buildLoginParams('merchant-platform', '123456', usernames, userInfo.password, 'password')
+    const res = (await loginApi(params)) as unknown as LoginResponse
     const param = new URLSearchParams()
     param.append('token', res.access_token)
-    const responses = await checkToken(param)
+    const responses = (await checkTokenApi(param)) as unknown as CheckTokenResponse
+    const arr = extractTenantIds(responses)
 
-    for (var item in responses.payload) {
-      arr.push(item)
-    }
-    console.log(arr)
     setToken(res.access_token)
-    setTenantId(arr[0])
-    localStorage.setItem('username', responses.user_name)
-    localStorage.setItem('mobile', responses.mobile)
-    this.SET_TOKEN(res.access_token)
-    this.SET_TENANTID(arr[0])
-  }
-  @Action
-  public ResetToken() {
-    removeToken()
-    this.SET_TOKEN('')
-    this.SET_ROLES([])
-    this.SET_USER_ID(0)
+    setTenantId(Number(arr[0]))
+    localStorage.setItem('username', responses.user_name || '')
+    localStorage.setItem('mobile', responses.mobile || '')
+    token.value = res.access_token
+    tenantId.value = Number(arr[0])
   }
 
-  @Action
-  public async GetUserInfo() {
-    this.SET_ROLES(['11'])
-    this.SET_NAME(this.name)
-    this.SET_AVATAR(
-      'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif'
-    )
-    this.SET_INTRODUCTION('I am a super administrator')
-    // TODO: 通过/uaa/oauth/check_token接口获取菜单权限
-    var cookie = Cookies.get('vue_typescript_admin_access_token')
+  async function operationLogin(userInfo: { usernames: string; password: string }) {
+    const usernames = userInfo.usernames.trim()
+    const params = buildLoginParams('operation-platform', '123456', usernames, userInfo.password, 'password')
+    const res = (await loginApi(params)) as unknown as LoginResponse
     const param = new URLSearchParams()
-    param.append('token', cookie!)
-    let responses = await checkToken(param)
-    let arr = []
-    for (var item in responses.payload) {
-      arr.push(item)
-    }
+    param.append('token', res.access_token)
+    const responses = (await checkTokenApi(param)) as unknown as CheckTokenResponse
+    const arr = extractTenantIds(responses)
 
-    let as = []
-    if (responses.client_id === 'merchant-platform') {
-      let a = responses.payload[arr[0]]
-      as = a.user_authorities.r_001
-    } else {
-      let a = responses.payload[arr[0]]
-      as = a.user_authorities.r_sj_operation_admin
-    }
-
-    // let s = localStorage.getItem('codes');
-    //       let codess = JSON.parse(s)
-    // console.log(codess)
-    this.SET_MENUS(as)
-    this.SET_BUTTONS(['P001001001', 'P001001002', 'P001001003', 'P001001004'])
-    this.SET_HAS_LOADED(true)
+    setToken(res.access_token)
+    setTenantId(Number(arr[0]))
+    localStorage.setItem('username', responses.user_name || '')
+    localStorage.setItem('mobile', responses.mobile || '')
+    token.value = res.access_token
+    tenantId.value = Number(arr[0])
   }
 
-  // @Action
-  // public async GetUserInfo() {
-  //   if (this.token === '') {
-  //     throw Error('GetUserInfo: token is undefined!')
-  //   }
-  //   const { data } = await getUserInfo({ /* Your params here */ })
-  //   if (!data) {
-  //     throw Error('Verification failed, please Login again.')
-  //   }
-  //   const { roles, name, avatar, introduction } = data.user
-  //   // roles must be a non-empty array
-  //   if (!roles || roles.length <= 0) {
-  //     throw Error('GetUserInfo: roles must be a non-null array!')
-  //   }
-  //   this.SET_ROLES(roles)
-  //   this.SET_NAME(name)
-  //   this.SET_AVATAR(avatar)
-  //   this.SET_INTRODUCTION(introduction)
-  // }
+  async function logins(userInfo: { phone: string; code: string; smsKey: string }) {
+    const phone = userInfo.phone.trim()
+    const params = buildLoginParams('merchant-platform', '123456', phone, userInfo.code, 'sms', { smsKey: userInfo.smsKey })
+    const res = (await loginApi(params)) as unknown as LoginResponse
+    const param = new URLSearchParams()
+    param.append('token', res.access_token)
+    const responses = (await checkTokenApi(param)) as unknown as CheckTokenResponse
+    const arr = extractTenantIds(responses)
 
-  @Action
-  public async LogOut() {
-    if (this.token === '') {
+    setToken(res.access_token)
+    setTenantId(Number(arr[0]))
+    localStorage.setItem('username', responses.user_name || '')
+    localStorage.setItem('mobile', responses.mobile || '')
+    token.value = res.access_token
+    tenantId.value = Number(arr[0])
+  }
+
+  function resetToken() {
+    removeToken()
+    token.value = ''
+    roles.value = []
+    userId.value = 0
+  }
+
+  async function getUserInfo() {
+    roles.value = ['11']
+    const cookieToken = getToken()
+    if (!cookieToken) {
+      throw Error('GetUserInfo: token is undefined!')
+    }
+    const param = new URLSearchParams()
+    param.append('token', cookieToken)
+    const responses = (await checkTokenApi(param)) as unknown as CheckTokenResponse
+    const arr = extractTenantIds(responses)
+
+    let authorities: string[] = []
+    if (responses.client_id === 'merchant-platform') {
+      authorities = responses.payload?.[arr[0]]?.user_authorities.r_001 || []
+    } else {
+      authorities = responses.payload?.[arr[0]]?.user_authorities.r_sj_operation_admin || []
+    }
+
+    menus.value = authorities
+    buttons.value = ['P001001001', 'P001001002', 'P001001003', 'P001001004']
+    hasLoaded.value = true
+  }
+
+  async function logout() {
+    if (token.value === '') {
       throw Error('LogOut: token is undefined!')
     }
     removeToken()
-    this.SET_TOKEN('')
-
+    token.value = ''
     // 清除所有 cookie
-    Cookies.remove('JSESSIONID')
-    Cookies.remove('tenantId')
-    Cookies.remove('vue_typescript_admin_access_token')
-
+    document.cookie.split(';').forEach((item) => {
+      const key = item.split('=')[0]?.trim()
+      if (key) {
+        document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`
+      }
+    })
     // 清除所有 Local Storage
     localStorage.clear()
     location.reload()
   }
-}
 
-export const UserModule = getModule(User)
+  return {
+    token, name, avatar, introduction, roles, userId, tenantId, userName, mobile,
+    menus, buttons, hasLoaded, codes,
+    login, operationLogin, logins, resetToken, getUserInfo, logout
+  }
+})

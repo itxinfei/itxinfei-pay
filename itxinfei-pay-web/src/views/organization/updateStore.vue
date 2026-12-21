@@ -1,106 +1,107 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：修改门店信息弹窗
+ */
 <template>
-  <el-dialog title="修改门店信息" :visible.sync="syncDialogVisible" @open="opend" @close="closed">
+  <el-dialog title="修改门店信息" :model-value="dialogVisible" @update:model-value="handleVisibleChange" @open="opend" @close="closed">
     <el-form :inline="false">
-      <el-form-item label="门店名称：" :label-width="formLabelWidth" :rules="[{required:true}]">
-        <el-input v-model="form.storeName"></el-input>
-      </el-form-item >
-
-      <el-form-item label="门店地址：" :label-width="formLabelWidth">
-        <el-input v-model="form.storeAddress"></el-input>
+      <el-form-item label="门店名称：" :label-width="formLabelWidth">
+        <el-input v-model="form.storeName" />
       </el-form-item>
-
+      <el-form-item label="门店地址：" :label-width="formLabelWidth">
+        <el-input v-model="form.storeAddress" />
+      </el-form-item>
       <el-form-item label="门店编号：" :label-width="formLabelWidth">
-        <el-input v-model="form.storeNumber"></el-input>
+        <el-input v-model="form.storeNumber" />
       </el-form-item>
       <el-form-item label="管理员：" :label-width="formLabelWidth">
-          <el-select v-model="list" multiple placeholder="请选择">
-                <el-option
-                v-for="item in memberList"
-                :key="item.id"
-                :label="item.username"
-                :value="item.id">
-                </el-option>
-            </el-select>
-      </el-form-item >
+        <el-select v-model="list" multiple placeholder="请选择">
+          <el-option
+            v-for="item in memberList"
+            :key="item.id"
+            :label="item.username"
+            :value="item.id"
+          />
+        </el-select>
+      </el-form-item>
     </el-form>
-    <div slot="footer" class="dialog-footer">
-      <el-button @click="syncDialogVisible = false">取 消</el-button>
+    <template #footer class="dialog-footer">
+      <el-button @click="handleVisibleChange(false)">取 消</el-button>
       <el-button type="primary" @click="ensureDialog">确 定</el-button>
-    </div>
-    
+    </template>
   </el-dialog>
 </template>
 
-<script lang="ts">
-import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
-import { Message } from 'element-ui'
-import { constants } from 'fs';
-import { updateStore, getStoresData,searchStore,getMemberData} from '@/api/organization.ts'
-@Component({
-  components:{
-    
-  }
-})
-export default class createTasks extends Vue {
-  @PropSync('dialogVisible', { type: Boolean, default: false })
-  syncDialogVisible!: boolean
-  @PropSync('storeIds',{type:String})
-  storeId!:string
-  formLabelWidth: string = '100px'
-  private form = {
-      storeAddress:'',
-      storeName:'',
-      storeNumber:0,
-      parentId:null,
-      storeStatus:'',
-      merchantId:null,
-      id:''
+<script setup lang="ts">
+import { ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import { updateStore, getMemberData, searchStore } from '@/api/organization'
 
+const props = defineProps<{
+  dialogVisible: boolean
+  storeId: string
+}>()
+
+const emit = defineEmits<{
+  (e: 'update:dialogVisible', value: boolean): void
+  (e: 'refreshList'): void
+}>()
+
+const formLabelWidth = '100px'
+const form = ref({
+  storeAddress: '',
+  storeName: '',
+  storeNumber: 0,
+  parentId: 0,
+  storeStatus: '',
+  merchantId: 0,
+  id: ''
+})
+const memberForm = ref({ username: '' })
+const list = ref<number[]>([])
+const memberList = ref<Record<string, unknown>[]>([])
+const storeAdmin = ref<Record<string, unknown>>({})
+
+function handleVisibleChange(val: boolean) {
+  emit('update:dialogVisible', val)
+}
+
+function opend() {
+  getList()
+}
+
+function closed() {
+  list.value = []
+}
+
+async function getList() {
+  const data = (await getMemberData(1, 10, memberForm.value)) as unknown as { items: Record<string, unknown>[] }
+  memberList.value = data.items
+  storeAdmin.value = (await searchStore(props.storeId)) as unknown as Record<string, unknown>
+  const staffs = storeAdmin.value.staffs as Array<{ id: number }> | undefined
+  if (staffs) {
+    staffs.forEach((item) => {
+      list.value.push(item.id)
+    })
   }
-  private storeForm = {
-    storeNumber:'',
-    storeName:''
+  form.value.storeName = storeAdmin.value.storeName as string
+  form.value.storeAddress = storeAdmin.value.storeAddress as string
+  form.value.storeNumber = storeAdmin.value.storeNumber as number
+  form.value.id = props.storeId
+}
+
+async function ensureDialog() {
+  if (form.value.storeAddress === '' || form.value.storeName === '') {
+    ElMessage.error('必填项不能为空')
+    return
   }
-  private memberForm = {
-    username:''
+  const res = await updateStore(form.value, list.value.join(','))
+  if (!res) {
+    ElMessage.success('修改成功')
+    emit('refreshList')
   }
-  private listData:any [] = []
-  private filterData:any [] = []
-  private storeAdmin:any[] = []
-  private list:any[] = []
-  private memberList:any[] = []
-  private opend () {
-    this.getList()
-  }
-  private async getList () {
-    let data = await getMemberData(1,10,this.memberForm)
-    this.memberList  = data.items
-    this.storeAdmin = await searchStore(this.storeId)
-    console.log(this.storeAdmin.staffs)
-    if (this.storeAdmin.staffs != null) {
-      this.storeAdmin.staffs.forEach((item:any) => {
-        this.list.push(item.id)
-      })
-    }
-    this.form.storeName = this.storeAdmin.storeName
-    this.form.storeAddress = this.storeAdmin.storeAddress
-    this.form.storeNumber = this.storeAdmin.storeNumber
-    this.form.id = this.storeId
-  }
-  private closed () {
-    this.list = []
-  }
-  private async ensureDialog () {
-    if (this.form.storeAddress === '' || this.form.storeName === '') {
-      this.$message.error('必填项不能为空');return;
-    } 
-    let res = await updateStore(this.form,this.list)
-    if (!res) {
-      this.$message.success('修改成功')
-      this.$emit('refreshList')
-    }
-    this.syncDialogVisible = false;
-    
-  }
+  emit('update:dialogVisible', false)
 }
 </script>

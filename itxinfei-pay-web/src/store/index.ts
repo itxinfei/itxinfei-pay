@@ -1,16 +1,7 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
-import { IAppState } from './modules/app'
-import { IUserState } from './modules/user'
-import { IPermissionState } from './modules/permission'
-
-Vue.use(Vuex)
-
-export interface IRootState {
-  app: IAppState
-  user: IUserState
-  permission: IPermissionState
-}
-
-// Declare empty store first, dynamically register all modules later.
-export default new Vuex.Store<IRootState>({})
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：Pinia 根 store（createPinia 已在 main.ts 注册）
+ */
+export {}

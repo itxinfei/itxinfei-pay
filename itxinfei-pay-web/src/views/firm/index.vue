@@ -1,173 +1,112 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：企业管理列表
+ */
 <template>
   <div class="data-container">
     <h3>企业管理</h3>
-    <!-- <el-row type="flex" justify="end" class="add">
-      <el-button type="primary" size="medium" @click="openSkuDialog" id="addBtn">新增</el-button>
-    </el-row>
-
-    <el-form :inline="true" size="medium" class="forms">
-      <el-form-item label="账户/用户名:">
-        <el-input v-model="skuName" placeholder="请输入"></el-input>
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="searchSku" id="searchBtn">查询</el-button>
-      </el-form-item>
-    </el-form>-->
-
     <el-table
       :data="list"
       fit
       highlight-current-row
-      :header-cell-style="{color:'#5373e0',background:'#f3f6fb'}"
+      :header-cell-style="headerCellStyle"
       style="width: 100%"
     >
       <el-table-column align="center" label="企业编号">
-        <template slot-scope="scope">
-          <span>{{scope.$index + 1}}</span>
+        <template #default="scope">
+          <span>{{ scope.$index + 1 }}</span>
         </template>
       </el-table-column>
       <el-table-column align="center" label="企业编号">
-        <template slot-scope="scope">
-          <span>{{scope.row.merchantNo}}</span>
+        <template #default="scope">
+          <span>{{ scope.row.merchantNo }}</span>
         </template>
       </el-table-column>
-
       <el-table-column align="center" label="企业名称">
-        <template slot-scope="scope">
-          <span>{{scope.row.merchantName}}</span>
+        <template #default="scope">
+          <span>{{ scope.row.merchantName }}</span>
         </template>
       </el-table-column>
-
       <el-table-column align="center" label="企业营业执照号">
-        <template slot-scope="scope">
-          <span>{{scope.row.merchantNo}}</span>
+        <template #default="scope">
+          <span>{{ scope.row.merchantNo }}</span>
         </template>
       </el-table-column>
-
-      <el-table-column fixed="right" label="操作" width="120" align="center">
-        <template slot-scope="scope">
+      <el-table-column label="操作" width="120" align="center">
+        <template #default="scope">
           <el-button @click="searchClick(scope.row)" type="text" size="small">查看</el-button>
-          <!-- <el-button @click="deleteClick(scope.row)" type="text" size="small">删除</el-button> -->
         </template>
       </el-table-column>
     </el-table>
 
-    <storeDetail
-      :dialogVisible.sync="dialogVisible"
-      @refreshList="getList"
-      :tenantId="this.tenantId"
-    ></storeDetail>
+    <StoreDetail :dialog-visible.sync="dialogVisible" @refresh-list="getList" :tenant-id="tenantId" />
 
-    <pagination
-      v-show="total>0"
+    <Pagination
+      v-show="total > 0"
       :total="total"
-      :page.sync="pageNo"
-      :limit.sync="pageSize"
+      :page="pageNo"
+      :limit="pageSize"
       @pagination="getList"
     />
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue, Watch } from 'vue-property-decorator'
-import { Route } from 'vue-router'
-import { Dictionary } from 'vuex'
-import { login } from '@/api/users'
-import { Message } from 'element-ui'
-import { Form as ElForm, Input } from 'element-ui'
-import { UserModule } from '@/store/modules/user'
-import { getMsgFromMer, storeList, delMerchants } from '@/api/firm.ts'
-import storeDetail from '@/views/firm/storeDetail.vue'
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
+import { getMsgFromMer, storeList } from '@/api/firm'
+import StoreDetail from '@/views/firm/storeDetail.vue'
 import Pagination from '@/components/Pagination/index.vue'
 
-@Component({
-  components: {
-    storeDetail,
-    Pagination
-  }
+interface FirmRow {
+  id: string
+  merchantNo: string
+  merchantName: string
+}
+
+interface PageData {
+  items: FirmRow[]
+  page: number
+  pageSize: number
+  counts: number
+}
+
+const list = ref<FirmRow[]>([])
+const pageNo = ref(1)
+const pageSize = ref(10)
+const dialogVisible = ref(false)
+const tenantId = ref(0)
+const total = ref(0)
+const headerCellStyle = { color: 'var(--sidebar-active)', background: 'var(--header-bg)' }
+
+const form = ref({ auditStatus: '2', merchantName: '', merchantType: '', mobile: '' })
+
+onMounted(() => {
+  getList()
 })
-export default class extends Vue {
-  private list: any[] = []
-  private pageNo: number = 1
-  private pageSize: number = 10
-  private dialogVisible: boolean = false
-  private tenantId: number = 0
-  private total: number = 0
-  private id: string = ''
-  private form = {
-    auditStatus: '2',
-    merchantName: '',
-    merchantType: '',
-    mobile: ''
-  }
-  created() {
-    this.getList()
-  }
 
-  private async getList() {
-    let data = await storeList(this.form, this.pageNo, this.pageSize)
+async function getList() {
+  const data = (await storeList(form.value, pageNo.value, pageSize.value)) as unknown as PageData
+  list.value = data.items
+  pageNo.value = data.page
+  pageSize.value = data.pageSize
+  total.value = data.counts
+}
 
-    this.list = data.items
-    this.pageNo = data.page
-    this.pageSize = data.pageSize
-    this.total = data.counts
-    console.log(this.list)
-  }
-
-  private async searchClick(value: any) {
-    this.dialogVisible = true
-    this.tenantId = value.id
-  }
-  private async deleteClick(value: any) {
-    this.id = value.id
-    this.$confirm('确定删除吗?', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning'
-    })
-      .then(() => {
-        this.delData()
-      })
-      .catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消'
-        })
-      })
-
-    console.log(value)
-  }
-
-  private async delData() {
-    let res = await delMerchants(this.id)
-    if (res) {
-      Message({
-        message: '删除失败',
-        type: 'error',
-        duration: 2 * 1000
-      })
-    } else {
-      Message({
-        message: '删除成功',
-        type: 'info',
-        duration: 2 * 1000
-      })
-
-      this.getList()
-    }
-  }
+function searchClick(value: FirmRow) {
+  dialogVisible.value = true
+  tenantId.value = Number(value.id)
 }
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .data-container {
   width: 1200px;
-  margin: 00 auto;
+  margin: 0 auto;
   padding: 42px 44px;
-  background: white;
+  background: var(--card-bg);
   height: 100%;
 }
-</style>
-
-<style lang="scss" scoped>
 </style>

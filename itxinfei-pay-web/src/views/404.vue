@@ -1,3 +1,9 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：404 页面
+ */
 <template>
   <div class="wscn-http404-container">
     <div class="wscn-http404">
@@ -30,7 +36,7 @@
         <div class="text-404__info">
           All rights reserved
           <a
-            style="color:#20a0ff"
+            class="link"
             href="https://wallstreetcn.com"
             target="_blank"
           >wallstreetcn</a>
@@ -41,29 +47,22 @@
         <div class="text-404__info">
           Please check that the URL you entered is correct, or click the button below to return to the homepage.
         </div>
-        <a
-          href=""
+        <router-link
+          to="/"
           class="text-404__return-home"
-        >Back to home</a>
+        >Back to home</router-link>
       </div>
     </div>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-
-@Component({
-  name: 'Page404'
-})
-export default class extends Vue {
-  private message = '404 Page Not Found'
-}
+<script setup lang="ts">
+const message = '404 Page Not Found'
 </script>
 
 <style lang="scss" scoped>
 .wscn-http404-container {
-  transform: translate(-50%,-50%);
+  transform: translate(-50%, -50%);
   position: absolute;
   top: 40%;
   left: 50%;
@@ -125,81 +124,24 @@ export default class extends Vue {
       }
 
       @keyframes cloudLeft {
-        0% {
-          top: 17px;
-          left: 220px;
-          opacity: 0;
-        }
-
-        20% {
-          top: 33px;
-          left: 188px;
-          opacity: 1;
-        }
-
-        80% {
-          top: 81px;
-          left: 92px;
-          opacity: 1;
-        }
-
-        100% {
-          top: 97px;
-          left: 60px;
-          opacity: 0;
-        }
+        0% { top: 17px; left: 220px; opacity: 0; }
+        20% { top: 33px; left: 188px; opacity: 1; }
+        80% { top: 81px; left: 92px; opacity: 1; }
+        100% { top: 97px; left: 60px; opacity: 0; }
       }
 
       @keyframes cloudMid {
-        0% {
-          top: 10px;
-          left: 420px;
-          opacity: 0;
-        }
-
-        20% {
-          top: 40px;
-          left: 360px;
-          opacity: 1;
-        }
-
-        70% {
-          top: 130px;
-          left: 180px;
-          opacity: 1;
-        }
-
-        100% {
-          top: 160px;
-          left: 120px;
-          opacity: 0;
-        }
+        0% { top: 10px; left: 420px; opacity: 0; }
+        20% { top: 40px; left: 360px; opacity: 1; }
+        70% { top: 130px; left: 180px; opacity: 1; }
+        100% { top: 160px; left: 120px; opacity: 0; }
       }
 
       @keyframes cloudRight {
-        0% {
-          top: 100px;
-          left: 500px;
-          opacity: 0;
-        }
-
-        20% {
-          top: 120px;
-          left: 460px;
-          opacity: 1;
-        }
-
-        80% {
-          top: 180px;
-          left: 340px;
-          opacity: 1;
-        }
-
-        100% {
-          top: 200px;
-          left: 300px;
-          opacity: 0;
-        }
+        0% { top: 100px; left: 500px; opacity: 0; }
+        20% { top: 120px; left: 460px; opacity: 1; }
+        80% { top: 180px; left: 340px; opacity: 1; }
+        100% { top: 200px; left: 300px; opacity: 0; }
       }
     }
   }
@@ -215,7 +157,7 @@ export default class extends Vue {
       font-size: 32px;
       font-weight: bold;
       line-height: 40px;
-      color: #1482f0;
+      color: var(--brand);
       opacity: 0;
       margin-bottom: 20px;
       animation-name: slideUp;
@@ -226,7 +168,7 @@ export default class extends Vue {
     &__headline {
       font-size: 20px;
       line-height: 24px;
-      color: #222;
+      color: var(--text-body);
       font-weight: bold;
       opacity: 0;
       margin-bottom: 10px;
@@ -253,7 +195,7 @@ export default class extends Vue {
       float: left;
       width: 110px;
       height: 36px;
-      background: #1482f0;
+      background: var(--brand);
       border-radius: 100px;
       text-align: center;
       color: #ffffff;
@@ -267,16 +209,13 @@ export default class extends Vue {
       animation-fill-mode: forwards;
     }
 
-    @keyframes slideUp {
-      0% {
-        transform: translateY(60px);
-        opacity: 0;
-      }
+    .link {
+      color: var(--brand);
+    }
 
-      100% {
-        transform: translateY(0);
-        opacity: 1;
-      }
+    @keyframes slideUp {
+      0% { transform: translateY(60px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
     }
   }
 }

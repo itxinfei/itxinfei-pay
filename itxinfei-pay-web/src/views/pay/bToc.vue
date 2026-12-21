@@ -1,130 +1,86 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：B扫C支付弹窗（输入支付码）
+ */
 <template>
-  <el-dialog title="支付设置" :visible.sync="syncDialogVisible" @open="opend" width="500px">
+  <el-dialog title="支付设置" :model-value="dialogVisible" @update:model-value="handleVisibleChange" @open="opend" width="500px">
     <el-form :inline="false">
-      <el-form-item label="支付码：" :label-width="formLabelWidth" :rules="[{required:true}]">
-        <el-input ref="inps" id="inps" v-model="codes" autofocus @input="changes"></el-input>
+      <el-form-item label="支付码：" :label-width="formLabelWidth">
+        <el-input ref="inps" id="inps" v-model="codes" autofocus @input="changes" />
       </el-form-item>
     </el-form>
-    <div slot="footer" class="dialog-footer">
+    <template #footer class="dialog-footer">
       <el-button type="primary" @click="ensureDialog">确定</el-button>
-    </div>
-    <!-- <Scan :visible.sync="dialogVisibles"></Scan> -->
+    </template>
   </el-dialog>
 </template>
 
-<script lang="ts">
-import { Component, Vue, PropSync, Emit, Prop } from "vue-property-decorator";
-import { Message } from "element-ui";
-import { constants } from "fs";
-import { getAppList } from "@/api/pay.ts";
-import { getStoresData } from "@/api/organization.ts";
-import { BscanC } from "@/api/pay.ts";
-import Scan from "@/views/pay/scan.vue";
-@Component({
-  components: {
-    Scan
-  }
+<script setup lang="ts">
+import { ref } from 'vue'
+import { ElMessage, ElLoading } from 'element-plus'
+import { BscanC } from '@/api/pay'
+
+const props = defineProps<{
+  dialogVisible: boolean
+  subject: string
+  totalAmount: string
+}>()
+
+const emit = defineEmits<{
+  (e: 'update:dialogVisible', value: boolean): void
+}>()
+
+const formLabelWidth = '100px'
+const appId = ref('')
+const storeId = ref('')
+const codes = ref('')
+const inputs = ref('')
+const form = ref({
+  appId: '',
+  authCode: '',
+  totalAmount: '',
+  storeId: '',
+  subject: '',
+  body: ''
 })
-export default class extends Vue {
-  @PropSync("dialogVisible", { type: Boolean, default: false })
-  syncDialogVisible!: boolean;
-  @PropSync("subject", { type: String })
-  subjects!: string;
-  @PropSync("totalAmount", { type: String })
-  totalAmounts!: string;
-  formLabelWidth = "100px";
-  private pageNo: number = 1;
-  private pageSize: number = 10;
-  private appId: string = "";
-  private storeId: string = "";
-  private dialogVisibles: boolean = false;
-  private codes: string = "";
-  private inputs: string = "";
-  private form = {
-    appId: "",
-    authCode: "",
-    totalAmount: "",
-    storeId: "",
-    subject: "",
-    body: ""
-  };
 
-  private list = [];
-  private storeList = [];
-  created() {
-    this.getList();
-    this.$nextTick(() => {
-      console.log(this.$refs.inps)
-    });
+function handleVisibleChange(val: boolean) {
+  emit('update:dialogVisible', val)
+}
+
+function changes(_ev: KeyboardEvent) {
+  // 原项目为占位函数，无实际逻辑
+}
+
+function opend() {
+  appId.value = localStorage.getItem('appId') || ''
+  storeId.value = localStorage.getItem('storeId') || ''
+  document.onkeydown = changes
+}
+
+async function ensureDialog() {
+  emit('update:dialogVisible', false)
+  const loading = ElLoading.service({
+    lock: true,
+    text: '支付中',
+    background: 'rgba(255, 255, 255, 0.9)'
+  })
+  form.value.appId = appId.value
+  form.value.storeId = storeId.value
+  form.value.authCode = codes.value
+  form.value.totalAmount = props.totalAmount
+  form.value.subject = props.subject
+  form.value.body = props.subject
+  const res = (await BscanC(form.value)) as unknown as { code: string }
+  if (res.code === '0') {
+    ElMessage.success('交易成功')
+    loading.close()
+  } else {
+    ElMessage.error('交易失败')
+    loading.close()
   }
-  mounted() {
-    
-    
-  }
-  private changes(value: any) {}
-  private async opend() {
-    // let res = await BscanC(this.form)
-    this.appId = localStorage.getItem("appId")!;
-    this.storeId = localStorage.getItem("storeId")!;
-    document.onkeydown = this.changes;
-    // function keyDown(e:any){
-    // //IE内核浏览器
-    //  if (navigator.appName == 'Microsoft Internet Explorer'){
-    //          var keycode = event.keyCode;
-    //          var realkey = String.fromCharCode(event.keyCode);
-    //    }else {//非IE内核浏览器
-    //          var keycode = e.which;
-    //          var realkey = String.fromCharCode(e.which);
-    //    }
-    //    // console.log('按键码:' + keycode +  '字符: ' + realkey);
-
-    //    _this.inputs.change(function(){
-    //        console.log(1111);
-
-    //    })
-
-    //    document.onkeydown = keyDown
-
-    // }
-  }
-  private async getList() {}
-  private async ensureDialog() {
-    this.syncDialogVisible = false;
-    const loading = this.$loading({
-      lock: true,
-      text: "支付中",
-      spinner: "el-icon-loading",
-      background: "rgba(255, 255, 255, 0.9)"
-    });
-    this.form.appId = this.appId;
-    this.form.storeId = this.storeId;
-    this.form.authCode = this.codes;
-    this.form.totalAmount = this.totalAmounts;
-    this.form.subject = this.subjects;
-    this.form.body = this.subjects;
-    let res = await BscanC(this.form);
-    if (res.code === '0') {
-      this.$message.success('交易成功')
-      loading.close();
-    } else {
-      this.$message.error('交易失败')
-      loading.close();
-    }
-    this.codes = ''
-    this.dialogVisibles = true;
-  }
-
+  codes.value = ''
 }
 </script>
-
-<style lang="scss" scoped>
-     .el-loading-mask .el-loading-spinner .el-loading-text {
-        font-size: 30px!important
-      }
-      .el-loading-spinner i {
-        font-size: 30px!important;
-        
-      }
-</style>
-
-

@@ -1,77 +1,71 @@
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-pay
+ * 描述：商户详情弹窗（只读）
+ */
 <template>
-  <el-dialog title="基本信息" :visible.sync="syncDialogVisible" @open="open">
+  <el-dialog title="基本信息" :model-value="dialogVisible" @update:model-value="handleVisibleChange" @open="open">
     <el-form :inline="false">
       <el-form-item label="企业名称：" :label-width="formLabelWidth">
-        <span>{{list.merchantName}}</span>
-      </el-form-item >
-
+        <span>{{ list.merchantName }}</span>
+      </el-form-item>
       <el-form-item label="企业编号" :label-width="formLabelWidth">
-        <span>{{list.merchantNo}}</span>
+        <span>{{ list.merchantNo }}</span>
       </el-form-item>
-
       <el-form-item label="企业地址：" :label-width="formLabelWidth">
-        <span>{{list.merchantAddress}}</span>
+        <span>{{ list.merchantAddress }}</span>
       </el-form-item>
-      <el-form-item label="行业类型	：" :label-width="formLabelWidth">
-        <span>{{list.merchantType}}</span>
+      <el-form-item label="行业类型：" :label-width="formLabelWidth">
+        <span>{{ list.merchantType }}</span>
       </el-form-item>
       <el-form-item label="联系人:" :label-width="formLabelWidth">
-        <span>{{list.username}}</span>
+        <span>{{ list.username }}</span>
       </el-form-item>
       <el-form-item label="联系人地址：" :label-width="formLabelWidth">
-        <span>{{list.contactsAddress}}</span>
+        <span>{{ list.contactsAddress }}</span>
       </el-form-item>
       <el-form-item label="手机号:" :label-width="formLabelWidth">
-        <span>{{list.mobile}}</span>
+        <span>{{ list.mobile }}</span>
       </el-form-item>
-
     </el-form>
-    <div slot="footer" class="dialog-footer">
+    <template #footer class="dialog-footer">
       <el-button type="primary" @click="ensureDialog">确 定</el-button>
-    </div>
-    
+    </template>
   </el-dialog>
 </template>
 
-<script lang="ts">
-import { Component, Vue, PropSync, Emit, Prop } from 'vue-property-decorator'
-import { Message } from 'element-ui'
-import { constants } from 'fs';
-import { getMsgFromMer } from '@/api/firm.ts'
-@Component({
-  components:{
-    
-  }
-})
-export default class createTasks extends Vue {
-  @PropSync('dialogVisible', { type: Boolean, default: false })
-  syncDialogVisible!: boolean
+<script setup lang="ts">
+import { ref } from 'vue'
+import { getMsgFromMer } from '@/api/firm'
 
-  @PropSync('tenantId', { type: Number })
-    tenantIds!: number
-  private form = {
-      storeAddress:'',
-      storeName:'',
-      storeNumber:0,
-      parentId:0,
-      storeStatus:'',
-      merchantId:0
+const props = defineProps<{
+  dialogVisible: boolean
+  tenantId: number
+}>()
 
-  }
-  private list = {}
+const emit = defineEmits<{
+  (e: 'update:dialogVisible', value: boolean): void
+}>()
 
+const formLabelWidth = '100px'
+const list = ref<Record<string, string>>({})
+const tenantIds = ref(0)
 
-  private open () {
-    
+function handleVisibleChange(val: boolean) {
+  emit('update:dialogVisible', val)
+}
 
-    this.getMsgFromMers()
-  }
+function open() {
+  tenantIds.value = props.tenantId
+  getMsgFromMers()
+}
 
-  private async getMsgFromMers () {
-    this.list = await getMsgFromMer(this.tenantIds)
-  }
-  private ensureDialog () {
-    this.syncDialogVisible = false;
-  }
+async function getMsgFromMers() {
+  list.value = (await getMsgFromMer(String(tenantIds.value))) as unknown as Record<string, string>
+}
+
+function ensureDialog() {
+  emit('update:dialogVisible', false)
 }
 </script>
