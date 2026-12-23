@@ -292,7 +292,7 @@ html {
 
         .more {
           float: right;
-          font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+          font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
           font-weight: 400;
           color: rgba(25, 137, 250, 1);
           font-size: 14px;
