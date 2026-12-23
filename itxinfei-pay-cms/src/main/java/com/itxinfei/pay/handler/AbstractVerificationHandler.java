@@ -4,7 +4,7 @@ import com.itxinfei.pay.dto.VerificationInfo;
 import com.itxinfei.pay.generator.VerificationCodeGenerator;
 import com.itxinfei.pay.generator.VerificationKeyGenerator;
 import com.itxinfei.pay.store.VerificationStore;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Map;
 

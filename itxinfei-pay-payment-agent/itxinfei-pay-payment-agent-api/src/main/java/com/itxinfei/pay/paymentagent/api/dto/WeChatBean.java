@@ -1,7 +1,7 @@
 package com.itxinfei.pay.paymentagent.api.dto;
 
 import lombok.Data;
-import org.apache.commons.lang.RandomStringUtils;
+import org.apache.commons.lang3.RandomStringUtils;
 
 import java.io.Serializable;
 

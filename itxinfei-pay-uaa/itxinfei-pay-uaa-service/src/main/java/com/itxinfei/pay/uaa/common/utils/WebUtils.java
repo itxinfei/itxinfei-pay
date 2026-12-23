@@ -1,6 +1,6 @@
 package com.itxinfei.pay.uaa.common.utils;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import jakarta.servlet.http.HttpServletRequest;
 

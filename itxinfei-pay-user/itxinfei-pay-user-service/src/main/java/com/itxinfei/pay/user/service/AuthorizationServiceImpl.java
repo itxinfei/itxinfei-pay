@@ -20,7 +20,7 @@ import com.itxinfei.pay.user.convert.AuthorizationRoleConvert;
 import com.itxinfei.pay.user.entity.*;
 import com.itxinfei.pay.user.mapper.*;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
