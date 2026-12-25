@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-pay/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-pay/demo/admin/"><b>🖥️ 运营后台</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-pay/demo/cashier/"><b>💳 收银台</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-pay/demo/merchant/"><b>🏪 商户门户</b></a>
+  <a href="https://itxinfei-pay.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-pay.pages.dev/demo/admin/"><b>🖥️ 运营后台</b></a> ·
+  <a href="https://itxinfei-pay.pages.dev/demo/cashier/"><b>💳 收银台</b></a> ·
+  <a href="https://itxinfei-pay.pages.dev/demo/merchant/"><b>🏪 商户门户</b></a>
 </p>
 
 <p align="center">
@@ -103,9 +103,9 @@
 
 在线静态演示（访问码 `itxinfei`，`admin / 123456`）：
 
-- [运营后台（GitHub Pages）](https://itxinfei.github.io/itxinfei-pay/demo/admin/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/admin/)
-- [收银台（GitHub Pages）](https://itxinfei.github.io/itxinfei-pay/demo/cashier/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/cashier/)
-- [商户门户（GitHub Pages）](https://itxinfei.github.io/itxinfei-pay/demo/merchant/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/merchant/)
+- [运营后台（GitHub Pages）](https://itxinfei-pay.pages.dev/demo/admin/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/admin/)
+- [收银台（GitHub Pages）](https://itxinfei-pay.pages.dev/demo/cashier/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/cashier/)
+- [商户门户（GitHub Pages）](https://itxinfei-pay.pages.dev/demo/merchant/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/demo/merchant/)
 
 > 在线演示为静态 mock，不连接真实支付渠道、不产生真实交易；完整功能以本地启动的前后端为准。
 
@@ -180,11 +180,11 @@ npm run lint       # 代码检查
 
 ### 4. 访问在线演示（无需本地环境）
 
-打开 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-pay/) 或 [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看运营后台、收银台与商户门户的静态演示；在线页面不连接真实支付渠道。
+打开 [GitHub Pages 演示站](https://itxinfei-pay.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看运营后台、收银台与商户门户的静态演示；在线页面不连接真实支付渠道。
 
 ## 文档与资源
 
-- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-pay/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)
+- [项目官网（GitHub Pages）](https://itxinfei-pay.pages.dev/) · [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)
 - [docs/demo/](docs/demo/)：admin / cashier / merchant 三端静态演示站源码。
 - [docs/screenshots/](docs/screenshots/)：界面截图；[docs/paid/](docs/paid/)：商业交付说明。
 - [README.en.md](README.en.md)：English README；[CHANGELOG.md](CHANGELOG.md)：版本变更。
@@ -233,7 +233,7 @@ gateway 56010、uaa 56020、user 56030、merchant 56040、transaction 56050、pa
 后端基于 Spring Cloud 2025.1.5 体系，服务间 RPC 使用 Dubbo 3.3.7，注册与配置使用 Nacos；具体注册中心与调用方式以各模块配置为准。
 
 **6. 在线演示怎么进？**
-访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-pay/) 或 [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看运营后台、收银台与商户门户的静态演示；在线页面不连接真实支付渠道。
+访问 [GitHub Pages](https://itxinfei-pay.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-pay.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看运营后台、收银台与商户门户的静态演示；在线页面不连接真实支付渠道。
 
 **7. 如何编译验证后端？**
 在仓库根目录执行 `mvn -DskipTests compile`，2026-12-19 本机 JDK 25 环境验证 EXIT=0；该结果仅代表本地编译通过。
