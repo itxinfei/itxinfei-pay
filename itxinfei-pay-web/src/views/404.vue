@@ -34,12 +34,7 @@
           OOPS!
         </div>
         <div class="text-404__info">
-          All rights reserved
-          <a
-            class="link"
-            href="https://wallstreetcn.com"
-            target="_blank"
-          >wallstreetcn</a>
+          页面不存在或已被移除，请检查地址后重试。
         </div>
         <div class="text-404__headline">
           {{ message }}
