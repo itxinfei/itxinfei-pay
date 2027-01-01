@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>聚合支付平台教学骨架：线上收银台 · 线下扫码 · 商户 SaaS · 支付渠道代理</b><br/>
-  Spring Boot 4.0.10 · JDK 25 · Spring Cloud 2025.1.5 · Dubbo 3.3.7 · MyBatis-Plus · Vue 2 + Element UI · Apache-2.0
+   Spring Boot 4.0.10 · JDK 25 · Spring Cloud 2025.1.5 · Dubbo 3.3.7 · MyBatis-Plus · Vue 3 + Element Plus · Apache-2.0
 </p>
 
 <p align="center">
@@ -59,14 +59,14 @@
 
 ## 60 秒看懂
 
-心飞聚付（itxinfei-pay）是一个**聚合支付方向的教学型微服务骨架**，围绕线上收银台、线下扫码、商户 SaaS 与支付渠道代理组织模块：网关统一入口，UAA 负责认证授权，user / merchant / transaction / payment-agent / cms 等服务拆分业务，服务间使用 Dubbo RPC 与 Nacos 注册配置，前端为 Vue 2 + Element UI 的运营 / 收银 / 商户工程。
+心飞聚付（itxinfei-pay）是一个**聚合支付方向的教学型微服务骨架**，围绕线上收银台、线下扫码、商户 SaaS 与支付渠道代理组织模块：网关统一入口，UAA 负责认证授权，user / merchant / transaction / payment-agent / cms 等服务拆分业务，服务间使用 Dubbo RPC 与 Nacos 注册配置，前端为 Vue 3 + Element Plus 的运营 / 收银 / 商户工程。
 
 | 维度 | 说明 |
 | --- | --- |
 | 定位 | 聚合支付教学骨架（收银台、扫码、商户、渠道代理、交易、运营后台），用于学习支付系统架构与二次开发 |
 | 后端 | Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 + Dubbo 3.3.7 + Nacos，10 个 Maven 模块、9 个可启动服务 |
 | 数据与中间件 | MySQL、Redis、RocketMQ、Nacos、Druid、MyBatis-Plus；支付 SDK 含 WxJava 与 Alipay（教学接入） |
-| 前端 | `itxinfei-pay-web`（包名 `itxinfei-pay-admin`）Vue 2.6 + Element UI + Vue CLI，`npm run serve` 启动 |
+| 前端 | `itxinfei-pay-web`（包名 `itxinfei-pay-admin`）Vue 3.5 + Element Plus + Vite，`npm run dev` 启动 |
 | 开源 | Apache-2.0，可自由使用、修改与商用 |
 
 > **重要合规提示**：本仓是教学 / 演示骨架，**不接真实资金、不提供支付清算或资金池能力，也不构成支付牌照或金融服务**。真实收款必须通过持牌支付机构或合规收单通道，并完成商户资质、回调验签、幂等、对账、退款与风控等能力，详见「边界与限制」。
@@ -83,7 +83,7 @@
 
 - **后端结构**：根 POM 聚合 **10 个 Maven 模块**（common、cms、gateway、merchant、merchant-application、operation-application、payment-agent、transaction、uaa、user）；约 **278 个 Java 文件**、**9 个 Spring 启动类**（多为 `*Bootstrap`，cms 为 `ItxinfeiPayCmsApplication`）、约 **17 个 Controller**、**26 个 Mapper**。
 - **服务端口（配置文件实测）**：gateway **56010**、uaa **56020**、user **56030**、merchant **56040**、transaction **56050**、payment-agent **56070**、cms **56085**、merchant-application **57010**、operation-application **57021**；其余配置以 Nacos 下发与启动日志为准。
-- **前端工程**：`itxinfei-pay-web`（package 名 `itxinfei-pay-admin`）Vue **2.6.10** + Element UI **2.9.2** + vue-router 3 + Vuex 3 + axios 0.19 + vue-class-component / vue-property-decorator，使用 Vue CLI（`serve` / `build` / `lint` / `test:unit` / `test:e2e`）；仓库未随附 `.nvmrc`，Node 版本按 Vue CLI 与依赖要求选择。
+- **前端工程**：`itxinfei-pay-web`（package 名 `itxinfei-pay-admin`）Vue **3.5** + Element Plus **2.14** + vue-router 5 + Pinia 4 + axios 1.7 + TypeScript 6，构建工具为 Vite **8**（`dev` / `build` / `preview`）；仓库未随附 `.nvmrc`，Node 版本按依赖要求选择。
 - **数据脚本**：仓库**未随附 SQL 文件**（0 个 `.sql`），建库脚本需按实体与部署文档自行准备。
 - **演示与素材**：`docs/demo/` 含 **admin / cashier / merchant** 三端静态演示（另有 assets 资源目录），`docs/screenshots/` 附 **4 张**截图，`docs/paid/` 附商业交付方案，`docs/brand/banner.png` 为项目 Banner。
 - **编译验证**：2026-12-19 在本机 JDK 25 环境执行 `mvn -DskipTests compile` **EXIT=0**（10 个模块全量编译通过）。
@@ -111,7 +111,7 @@
 
 ## 系统架构
 
-后端按领域拆分为 10 个 Maven 模块，前端为独立 Vue 2 工程，演示站为纯静态页面。
+后端按领域拆分为 10 个 Maven 模块，前端为独立 Vue 3 工程，演示站为纯静态页面。
 
 ```text
 itxinfei-pay/
@@ -126,7 +126,7 @@ itxinfei-pay/
 ├── itxinfei-pay-payment-agent/              支付渠道代理（56070，PaymentAgentBootstrap）
 ├── itxinfei-pay-cms/                        运营后台后端（56085，ItxinfeiPayCmsApplication）
 ├── itxinfei-pay-operation-application/      运营应用（57021，OperationAppBootstrap）
-├── itxinfei-pay-web/                        Vue2 + Element UI 前端（包名 itxinfei-pay-admin）
+├── itxinfei-pay-web/                        Vue3 + Element Plus 前端（包名 itxinfei-pay-admin）
 ├── docs/                                    demo / screenshots / paid / brand
 └── .github/workflows/                      deploy-cf-pages.yml（演示站部署）
 ```
@@ -147,10 +147,10 @@ itxinfei-pay/
 | 消息 / 缓存 | RocketMQ Starter **2.3.6**、Redis |
 | 支付 SDK（教学） | WxJava **4.8.0**、Alipay SDK **4.40.1097.ALL**（版本以 pom 为准） |
 | 工具 / 文档 | MapStruct **1.6.3**、Fastjson2 **2.0.66**、Gson **2.13.2**、Guava **33.4.8**、springdoc **3.2.1**、JJWT **0.12.6**、七牛云 SDK **7.19.0** |
-| 前端 | Vue **2.6.10**、Element UI **2.9.2**、vue-router 3、Vuex 3、axios 0.19、Vue CLI |
+| 前端 | Vue **3.5**、Element Plus **2.14**、vue-router 5、Pinia 4、axios 1.7、Vite 8 |
 | 演示与部署 | 静态 mock 演示站、GitHub Pages + Cloudflare Pages |
 
-> 说明：本仓前端为 Vue 2 旧技术栈（Vue CLI），与全仓 Vue 3 新主线不同；后端依赖版本以根 POM 与各模块 pom 实际声明为准，本 README 的结构数字为 2026-12-19 工作区实测。
+> 说明：本仓前端为 Vue 3 + Vite 技术栈，与全仓主线一致；后端依赖版本以根 POM 与各模块 pom 实际声明为准，本 README 的结构数字为 2026-12-19 工作区实测。
 
 ## 快速启动
 
@@ -166,17 +166,17 @@ mvn -f pom.xml -DskipTests compile
 
 2026-12-19 本机 JDK 25 环境全量编译 **EXIT=0**。随后按「基础设施 → Nacos → gateway / uaa → user / merchant / transaction / payment-agent / cms 等业务服务」的顺序启动各 `*Bootstrap` / `*Application` 启动类；端口参考「关键数字」实测表。
 
-### 3. 启动前端（Vue CLI）
+### 3. 启动前端（Vite）
 
 ```bash
 cd itxinfei-pay-web
 npm install
-npm run serve      # 开发服务器（Vue CLI）
+npm run dev        # 开发服务器（Vite）
 npm run build      # 生产构建
-npm run lint       # 代码检查
+npm run ui:check   # 样式规范检查
 ```
 
-前端开发服务器的代理目标与端口以 `vue.config.js` 等配置为准；生产构建产物部署到静态服务器或 Nginx，由网关统一转发后端接口。
+前端开发服务器的代理目标与端口以 `vite.config.ts` 等配置为准；生产构建产物部署到静态服务器或 Nginx，由网关统一转发后端接口。
 
 ### 4. 访问在线演示（无需本地环境）
 
@@ -196,7 +196,7 @@ npm run lint       # 代码检查
 - **生产支付必须合规**：真实收款应接入持牌支付机构或合规收单通道，完成商户资质审核、支付回调验签、订单幂等、对账与差错处理、退款与风控、敏感信息加密、证书与密钥管理，并遵守支付、反洗钱与数据安全相关法律法规。
 - **支付 SDK 为教学接入**：WxJava / Alipay SDK 的渠道配置、证书、回调地址与签名密钥均需在生产环境替换为真实且受控的配置；示例配置中的密钥、证书与账号不得用于生产。
 - **仓库未随附 SQL**：当前 0 个 `.sql` 文件，库表结构与初始化数据需自行准备，请勿假设可直接导入即获得完整支付数据。
-- **前端为 Vue 2 旧栈**：`itxinfei-pay-web` 使用 Vue 2.6 + Element UI + Vue CLI，与全仓 Vue 3 主线不同，Node 版本与依赖兼容性需按 Vue CLI 要求自行匹配；新功能建议评估迁移到 Vue 3 或在新工程中实现。
+- **前端技术栈**：`itxinfei-pay-web` 使用 Vue 3.5 + Element Plus + Vite 8，与全仓 Vue 3 主线一致；Node 版本与依赖兼容性需按依赖要求匹配。
 - **演示站为静态 mock**：`docs/demo/` 三端仅展示界面与交互，不连接真实支付渠道、不产生订单与资金变动；完整功能以本地启动的前后端为准。
 - **无 SLA 承诺**：项目按 Apache-2.0 协议「原样」提供，不附带可用性、性能、资金安全或合规保证；正式商用与支付交付请通过具备资质的商业支持渠道确认。
 
@@ -223,8 +223,8 @@ gateway 56010、uaa 56020、user 56030、merchant 56040、transaction 56050、pa
 **2. 为什么仓库里没有 SQL 脚本？**
 当前仓库未随附 `.sql` 文件，库表需依据实体、Mapper 与部署文档自行创建并初始化；请勿在未核对表结构的情况下直接对接生产数据库。
 
-**3. 前端为什么是 Vue 2？怎么启动？**
-`itxinfei-pay-web` 沿用 Vue 2.6 + Element UI + Vue CLI 旧栈，进入目录执行 `npm install` 后 `npm run serve` 启动、`npm run build` 构建；Node 版本需与 Vue CLI 及依赖匹配，仓库未锁定 `.nvmrc`。
+**3. 前端怎么启动？**
+`itxinfei-pay-web` 使用 Vue 3.5 + Element Plus + Vite 8，进入目录执行 `npm install` 后 `npm run dev` 启动、`npm run build` 构建；Node 版本需与依赖匹配，仓库未锁定 `.nvmrc`。
 
 **4. 可以直接用它接真实收款吗？**
 不建议，也不应直接用于真实资金清结算。本仓为教学骨架，缺少持牌收单、资金清算、合规风控与完整对账退款闭环；真实支付须通过持牌机构 / 合规通道，并完成验签、幂等、对账、加密与合规审计。
