@@ -60,11 +60,11 @@
 
 | Portal | Function | Implementation |
 | --- | --- | --- |
-| **Operations platform** | Merchant review, permission config, data monitoring | `itxinfei-pay-web` (Vue 2.6 + Element UI) |
+| **Operations platform** | Merchant review, permission config, data monitoring | `itxinfei-pay-web` (Vue 3.5 + Element Plus) |
 | **Merchant platform** | Orders, store settings, payment config | Courseware-planned portal (no standalone React project in this repo; merchant service API in `itxinfei-pay-merchant`) |
 | **User app** | Payment, bill query, coupons | Courseware-planned portal (no standalone Weex/native app project in this repo) |
 
-> Note: the frontend actually delivered in this repo is the operations console `itxinfei-pay-web` (Vue 2.6 + Element UI, package name `itxinfei-pay-admin`). The merchant platform and user app are planned as React / Weex ends in the teaching courseware; no corresponding standalone frontend projects are included, so do not treat them as implemented features.
+> Note: the frontend actually delivered in this repo is the operations console `itxinfei-pay-web` (Vue 3.5 + Element Plus, package name `itxinfei-pay-admin`). The merchant platform and user app are planned as React / Weex ends in the teaching courseware; no corresponding standalone frontend projects are included, so do not treat them as implemented features.
 
 ## Software architecture
 
@@ -72,7 +72,7 @@
 
 | Layer | Selection |
 | --- | --- |
-| **Frontend** | Vue 2.6 + Element UI (`itxinfei-pay-web`) |
+| **Frontend** | Vue 3.5 + Element Plus (`itxinfei-pay-web`) |
 | **Gateway** | Spring Cloud Gateway (`spring-cloud-starter-gateway-server-webflux`) |
 | **Services** | Spring Boot 4.0.10 + Dubbo 3.3.7 + MyBatis-Plus 3.5.18.1 |
 | **Messaging** | RocketMQ (`rocketmq-spring-boot-starter` 2.3.6) |
@@ -111,7 +111,7 @@ Core modules (11 Maven modules in total):
 - `itxinfei-pay-transaction` — transaction / order service
 - `itxinfei-pay-uaa` — authentication and authorization
 - `itxinfei-pay-user` — user center (multi-submodule, startup class under `*-service`)
-- `itxinfei-pay-web` — Vue 2.6 + Element UI operations console
+- `itxinfei-pay-web` — Vue 3.5 + Element Plus operations console
 
 ## Overall business flow
 
@@ -138,7 +138,7 @@ The figures below come from the root `pom.xml` and module structure; they are en
 
 - **Spring Boot 4.0.10 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0 / JDK 25** (per root `pom.xml`)
 - Storage & ORM: **MySQL 8.4 / MyBatis-Plus 3.5.18.1 / Druid 1.2.28**
-- Frontend: **Vue 2.6 + Element UI** (`itxinfei-pay-web`, package name `itxinfei-pay-admin`)
+- Frontend: **Vue 3.5 + Element Plus** (`itxinfei-pay-web`, package name `itxinfei-pay-admin`)
 - **11 backend Maven modules, 278 Java files, 56 Vue pages**, 3 demo portals (admin / cashier / merchant)
 
 ## Interface screenshots
