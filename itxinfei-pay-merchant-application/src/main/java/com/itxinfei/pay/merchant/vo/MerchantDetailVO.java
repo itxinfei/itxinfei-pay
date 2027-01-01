@@ -7,7 +7,7 @@ import java.io.Serializable;
 
 /**
  * 资质申请信息
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  **/
 @Schema(name = "MerchantDetailVO", description = "商户资质申请信息")

@@ -5,7 +5,7 @@ import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  **/
 @Component

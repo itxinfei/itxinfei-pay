@@ -1,7 +1,7 @@
 package com.itxinfei.pay.paymentagent.common.constant;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  **/
 /**

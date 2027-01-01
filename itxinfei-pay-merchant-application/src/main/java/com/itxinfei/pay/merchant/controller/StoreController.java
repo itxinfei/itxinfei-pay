@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * 门店管理相关接口定义
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @version 1.0
  **/
 @Tag(name = "商户平台-门店管理", description = "商户平台-门店的增删改查")

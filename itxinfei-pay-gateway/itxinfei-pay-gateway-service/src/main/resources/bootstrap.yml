@@ -27,24 +27,26 @@ spring:
             data-id: jwt.yaml # jwt配置
             group: COMMON_GROUP # 通用配置组
     gateway:
-      # Spring Cloud Gateway 路由（原 Zuul 路由在 Nacos 配置中心，需同步迁移为 spring.cloud.gateway.routes 结构）
-      routes:
-        - id: uaa-service
-          uri: lb://uaa-service
-          predicates:
-            - Path=/uaa/**
-        - id: operation-application
-          uri: lb://operation-application
-          predicates:
-            - Path=/operation/**
-        - id: merchant-application
-          uri: lb://merchant-application
-          predicates:
-            - Path=/merchant/**
-        - id: payment-agent-service
-          uri: lb://payment-agent-service
-          predicates:
-            - Path=/payment-receiver/**
+      server:
+        webflux:
+          # Spring Cloud Gateway 路由（原 Zuul 路由在 Nacos 配置中心，需同步迁移为 spring.cloud.gateway.routes 结构）
+          routes:
+            - id: uaa-service
+              uri: lb://uaa-service
+              predicates:
+                - Path=/uaa/**
+            - id: operation-application
+              uri: lb://operation-application
+              predicates:
+                - Path=/operation/**
+            - id: merchant-application
+              uri: lb://merchant-application
+              predicates:
+                - Path=/merchant/**
+            - id: payment-agent-service
+              uri: lb://payment-agent-service
+              predicates:
+                - Path=/payment-receiver/**
 
 logging:
   config: classpath:log4j2.xml
